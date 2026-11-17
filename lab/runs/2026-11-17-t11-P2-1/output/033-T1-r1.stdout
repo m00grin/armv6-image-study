@@ -1,0 +1,48 @@
+复制一份 /ql/sample/config.sample.sh 为 /ql/data/config/config.sh，随后请按注释编辑你的配置文件：/ql/data/config/config.sh
+
+'/ql/sample/config.sample.sh' -> '/ql/data/config/config.sh'
+
+检测到config配置目录下不存在env.sh，创建一个空文件用于初始化...
+
+
+复制一份 /ql/sample/task.sample.sh 为 /ql/data/config/task_before.sh
+
+'/ql/sample/task.sample.sh' -> '/ql/data/config/task_before.sh'
+
+复制一份 /ql/sample/task.sample.sh 为 /ql/data/config/task_after.sh
+
+'/ql/sample/task.sample.sh' -> '/ql/data/config/task_after.sh'
+
+复制一份 /ql/sample/extra.sample.sh 为 /ql/data/config/extra.sh
+
+'/ql/sample/extra.sample.sh' -> '/ql/data/config/extra.sh'
+
+复制一份 /ql/sample/auth.sample.json 为 /ql/data/config/auth.json
+
+'/ql/sample/auth.sample.json' -> '/ql/data/config/auth.json'
+
+复制一份 /ql/sample/notify.py 为 /ql/data/scripts/notify.py
+
+'/ql/sample/notify.py' -> '/ql/data/scripts/notify.py'
+
+复制一份 /ql/sample/notify.js 为 /ql/data/scripts/sendNotify.js
+
+'/ql/sample/notify.js' -> '/ql/data/scripts/sendNotify.js'
+
+复制一份 /ql/sample/notify.js 为 /ql/data/deps/sendNotify.js
+
+'/ql/sample/notify.js' -> '/ql/data/deps/sendNotify.js'
+
+复制一份 /ql/sample/notify.py 为 /ql/data/deps/notify.py
+
+'/ql/sample/notify.py' -> '/ql/data/deps/notify.py'
+
+======================1. 检测配置文件========================
+
+'/ql/docker/nginx.conf' -> '/etc/nginx/nginx.conf'
+'/ql/docker/front.conf' -> '/etc/nginx/conf.d/front.conf'
+
+======================2. 安装依赖========================
+
+检测到 /ql/data/scripts 的依赖包有变化，运行 npm install...
+

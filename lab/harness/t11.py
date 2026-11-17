@@ -13,7 +13,8 @@ before, record free disk space. Containers use run.docker_run: `--rm --init
 kernel disables the memory cgroup, and P2 uses the same settings). Outcomes as in
 T7: running, infra (exit 125 to 127), crash-sigill, crash-other, exit-0, error;
 plus a flag when stderr says "exec format error". Stops on the protocol's stop
-rules (board throttling, over 70 C, 3 infra in a row from the pull or the engine).
+rules (board throttling, over 70 C, 3 images in a row whose pull failed or whose
+T1 was infra where T7 did not record infra; counted per image, not per run).
 Records: lab/runs/<date>-t11-<platform>-<n>/.
 """
 
@@ -128,7 +129,7 @@ def main():
             tests = [("T1", None, T1_LIMIT)]
             if row.get("t2"):
                 tests.append(("T2", row["t2"]["argv"], T2_LIMIT))
-            summary = []
+            summary, efe, t1_all_infra = [], False, False
             for test, argv, limit in tests:
                 ocs = []
                 for rep in range(1, REPEATS + 1):
@@ -146,14 +147,20 @@ def main():
                     runs.write(json.dumps(rec) + "\n")
                     runs.flush()
                     ocs.append(oc)
-                    infra_streak = infra_streak + 1 if oc == "infra" and not rec["exec_format_error"] else 0
+                    efe = efe or rec["exec_format_error"]
                 summary.append(f"{test} {','.join(sorted(set(ocs)))}")
+                if test == "T1":
+                    t1_all_infra = all(o == "infra" for o in ocs)
             if not preexisting:
                 m.run(["docker", "image", "rm", ref], timeout=600)
             free = m.run(["df", "-B1", "--output=avail", "/"], timeout=60).stdout.split()[-1:]
             log(f"{i}/{len(rows)} {row['group']} {row['ref'][:60]}: {'; '.join(summary)}; free {free}")
+            # Stop rule: 3 images in a row whose T1 is infra where T7 did not record infra
+            # (an image with no default command is a real outcome, not a tooling fault).
+            unexpected = t1_all_infra and "infra" not in row["t7_p2"] and not efe
+            infra_streak = infra_streak + 1 if unexpected else 0
             if infra_streak >= 3:
-                cfg["stopped_early"] = "3 infra outcomes in a row"
+                cfg["stopped_early"] = "3 images in a row with unexpected infra outcomes"
                 break
     finally:
         cfg["finished_utc"] = utc()

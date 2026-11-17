@@ -1,0 +1,70 @@
+2026-11-17T17:31:18Z   ready state OK: load 1.95, 25.4 GiB available
+2026-11-17T17:32:23Z 18/66 G1 ghcr.io/infinityofspace/certbot_dns_duckdns:latest@sha256:25: T1 crash-sigill; T2 crash-sigill; free ['1170636345344']
+2026-11-17T17:32:23Z   ready state OK: load 1.41, 25.4 GiB available
+2026-11-17T17:33:04Z 19/66 G1 certbot/dns-digitalocean:latest@sha256:9128f9f589a48424a9fa5: T1 crash-sigill; T2 crash-sigill; free ['1170642636800']
+2026-11-17T17:33:04Z   ready state OK: load 1.52, 25.4 GiB available
+2026-11-17T17:33:32Z 20/66 G1 a1ex4/ownfoil:latest@sha256:123130aad6a260b1eeacf3968b6b56fb: T1 crash-sigill; T2 crash-sigill; free ['1170642759680']
+2026-11-17T17:33:32Z   ready state OK: load 1.65, 25.5 GiB available
+2026-11-17T17:34:29Z 21/66 G1 a76yyyy/qiandao:latest@sha256:37d77c8f443b2a03a3814accbfcc2e: T1 crash-sigill; T2 crash-sigill; free ['1170642804736']
+2026-11-17T17:34:29Z   ready state OK: load 1.26, 25.4 GiB available
+2026-11-17T17:34:40Z 22/66 G1 hashicorp/vault-csi-provider:latest@sha256:76540558b70ce8600: T1 crash-sigill; T2 crash-sigill; free ['1170651271168']
+2026-11-17T17:34:40Z   ready state OK: load 1.22, 25.4 GiB available
+2026-11-17T17:34:48Z 23/66 G1 hashicorp/envconsul:latest@sha256:1821bb487fe10469c336720857: T1 crash-sigill; T2 crash-sigill; free ['1170638565376']
+2026-11-17T17:34:48Z   ready state OK: load 1.18, 25.4 GiB available
+2026-11-17T17:35:02Z 24/66 G1 hashicorppreview/boundary:latest@sha256:1531bfbc3b014772573f: T1 crash-sigill; T2 crash-sigill; free ['1170634604544']
+2026-11-17T17:35:02Z   ready state OK: load 1.30, 25.1 GiB available
+2026-11-17T17:35:10Z 25/66 G1 gists/frp:latest@sha256:f3681df6186d4f4ea0adeb126cbffeda00c4: T1 crash-sigill; T2 crash-sigill; free ['1170640396288']
+2026-11-17T17:35:10Z   ready state OK: load 1.25, 25.3 GiB available
+2026-11-17T17:35:32Z 26/66 G1 hashicorp/boundary:latest@sha256:76a201954ca0345c32c439fedd5: T1 crash-sigill; T2 crash-sigill; free ['1170632323072']
+2026-11-17T17:35:32Z   ready state OK: load 1.63, 24.0 GiB available
+2026-11-17T17:35:40Z 27/66 G1 hashicorp/terraform-mcp-server:latest@sha256:11dd418bba6003d: T1 crash-sigill; T2 crash-sigill; free ['1170635501568']
+2026-11-17T17:35:40Z   ready state OK: load 1.77, 23.6 GiB available
+2026-11-17T17:35:49Z 28/66 G1 hashicorp/consul-ecs:latest@sha256:e2ca92f6ad12caff792c0aa2b: T1 crash-sigill; T2 crash-sigill; free ['1170630987776']
+2026-11-17T17:35:49Z   ready state OK: load 1.79, 23.7 GiB available
+2026-11-17T17:36:01Z 29/66 G1 hashicorp/packer:latest@sha256:5aa2160b623fad0b99f8ae8d9cc16: T1 crash-sigill; T2 crash-sigill; free ['1170628562944']
+2026-11-17T17:36:01Z   ready state OK: load 1.62, 24.1 GiB available
+2026-11-17T17:36:13Z 30/66 G1 hashicorp/consul-enterprise:latest@sha256:fc2eade0aa94acb889: T1 crash-sigill; T2 crash-sigill; free ['1170622554112']
+2026-11-17T17:36:13Z   ready state OK: load 1.52, 24.5 GiB available
+2026-11-17T17:41:27Z 31/66 G2 rootlogin/nextcloud:21.0.1@sha256:4c1efbe194e47c63402d901232: T1 running; free ['1169593307136']
+2026-11-17T17:41:27Z   ready state OK: load 0.38, 25.6 GiB available
+2026-11-17T17:41:32Z 32/66 G2 ghcr.io/stalwartlabs/stalwart:latest@sha256:5ebdf474b2371617: T1 error; free ['1169593503744']
+2026-11-17T17:41:32Z   ready state OK: load 0.51, 25.5 GiB available
+2026-11-17T17:46:43Z 33/66 G2 buqian/qinglong:2.13.3@sha256:776ecacc38de4b1dd24b6d71e55f15: T1 running; free ['1169512628224']
+2026-11-17T17:46:43Z   ready state OK: load 1.13, 25.5 GiB available
+2026-11-17T17:51:51Z 34/66 G2 ghcr.io/p3terx/aria2-pro:latest@sha256:086d1a37c586edb07ec0f: T1 running; T2 crash-sigill; free ['1169602236416']
+2026-11-17T17:51:51Z   ready state OK: load 0.53, 25.4 GiB available
+2026-11-17T17:57:05Z 35/66 G2 jlesage/filezilla:latest@sha256:123fc4d7aac55b482b9936ece2c8: T1 running; free ['1169600327680']
+2026-11-17T17:57:05Z   ready state OK: load 0.31, 25.5 GiB available
+2026-11-17T18:02:08Z 36/66 G2 privatebin/unit-fs:2.1.1@sha256:ebde5af97a3b646ee910a572e4b8: T1 running; free ['1169600098304']
+2026-11-17T18:02:08Z   ready state OK: load 0.03, 25.6 GiB available
+2026-11-17T18:07:14Z 37/66 G2 trafex/php-nginx:latest@sha256:ae9b2b2d1f565d9865d783f232e73: T1 running; free ['1169440452608']
+2026-11-17T18:07:14Z   ready state OK: load 0.04, 25.6 GiB available
+2026-11-17T18:07:22Z 38/66 G2 snowdreamtech/node:24.22.1-alpine@sha256:4c4ce3de3a4cc67a5c3: T1 exit-0; free ['1169440432128']
+2026-11-17T18:07:22Z   ready state OK: load 0.12, 25.4 GiB available
+2026-11-17T18:07:30Z 39/66 G2 ttionya/bitwardenrs-backup:latest@sha256:818a18cd938d84e8cd6: T1 error; free ['1169440403456']
+2026-11-17T18:07:30Z   ready state OK: load 0.11, 25.4 GiB available
+2026-11-17T18:12:39Z 40/66 G2 avpnusr/sabnzbd-dev:latest@sha256:c637a60941c3b365ae45dc133c: T1 running; T2 exit-0; free ['1169440313344']
+2026-11-17T18:12:39Z   ready state OK: load 0.50, 25.6 GiB available
+2026-11-17T18:12:44Z 41/66 G3 botsudo/action-doctum:latest@sha256:043b88513ca2ded1d8f49a9b: T1 exit-0; free ['1169440276480']
+2026-11-17T18:12:44Z   ready state OK: load 0.62, 25.5 GiB available
+2026-11-17T18:12:49Z 42/66 G3 theohbrothers/docker-easyrsa:latest@sha256:03171ac7f0ae1b1e4: T1 exit-0; free ['1169440239616']
+2026-11-17T18:12:49Z   ready state OK: load 0.81, 25.6 GiB available
+2026-11-17T18:12:52Z 43/66 G3 ghcr.io/mrjackwills/oxker:latest@sha256:edbb32405b2677d8cafe: T1 exit-0; free ['1169440206848']
+2026-11-17T18:12:52Z   ready state OK: load 0.91, 25.5 GiB available
+2026-11-17T18:12:57Z 44/66 G3 cloudfleetai/busybox:1.38.0@sha256:fd8d9aa63ba2f0982b5304e1e: T1 exit-0; free ['1169440190464']
+2026-11-17T18:12:57Z   ready state OK: load 1.07, 25.5 GiB available
+2026-11-17T18:17:59Z 45/66 G3 hon95/prometheus-nut-exporter:latest@sha256:a9bfbbae3b12a648: T1 running; free ['1169440137216']
+2026-11-17T18:17:59Z   ready state OK: load 0.67, 25.6 GiB available
+2026-11-17T18:18:18Z 46/66 G3 cisagov/example:latest@sha256:2ebc0c116ac81af75f71d1194c0dc8: T1 exit-0; free ['1169440104448']
+2026-11-17T18:18:18Z   ready state OK: load 0.82, 25.6 GiB available
+2026-11-17T18:18:26Z 47/66 G3 openlistteam/openlist:latest@sha256:897563beb674e7ad04edff14: T1 error; free ['1169440063488']
+2026-11-17T18:18:26Z   ready state OK: load 0.78, 25.5 GiB available
+2026-11-17T18:18:30Z 48/66 G3 czerwonk/ping_exporter:v1.1.0@sha256:ac843a8ee6971dbc883605f: T1 error; free ['1169439928320']
+2026-11-17T18:18:30Z   ready state OK: load 0.78, 25.4 GiB available
+2026-11-17T18:23:33Z 49/66 G3 freeradius/freeradius-server:3.2.10-alpine@sha256:01b03eb6a6: T1 running; free ['1169439907840']
+2026-11-17T18:23:33Z   ready state OK: load 0.03, 25.6 GiB available
+2026-11-17T18:23:37Z 50/66 G3 instantlinux/ez-ipupdate:latest@sha256:12ebd652889b365dbe93c: T1 error; free ['1169439850496']
+2026-11-17T18:23:37Z   ready state OK: load 0.19, 25.5 GiB available
+2026-11-17T18:23:41Z 51/66 G3 nakla/sbfspot:latest@sha256:f0ddd1e97abaae7b2ba96cc1ba6dcd7f: T1 error; free ['1169439813632']
+2026-11-17T18:23:41Z   ready state OK: load 0.33, 25.5 GiB available
+2026-11-17T18:23:45Z 52/66 G3 brimstone/blinktd:latest@sha256:0589144d53453e85845950000ff8: T1 infra; free ['1169439789056']

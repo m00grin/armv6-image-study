@@ -1,0 +1,54 @@
+2026-11-17 18:09:40,457::INFO::[SABnzbd:1054] --------------------------------
+2026-11-17 18:09:40,459::INFO::[SABnzbd:1055] SABnzbd.py-5.2.0RC2
+2026-11-17 18:09:40,460::INFO::[SABnzbd:1056] Full executable path = /sabnzbd/SABnzbd.py
+2026-11-17 18:09:40,468::INFO::[SABnzbd:1057] Arguments = "/sabnzbd/SABnzbd.py" "-f" "/config/sabnzbd.ini" "-b" "0" "-s" "0.0.0.0:8080"
+2026-11-17 18:09:40,469::INFO::[SABnzbd:1066] Certifi version = 2026.10.23
+2026-11-17 18:09:40,469::INFO::[SABnzbd:1067] Loaded additional certificates from /usr/lib/python3.14/site-packages/certifi/cacert.pem
+2026-11-17 18:09:40,470::INFO::[SABnzbd:1073] Using INI file /config/sabnzbd.ini
+2026-11-17 18:09:40,473::INFO::[cfg:893] Config conversion set 1
+2026-11-17 18:09:40,475::INFO::[cfg:929] Config conversion set 2
+2026-11-17 18:09:40,475::INFO::[cfg:934] Config conversion set 3
+2026-11-17 18:09:40,476::INFO::[cfg:939] Config conversion set 4
+2026-11-17 18:09:40,476::INFO::[cfg:951] Config conversion set 5
+2026-11-17 18:09:40,477::INFO::[cfg:962] Config conversion set 6
+2026-11-17 18:09:40,487::INFO::[config:947] Writing settings to INI file /config/sabnzbd.ini
+2026-11-17 18:09:40,500::INFO::[filesystem:851] Creating directories: /config/admin/future
+2026-11-17 18:09:40,501::INFO::[filesystem:1339] [N/A] /config/admin/totals10.sab missing
+2026-11-17 18:09:40,645::INFO::[postproc:157] Loading postproc queue
+2026-11-17 18:09:40,660::INFO::[filesystem:1339] [N/A] /config/admin/postproc2.sab missing
+2026-11-17 18:09:40,669::INFO::[filesystem:1339] [N/A] /config/admin/watched_data2.sab missing
+2026-11-17 18:09:40,672::INFO::[scheduler:191] Scheduling RSS interval task every 60 min (delay=15)
+2026-11-17 18:09:40,674::INFO::[scheduler:200] Scheduling version check in 10 minutes and daily at 16:56
+2026-11-17 18:09:40,676::INFO::[scheduler:215] Setting schedule for midnight auto history-purge
+2026-11-17 18:09:40,677::INFO::[scheduler:224] Setting schedule for midnight BPS reset
+2026-11-17 18:09:40,677::INFO::[scheduler:233] Setting schedule for midnight server expiration check
+2026-11-17 18:09:40,678::INFO::[scheduler:242] Setting schedule for server quota check
+2026-11-17 18:09:40,687::INFO::[writemonitor:88] Storage profile for /incomplete: non-rotational -> articles written as they arrive
+2026-11-17 18:09:40,688::INFO::[filesystem:1339] [N/A] /config/admin/queue10.sab missing
+2026-11-17 18:09:40,693::INFO::[__init__:313] All processes started
+2026-11-17 18:09:40,694::INFO::[SABnzbd:338] Template location for Glitter is /sabnzbd/interfaces/Glitter
+2026-11-17 18:09:40,694::INFO::[SABnzbd:338] Template location for Config is /sabnzbd/interfaces/Config
+2026-11-17 18:09:40,697::INFO::[misc:1687] [N/A] Running external command: ['/usr/local/bin/unrar']
+2026-11-17 18:09:40,747::INFO::[misc:1687] [N/A] Running external command: ['/usr/bin/7zz']
+2026-11-17 18:09:40,779::INFO::[SABnzbd:396] SABCTools module (v10.0.0)... found!
+2026-11-17 18:09:40,780::INFO::[SABnzbd:397] SABCTools module is using SIMD set: 
+2026-11-17 18:09:40,780::INFO::[SABnzbd:398] SABCTools module is linked to OpenSSL: True
+2026-11-17 18:09:40,782::INFO::[SABnzbd:415] Cryptography module (v50.0.2)... found!
+2026-11-17 18:09:40,783::INFO::[SABnzbd:418] UNRAR binary... found (/usr/local/bin/unrar)
+2026-11-17 18:09:40,783::INFO::[SABnzbd:426] UNRAR binary version 7.30
+2026-11-17 18:09:40,785::INFO::[SABnzbd:433] 7za binary... found (/usr/bin/7zz)
+2026-11-17 18:09:40,785::INFO::[SABnzbd:435] 7za binary version 26.01
+2026-11-17 18:09:40,786::INFO::[SABnzbd:441] nice binary... found (/bin/nice)
+2026-11-17 18:09:40,786::INFO::[SABnzbd:445] ionice binary... found (/bin/ionice)
+2026-11-17 18:09:40,792::INFO::[SABnzbd:1187] Starting web-interface on 0.0.0.0:8080
+2026-11-17 18:09:40,904::INFO::[SABnzbd:1241] Starting SABnzbd.py-5.2.0RC2
+2026-11-17 18:09:40,933::INFO::[dirscanner:121] Dirscanner starting up
+2026-11-17 18:09:40,938::INFO::[notifier:169] Sending notification: SABnzbd - SABnzbd 5.2.0RC2 started (type=startup, job_cat=None)
+2026-11-17 18:09:40,944::INFO::[misc:1687] [N/A] Running external command: ['git', 'rev-parse', '--short', 'HEAD']
+2026-11-17 18:09:40,958::INFO::[__init__:490] Commit = unknown
+2026-11-17 18:09:40,958::INFO::[__init__:491] Python-version = 3.14.10 (main, Oct 27 2026, 09:35:01) [GCC 15.2.0]
+2026-11-17 18:09:40,959::INFO::[__init__:492] CPU architecture = armv6l
+2026-11-17 18:09:40,959::INFO::[__init__:493] Platform = Docker
+2026-11-17 18:09:40,960::INFO::[__init__:494] JSON-module = orjson 3.13.0
+2026-11-17 18:09:40,961::INFO::[__init__:495] Preferred encoding = UTF-8
+2026-11-17 18:09:40,961::INFO::[__init__:496] SSL version = OpenSSL 3.5.9 29 Sep 2026

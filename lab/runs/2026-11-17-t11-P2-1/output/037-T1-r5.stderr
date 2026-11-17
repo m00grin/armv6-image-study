@@ -1,0 +1,18 @@
+2026/11/17 18:06:15 [emerg] 15#15: io_setup() failed (38: Function not implemented)
+2026/11/17 18:06:15 [emerg] 17#17: io_setup() failed (38: Function not implemented)
+2026/11/17 18:06:15 [emerg] 19#19: io_setup() failed (38: Function not implemented)
+2026/11/17 18:06:15 [emerg] 25#25: io_setup() failed (38: Function not implemented)
+2026/11/17 18:06:15 [emerg] 21#21: io_setup() failed (38: Function not implemented)
+2026/11/17 18:06:15 [emerg] 23#23: io_setup() failed (38: Function not implemented)
+2026/11/17 18:06:15 [emerg] 27#27: io_setup() failed (38: Function not implemented)
+2026/11/17 18:06:15 [emerg] 29#29: io_setup() failed (38: Function not implemented)
+2026/11/17 18:06:15 [emerg] 31#31: io_setup() failed (38: Function not implemented)
+2026/11/17 18:06:15 [emerg] 35#35: io_setup() failed (38: Function not implemented)
+2026/11/17 18:06:15 [emerg] 33#33: io_setup() failed (38: Function not implemented)
+2026/11/17 18:06:15 [emerg] 37#37: io_setup() failed (38: Function not implemented)
+2026/11/17 18:06:15 [emerg] 39#39: io_setup() failed (38: Function not implemented)
+2026/11/17 18:06:15 [emerg] 41#41: io_setup() failed (38: Function not implemented)
+2026/11/17 18:06:15 [emerg] 45#45: io_setup() failed (38: Function not implemented)
+2026/11/17 18:06:15 [emerg] 42#42: io_setup() failed (38: Function not implemented)
+[17-Nov-2026 18:06:15] NOTICE: fpm is running, pid 11
+[17-Nov-2026 18:06:15] NOTICE: ready to handle connections

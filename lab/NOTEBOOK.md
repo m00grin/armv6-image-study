@@ -1117,3 +1117,12 @@ Machines:
     clean ones.
   - Most shared list: `linux/amd64,linux/arm/v6,linux/arm/v7,linux/arm64`, in
     build files of 37 different GitHub owners.
+- **T11 on P2, run `2026-11-17-t11-P2-1`** (images 18 onward), 17:31:18Z to
+  18:23:45Z: images 18 to 52 done, then **stopped by my own stop rule, wrongly**.
+  `t11.py` counted "3 infra outcomes in a row" per run, so one image whose real
+  outcome is `infra` (image 52, `brimstone/blinktd`: no default command, as in T7)
+  stopped the run by itself. The protocol's rule is about tooling failures. Fixed:
+  the rule now counts images, not runs, and ignores images whose `infra` matches
+  T7 or is "exec format error". Images 1 to 52 so far: every T1 outcome set equals
+  T7's (30 G1, 10 G2, 12 G3). T2: all 23 G1 commands `crash-sigill`; of the 2 G2
+  commands, one `crash-sigill` and one `exit-0`.

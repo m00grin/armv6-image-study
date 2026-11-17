@@ -1,0 +1,17 @@
+
+Easy-RSA 3 Overview:
+
+To get a list of available options and commands, use:
+  ./easyrsa help
+
+To get detailed usage and help for commands, use:
+  ./easyrsa help <COMMAND>
+
+DIRECTORY STATUS (commands would take effect on these locations)
+     EASYRSA: /usr/share/easy-rsa
+         PKI: /data/pki
+   vars-file: Missing or undefined
+   Algorithm: rsa
+    Key size: 2048
+   CA status: CA has not been built
+

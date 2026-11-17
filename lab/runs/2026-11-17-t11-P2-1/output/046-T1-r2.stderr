@@ -1,0 +1,8 @@
+2026-11-17 18:18:08,251 DEBUG This is a debug message
+2026-11-17 18:18:08,255 INFO This is an info message
+2026-11-17 18:18:08,255 WARNING This is a warning message
+2026-11-17 18:18:08,256 ERROR This is an error message
+2026-11-17 18:18:08,256 CRITICAL This is a critical message
+2026-11-17 18:18:08,256 INFO 8 / 2 == 4.000000
+2026-11-17 18:18:08,257 INFO ECHO_MESSAGE="Hello World from Dockerfile"
+2026-11-17 18:18:08,476 INFO Secret="Three may keep a secret, if two of them are dead."

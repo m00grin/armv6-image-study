@@ -1,0 +1,7 @@
+Unable to find image 'brimstone/blinktd@sha256:7d8d660d2fd18e08fd4ea8cf86c599b834d547a7edeb2df693a92e820205b7b3' locally
+docker.io/brimstone/blinktd@sha256:7d8d660d2fd18e08fd4ea8cf86c599b834d547a7edeb2df693a92e820205b7b3: Pulling from brimstone/blinktd
+Digest: sha256:7d8d660d2fd18e08fd4ea8cf86c599b834d547a7edeb2df693a92e820205b7b3
+Status: Image is up to date for brimstone/blinktd@sha256:7d8d660d2fd18e08fd4ea8cf86c599b834d547a7edeb2df693a92e820205b7b3
+docker: Error response from daemon: image with reference brimstone/blinktd@sha256:7d8d660d2fd18e08fd4ea8cf86c599b834d547a7edeb2df693a92e820205b7b3 was found but does not provide the specified platform (linux/arm/v6)
+
+Run 'docker run --help' for more information

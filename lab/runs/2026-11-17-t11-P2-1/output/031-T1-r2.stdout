@@ -1,0 +1,10 @@
+Preparing environment... (This will take some time...)
+Starting supervisord...
+2026-11-17 17:37:27,364 INFO Set uid to user 0 succeeded
+2026-11-17 17:37:27,377 INFO supervisord started with pid 9
+2026-11-17 17:37:28,384 INFO spawned: 'cron' with pid 52
+2026-11-17 17:37:28,388 INFO spawned: 'nginx' with pid 54
+2026-11-17 17:37:28,392 INFO spawned: 'php-fpm' with pid 56
+2026-11-17 17:37:29,609 INFO success: cron entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-17 17:37:29,609 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-17 17:37:29,610 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)

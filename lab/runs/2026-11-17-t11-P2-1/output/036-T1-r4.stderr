@@ -1,0 +1,2 @@
+2026/11/17 18:00:07 [warn] 7#7 Unit is running unprivileged, then it cannot use arbitrary user and group.
+2026/11/17 18:00:07 [info] 7#7 unit 1.36.1 started
