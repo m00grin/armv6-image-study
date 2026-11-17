@@ -1198,3 +1198,22 @@ Machines:
   the flag "No linked source"; `CODING.md` defines `unreadable` the same way. The
   report uses "no linked source" for these 25, never "no documentation". The
   rubric and the codes' meaning are unchanged.
+- **Zero W SD card**: Silicon Power 32 GB microSDHC, UHS-I, U1, labeled "3D NAND",
+  no A1 mark (label read 2026-11-17). Written with Raspberry Pi Imager 2.0.12,
+  Raspberry Pi OS Lite (32-bit) Trixie 2026-10-06, through the SanDisk SDDR-409
+  USB-C reader. Two writes completed but Imager's verify failed both times
+  ("Error reading from storage"): the kernel log shows a read stalling for 30 s,
+  then a USB reset, early in the read-back each time (about 22:03:45Z and
+  22:10:00Z, from `dmesg -T`, which can drift slightly), at different sectors.
+  Then, with nothing written first, a direct read of 1,000 MiB from the card ran
+  at 99.5 MB/s with no stall, so the card reads normally at rest; the stalls
+  follow a large write to this slow (U1) card.
+  - **Write checked independently:** the root partition on the card (2,239,758,336
+    bytes from offset 545,259,520) is byte-identical to the verified image from T9,
+    compared with `cmp` after `blockdev --flushbufs` so every byte came from the
+    card, not the cache. The boot partition holds Imager's settings, so it is
+    checked on the board with `dpkg --verify` after first boot.
+  - The same kernel log shows identical 30 s read stalls at about 2026-11-17T00:13Z,
+    during zero2w's first flash. The note above blamed that failure on Imager
+    1.8.5's settings format ("not confirmed"); the reader stalling is another
+    possible cause. Neither is confirmed.
