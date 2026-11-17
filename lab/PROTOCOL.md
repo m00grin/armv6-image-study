@@ -1,0 +1,178 @@
+# Test protocol
+
+**Version 0.1, DRAFT, not approved. Nothing in this document has been run.**
+
+This protocol checks the scanner's static verdicts by running the flagged code, on
+real ARMv6 and ARMv8 boards and under emulation, and measures each run. Every run
+records the protocol version it followed. Any change to this document after
+approval gets a new version number, a note in the [lab notebook](NOTEBOOK.md), and
+applies only to runs made after it.
+
+## 1. Questions
+
+1. Does code the scanner marks **incompatible** actually crash with SIGILL on an
+   ARMv6 CPU, and run on an ARMv7 or newer CPU?
+2. Does code marked **compatible** or **mixed** run on ARMv6?
+3. Does QEMU with `QEMU_CPU=arm1176` crash in the same places as a real Pi Zero W?
+4. Does QEMU's default CPU hide the problem, as CI does?
+
+## 2. Platforms
+
+| ID | Platform | CPU | Role |
+|---|---|---|---|
+| P1 | Workstation, QEMU default CPU (`max`) | emulated, all features | What CI sees |
+| P2 | Workstation, `QEMU_CPU=arm1176` | emulated ARMv6KZ | Emulated Pi Zero |
+| P3 | zero2w (Pi Zero 2 W, 32-bit OS) | Cortex-A53, ARMv8 | Positive control |
+| P4 | zerow (Pi Zero W) | ARM1176JZF-S, ARMv6KZ | Ground truth |
+
+Secondary emulated CPUs, run on the control set only after P1 to P4 are complete:
+`arm1136-r2` (ARMv6K), `arm1136` (ARMv6), `arm11mpcore` (ARMv6K, multi-core), and
+`cortex-a7` (ARMv7, positive control).
+
+All platforms run the **same image bytes**: the `linux/arm/v6` manifest, pulled by
+its digest with `--platform linux/arm/v6`. The Zero 2 W would otherwise pull the
+arm/v7 image.
+
+Machine state is fixed by the baselines in `lab/<machine>/` and frozen (no package
+updates) for the whole test period. Workstation packages are on hold.
+
+## 3. Control set (version 1)
+
+Pinned to the digests the pilot scan read on 2026-11-16, so static and dynamic
+results describe the same files.
+
+| ID | Image | arm/v6 manifest digest | Static verdict | Files to test |
+|---|---|---|---|---|
+| C1 | `ghcr.io/m00grin/ph-intercept:1.5.4` | `sha256:fe58fb01...a781c1` | broken-on-use | `markupsafe/_speedups` (wheel `markupsafe-3.0.4`, armv7l) |
+| C2 | `ghcr.io/m00grin/ph-intercept:1.5.5` | `sha256:ffb14a4e...826132` | clean | none flagged; MarkupSafe pure Python |
+| C3 | `certbot/certbot:latest` | `sha256:f277d69d...c06d60` | broken-on-use | `uv`, `uvx` (wheel `uv-0.13.4`); `charset_normalizer/cd`, `md` (wheel `charset_normalizer-3.5.2`) |
+| C4 | `nginx:alpine` | `sha256:4e57cc6f...f24f4` | flagged, suspected false positive | `/usr/lib/libdav1d.so.7.0.0` (Alpine package) |
+| C5 | `alpine:latest` | `sha256:24744e24...b4e3` | clean | none; baseline that must always run |
+
+Full digests are in the run configuration file and in `data/pilot-images.csv`.
+
+## 4. Ready state
+
+Before each batch on a machine, and recorded with the results:
+
+1. Boot finished: `systemctl is-system-running` reports `running` (or `degraded`,
+   with the failed units listed).
+2. Docker active, no containers running, no leftover test images.
+3. Not throttled now or since boot: `vcgencmd get_throttled` = `0x0`.
+4. Idle: 1-minute load average below 0.5, and temperature recorded.
+5. Snapshot saved: the full inventory, plus `uptime`, load, temperature, clocks,
+   voltages, memory, and disk use.
+
+If any check fails, the batch does not start, and the failure goes in the notebook.
+
+## 5. Tests
+
+Each test runs **5 times** per platform. Containers run with `--rm --network none`,
+no volumes, and a time limit.
+
+**T1, startup.** Run the image's default command, with no arguments or
+configuration added, for at most 30 s; a container still running at 30 s is
+stopped and recorded as `running`.
+- "Normal" behaviour is not assumed per image. It is whatever the image does on P3,
+  the ARMv8 positive control: for example, a service keeps running, and a tool
+  like certbot prints usage and exits. Other platforms are compared with P3.
+
+**T2, flagged files.** For each file in the "Files to test" column:
+- Python extension module: `python3 -c "import <module>"`, where the module name
+  comes from the file's path under `site-packages`, for example
+  `import markupsafe._speedups`.
+- Executable: run it with `--version`.
+- Shared library with no Python in the image (C4): there is no meaningful way to
+  run its code in isolation. It is recorded as **not executable** and judged by
+  disassembly only (section 7).
+
+C2 and C5 have no flagged files. For them, T2 imports the same modules as their
+broken counterparts (C2: `markupsafe`) to show the unflagged versions run.
+
+## 6. Outcomes
+
+Each run gets exactly one outcome:
+
+| Outcome | Meaning |
+|---|---|
+| `crash-sigill` | Killed by SIGILL (exit code 132 from Docker, or signal 4) |
+| `crash-other` | Killed by another signal, recorded |
+| `error` | Exited non-zero without a signal, for example a Python ImportError |
+| `ok` | Did what the test asks (T2), or exited the same way as on P3 (T1) |
+| `running` | Still running at the T1 time limit, then stopped |
+| `timeout` | Hit the time limit (T2) |
+| `infra` | The test could not run (pull failure, Docker error); not counted as a result |
+
+An `ok` on a file marked incompatible means "not triggered on this code path", not
+"compatible". Importing a module runs only its initialisation code.
+
+A platform's result for a test is the outcome all 5 runs agree on. If runs
+disagree, the result is `inconsistent`, and every run is reported.
+
+## 7. Disassembly check
+
+For every flagged file, disassemble it on the workstation and record whether it
+contains instructions that ARMv6KZ lacks (for example `movw`, `movt`, `dmb`,
+`ubfx`, `sdiv`, NEON). The disassembler runs in a container pinned by digest;
+nothing is installed on the workstation or the boards. The tool and its image are
+chosen and recorded before use.
+
+## 8. Measurements
+
+Per run:
+- wall time from `docker run` to exit or stop
+- exit code, signal, full stdout and stderr
+- kernel log lines from the run window, where the machine allows reading them
+  (checked before the first batch; recorded as unavailable otherwise)
+
+Per image, per machine:
+- pull time, bytes transferred, and image size on disk
+
+Per batch, before and after (boards):
+- temperature, ARM and core clocks, core voltage, `get_throttled` (current and
+  since-boot bits), memory, swap, disk use, load average
+
+Per batch (workstation):
+- QEMU CPU model, host load before and after, wall time compared with the same test
+  on real hardware
+
+Once per machine per protocol version, after the control tests:
+- **Storage:** sequential and random read and write speed of the boot card.
+- **CPU:** a short, fixed workload for comparing raw speed across boards and
+  emulation.
+
+Benchmark tools run inside containers pinned by digest. They write only to a
+temporary file inside the container, which is deleted afterward. The exact tools
+and settings will be proposed as protocol version 0.2 before any benchmark runs.
+
+## 9. Order and isolation
+
+- One machine under test at a time.
+- Order per machine: ready state, pull C1 to C5, T1 then T2 for each image, after
+  snapshot, remove test images, final snapshot.
+- Platform order: P1, P2, P3, then P4 once the Zero W is set up, then the secondary
+  CPUs.
+- **Stop rules:** stop the batch and log why if a board reports throttling or
+  under-voltage, temperature passes 70 °C, or 3 `infra` outcomes occur in a row.
+
+## 10. Data
+
+```
+lab/runs/<run-id>/
+  config.json        protocol version, platform, image digests, tool versions
+  before.txt         ready-state snapshot
+  after.txt          end-of-batch snapshot
+  runs.jsonl         one line per run: test, image, file, repeat, outcome,
+                     exit code, signal, wall time, start time (UTC)
+  output/            full stdout and stderr per run
+```
+
+Run IDs are `<UTC date>-<platform>-<n>`. Everything under `lab/runs/` goes through
+the privacy check before it is committed.
+
+## 11. Analysis
+
+For every flagged and control file: the static verdict, then the P1, P2, P3, and P4
+outcomes. The expected pattern for an incompatible file is `ok` on P1 and P3 and
+`crash-sigill` on P2 and P4. Every departure from that pattern is reported and
+explained, not dropped.

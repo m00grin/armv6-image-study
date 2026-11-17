@@ -293,3 +293,5 @@ Machines:
 
   Tag roles: `latest`, newest stable release, and the Alpine tag; a digest shared by
   several roles is one row.
+- 03:02: Test protocol version 0.1 drafted ([PROTOCOL.md](PROTOCOL.md)) for review.
+  Not approved; nothing in it has been run.
