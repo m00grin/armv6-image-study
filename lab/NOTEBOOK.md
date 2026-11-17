@@ -1217,3 +1217,10 @@ Machines:
     during zero2w's first flash. The note above blamed that failure on Imager
     1.8.5's settings format ("not confirmed"); the reader stalling is another
     possible cause. Neither is confirmed.
+- **Power change, 2026-11-17.** zero2w shut down cleanly (`sudo poweroff`, idle
+  beforehand: no containers, load 0.14, 0x0) and moved from the workstation's USB
+  3 port to the Nekmit FY-0503000 wall charger (dual USB-A, 5 V, 3.1 A shared
+  between the ports). After the move: system `running`, `get_throttled` 0x0, core
+  1.2563 V, 33.8 °C (about 3 minutes after boot). The Zero W is on the other port
+  of the same charger, through a micro-USB cable with an inline power switch.
+  zero2w's package state is unchanged, so its baseline stays valid.
