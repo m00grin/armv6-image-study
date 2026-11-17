@@ -14,7 +14,7 @@ Machines:
   24.04 base), kernel 7.0.0-43, Docker 29.10.0, QEMU user mode 8.2.2, Python 3.12.3.
   Baseline: [workstation/2026-11-17-baseline.txt](workstation/2026-11-17-baseline.txt).
 - **zero2w:** Raspberry Pi Zero 2 W Rev 1.0, positive control (ARMv8 CPU running a
-  32-bit OS), SanDisk Extreme 32 GB microSD (A1, U3, V30; part SDSQXAF-032G-GN6MN per my purchase record, consistent with the card's own report; label not checked), made 09/2023. Baseline: [zero2w/2026-11-17-baseline.txt](zero2w/2026-11-17-baseline.txt).
+  32-bit OS), SanDisk Extreme 32 GB microSD (microSDHC, A1, U3, V30; label checked 2026-11-17; part SDSQXAF-032G-GN6MN per my purchase record), made 09/2023. Baseline: [zero2w/2026-11-17-baseline.txt](zero2w/2026-11-17-baseline.txt).
 - **zerow:** Raspberry Pi Zero W, ARMv6 test board. Not yet set up.
 
 ---
@@ -240,3 +240,16 @@ Machines:
   binfmt-support`); `apt-mark showhold` confirms all five. Versions are those in
   the workstation baseline (Docker 29.10.0, containerd.io 2.4.2, QEMU 8.2.2).
   The holds come off when testing ends.
+- About 02:40: I removed zero2w's SD card to read its label: **SanDisk Extreme
+  32 GB microSDHC, U3, V30, A1**, matching the card's own report and my purchase
+  record. Board powered back on; booted 02:42:01.
+- 02:43: Read-only check after that power cycle, comparing a fresh inventory with the
+  02:28 baseline. Identical: kernel, firmware, firmware settings, boot
+  configuration, OS, Docker version, and all 667 packages. Different only in live
+  state: Docker had not started yet (it starts on first use; in the baseline my
+  earlier `docker version` call had already started it), so its network modules
+  were not loaded either; cloud-init and two short-lived services were still
+  finishing boot; small changes in disk use and swap.
+  - Consequence for the protocol: tests need a defined ready state (boot finished,
+    Docker started) and a state snapshot at test start, so results from a fresh
+    boot and a long-running board are comparable.
