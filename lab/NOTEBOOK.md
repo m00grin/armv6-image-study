@@ -1081,3 +1081,9 @@ Machines:
   `crash-sigill`), and all 10 with a T2 command gave `crash-sigill` in T2.
   `t11.py` gained `--start N` so the rest of the list continues as a new run
   from image 18, instead of repeating 1 to 17.
+- `batch.check_ready` (used by `batch.py` and `t11.py`): on the workstation, a
+  load or memory shortfall now pauses a run until the ready state is met, instead
+  of stopping it after 10 minutes. Boards keep the stop. Nothing runs before the
+  ready state holds, so results are unaffected. Tested with simulated readings.
+  Applies to runs started after this commit; the T11 run started at 17:31Z
+  (`2026-11-17-t11-P2-3`) still has the old behavior.

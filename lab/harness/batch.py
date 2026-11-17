@@ -12,8 +12,10 @@ appears in commands, logs, or run records: P3 uses `zero2w`, P4 uses `zerow`.
 Before every step the ready state (protocol section 4) is checked and enforced:
 boards must report `running` (or `degraded`), no containers, get_throttled 0x0,
 and 1-minute load below 0.5; the workstation must have load below 2 and 8 GiB
-available. If the load is too high the runner waits up to 10 minutes, checking
-every 30 s, then stops. It also stops when a step exits non-zero or its run
+available. Nothing runs until the state is met. On a board, a load that stays
+too high for 10 minutes stops the batch. The workstation is also its owner's
+own computer, so there the runner waits as long as needed (checking every 30 s,
+logging every 10 minutes) instead of stopping. It also stops when a step exits non-zero or its run
 record says `stopped_early`. After each step it prints the notebook draft from
 lab/tools/notebook-entry.py. Everything goes to logs/batch-<UTC time>.log.
 """
@@ -94,20 +96,26 @@ def ready_workstation():
 
 
 def check_ready(platform, target, log):
+    """Boards: wait up to LOAD_WAIT_S for load, stop on anything else. Workstation (also
+    the owner's own computer): wait as long as it takes for both load and memory, so
+    other use of it pauses a run instead of stopping it; nothing runs until ready."""
     limit = 0.5 if target else 2.0
     waited = 0
     while True:
         ok, desc, load = ready_board(target) if target else ready_workstation()
-        if not ok:
+        if not ok and target:
             log(f"  ready state FAILED: {desc}")
             return False
-        if load is not None and load < limit:
+        if ok and load is not None and load < limit:
+            if waited:
+                log(f"  ready after waiting {waited} s")
             log(f"  ready state OK: {desc}")
             return True
-        if waited >= LOAD_WAIT_S:
+        if target and waited >= LOAD_WAIT_S:
             log(f"  ready state FAILED: load {load} still at or above {limit} after {waited} s")
             return False
-        log(f"  load {load} at or above {limit}; waiting {LOAD_POLL_S} s")
+        if waited % 600 == 0:
+            log(f"  not ready ({desc}); waiting, checking every {LOAD_POLL_S} s")
         time.sleep(LOAD_POLL_S)
         waited += LOAD_POLL_S
 
