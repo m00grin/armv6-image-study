@@ -812,3 +812,15 @@ Machines:
   into `cache/` without overwriting (306 manifests, 784 layer results, 152 configs
   new). Every file present in both was compared after the copy: 2,243 identical,
   0 different.
+- 2026-11-17T10:16:41Z to 10:32:54Z: **enrichment of tier 1** (scanner 0.3.0,
+  `results/tier1-enriched/`): 1,685 enriched, 29 skipped (23 single-platform, 6
+  without an arm/v6 image), 0 failed. Every incompatible, wrong-arch, and mixed
+  file got its SHA-256. 217 images have no `os-release` (to look at before any
+  claim about base distributions). Status under the analysis plan's rules, for
+  the record only, not analyzed yet: 99 broken-at-start, 442 broken-on-use, 1,144
+  clean; wrong-arch: 26 mislabeled, 105 bundled.
+- **T7 image list** written and committed before any T7 run
+  ([lab/sweep/t7-images.csv](sweep/t7-images.csv), seed 20261117): 541 flagged,
+  114 clean controls (10% of 1,144), C1 and C3 calibration; 657 images (535
+  Docker Hub, 118 GHCR, 4 Quay). One repository name contains "michael"; it is a
+  public Docker Hub namespace of someone else, not a personal detail.
