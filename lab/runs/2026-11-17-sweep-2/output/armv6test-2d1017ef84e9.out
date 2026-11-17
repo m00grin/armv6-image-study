@@ -1,0 +1,4 @@
+/certs/server/cert.pem: OK
+/certs/client/cert.pem: OK
+nf_tables             389120 164 nft_chain_nat,nft_compat
+nfnetlink              20480  6 nf_conntrack_netlink,ip_set,nft_compat,nf_tables

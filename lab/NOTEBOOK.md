@@ -957,3 +957,25 @@ Machines:
     repository.
   - Open: whether to rerun `running` outcomes serially (protocol 1.6 says every
     timeout is rerun); decision pending.
+- 2026-11-17T16:43:32Z: **protocol 1.10 approved and committed** (d5b1e45;
+  approval in chat: "Yes, do it"). Every container now gets `--dns 192.0.2.1
+  --dns-search .`. Testing the flag showed a second host value Docker copies in:
+  the DNS **search domain** (a private network name). It was in nothing
+  committed, in no commit in history, and not in the T7 archive; it was added
+  to the private pattern list (outside the repo). T7 `running` outcomes are
+  logged, not rerun (PROTOCOL section 9, with the evidence). The rerun rule was
+  written after seeing T7's records; applied to them it selects one image.
+- 16:43:37Z to 16:51:42Z: **T7 serial rerun** of that image, `arm32v6/docker`
+  (clean control), run `2026-11-17-sweep-2`, protocol 1.10, 1 worker, nothing
+  else running.
+  | Platform | Outcomes | Wall times (s) |
+  |---|---|---|
+  | P1 | 3 error, 2 running | 60.2, 35.7, 23.1, 53.3, 60.1 |
+  | P2 | 4 error, 1 running | 58.1, 41.6, 51.0, 60.2, 38.3 |
+  Alone it behaves as it did under load: the Docker daemon inside fails to set up
+  `iptables` after a variable time, sometimes after the limit, on both CPUs
+  alike. No SIGILL. The difference between P1 and P2 in T7 was timing, not the
+  CPU; the image stays a clean negative control.
+- **To the board validation set (D2)**, from T7: `bonukai/mediatracker:0.2.5` and
+  `nriver/trilium-cn:0.63.7` (segfault on P2 only), and
+  `lpsm-dev/docker-crypto-miner` (exits 1 on P2 only).

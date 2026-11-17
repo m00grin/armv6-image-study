@@ -1,0 +1,12 @@
+hostname: 3d2dcbb59d6d: Try again
+Certificate request self-signature ok
+subject=CN=docker:dind server
+Certificate request self-signature ok
+subject=CN=docker:dind client
+ip: can't find device 'nf_tables'
+modprobe: can't change directory to '/lib/modules': No such file or directory
+ip: can't find device 'ip_tables'
+modprobe: can't change directory to '/lib/modules': No such file or directory
+ip: can't find device 'ip6_tables'
+modprobe: can't change directory to '/lib/modules': No such file or directory
+iptables: Failed to initialize nft: Protocol not supported
