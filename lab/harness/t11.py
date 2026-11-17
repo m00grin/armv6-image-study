@@ -71,6 +71,7 @@ def main():
     ap.add_argument("--platform", required=True, choices=["P2", "P4"])
     ap.add_argument("--ssh")
     ap.add_argument("--limit", type=int, help="first N images only (tooling check)")
+    ap.add_argument("--start", type=int, default=1, help="continue from image N of the list (after a stopped run)")
     a = ap.parse_args()
     plat = PLATFORMS[a.platform]
     if plat["remote"] != bool(a.ssh):
@@ -79,6 +80,7 @@ def main():
     rows = json.load(open(LIST))["images"]
     if a.limit:
         rows = rows[: a.limit]
+    first = a.start
     day = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     n = 1
     while os.path.exists(os.path.join(LAB, "runs", f"{day}-t11-{a.platform}-{n}")):
@@ -88,7 +90,7 @@ def main():
     os.makedirs(odir)
     cfg = {"run_id": os.path.basename(rdir), "test": "T11", "protocol_version": PROTOCOL_VERSION,
            "protocol_1_11": True, "platform": a.platform, "images": len(rows), "t1_limit_s": T1_LIMIT,
-           "t2_limit_s": T2_LIMIT, "repeats": REPEATS, "started_utc": utc()}
+           "t2_limit_s": T2_LIMIT, "repeats": REPEATS, "start_image": a.start, "started_utc": utc()}
     open(os.path.join(rdir, "snapshot-before.txt"), "w").write(snapshot(m, plat))
     runs = open(os.path.join(rdir, "runs.jsonl"), "w")
     pulls = open(os.path.join(rdir, "pulls.jsonl"), "w")
@@ -96,6 +98,8 @@ def main():
     infra_streak = 0
     try:
         for i, row in enumerate(rows, 1):
+            if i < first:
+                continue
             if not batch.check_ready(a.platform, a.ssh, log):
                 cfg["stopped_early"] = f"ready state not met before image {i}"
                 break

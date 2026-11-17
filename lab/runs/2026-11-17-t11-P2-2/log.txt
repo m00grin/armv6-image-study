@@ -1,0 +1,55 @@
+2026-11-17T17:06:08Z   ready state OK: load 0.84, 24.0 GiB available
+2026-11-17T17:06:18Z 1/66 G1 ghcr.io/olareg/olareg:alpine@sha256:435931d146f16bbffb5b2486: T1 crash-sigill; T2 crash-sigill; free ['1170638512128']
+2026-11-17T17:06:18Z   ready state OK: load 1.02, 24.1 GiB available
+2026-11-17T17:06:32Z 2/66 G1 theohbrothers/docker-terraform:1.15.9@sha256:e005460f4e7a757: T1 crash-sigill; T2 crash-sigill; free ['1170638774272']
+2026-11-17T17:06:32Z   ready state OK: load 1.65, 24.0 GiB available
+2026-11-17T17:06:45Z 3/66 G1 silkeh/alertmanager_matrix:0.6.1@sha256:900010497f8c420f55fe: T1 crash-sigill; T2 crash-sigill; free ['1170634223616']
+2026-11-17T17:06:45Z   ready state OK: load 1.86, 24.0 GiB available
+2026-11-17T17:06:56Z 4/66 G1 theohbrothers/docker-kubectl:1.28.15@sha256:18d9b80fc0907d32: T1 crash-sigill; T2 crash-sigill; free ['1170633752576']
+2026-11-17T17:06:56Z   ready state OK: load 1.96, 24.0 GiB available
+2026-11-17T17:07:05Z 5/66 G1 kjanat/chatlogger-api-worker:latest@sha256:a900a7418cbfd6ea0: T1 crash-sigill; T2 crash-sigill; free ['1170637676544']
+2026-11-17T17:07:05Z   ready state OK: load 1.89, 24.0 GiB available
+2026-11-17T17:07:12Z 6/66 G1 uozi/nginx-ui:latest@sha256:d9c37b0f9626441a8ed796f1a50d2b72: T1 crash-sigill; free ['1170636701696']
+2026-11-17T17:07:12Z   ready state OK: load 1.82, 24.0 GiB available
+2026-11-17T17:07:27Z 7/66 G1 ghcr.io/sentriz/gonic:latest@sha256:7b2298d905149ecb7e57cdd3: T1 crash-sigill; T2 crash-sigill; free ['1170635366400']
+2026-11-17T17:07:27Z   ready state OK: load 1.72, 23.9 GiB available
+2026-11-17T17:07:58Z 8/66 G1 kmb32123/youtube-dl-server:latest@sha256:d11b75a2bb3a15befba: T1 crash-sigill; T2 crash-sigill; free ['1170638233600']
+2026-11-17T17:07:58Z   ready state OK: load 1.38, 24.0 GiB available
+2026-11-17T17:08:08Z 9/66 G1 alexxit/go2rtc:latest@sha256:e098de5c2f8040dc3d4784ed2d5cfda: T1 crash-sigill; T2 crash-sigill; free ['1170634215424']
+2026-11-17T17:08:08Z   ready state OK: load 1.47, 23.9 GiB available
+2026-11-17T17:08:16Z 10/66 G1 storjlabs/linksharing:latest@sha256:70baec732dd7ca6e12f013ee: T1 crash-sigill; free ['1170636644352']
+2026-11-17T17:08:16Z   ready state OK: load 1.32, 23.9 GiB available
+2026-11-17T17:08:24Z 11/66 G1 regclient/regsync:latest@sha256:2dcbb388aa34d57c71f8675f14f8: T1 crash-sigill; free ['1170634592256']
+2026-11-17T17:08:24Z   ready state OK: load 1.30, 24.0 GiB available
+2026-11-17T17:08:33Z 12/66 G1 storjlabs/gateway:latest@sha256:dfefab10db3aa5f2a785e49f2a89: T1 crash-sigill; free ['1170637295616']
+2026-11-17T17:08:33Z   ready state OK: load 1.26, 23.8 GiB available
+2026-11-17T17:08:42Z 13/66 G1 ghcr.io/digitalis-io/vals-operator:latest@sha256:41cc94236b3: T1 crash-sigill; free ['1170634653696']
+2026-11-17T17:08:42Z   ready state OK: load 1.37, 23.8 GiB available
+2026-11-17T17:08:48Z 14/66 G1 ghcr.io/bl4ko/netbox-ssot:latest@sha256:fcb20f4e45add3380be6: T1 crash-sigill; free ['1170632286208']
+2026-11-17T17:08:48Z   ready state OK: load 1.34, 22.9 GiB available
+2026-11-17T17:08:51Z 15/66 G1 portainer/pause:3.9@sha256:bf0087a924f71d0ae10ad00d62a48c58c: T1 crash-sigill; free ['1170629652480']
+2026-11-17T17:08:51Z   ready state OK: load 1.47, 22.5 GiB available
+2026-11-17T17:12:18Z 16/66 G1 ghcr.io/jokob-sk/netalertx-dev:26.10.28@sha256:32cb2867079f7: T1 crash-sigill; T2 crash-sigill; free ['1170627731456']
+2026-11-17T17:12:18Z   ready state OK: load 1.91, 21.0 GiB available
+2026-11-17T17:12:39Z 17/66 G1 msroest/sabnzbd_exporter:latest@sha256:8404e51064aca68c533f3: T1 crash-sigill; T2 crash-sigill; free ['1170629189632']
+2026-11-17T17:12:39Z   load 2.41748046875 at or above 2.0; waiting 30 s
+2026-11-17T17:13:09Z   load 2.16552734375 at or above 2.0; waiting 30 s
+2026-11-17T17:13:39Z   load 2.46240234375 at or above 2.0; waiting 30 s
+2026-11-17T17:14:09Z   load 2.5263671875 at or above 2.0; waiting 30 s
+2026-11-17T17:14:39Z   load 3.3408203125 at or above 2.0; waiting 30 s
+2026-11-17T17:15:09Z   load 4.16650390625 at or above 2.0; waiting 30 s
+2026-11-17T17:15:39Z   load 4.1201171875 at or above 2.0; waiting 30 s
+2026-11-17T17:16:09Z   load 4.36669921875 at or above 2.0; waiting 30 s
+2026-11-17T17:16:39Z   load 4.3310546875 at or above 2.0; waiting 30 s
+2026-11-17T17:17:09Z   load 4.24658203125 at or above 2.0; waiting 30 s
+2026-11-17T17:17:39Z   load 3.96337890625 at or above 2.0; waiting 30 s
+2026-11-17T17:18:09Z   load 3.044921875 at or above 2.0; waiting 30 s
+2026-11-17T17:18:39Z   load 4.099609375 at or above 2.0; waiting 30 s
+2026-11-17T17:19:09Z   load 3.8505859375 at or above 2.0; waiting 30 s
+2026-11-17T17:19:39Z   load 4.5537109375 at or above 2.0; waiting 30 s
+2026-11-17T17:20:09Z   load 3.7158203125 at or above 2.0; waiting 30 s
+2026-11-17T17:20:39Z   load 2.64501953125 at or above 2.0; waiting 30 s
+2026-11-17T17:21:09Z   load 2.28369140625 at or above 2.0; waiting 30 s
+2026-11-17T17:21:39Z   load 2.02685546875 at or above 2.0; waiting 30 s
+2026-11-17T17:22:09Z   load 2.79541015625 at or above 2.0; waiting 30 s
+2026-11-17T17:22:39Z   ready state FAILED: load 2.64892578125 still at or above 2.0 after 600 s
