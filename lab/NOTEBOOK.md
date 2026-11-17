@@ -801,3 +801,14 @@ Machines:
   workstation cannot idle-sleep). Every image with a multi-member layer gets
   rescanned with 0.3.0. Enrichment, the T7 list, and the workstation benchmarks
   wait for it (the benchmarks need an idle machine).
+- 2026-11-17T10:05:37Z to 10:16:13Z: **layer audit done**
+  ([lab/audit/tier1-gzip-members.jsonl](audit/tier1-gzip-members.jsonl)). 7,170 of
+  7,170 unique layers read (60.4 GiB), 0 failures, every digest correct. 7,135
+  gzip layers: 7,134 with one member, **1 with three** (`d5a68487...`, only in
+  `webhookrelay/webhookrelay-operator:0.6.0`, already rescanned at 10:04:58). 35
+  layers are zstd or plain tar (not affected). No layer ended inside a gzip
+  member. So no other tier 1 result was affected by the stream-mode limit.
+- **Caches merged** before enrichment: `cache-nonhub/` (GHCR and Quay scan) copied
+  into `cache/` without overwriting (306 manifests, 784 layer results, 152 configs
+  new). Every file present in both was compared after the copy: 2,243 identical,
+  0 different.
