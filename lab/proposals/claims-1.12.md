@@ -163,3 +163,14 @@ follow-up" above for these repositories: the search happens now, before coding.
 Every accepted source records its rule and evidence (file path or URL). Coding
 uses only these sources, as before. If one of coder B's 3 coded repositories
 gains a source, coder B recodes it, and the notebook says so.
+
+**Revision to rule 2, before the search ran** (one test query only, for
+`hehety/nginx`, returned a dataset repository whose Dockerfiles use that image in
+`FROM` lines; under rule 2 as written it would have counted as building it):
+a candidate **builds the image** only when the exact image name appears in a CI
+or build-script file (`.github/workflows/*`, `Makefile`, `docker-bake.hcl`,
+`.drone.yml`, `.gitlab-ci.yml`, `.travis.yml`, `hooks/*`, `*.sh`) in a tagging or
+pushing context (the matched text contains `-t `, `--tag`, `tags:`, `images:`,
+`push`, `repository:`, or an `IMAGE`-style variable), **and** the candidate is
+linked from the Docker Hub description or owned by the Docker Hub namespace.
+Dockerfiles and compose files do not count: they name the images they use.
