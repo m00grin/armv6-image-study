@@ -1,6 +1,6 @@
 # Test protocol
 
-**Version 1.4, 2026-11-17.** 1.0 (approved) plus: 1.1 set the T2 time limit
+**Version 1.5, 2026-11-17.** 1.0 (approved) plus: 1.1 set the T2 time limit
 (section 5) and which ready-state checks apply to the workstation (section 4); 1.2
 runs every container with `--init` (section 5), both before any run; 1.3 adopts the
 disassembly and benchmark tools in
@@ -8,7 +8,11 @@ disassembly and benchmark tools in
 after runs P1 and P2 and during P3, which they do not affect; 1.4 adds test T3, a
 libdav1d decode test (sections 5 and 6), and limits for workstation benchmarks
 (section 8), from [proposals/decode-1.4.md](proposals/decode-1.4.md), approved
-after P1 to P3 and before any T3 run or workstation benchmark.
+after P1 to P3 and before any T3 run or workstation benchmark; 1.5 adds clips C
+to F to T3 and tests T4 (coverage trace), T5 (instruction probes), and T6 (build
+experiment), from [proposals/decode-1.5.md](proposals/decode-1.5.md) and items C1
+and C3 of [proposals/gaps-2026-11-17.md](proposals/gaps-2026-11-17.md), approved
+before any of them ran.
 
 This protocol checks the scanner's static verdicts by running the flagged code, on
 real ARMv6 and ARMv8 boards and under emulation, and measures each run. Every run
@@ -112,7 +116,33 @@ C4 plus Alpine's `dav1d 1.5.3-r0` program; the build checks that
 AV1 clips (`lab/decode/`: A 8-bit, B 10-bit, 352x288, 30 frames) in two modes,
 `auto` and `c-only` (`--cpumask 0`), 5 repeats each, 600 s limit per run. The MD5
 of the decoded frames must match the x86_64 reference. Details:
-[proposals/decode-1.4.md](proposals/decode-1.4.md).
+[proposals/decode-1.4.md](proposals/decode-1.4.md). From 1.5, clips C to F
+(film grain 8-bit and 10-bit, 4:4:4, 12-bit) are added under the same rules, with
+`--filmgrain 1` for the grain clips; a clip whose x86_64 references with and
+without assembly differ is dropped and logged.
+
+**T4, coverage trace (workstation only, from 1.5).** One extra run of a T2 or T3
+command under QEMU with `QEMU_LOG=in_asm,nochain,strace` written to a mounted
+directory, container run as my user. The trace is matched against the
+disassembly's ARMv7-only instruction addresses to count which of them ran. No
+repeats: QEMU translation is deterministic for the same input; the trace is not a
+pass or fail result, and it is not compared with timings.
+
+**T5, instruction probes (from 1.5).** Tiny static programs in
+`lab/probes/`, one per instruction kind, each running one instruction and exiting
+0. Built once with the pinned assembler in `armv6study-disasm:1.3`, committed with
+their SHA-256, and run from a `FROM scratch` image on every platform, 5 repeats,
+30 s limit. Controls that must run on ARMv6 are included (VFPv2, ARMv6 media
+instructions, `ldrex`/`strex`, Thumb-1). Outcomes as in section 6; the expected
+result per platform is written down before the run.
+
+**T6, build experiment (from 1.5).** The same minimal arm/v6 image
+(`python:3.14-alpine` by digest, `pip install markupsafe==3.0.4`) built four ways:
+default QEMU builder, builder with `QEMU_CPU=arm1176`, default builder with
+`PIP_NO_BINARY=markupsafe`, and natively on the Zero W. For each: which file pip
+installed (wheel tag or source build), the `.so` build attributes, and T2
+(`import markupsafe._speedups`) on P2 and P4. Builds that pull from Docker Hub
+wait until the tier 1 scan is done.
 
 C2 and C5 have no flagged files. For them, T2 imports the same modules as their
 broken counterparts (C2: `markupsafe`) to show the unflagged versions run.

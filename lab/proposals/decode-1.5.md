@@ -1,6 +1,7 @@
 # Proposal for protocol 1.5: more decode coverage, and where libdav1d's MOVW/MOVT are
 
-**Status: draft, 2026-11-17. Nothing here has been built or run yet.**
+**Status: approved 2026-11-17, as protocol 1.5, together with gap review items C1
+(instruction probes, T5) and C3 (build experiment, T6).**
 
 T3 (protocol 1.4) showed that C4's libdav1d decodes two clips correctly with no
 NEON (P2). Two things are still open: code behind AV1 features the clips did not
