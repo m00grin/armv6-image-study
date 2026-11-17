@@ -197,16 +197,17 @@ def quay_popular(limit=1000):
 
 # ---------------------------------------------------------------- collect
 
-PULL_BUCKET = re.compile(r"^(\d+(?:\.\d+)?)([KMB])\+$")
+PULL_BUCKET = re.compile(r"^(\d+(?:\.\d+)?)([KMB]?)\+?$")
 
 
 def bucket_to_int(v):
+    """Docker Hub search shows pulls as "995", "1.1K", "10K+", "1M+", or "1B+"."""
     if isinstance(v, int):
         return v
-    m = PULL_BUCKET.match(str(v or ""))
+    m = PULL_BUCKET.match(str(v or "").strip())
     if not m:
         return None
-    return int(float(m.group(1)) * {"K": 1e3, "M": 1e6, "B": 1e9}[m.group(2)])
+    return int(float(m.group(1)) * {"": 1, "K": 1e3, "M": 1e6, "B": 1e9}[m.group(2)])
 
 
 def collect(args):

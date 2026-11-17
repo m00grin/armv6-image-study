@@ -263,3 +263,33 @@ Machines:
   Until then zero2w is powered from a workstation USB 3 port (900 mA rated); no
   under-voltage has been reported (`get_throttled` 0x0 at 02:28 and after the
   02:42 boot).
+- About 02:35: Selection stopped to fix a bug. Docker Hub search reports pulls as
+  "995", "1.1K", "10K+", and so on; the parser read only the "10K+" form and
+  treated the others as unknown, which let low-pull repositories past the 100,000
+  cutoff. Fix plus tests (`tests/test_candidates.py`). The stop command also
+  matched its own shell and ended it; selection progress (528,650 checked) was
+  saved and nothing else was affected. Resumed at the next step.
+- 02:56: Selection finished: 1,496 repositories with a `linux/arm/v6` tag, 1,819
+  tags ([`data/sample.csv`](../data/sample.csv)).
+- 03:01: **Tier 1 frozen** with [`armv6scan/freeze.py`](../armv6scan/freeze.py)
+  (`--tier 1 --min-pulls 100000`):
+  - 105 rows (94 Docker Hub repositories under 100,000 pulls, let in by the parser
+    bug) moved to [`data/tier1-reserve.csv`](../data/tier1-reserve.csv) for a later
+    tier.
+  - 335 rows had no digest from Docker Hub's tag API; each was resolved with a
+    registry HEAD request (no pull quota used). None failed.
+  - Result: [`data/tier1-sample.csv`](../data/tier1-sample.csv) and the scanner
+    input [`data/tier1-sample.txt`](../data/tier1-sample.txt).
+
+  | Tier 1 | Count |
+  |---|---|
+  | Tags (ref@digest) | 1,714 |
+  | Repositories | 1,402 |
+  | Unique index digests | 1,506 |
+  | Docker Hub / GHCR / Quay repositories | 1,162 / 232 / 8 |
+  | Docker Official Images | 36 |
+  | Repositories with 1M+ / 100M+ pulls | 494 / 66 |
+  | Median pulls | 602,450 |
+
+  Tag roles: `latest`, newest stable release, and the Alpine tag; a digest shared by
+  several roles is one row.

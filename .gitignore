@@ -4,3 +4,5 @@ __pycache__/
 *.pyc
 logs/
 data/raw/
+data/sample.csv.checked
+data/sample.txt
