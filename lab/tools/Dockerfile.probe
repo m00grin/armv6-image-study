@@ -1,0 +1,5 @@
+# Instruction probes for protocol 1.5, test T5 (lab/probes/). Static programs, no
+# libc, so the image needs nothing else.
+FROM scratch
+COPY bin/ /probes/
+COPY SHA256SUMS /probes/SHA256SUMS
