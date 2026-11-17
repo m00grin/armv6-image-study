@@ -1,0 +1,5 @@
+# Benchmark tools for protocol 1.3 (lab/proposals/tools-1.3.md).
+# Built for linux/arm/v6 on the workstation; Alpine's armhf packages target ARMv6.
+FROM --platform=linux/arm/v6 docker.io/library/alpine@sha256:24744e247e00c323a54ca655da31f3ac39761bab0247939599b711d7f7a4b0e3
+RUN apk add --no-cache fio=3.41-r0 sysbench=1.0.20-r5 \
+ && apk info -v | sort > /tools-packages.txt

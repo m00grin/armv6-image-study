@@ -435,3 +435,43 @@ Machines:
   `python3 -E -s scan.py --list data/tier1-sample.txt --out results/tier1 --cache
   cache --wait-on-limit 600`. 1,714 tags. Expected to take several hours because of
   Docker Hub's limit (200 manifest pulls per hour with my login).
+- About 04:20: Tool versions checked in Alpine 3.24.4, not assumed: fio 3.41-r0 and
+  sysbench 1.0.20-r5 (armhf), binutils-arm-none-eabi 2.45.1-r0 (x86_64).
+- About 04:25: **Tools images built** from [`lab/tools/`](tools/):
+  `armv6study-bench:1.3` (arm/v6, image ID `sha256:1ccc9789...13d1`) and
+  `armv6study-disasm:1.3` (amd64, `sha256:678cb2a2...b2f296`). Package lists in
+  [`bench-1.3-packages.txt`](tools/bench-1.3-packages.txt) and
+  [`disasm-1.3-packages.txt`](tools/disasm-1.3-packages.txt). Saved as image
+  files for archiving (not in git; SHA-256 `df0beaf2...fbd98` and
+  `0221f97a...b4bd5`), since Alpine mirrors drop old package versions over time.
+- Check that the benchmark tools themselves run on ARMv6: under
+  `QEMU_CPU=arm1176`, fio and sysbench report their versions and complete a
+  one-second workload (sysbench cpu: 448.5 events/s; fio random read/write 8 MiB:
+  ok). Same under QEMU's default CPU (460.0 events/s).
+- 04:20: **Disassembly of the control set** (protocol section 7) with
+  [`lab/tools/disasm.py`](tools/disasm.py), files copied out of containers that
+  were created but never started ([results](disasm/2026-11-17-control-set.json)).
+  No file had ARM/Thumb mapping symbols, so data can decode as stray instructions;
+  the two controls set the noise floor.
+
+  | File | Instructions | MOVW/MOVT | Bit-field | Barrier | Divide | NEON | D16-D31 | Thumb-2 |
+  |---|---|---|---|---|---|---|---|---|
+  | control: busybox | 211,005 | 0 | 0 | 0 | 0 | 1 | 2 | 0 |
+  | control: musl loader | 94,052 | 0 | 0 | 0 | 0 | 2 | 8 | 0 |
+  | C1 `markupsafe._speedups` | 598 | 21 | 1 | 0 | 0 | 0 | 0 | 185 |
+  | C3 `charset_normalizer.cd` | 29,396 | 223 | 83 | 0 | 0 | 0 | 0 | 7,509 |
+  | C3 `charset_normalizer.md` | 53,712 | 422 | 147 | 0 | 0 | 0 | 0 | 11,734 |
+  | C3 `uv` | 7,899,955 | 112,408 | 4,532 | 57,384 | 1 | 3,628 | 4,110 | 0 |
+  | C3 `uvx` | 71,851 | 1,217 | 112 | 106 | 0 | 112 | 63 | 0 |
+  | C4 `libdav1d` | 159,615 | 273 | 100 | 0 | 0 | 27,961 | 10,853 | 0 |
+
+  - Controls are clean apart from a handful of stray hits: decoding noise.
+  - The five C1 and C3 files contain ARMv7-only instructions far above that floor,
+    consistent with their SIGILL crashes under P2.
+  - libdav1d is **not settled**: mostly NEON (the pattern of assembly chosen at run
+    time) but also 273 MOVW/MOVT. Without symbols, disassembly cannot tell whether
+    those are reached by ordinary callers. A decode test on the Zero W (Alpine's
+    own `dav1d` decoder from the same package version) would settle it; that needs
+    a protocol addition and approval.
+  - Cleanup: the three test images pulled for this were removed, along with the
+    copied files and the Alpine index image used for version checks.

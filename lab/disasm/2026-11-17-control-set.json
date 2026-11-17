@@ -1,0 +1,332 @@
+{
+ "tool": "GNU objdump (GNU Binutils) 2.45.1",
+ "image": "armv6study-disasm:1.3",
+ "results": [
+  {
+   "file": "C1-markupsafe-_speedups.so",
+   "instructions": 598,
+   "mapping_symbols": {
+    "$a": 0,
+    "$t": 0,
+    "$d": 0
+   },
+   "armv7_only_counts": {
+    "thumb2": 185,
+    "bitfield": 1,
+    "movw_movt": 21
+   },
+   "examples": {
+    "thumb2": [
+     "0x38a: ldmia.w sp!, {r0, lr}",
+     "0x42a: add.w r1, r1, r3, asr #2",
+     "0x450: mov.w ip, #4096\t@ 0x1000",
+     "0x456: sub.w ip, sp, ip",
+     "0x45a: str.w r0, [ip, #4088]\t@ 0xff8"
+    ],
+    "bitfield": [
+     "0x502: ubfx r3, r5, #2, #3"
+    ],
+    "movw_movt": [
+     "0x5f4: movw r1, #65535\t@ 0xffff",
+     "0x5fa: movt r1, #16",
+     "0x6e0: movw r1, #65535\t@ 0xffff",
+     "0x730: movt fp, #108\t@ 0x6c",
+     "0x734: movt r1, #103\t@ 0x67"
+    ]
+   },
+   "objdump_exit": 0,
+   "objdump_stderr": ""
+  },
+  {
+   "file": "C3-charset_normalizer-cd.so",
+   "instructions": 29396,
+   "mapping_symbols": {
+    "$a": 0,
+    "$t": 0,
+    "$d": 0
+   },
+   "armv7_only_counts": {
+    "thumb2": 7509,
+    "bitfield": 83,
+    "movw_movt": 223
+   },
+   "examples": {
+    "thumb2": [
+     "0x236a: ldmia.w sp!, {r0, lr}",
+     "0x2ab0: mov.w r0, #4294967295\t@ 0xffffffff",
+     "0x2ad8: cmp.w r3, #1073741824\t@ 0x40000000",
+     "0x2aee: stmdb sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}",
+     "0x2af2: ubfx fp, r0, #4, #4"
+    ],
+    "bitfield": [
+     "0x2af2: ubfx fp, r0, #4, #4",
+     "0x2b88: ubfx r1, r6, #8, #10",
+     "0x2bb0: ubfx r2, r6, #18, #10",
+     "0x2bc0: ubfx r2, r6, #3, #1",
+     "0x2bc4: ubfx r1, r6, #2, #1"
+    ],
+    "movw_movt": [
+     "0x2f3e: movw r2, #655\t@ 0x28f",
+     "0x2f6c: movw r3, #642\t@ 0x282",
+     "0x33b0: movw r8, #34079\t@ 0x851f",
+     "0x33ca: movt r8, #20971\t@ 0x51eb",
+     "0x36f4: movt r2, #32768\t@ 0x8000"
+    ]
+   },
+   "objdump_exit": 0,
+   "objdump_stderr": ""
+  },
+  {
+   "file": "C3-charset_normalizer-md.so",
+   "instructions": 53712,
+   "mapping_symbols": {
+    "$a": 0,
+    "$t": 0,
+    "$d": 0
+   },
+   "armv7_only_counts": {
+    "thumb2": 11734,
+    "bitfield": 147,
+    "movw_movt": 422
+   },
+   "examples": {
+    "thumb2": [
+     "0x2d02: ldmia.w sp!, {r0, lr}",
+     "0x3428: mov.w r0, #4294967295\t@ 0xffffffff",
+     "0x3450: ldr.w r2, [r3, #168]\t@ 0xa8",
+     "0x3456: ldr.w r3, [r3, #128]\t@ 0x80",
+     "0x345e: ldmia.w sp!, {r3, r4, r5, r6, r7, lr}"
+    ],
+    "bitfield": [
+     "0x360c: ubfx fp, r0, #4, #3",
+     "0x36a2: ubfx r1, r6, #7, #10",
+     "0x36ca: ubfx r2, r6, #17, #10",
+     "0x36da: ubfx r2, r6, #3, #1",
+     "0x36de: ubfx r1, r6, #2, #1"
+    ],
+    "movw_movt": [
+     "0x39d8: movw r1, #8057\t@ 0x1f79",
+     "0x39f4: movw r3, #8056\t@ 0x1f78",
+     "0x3a76: movw r3, #8056\t@ 0x1f78",
+     "0x3a82: movw r3, #4044\t@ 0xfcc",
+     "0x3e50: movw ip, #263\t@ 0x107"
+    ]
+   },
+   "objdump_exit": 0,
+   "objdump_stderr": ""
+  },
+  {
+   "file": "C3-uv",
+   "instructions": 7899955,
+   "mapping_symbols": {
+    "$a": 0,
+    "$t": 0,
+    "$d": 0
+   },
+   "armv7_only_counts": {
+    "barrier": 57384,
+    "movw_movt": 112408,
+    "vfp_d32": 4110,
+    "bitfield": 4532,
+    "neon": 3628,
+    "divide": 1
+   },
+   "examples": {
+    "barrier": [
+     "0x1310c: dmb ish",
+     "0x1317c: dmb ish",
+     "0x13258: dmb ish",
+     "0x1327c: dmb ish",
+     "0x13320: dmb ish"
+    ],
+    "movw_movt": [
+     "0x131f8: movw r8, #257\t@ 0x101",
+     "0x13cdc: movweq r2, #9",
+     "0x13ee0: movw r1, #65279\t@ 0xfeff",
+     "0x13ee4: movw r2, #32896\t@ 0x8080",
+     "0x13ee8: movt r1, #65278\t@ 0xfefe"
+    ],
+    "vfp_d32": [
+     "0x216a4: vcvt.f64.f32 d16, s0",
+     "0x216ac: vstr d16, [r0, #8]",
+     "0x21764: vldr d16, [r1, #8]",
+     "0x2176c: vstr d16, [r0, #8]",
+     "0x4aaf4: vldr d16, [pc, #116]\t@ 0x4ab70"
+    ],
+    "bitfield": [
+     "0x266b0: ubfx r0, r1, #8, #8",
+     "0x26818: ubfx r0, r1, #8, #8",
+     "0x2ac30: ubfx r0, r1, #8, #8",
+     "0x2ad9c: ubfx r0, r1, #8, #8",
+     "0x2af28: ubfx r0, r1, #8, #8"
+    ],
+    "neon": [
+     "0x1abe24: vhadd.s16 d25, d11, d1",
+     "0x1abe28: vpadd.i16 d30, d27, d4",
+     "0x1abe2c: vpadd.i16 q15, <illegal reg q5.5>, q9",
+     "0x1abe80: vshl.s16 d25, d0, d11",
+     "0x1abeb8: vqshrun.s64 d6, q4, #17"
+    ],
+    "divide": [
+     "0x1e62144: sdiv sl, r1, ip"
+    ]
+   },
+   "objdump_exit": 0,
+   "objdump_stderr": ""
+  },
+  {
+   "file": "C3-uvx",
+   "instructions": 71851,
+   "mapping_symbols": {
+    "$a": 0,
+    "$t": 0,
+    "$d": 0
+   },
+   "armv7_only_counts": {
+    "barrier": 106,
+    "movw_movt": 1217,
+    "bitfield": 112,
+    "neon": 112,
+    "vfp_d32": 63
+   },
+   "examples": {
+    "barrier": [
+     "0x10900: dmb ish",
+     "0x10bb4: dmb ish",
+     "0x10c58: dmb ish",
+     "0x14b54: dmb ish",
+     "0x14bcc: dmb ish"
+    ],
+    "movw_movt": [
+     "0x109a4: movweq r6, #8",
+     "0x11830: movwpl r5, #0",
+     "0x11b00: movwpl r1, #0",
+     "0x11db4: movwpl r3, #0",
+     "0x11ee4: movwpl r1, #0"
+    ],
+    "bitfield": [
+     "0x129ec: ubfx r0, r0, #8, #16",
+     "0x12ef0: ubfx r0, r9, #8, #8",
+     "0x155a0: ubfx r1, r6, #8, #1",
+     "0x189f8: bfi r6, ip, #6, #26",
+     "0x18a14: bfi r3, ip, #6, #26"
+    ],
+    "neon": [
+     "0x1519c: vqshrun.s64 d6, q4, #17",
+     "0x151ec: vsri.32 q2, q12, #17",
+     "0x4f78c: vmov.i32 d27, #11599871\t@ 0x00b0ffff",
+     "0x4feac: vpmax.u8 d15, d4, d8",
+     "0x4fedc: vpmax.u8 d15, d4, d8"
+    ],
+    "vfp_d32": [
+     "0x4f1b0: vstmia r0, {d16-d31}",
+     "0x4f78c: vmov.i32 d27, #11599871\t@ 0x00b0ffff",
+     "0x50298: vst4.8 {d18,d20,d22,d24}, [r2], r1",
+     "0x50ad8: vrhadd.s8 d19, d0, d2",
+     "0x51094: vmla.i8 d29, d14, d12"
+    ]
+   },
+   "objdump_exit": 0,
+   "objdump_stderr": ""
+  },
+  {
+   "file": "C4-libdav1d.so",
+   "instructions": 159615,
+   "mapping_symbols": {
+    "$a": 0,
+    "$t": 0,
+    "$d": 0
+   },
+   "armv7_only_counts": {
+    "movw_movt": 273,
+    "neon": 27961,
+    "vfp_d32": 10853,
+    "bitfield": 100
+   },
+   "examples": {
+    "movw_movt": [
+     "0x1c6f8: movweq r0, #13059\t@ 0x3303",
+     "0x4a3e8: movweq r0, #13059\t@ 0x3303",
+     "0x4b020: movweq r0, #13059\t@ 0x3303",
+     "0x4b024: movweq r0, #13059\t@ 0x3303",
+     "0x4b02c: movweq r0, #13059\t@ 0x3303"
+    ],
+    "neon": [
+     "0x6da78: vld1.32 {d0[0]}, [r0 :32], r1",
+     "0x6da7c: vld1.32 {d0[1]}, [r0 :32], r1",
+     "0x6da80: vld1.32 {d1[0]}, [r0 :32], r1",
+     "0x6da84: vld1.32 {d1[1]}, [r0 :32], r1",
+     "0x6da90: vaddw.u8 q10, q8, d0"
+    ],
+    "vfp_d32": [
+     "0x6dc50: vmull.s16 q3, d17, d0[3]",
+     "0x6dc54: vmlal.s16 q3, d19, d0[2]",
+     "0x6dc58: vmull.s16 q2, d17, d0[2]",
+     "0x6dc5c: vmlsl.s16 q2, d19, d0[3]",
+     "0x6dc60: vmull.s16 q1, d16, d0[0]"
+    ],
+    "bitfield": [
+     "0x789cc: ubfx r5, r2, #2, #11",
+     "0x789d0: ubfx r6, r2, #3, #11",
+     "0x789e0: ubfx r5, r2, #4, #11",
+     "0x789ec: ubfx r6, r2, #5, #11",
+     "0x78a1c: ubfx r5, r2, #2, #11"
+    ]
+   },
+   "objdump_exit": 0,
+   "objdump_stderr": ""
+  },
+  {
+   "file": "control-busybox",
+   "instructions": 211005,
+   "mapping_symbols": {
+    "$a": 0,
+    "$t": 0,
+    "$d": 0
+   },
+   "armv7_only_counts": {
+    "vfp_d32": 2,
+    "neon": 1
+   },
+   "examples": {
+    "vfp_d32": [
+     "0x820d0: vshr.s32 d18, d0, #11",
+     "0xc5074: vfnmsvs.f64 d30, d25, d17"
+    ],
+    "neon": [
+     "0xc3540: vld1.16 {d2-d5}, [r9], r4"
+    ]
+   },
+   "objdump_exit": 0,
+   "objdump_stderr": ""
+  },
+  {
+   "file": "control-ld-musl-armhf.so",
+   "instructions": 94052,
+   "mapping_symbols": {
+    "$a": 0,
+    "$t": 0,
+    "$d": 0
+   },
+   "armv7_only_counts": {
+    "vfp_d32": 8,
+    "neon": 2
+   },
+   "examples": {
+    "vfp_d32": [
+     "0x17248: vext.8 d22, d2, d1, #5",
+     "0x18fe0: vfnmagt.f64 d19, d31, d22",
+     "0x1abe8: vldrle d29, [r7, #-976]\t@ 0xfffffc30",
+     "0x1b1d8: vst4.32 {d21,d23,d25,d27}, [lr :64], r2",
+     "0x1b76c: vmovcc.f64 d26, #131\t@ 0xc0180000 -2.375"
+    ],
+    "neon": [
+     "0x19e18: vdupls.16 q13, sp",
+     "0x1b1d8: vst4.32 {d21,d23,d25,d27}, [lr :64], r2"
+    ]
+   },
+   "objdump_exit": 0,
+   "objdump_stderr": ""
+  }
+ ]
+}
