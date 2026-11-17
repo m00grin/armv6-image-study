@@ -585,3 +585,85 @@ Machines:
     "wrong-arch" files (2,744 x86_64 files across 64 images), so that rule needs
     splitting into "mislabeled image" and "bundled foreign files"; "system"
     origin mixes ARMv7 distribution ports with runtime-dispatch libraries.
+- 07:39:12: **Analysis plan committed** ([docs/analysis-plan.md](../docs/analysis-plan.md),
+  `0131d2b`), with the tier 1 scan at 959 of 1,714 result files.
+- 07:40:20: **Protocol 1.5 approved and committed** (`461e60a`): clips C to F
+  for T3, T4 coverage trace, T5 instruction probes, T6 build experiment. Approved
+  in chat ("Approve, start now") before any of them ran.
+- **Clips C to F** (clip files copied to `lab/decode/` at 07:41:50). C: 8-bit
+  with `--film-grain-test=1`; D: 10-bit with `--film-grain-test=10`; E: 8-bit
+  4:4:4, `--profile=1`; F: 12-bit, `--profile=2`. Checked before use: x86_64
+  references agree with and without assembly for all four; grain clips decode to
+  a different MD5 with `--filmgrain 0` than with `1`, so grain is really applied
+  (clip C without grain equals clip A, as expected from the same source); the
+  decoded headers read `C444` for E and `C420p12` for F. Sources for A and B
+  from the extended `make-y4m.py` are byte-identical to before.
+  - `armv6study-decode:1.5` (tar written 07:42:11): same Dockerfile plus the new
+    clips. The library check step came from the build cache of the 1.4 build;
+    checked again directly in the new image: `293e2613...4f4b`, and all six clip
+    hashes OK.
+- **T3, six clips** (60 runs each, run configs):
+
+  | Run | Time (UTC) | Outcome |
+  |---|---|---|
+  | `2026-11-17-decode-P1-2` | 07:42:16 to 07:43:02 | 60 of 60 `ok` |
+  | `2026-11-17-decode-P2-2` | 07:43:02 to 07:43:50 | 60 of 60 `ok` |
+  | `2026-11-17-decode-P3-2` | 07:43:59 to 07:48:55 | 60 of 60 `ok` |
+
+  P3 ready state checked first (running, 0x0, 33.2 °C, no containers or
+  volumes); 0x0 before every run, 33.8 to 37.6 °C. The superseded
+  `armv6study-decode:1.4` was removed from zero2w afterward.
+- **T4, coverage trace** (26 traces, 07:50:36 to 07:52:02, from each trace's
+  `start_utc`). Tool: [`lab/tools/trace.py`](tools/trace.py); `disasm.py` gained
+  `--all` (every address). Before writing the parser I looked at a real log
+  (QEMU's `open`/`mmap2` strace lines) instead of guessing the format.
+  - libdav1d, 6 clips x 2 modes x P1 and P2 (24 traces, every MD5 correct):
+    under **P2, 0 ARMv7-only instructions ran in any trace**, while the library
+    ran 5,143 to 5,609 blocks. Under P1 in auto mode, NEON ran (3,376 to 7,433
+    listed NEON instructions per trace) and 16 to 50 of the 273 MOVW/MOVT; under
+    P1 with `--cpumask 0`, again 0. Each trace covered 20 to 24% of the library's
+    code segment, so most of the library never ran in any trace; that limit goes
+    in the report.
+  - C1, `import markupsafe._speedups`: under P2, exit 132 after one block in the
+    library: SIGILL at file offset `0x4b4`, `mov.w ip, #4096` (Thumb-2), in
+    `frame_dummy`, which the loader runs as soon as the library is loaded. So any
+    import of the module crashes, whatever it would call next. Under P1 it ran
+    (16 blocks, 9 Thumb-2 instructions). C1 was pulled from GHCR (no Docker Hub
+    pulls) and removed afterward.
+- **T5, instruction probes.** 18 probes built with the pinned assembler
+  ([`lab/probes/`](probes/)), each disassembled and checked to contain exactly
+  the intended instruction. Image tar written 07:53:17. Two tooling checks under
+  P2 before the expectations were committed (`ctl-nop` exit 0, `v6t2-movw` exit
+  132), not results. Expected outcomes committed at 07:53:47 (`7a11770`), before
+  any recorded run.
+
+  | Run | Time (UTC) | Result |
+  |---|---|---|
+  | `2026-11-17-probes-P1-1` | 07:53:53 to 07:54:20 | all 18 `ok`, 5 of 5 each |
+  | `2026-11-17-probes-P2-1` | 07:54:20 to 07:55:07 | 6 controls and SWP `ok`; all 11 ARMv6T2 / ARMv7 / NEON / VFPv3 probes `crash-sigill`, 5 of 5 |
+  | `2026-11-17-probes-P3-1` | 07:55:17 to 07:59:57 | all 18 `ok` |
+
+  Every prediction held. The two open ones: SWP runs on P1 and on P3. Right after
+  the P3 run, zero2w's `/proc/cpu/swp_emulation` read `Emulated SWP: 5`: exactly
+  the 5 SWP runs, so on the Zero 2 W it works only because the 32-bit kernel
+  (`6.18.60+rpt-rpi-v7`) emulates it.
+- **Scanner 0.3.0: enrichment** ([`armv6scan/enrich.py`](../armv6scan/enrich.py),
+  tests in `tests/test_enrich.py`, 17 of 17 tests pass). Adds wrong-arch classes,
+  `status_v2`, base OS from `os-release`, SHA-256 of flagged files, and tool
+  versions, without touching the original results.
+  - First test on 4 images found a flaw in my own rule: `golang:alpine` came out
+    "mislabeled" because of Go's `.syso` object files for other architectures.
+    Fixed by counting only runnable ELF files (`exec`, `dyn`); recorded as a
+    dated change in the analysis plan. `golang:alpine` is now clean: the early
+    "57 bad files" hit was that edge case.
+  - 08:02:02 to 08:03:53: enrichment of the 64 images with wrong-arch files (a
+    rule test, not the analysis): 54 bundled, 10 mislabeled. The mislabeled ones
+    contain almost only x86_64 (or, for one, arm64) programs, including the
+    entrypoint; one has `config.architecture` amd64 under an arm/v6 index entry.
+    On a Pi these would fail with "exec format error", not SIGILL. They go into
+    the validation set.
+- 08:04: tier 1 scan still at 959 result files (since at least 07:39), retrying
+  every 600 s at 3 or 4 pulls left. A HEAD request (free) right after showed
+  `ratelimit-remaining: 200;w=3600`, so the allowance came back in one step and
+  the next retry should continue. T6 builds pull from Docker Hub, so they wait for
+  the scan, as protocol 1.5 says.

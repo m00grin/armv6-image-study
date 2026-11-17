@@ -90,6 +90,14 @@ Reported in three nested levels, from strictest to widest:
 - `ok` on hardware means the tested code path did not trap, not that the file is
   ARMv6-clean.
 
-## Changes after the scan finished
+## Changes since this plan was committed
 
-None yet.
+- **2026-11-17, before the scan finished: only runnable files count.** Testing the
+  section 4 rule on 4 images showed that `golang:alpine` came out "mislabeled",
+  because the Go toolchain ships relocatable object files (`.syso`) for many
+  architectures, and they outnumbered its ARM files. Object files are linker
+  inputs and never run. So both rules in section 4, and the "any incompatible
+  file" count in section 2, now use only ELF files of type `exec` or `dyn`; other
+  ELF types are reported, not counted. Implemented in `armv6scan/enrich.py`,
+  with tests in `tests/test_enrich.py`. No result had been computed when this
+  changed; the test runs only checked the rule's output on single images.

@@ -1,0 +1,40 @@
+{
+ "run_id": "2026-11-17-probes-P2-1",
+ "protocol_version": "1.5",
+ "test": "T5",
+ "platform": "P2",
+ "platform_desc": "workstation, QEMU_CPU=arm1176",
+ "qemu_cpu": "arm1176",
+ "image": "armv6study-probe:1.5",
+ "expected_image_ids": [
+  "sha256:3ed1d580f213f42a8090c73c4a39449640c3db223c1f94ef59d223cc89a6ea7d",
+  "sha256:7e73f5e90b041f700b69df6b8c97061851106ad79edf294ac5a2e7b87ed4e3d0",
+  "sha256:d690f16294f4d0fe63ad57bcee8987dd957009fff89c39859ba2bf71708563ae"
+ ],
+ "probes": [
+  "ctl-nop",
+  "ctl-thumb1",
+  "ctl-v6-ldrex",
+  "ctl-v6-rev",
+  "ctl-v6k-clrex",
+  "ctl-vfpv2-add",
+  "dep-swp",
+  "neon-vadd",
+  "thumb2-addw",
+  "v6t2-movt",
+  "v6t2-movw",
+  "v6t2-rbit",
+  "v6t2-ubfx",
+  "v7-dmb",
+  "v7-isb",
+  "v7ve-sdiv",
+  "vfpd32-d16",
+  "vfpv3-vmovimm"
+ ],
+ "repeats": 5,
+ "limit_s": 30,
+ "started_utc": "2026-11-17T07:54:20.984812Z",
+ "image_id": "sha256:d690f16294f4d0fe63ad57bcee8987dd957009fff89c39859ba2bf71708563ae",
+ "kernel_log": "available",
+ "finished_utc": "2026-11-17T07:55:07.572276Z"
+}

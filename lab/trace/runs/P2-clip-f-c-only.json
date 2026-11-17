@@ -1,0 +1,72 @@
+{
+ "platform": "P2",
+ "qemu_cpu": "arm1176",
+ "tag": "clip-f-c-only",
+ "image": "armv6study-decode:1.5",
+ "lib": "/usr/lib/libdav1d.so.7",
+ "command": [
+  "docker",
+  "run",
+  "--rm",
+  "--init",
+  "--network",
+  "none",
+  "--platform",
+  "linux/arm/v6",
+  "--user",
+  "<uid>:<gid>",
+  "-v",
+  "<tmpdir>:/q",
+  "-e",
+  "QEMU_LOG=in_asm,nochain,strace",
+  "-e",
+  "QEMU_LOG_FILENAME=/q/qemu.log",
+  "-e",
+  "QEMU_CPU=arm1176",
+  "--entrypoint",
+  "dav1d",
+  "armv6study-decode:1.5",
+  "-q",
+  "-i",
+  "/clips/clip-f.ivf",
+  "--muxer",
+  "md5",
+  "-o",
+  "-",
+  "--cpumask",
+  "0"
+ ],
+ "start_utc": "2026-11-17T07:51:21.153012Z",
+ "wall_s": 1.241,
+ "exit_code": 0,
+ "stdout": "09dbba7b97dd81e315a530fd2b3f49f5\n",
+ "stderr": "",
+ "blocks_total": 8400,
+ "lib_base": "0x408b1000",
+ "lib_blocks": 5338,
+ "lib_bytes_covered": 156192,
+ "text_bytes": 736412,
+ "armv7_only_ran": {
+  "movw_movt": {
+   "listed": 273,
+   "ran": 0,
+   "ran_addresses": []
+  },
+  "neon": {
+   "listed": 27961,
+   "ran": 0,
+   "ran_addresses": []
+  },
+  "vfp_d32": {
+   "listed": 10853,
+   "ran": 0,
+   "ran_addresses": []
+  },
+  "bitfield": {
+   "listed": 100,
+   "ran": 0,
+   "ran_addresses": []
+  }
+ },
+ "movw_movt_in_blocks_with_neon": 0
+}

@@ -2,6 +2,7 @@
 """Count instructions an ARMv6KZ CPU (Pi Zero, Zero W, Pi 1) does not have.
 
     python3 -E -s lab/tools/disasm.py <dir-with-files> > result.json
+    python3 -E -s lab/tools/disasm.py --all <dir-with-files> > result.json   (every address, protocol 1.5)
 
 Disassembles every file in the directory with GNU objdump for ARM, run inside the
 pinned tools image (protocol 1.3), with the directory mounted read-only. Writes
@@ -59,7 +60,7 @@ def kinds(mnemonic, operands, raw, thumb):
     return out
 
 
-def analyse(path_in_container, name):
+def analyse(path_in_container, name, all_addresses=False):
     sym = subprocess.run(["docker", "run", "--rm", "--network", "none", "-v", f"{SRC}:/in:ro", IMAGE,
                           OBJDUMP, "-t", path_in_container], capture_output=True, text=True)
     mapping = {"$a": 0, "$t": 0, "$d": 0}
@@ -70,7 +71,7 @@ def analyse(path_in_container, name):
     proc = subprocess.Popen(["docker", "run", "--rm", "--network", "none", "-v", f"{SRC}:/in:ro", IMAGE,
                              OBJDUMP, "-d", "--wide", path_in_container],
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-    counts, examples, total = {}, {}, 0
+    counts, examples, total, every = {}, {}, 0, {}
     for ln in proc.stdout:
         mo = LINE.match(ln)
         if not mo:
@@ -85,16 +86,22 @@ def analyse(path_in_container, name):
             ex = examples.setdefault(k, [])
             if len(ex) < 5:
                 ex.append(f"0x{addr}: {mnem} {ops}".strip())
+            if all_addresses:
+                every.setdefault(k, []).append(int(addr, 16))
     err = proc.stderr.read()
     proc.wait()
-    return {"file": name, "instructions": total, "mapping_symbols": mapping,
-            "armv7_only_counts": counts, "examples": examples, "objdump_exit": proc.returncode,
-            "objdump_stderr": err[-500:]}
+    out = {"file": name, "instructions": total, "mapping_symbols": mapping,
+           "armv7_only_counts": counts, "examples": examples, "objdump_exit": proc.returncode,
+           "objdump_stderr": err[-500:]}
+    if all_addresses:
+        out["addresses"] = every
+    return out
 
 
 if __name__ == "__main__":
-    SRC = os.path.abspath(sys.argv[1])
-    results = [analyse(f"/in/{f}", f) for f in sorted(os.listdir(SRC)) if os.path.isfile(os.path.join(SRC, f))]
+    ALL = "--all" in sys.argv[1:]
+    SRC = os.path.abspath([a for a in sys.argv[1:] if a != "--all"][0])
+    results = [analyse(f"/in/{f}", f, ALL) for f in sorted(os.listdir(SRC)) if os.path.isfile(os.path.join(SRC, f))]
     tool = subprocess.run(["docker", "run", "--rm", "--network", "none", IMAGE, OBJDUMP, "--version"],
                           capture_output=True, text=True).stdout.splitlines()[0]
     json.dump({"tool": tool, "image": IMAGE, "results": results}, sys.stdout, indent=1)

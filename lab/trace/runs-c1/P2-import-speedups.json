@@ -1,0 +1,62 @@
+{
+ "platform": "P2",
+ "qemu_cpu": "arm1176",
+ "tag": "import-speedups",
+ "image": "ghcr.io/m00grin/ph-intercept@sha256:fe58fb012d342aa6b9f5420646d21d28bd8f8127ac0012fca31d35fe25a781c1",
+ "lib": "_speedups.cpython-314-arm-linux-musleabihf.so",
+ "command": [
+  "docker",
+  "run",
+  "--rm",
+  "--init",
+  "--network",
+  "none",
+  "--platform",
+  "linux/arm/v6",
+  "--user",
+  "<uid>:<gid>",
+  "-v",
+  "<tmpdir>:/q",
+  "-e",
+  "QEMU_LOG=in_asm,nochain,strace",
+  "-e",
+  "QEMU_LOG_FILENAME=/q/qemu.log",
+  "-e",
+  "QEMU_CPU=arm1176",
+  "--entrypoint",
+  "python3",
+  "ghcr.io/m00grin/ph-intercept@sha256:fe58fb012d342aa6b9f5420646d21d28bd8f8127ac0012fca31d35fe25a781c1",
+  "-c",
+  "import markupsafe._speedups"
+ ],
+ "start_utc": "2026-11-17T07:51:58.846824Z",
+ "wall_s": 3.343,
+ "exit_code": 132,
+ "stdout": "",
+ "stderr": "",
+ "blocks_total": 43000,
+ "lib_base": "0x40fcc000",
+ "lib_blocks": 1,
+ "lib_bytes_covered": 4,
+ "text_bytes": 3244,
+ "armv7_only_ran": {
+  "thumb2": {
+   "listed": 185,
+   "ran": 1,
+   "ran_addresses": [
+    "0x4b4"
+   ]
+  },
+  "bitfield": {
+   "listed": 1,
+   "ran": 0,
+   "ran_addresses": []
+  },
+  "movw_movt": {
+   "listed": 21,
+   "ran": 0,
+   "ran_addresses": []
+  }
+ },
+ "movw_movt_in_blocks_with_neon": 0
+}
