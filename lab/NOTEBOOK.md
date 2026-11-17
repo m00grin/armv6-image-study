@@ -387,14 +387,43 @@ Machines:
   - No kernel log lines matched (under QEMU the fault is handled inside QEMU, not
     by the host kernel). All test images removed afterward; outputs checked, no
     private values.
-- About 03:55: zero2w ready-state check before P3, all passed: system `running`,
+- Shortly before 04:01 (exact time not recorded): zero2w ready-state check
+  before P3, all passed: system `running`,
   Docker active, no containers or images, `get_throttled` 0x0, 33.8 °C, load 0.30,
   `docker-init` present, kernel log readable. Still powered from the workstation's
   USB 3 port.
-- About 03:56: **Run `2026-11-17-P3-1`** started on zero2w. Nothing else uses the
-  network while it runs, so its pull timings are not skewed.
+- 04:01:35: **Run `2026-11-17-P3-1`** started on zero2w. Nothing else used the
+  network while it ran, so its pull timings are not skewed. (First written here as
+  "about 03:56", an estimate; corrected from the run's `config.json`.)
 - 04:06: **Protocol 1.3 approved:** disassembly and benchmark tools
   ([proposals/tools-1.3.md](proposals/tools-1.3.md)). Two limits recorded: stripped
   files can make `objdump` decode Thumb code as ARM, so instruction counts are
   evidence, not proof; storage benchmarks run on the boards only. Building the tools
   image needs the network, so it waits until P3 finishes.
+- 04:01 to 04:16: **Run `2026-11-17-P3-1`**, P3 (zero2w, Pi Zero 2 W, ARMv8 in
+  32-bit mode), protocol 1.2 for the tests, 5 repeats
+  ([data](runs/2026-11-17-P3-1/)). All 11 tests gave the same result in all 5
+  repeats, matching P1 and the opposite of P2:
+
+  | Image | Test | P1 default QEMU | P2 arm1176 | P3 zero2w (5 of 5) | P3 median |
+  |---|---|---|---|---|---|
+  | C1 ph-intercept 1.5.4 | T1 startup | running | SIGILL | running | 30.0 s |
+  | C1 | T2 `markupsafe._speedups` | exit 0 | SIGILL | exit 0 | 3.1 s |
+  | C2 ph-intercept 1.5.5 | T1 startup | running | running | running | 30.0 s |
+  | C2 | T2 `markupsafe` | exit 0 | exit 0 | exit 0 | 3.3 s |
+  | C3 certbot | T1 startup | exit 1 (usage) | SIGILL | exit 1 (usage) | 12.4 s |
+  | C3 | T2 `uv --version` | exit 0 | SIGILL | exit 0 | 2.6 s |
+  | C3 | T2 `uvx --version` | exit 0 | SIGILL | exit 0 | 2.3 s |
+  | C3 | T2 `charset_normalizer.cd` | exit 0 | SIGILL | exit 0 | 3.3 s |
+  | C3 | T2 `charset_normalizer.md` | exit 0 | SIGILL | exit 0 | 3.4 s |
+  | C4 nginx:alpine | T1 startup | running | running | running | 30.0 s |
+  | C5 alpine | T1 startup | exit 0 | exit 0 | exit 0 | 2.1 s |
+
+  - Board state: before, load 0.33, 34.3 °C, `get_throttled` 0x0, system running;
+    after, load 0.52, 37.6 °C, 0x0, running. No under-voltage on the USB 3 port.
+  - Pulls over Wi-Fi: 2.3 s (alpine) to 133.2 s (certbot); all five images removed.
+  - Image sizes as reported by Docker differ between the board and the workstation
+    for the same image (for example C1: 53.4 MB vs 83.0 MB), because the two Docker
+    installations use different storage back ends. Sizes compare within a machine
+    only.
+  - No kernel log lines matched. Outputs checked: no private values.
