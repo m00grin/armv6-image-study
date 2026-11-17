@@ -301,3 +301,9 @@ Machines:
   benchmarks. Reasoning for the repeat counts: a SIGILL crash is deterministic, so
   repeats show consistency and give timing statistics rather than making a crash
   more likely; estimated cost of 5 repeats is about 1 hour across P1 to P4.
+- 03:25: **Protocol 1.1**, before any run. Re-reading 1.0 while building the harness
+  found that T2 had no time limit; set to 120 s (imports under emulation can be up
+  to about 20 times slower). Also clarified that board-only readings do not apply
+  to the workstation. Checked first: workstation load 0.09 on 16 threads, so the
+  idle rule works as written; kernel log readable without sudo
+  (`dmesg_restrict=0`).

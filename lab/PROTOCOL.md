@@ -1,6 +1,8 @@
 # Test protocol
 
-**Version 1.0, approved 2026-11-17.** Draft 0.1 plus the repeat counts in section 5.
+**Version 1.1, 2026-11-17.** 1.0 (approved) plus two clarifications made before
+any run: the T2 time limit (section 5), and which ready-state checks apply to the
+workstation (section 4).
 Benchmark tools and settings (section 8) still need their own approval before any
 benchmark runs.
 
@@ -67,6 +69,9 @@ Before each batch on a machine, and recorded with the results:
 
 If any check fails, the batch does not start, and the failure goes in the notebook.
 
+On the workstation, checks 3 and the board readings in 5 (`vcgencmd`, throttling,
+temperature) do not apply; it records load, memory, disk, and its own inventory.
+
 ## 5. Tests
 
 Each test runs **5 times** per platform. Any test whose 5 runs disagree is run
@@ -86,6 +91,8 @@ stopped and recorded as `running`.
   comes from the file's path under `site-packages`, for example
   `import markupsafe._speedups`.
 - Executable: run it with `--version`.
+- Time limit for every T2 run: 120 s. A run that reaches it is stopped and
+  recorded as `timeout`.
 - Shared library with no Python in the image (C4): there is no meaningful way to
   run its code in isolation. It is recorded as **not executable** and judged by
   disassembly only (section 7).
