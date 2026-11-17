@@ -1098,3 +1098,22 @@ Machines:
     way as in T9. **Same always-yes NEON check** (`return feature == 6`, no
     `/proc/cpuinfo`). The newest packaged libwebp is affected too, by static
     reading.
+- 2026-11-17T16:57:54Z to 17:56:11Z: **T8 collection** (protocol 1.7), 561 of 561
+  repositories, collector exit 0, no failed issue searches; committed before the
+  join (b8a84a7, 17:56:28Z). Then joined to T7 and analyzed with
+  [`lab/tools/intent-analyze.py`](tools/intent-analyze.py)
+  ([result](intent/t8-analysis.md)).
+  - By the pre-registered rule, of 117 crashing repositories: 73 intended
+    (62.4%, 95% CI 53.4 to 70.6), 0 incidental, 44 unclear.
+  - **A flaw in my rule, found in the result:** it counts any arm/v7 build as
+    intent, but the commonly shared platform lists all include arm/v7, so a copied
+    list makes a repository "intended" and "incidental" cannot occur for it; 55 of
+    the 73 qualify only that way. The rule's result stays the primary one, as
+    registered. An exploratory table, marked as written after seeing the data,
+    drops that criterion: 18 of 117 crashing repositories name ARMv6 hardware or
+    arm/v6 in their documentation; 99 do not.
+  - Issue reports: "illegal instruction" appears in issues of 17 of 73 crashing
+    repositories with a source, against 16 of 187 flagged non-crashing and 2 of 39
+    clean ones.
+  - Most shared list: `linux/amd64,linux/arm/v6,linux/arm/v7,linux/arm64`, in
+    build files of 37 different GitHub owners.
