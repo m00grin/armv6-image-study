@@ -1064,3 +1064,13 @@ Machines:
   structural models. Writing that file, the assistant first gave a wrong title
   for Zhao et al. from memory; corrected to the verified one in related work
   before commit.
+- **T8 collector stopped at record 91** (about 17:07Z, from its log): GitHub's
+  issue search refused one query with HTTP 422, because the image's source label
+  names a repository that has since been renamed; the repository and contents
+  endpoints follow renames, search does not. The 91 records written are
+  complete. Fix (e51d0d3, 17:09:36Z): API calls use the canonical name the
+  repository endpoint returns, and a refused search is recorded instead of
+  stopping the run. Resumed right after; it skips the 91 done. My background
+  command reported exit 0 because the last command in it was `tail`, so the stop
+  was found by reading the log, not from the exit status; the resumed run logs
+  the collector's own exit status.
