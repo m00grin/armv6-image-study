@@ -1,0 +1,28 @@
+2026-11-17T18:24:25Z   ready state OK: load 0.17, 25.4 GiB available
+2026-11-17T18:29:38Z 53/66 G3 kimbtechnologies/php_nginx:latest@sha256:22b06ed3f642d5d167f: T1 running; free ['1169439092736']
+2026-11-17T18:29:38Z   ready state OK: load 0.16, 25.6 GiB available
+2026-11-17T18:29:39Z 54/66 G3 ghcr.io/tarampampam/microcheck:latest@sha256:c9f79cd408626de: T1 infra; free ['1169439068160']
+2026-11-17T18:29:39Z   ready state OK: load 0.16, 25.5 GiB available
+2026-11-17T18:29:44Z 55/66 G3 dperson/transmission:latest@sha256:6d7190e13f4e82937cde0f3ed: T1 infra; free ['1169439043584']
+2026-11-17T18:29:44Z   ready state OK: load 0.23, 25.5 GiB available
+2026-11-17T18:29:45Z 56/66 G3 docker/buildx-bin:latest@sha256:aa2eb88bded47a9ea6f6eb88eb2d: T1 infra; free ['1169439019008']
+2026-11-17T18:29:45Z   ready state OK: load 0.23, 25.5 GiB available
+2026-11-17T18:34:48Z 57/66 G3 bushrangers/alpine-caddy:latest@sha256:5d7c73b516a2646b46f04: T1 running; free ['1169340198912']
+2026-11-17T18:34:48Z   ready state OK: load 0.00, 25.6 GiB available
+2026-11-17T18:35:23Z 58/66 G3 dchesterton/amcrest2mqtt:latest@sha256:5a503bcf7b39bd846ca60: T1 error; free ['1169340162048']
+2026-11-17T18:35:23Z   ready state OK: load 0.44, 25.6 GiB available
+2026-11-17T18:40:25Z 59/66 G3 wildwildangel/ssh-honeypotd:latest@sha256:c5fe3bcd75c91a8773: T1 running; free ['1169340133376']
+2026-11-17T18:40:25Z   ready state OK: load 0.06, 25.6 GiB available
+2026-11-17T18:45:31Z 60/66 G3 leonismoe/frps:0.71.1@sha256:ecaab3e1e7dcd6b3f7fc7280b80b5b5: T1 running; free ['1169340088320']
+2026-11-17T18:45:31Z   ready state OK: load 0.37, 25.6 GiB available
+2026-11-17T18:45:35Z 61/66 G5 plugins/jira:1.0.0@sha256:79ad8272bb45fc37f7744ce2b055e60d76: T1 infra; free ['1169340063744']
+2026-11-17T18:45:35Z   ready state OK: load 0.37, 25.6 GiB available
+2026-11-17T18:45:44Z 62/66 G5 beevelop/nodejs-python:v2021.04.1@sha256:3bb5bb0268b6d03d501: T1 exit-0; free ['1169340047360']
+2026-11-17T18:45:44Z   ready state OK: load 0.47, 25.4 GiB available
+2026-11-17T18:45:47Z 63/66 G5 gobitfly/eth.store:latest@sha256:edf54fecbc39b29160936c33a2e: T1 infra; free ['1169340014592']
+2026-11-17T18:45:47Z   ready state OK: load 0.52, 25.4 GiB available
+2026-11-17T18:46:13Z 64/66 G4 nriver/trilium-cn:0.63.7@sha256:2380f2973c13288054e48f146858: T1 crash-other; free ['1169311617024']
+2026-11-17T18:46:13Z   ready state OK: load 0.75, 25.5 GiB available
+2026-11-17T18:46:35Z 65/66 G4 ghcr.io/lpsm-dev/docker-crypto-miner:latest@sha256:15b3c21db: T1 error; T2 crash-sigill; free ['1169341063168']
+2026-11-17T18:46:35Z   ready state OK: load 0.61, 25.5 GiB available
+2026-11-17T18:47:29Z 66/66 G4 bonukai/mediatracker:0.2.5@sha256:4b2de5c4ae67ca01fba33d17dd: T1 crash-other; free ['1169304428544']

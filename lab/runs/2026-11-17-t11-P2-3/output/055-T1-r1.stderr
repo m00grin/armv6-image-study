@@ -1,0 +1,7 @@
+Unable to find image 'dperson/transmission@sha256:a379e032c1355cb74aa0f71152df2b0caca4db8b508ab70645c188c7c0ec92ac' locally
+docker.io/dperson/transmission@sha256:a379e032c1355cb74aa0f71152df2b0caca4db8b508ab70645c188c7c0ec92ac: Pulling from dperson/transmission
+Digest: sha256:a379e032c1355cb74aa0f71152df2b0caca4db8b508ab70645c188c7c0ec92ac
+Status: Image is up to date for dperson/transmission@sha256:a379e032c1355cb74aa0f71152df2b0caca4db8b508ab70645c188c7c0ec92ac
+docker: Error response from daemon: image with reference dperson/transmission@sha256:a379e032c1355cb74aa0f71152df2b0caca4db8b508ab70645c188c7c0ec92ac was found but does not provide the specified platform (linux/arm/v6)
+
+Run 'docker run --help' for more information

@@ -1,0 +1,6 @@
+Activating privacy features... done.
+
+Serving HTTP on port 80 
+http://0.0.0.0
+
+WARNING: File descriptor limit 1024 is too low for production servers. At least 8192 is recommended. Fix with `ulimit -n 8192`.

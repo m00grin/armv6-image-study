@@ -1,0 +1,7 @@
+Unable to find image 'plugins/jira@sha256:9a073687a036dc18b4e3b2fdeadee839649bb36e974e8bb5339d702eaf02e9a9' locally
+docker.io/plugins/jira@sha256:9a073687a036dc18b4e3b2fdeadee839649bb36e974e8bb5339d702eaf02e9a9: Pulling from plugins/jira
+Digest: sha256:9a073687a036dc18b4e3b2fdeadee839649bb36e974e8bb5339d702eaf02e9a9
+Status: Image is up to date for plugins/jira@sha256:9a073687a036dc18b4e3b2fdeadee839649bb36e974e8bb5339d702eaf02e9a9
+docker: Error response from daemon: image with reference plugins/jira@sha256:9a073687a036dc18b4e3b2fdeadee839649bb36e974e8bb5339d702eaf02e9a9 was found but does not provide the specified platform (linux/arm/v6)
+
+Run 'docker run --help' for more information

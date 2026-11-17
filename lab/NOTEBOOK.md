@@ -1126,3 +1126,18 @@ Machines:
   T7 or is "exec format error". Images 1 to 52 so far: every T1 outcome set equals
   T7's (30 G1, 10 G2, 12 G3). T2: all 23 G1 commands `crash-sigill`; of the 2 G2
   commands, one `crash-sigill` and one `exit-0`.
+- **T11 on P2, run `2026-11-17-t11-P2-3`** (images 53 to 66), 18:24:24Z to
+  18:47:29Z, with the fixed stop rule; no stop. **T11 on P2 is complete**: 66 of 66
+  images over runs `t11-P2-2` (1 to 17), `t11-P2-1` (18 to 52), and `t11-P2-3`
+  (53 to 66), 460 runs, serial, protocol 1.10 settings.
+  - **Serial P2 reproduces T7's parallel P2 exactly:** for all 63 images outside
+    G5, the T1 outcome set equals T7's (G1 30, G2 10, G3 20, G4 3).
+  - G5 (mislabeled), as expected not testable by emulation here: 2 `infra`, 1
+    `exit-0` (x86-64 programs run natively on the workstation).
+  - **T2, loading the flagged file directly:** all 23 G1 commands `crash-sigill`.
+    G2 (flagged, no crash at startup): `p3terx/aria2-pro`'s `aria2c --version`
+    `crash-sigill`, and `avpnusr/sabnzbd-dev`'s `import sabctools.sabctools`
+    `exit-0`. G4: `lpsm-dev/docker-crypto-miner`'s `xmrig --version`
+    `crash-sigill` (its T1 exits 1 before reaching xmrig). So "broken on use" is
+    real for at least two images that start fine.
+  - Ready for the P4 half of T11 on the Zero W.
