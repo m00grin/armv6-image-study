@@ -235,3 +235,8 @@ Machines:
   - Papers now cite DOIs from Crossref (all four resolve), with claims checked
     against their abstracts. Web sources cite access dates. Style: numbered, IEEE.
   - Public docs now use first person; tool comments address whoever runs them.
+- 02:38: Workstation frozen for the rest of testing. I put these packages on hold
+  (`sudo apt-mark hold docker-ce docker-ce-cli containerd.io qemu-user-static
+  binfmt-support`); `apt-mark showhold` confirms all five. Versions are those in
+  the workstation baseline (Docker 29.10.0, containerd.io 2.4.2, QEMU 8.2.2).
+  The holds come off when testing ends.
