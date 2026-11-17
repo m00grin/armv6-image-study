@@ -708,3 +708,57 @@ Machines:
   the limit is the Wi-Fi link, not encryption or the card. Link at the time:
   signal -65 dBm, rx 72.2 Mbit/s, tx 43.3 Mbit/s (nominal), about 9 Mbit/s real.
   Load stayed under 0.4; 40.8 °C, 0x0 after.
+- **GHCR and Quay part of tier 1**, run in parallel with the Docker Hub scan, from
+  a detached checkout of commit `682d0c2` (scanner 0.2.0, the exact code of the
+  main scan), with its own cache (`cache-nonhub/`), into the same results folder.
+  2026-11-17T09:00:13Z to 09:16:58Z: 274 of 274 tags, 0 errors, no rate-limit
+  waits. The main scan then skipped those tags as done; at 09:29 it had 3 Docker
+  Hub tags left.
+- **Speed and usage tooling** (after "do everything you think is useful and
+  doesn't reduce any quality"; vega stays out of it). Times are file times and
+  run records.
+  - 09:16:40: [`tools/status.sh`](../tools/status.sh): scan progress, Docker Hub
+    allowance (free HEAD), running jobs, board state, git. Board addresses come
+    from a private file outside the repo.
+  - 09:16:58: [`lab/tools/notebook-entry.py`](tools/notebook-entry.py): drafts
+    notebook tables from run records. Checked on a T5, a benchmark, and a T1/T2
+    run.
+  - Scanner 0.3.0, rate limits: when limited, it now waits with free HEAD
+    requests until 20 pulls above `--min-remaining` are back, instead of a fixed
+    600 s and a retry that spent one of the last pulls (why the scan sat at 3 or 4
+    left). `Registry.allowance()`, tests in `tests/test_registry.py`. Not used for
+    the rest of tier 1, which stays on 0.2.0.
+  - 09:17:56: mirror coverage ([`lab/tools/mirror-check.py`](tools/mirror-check.py),
+    seed 20261117, drawn from the result files present then): `mirror.gcr.io`
+    served the identical index digest for 56 of 80 tier 1 Docker Hub tags (60
+    random plus 20 official); Amazon ECR Public for 20 of 21 official images.
+  - 09:18:53 (temporary tar written): compressed copy to zero2w. A saved image tar
+    is already compressed inside (28.1 MB gzipped against 28.3 MB raw); both took
+    11 s, 2.42 MiB/s, more than double the 1 MiB/s measured at 08:4x, so the Wi-Fi
+    speed varies. No compression for copies.
+  - 09:19:59: [`lab/harness/batch.py`](harness/batch.py): runs batches in order
+    with the ready state enforced (waits up to 10 min for load), stops on any
+    failure or early stop, prints the notebook draft. Dry run and ready checks
+    tested; board addresses appear only as `<zero2w>`.
+  - **Protocol 1.6** ([proposals/parallel-1.6.md](proposals/parallel-1.6.md)): up
+    to 8 parallel containers for outcome-only tests on the workstation; T7,
+    emulated startup sweep of every flagged image, 60 s limit, C1 and C3 as
+    calibration. Harness [`lab/harness/sweep.py`](harness/sweep.py).
+  - 09:21:42 to 09:27:38: **T7 tooling check** on C1 only (GHCR, no Docker Hub
+    pulls), not a result; moved to `lab/runs/tooling/`. P2 `crash-sigill` 5 of 5 at
+    10.27 to 10.56 s (9.96 s median when run alone in `2026-11-17-P2-1`, without
+    the memory caps); P1 `running` 5 of 5. It showed a real risk: the sweep would
+    have removed an image that was on the workstation before. Fixed: images already
+    present are used and never removed. Its record first held the scratch folder
+    path, which contains my user name; the privacy check missed it (its patterns
+    had `/home/<user>`, not the `-home-<user>-` form), so the patterns now cover
+    that form and the scratch folder, `sweep.py` records only paths inside the
+    repo, and the record was fixed before anything was pushed.
+  - Scanner 0.3.0, mirror: `--mirror mirror.gcr.io` fetches Docker Hub manifests
+    and layers by digest from the mirror, hashes every manifest before use and
+    every layer stream to its end before caching, and falls back to Docker Hub for
+    anything missing or different ([`armv6scan/mirror.py`](../armv6scan/mirror.py),
+    tests in `tests/test_mirror.py`; 25 of 25 tests pass). Live check at
+    09:29:02 on `nginx:alpine` into a scratch cache: all 11 objects from the
+    mirror, digests verified, Docker Hub allowance 4 before and 4 after, and the
+    result identical to the tier 1 one (files, verdicts, counts, status).

@@ -1,0 +1,20 @@
+{
+ "run_id": "2026-11-17-sweep-1",
+ "protocol_version": "1.6",
+ "test": "T7",
+ "list": "<scratch>/t7-tooling.csv (one row: calibration-C1)",
+ "images": 1,
+ "workers": 1,
+ "limit_s": 60,
+ "extra_repeats": 4,
+ "caps": [
+  "--memory",
+  "2g",
+  "--memory-swap",
+  "2g",
+  "--pids-limit",
+  "512"
+ ],
+ "started_utc": "2026-11-17T09:21:42.788395Z",
+ "finished_utc": "2026-11-17T09:27:38.379633Z"
+}

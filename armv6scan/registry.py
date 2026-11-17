@@ -121,6 +121,15 @@ class Registry:
             if remaining < self.min_remaining:
                 raise RateLimited(f"{self.host}: only {remaining} manifest pulls left ({rem})")
 
+    def allowance(self, ref="latest"):
+        """Pulls left now, read with a HEAD request (free on Docker Hub). None if not reported."""
+        old, self.min_remaining = self.min_remaining, 0
+        try:
+            self._open("/manifests/" + ref, ACCEPT_MANIFEST, "HEAD")
+        finally:
+            self.min_remaining = old
+        return int(self.ratelimit.split(";")[0]) if self.ratelimit else None
+
     def head_manifest(self, ref):
         """HEAD does not count against Docker Hub's pull limit."""
         resp = self._open("/manifests/" + ref, ACCEPT_MANIFEST, "HEAD")

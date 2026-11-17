@@ -23,6 +23,7 @@ import time
 
 from . import __version__
 from .elfarm import ELF_MAGIC, armv6_verdict, parse_elf
+from .mirror import MirroredRegistry
 from .registry import Registry, RateLimited, log, parse_ref
 
 MAX_ELF_BYTES = 1 << 30
@@ -167,6 +168,8 @@ def scan_layer(reg, cache, layer):
                 entries[path] = rec
     finally:
         cleanup()
+    if hasattr(resp, "verify"):  # fetched through a mirror: check every byte before caching
+        resp.verify()
     result = {"digest": digest, "entries": entries, "whiteouts": whiteouts, "opaque": opaque}
     cache.put(LAYER_CACHE, digest, result)
     return result
@@ -330,9 +333,11 @@ def platform_str(p):
     return p.get("os", "?") + "/" + p.get("architecture", "?") + ("/" + p["variant"] if p.get("variant") else "")
 
 
-def scan_image(ref, cache, min_remaining=5, compare_v7=False):
+def scan_image(ref, cache, min_remaining=5, compare_v7=False, mirror=None):
     host, repo, tag = parse_ref(ref)
     reg = Registry(host, repo, min_remaining=min_remaining)
+    if mirror and host == "registry-1.docker.io":
+        reg = MirroredRegistry(reg, mirror)
     res = {
         "ref": ref, "registry": host, "repository": repo, "tag": tag,
         "scanned_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -424,6 +429,8 @@ def scan_image(ref, cache, min_remaining=5, compare_v7=False):
     else:
         res["status"] = "broken-on-use"
     res["files"] = files
+    if isinstance(reg, MirroredRegistry):
+        res["fetched_from"] = dict(reg.sources, mirror_host=reg.mirror.host)
     return res, reg
 
 
@@ -442,6 +449,16 @@ def safe_name(ref):
     return ref.replace("/", "_").replace(":", "_").replace("@", "_")
 
 
+RESUME_MARGIN = 20   # resume when this many pulls above --min-remaining are back
+POLL_S = 60
+
+
+def wait_registry(ref):
+    """A registry client for polling the allowance of the registry that limited us."""
+    host, repo, what = parse_ref(ref)
+    return Registry(host, repo, min_remaining=0), what
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("refs", nargs="*", help="image references, for example python:3.13-alpine")
@@ -453,6 +470,9 @@ def main(argv=None):
     ap.add_argument("--rescan", action="store_true", help="ignore existing result files")
     ap.add_argument("--wait-on-limit", type=int, default=0, metavar="SECONDS",
                     help="when rate limited, wait this long and retry instead of stopping")
+    ap.add_argument("--mirror", metavar="HOST",
+                    help="fetch Docker Hub manifests and layers by digest from this mirror (for example "
+                         "mirror.gcr.io), verifying every byte; falls back to Docker Hub")
     ap.add_argument("--compare-v7", action="store_true",
                     help="also fetch the arm/v7 manifest to count shared layers (costs one more pull)")
     a = ap.parse_args(argv)
@@ -474,15 +494,30 @@ def main(argv=None):
             continue
         log(f"scanning {ref}")
         try:
-            res, reg = scan_image(ref, cache, a.min_remaining, a.compare_v7)
+            res, reg = scan_image(ref, cache, a.min_remaining, a.compare_v7, a.mirror)
         except RateLimited as e:
             if not a.wait_on_limit:
                 log(f"stopping: {e}. Rerun later; finished images are kept.")
                 return 3
-            # Docker Hub's anonymous and personal limits use a rolling window and send
-            # no reset time, so wait in steps and retry the same image.
-            log(f"rate limited: {e}. Waiting {a.wait_on_limit} s, then retrying {ref}.")
-            time.sleep(a.wait_on_limit)
+            # Docker Hub sends no reset time. Retrying with a GET would spend one of the
+            # few pulls left, so poll with free HEAD requests until the allowance is back
+            # above a margin, for at most --wait-on-limit seconds, then retry.
+            need = a.min_remaining + RESUME_MARGIN
+            log(f"rate limited: {e}. Waiting for {need} pulls (HEAD every {POLL_S} s, "
+                f"at most {a.wait_on_limit} s), then retrying {ref}.")
+            waited, left = 0, None
+            while waited < a.wait_on_limit:
+                time.sleep(POLL_S)
+                waited += POLL_S
+                try:
+                    reg_w, what = wait_registry(ref)
+                    left = reg_w.allowance(what)
+                except Exception as err:  # noqa: BLE001  (a failed poll just means wait more)
+                    log(f"  allowance check failed: {err!r}")
+                    continue
+                if left is None or left >= need:
+                    break
+            log(f"  resuming after {waited} s, {left} pulls left")
             refs.insert(refs.index(ref) + 1, ref)
             continue
         except Exception as e:  # keep going; record the failure

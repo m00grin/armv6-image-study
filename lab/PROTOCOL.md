@@ -1,6 +1,6 @@
 # Test protocol
 
-**Version 1.5, 2026-11-17.** 1.0 (approved) plus: 1.1 set the T2 time limit
+**Version 1.6, 2026-11-17.** 1.0 (approved) plus: 1.1 set the T2 time limit
 (section 5) and which ready-state checks apply to the workstation (section 4); 1.2
 runs every container with `--init` (section 5), both before any run; 1.3 adopts the
 disassembly and benchmark tools in
@@ -12,7 +12,10 @@ after P1 to P3 and before any T3 run or workstation benchmark; 1.5 adds clips C
 to F to T3 and tests T4 (coverage trace), T5 (instruction probes), and T6 (build
 experiment), from [proposals/decode-1.5.md](proposals/decode-1.5.md) and items C1
 and C3 of [proposals/gaps-2026-11-17.md](proposals/gaps-2026-11-17.md), approved
-before any of them ran.
+before any of them ran; 1.6 allows up to 8 parallel containers on the workstation
+for outcome-only tests (T4, T5, T7) and adds T7, an emulated startup sweep of
+every flagged tier 1 image, from [proposals/parallel-1.6.md](proposals/parallel-1.6.md),
+approved before any parallel or T7 run.
 
 This protocol checks the scanner's static verdicts by running the flagged code, on
 real ARMv6 and ARMv8 boards and under emulation, and measures each run. Every run
@@ -207,7 +210,9 @@ memory and 512 processes, and a batch starts only with 8 GiB or more available,
 
 ## 9. Order and isolation
 
-- One machine under test at a time.
+- One machine under test at a time. From 1.6, outcome-only tests on the
+  workstation (T4, T5, T7) may run up to 8 containers at once; their wall times
+  are marked parallel and never compared. Timed tests and boards stay serial.
 - Order per machine: ready state, pull C1 to C5, T1 then T2 for each image, after
   snapshot, remove test images, final snapshot.
 - Platform order: P1, P2, P3, then P4 once the Zero W is set up, then the secondary
