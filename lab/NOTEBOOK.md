@@ -329,3 +329,25 @@ Machines:
 - Open question for the boards, not yet in the protocol: what happens when a
   container's PID 1 itself hits a real illegal instruction (many images run their
   application as PID 1).
+- 03:33 to 03:42: **Run `2026-11-17-P1-1`**, P1 (workstation, default QEMU),
+  protocol 1.2, 5 repeats ([data](runs/2026-11-17-P1-1/)). All 11 tests gave the
+  same result in all 5 repeats.
+
+  | Image | Test | Result (5 of 5) | Median wall time |
+  |---|---|---|---|
+  | C1 ph-intercept 1.5.4 | T1 | still running at 30 s | 30.0 s |
+  | C1 | T2 `markupsafe._speedups` (flagged) | exit 0 | 1.5 s |
+  | C2 ph-intercept 1.5.5 | T1 | still running at 30 s | 30.0 s |
+  | C2 | T2 `markupsafe` | exit 0 | 1.5 s |
+  | C3 certbot | T1 | exit 1: "Certbot doesn't know how to automatically configure the web server on this system" (usage) | 8.5 s |
+  | C3 | T2 `uv --version` (flagged) | exit 0 | 0.5 s |
+  | C3 | T2 `uvx --version` (flagged) | exit 0 | 0.5 s |
+  | C3 | T2 `charset_normalizer.cd` (flagged) | exit 0 | 1.3 s |
+  | C3 | T2 `charset_normalizer.md` (flagged) | exit 0 | 1.3 s |
+  | C4 nginx:alpine | T1 | still running at 30 s | 30.0 s |
+  | C5 alpine | T1 | exit 0 | 0.3 s |
+
+  As expected for the platform CI uses: every flagged file runs. `uv --version`
+  reports `uv 0.13.4 (armv7-unknown-linux-musleabihf)`: the binary itself says it
+  was built for ARMv7. No kernel log lines matched. Pulls took 0.8 to 3.6 s;
+  all five test images removed afterward. Outputs checked: no private values.
