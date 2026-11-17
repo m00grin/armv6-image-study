@@ -89,6 +89,8 @@ def gh(path, accept=None, tries=6):
             continue
         if "409" in err:  # empty repository
             return None
+        if "422" in err:  # search refused (e.g. a renamed repository); recorded by the caller
+            raise ValueError("HTTP 422: " + err.strip()[-200:])
         time.sleep(5)
     raise RuntimeError(f"gh api {path} failed: {err[-300:]}")
 
@@ -163,7 +165,11 @@ def i3(gr):
 
 def i4(gr):
     q = f'repo:{gr} is:issue "illegal instruction" OR "pi zero" OR armv6 OR "exec format error"'
-    out = gh("search/issues?per_page=100&q=" + urllib.parse.quote(q))
+    try:
+        out = gh("search/issues?per_page=100&q=" + urllib.parse.quote(q))
+    except ValueError as e:
+        time.sleep(SEARCH_PAUSE)
+        return {"query": q, "error": str(e)}
     time.sleep(SEARCH_PAUSE)
     if out is None:
         return {"query": q, "error": "not found"}
@@ -243,6 +249,9 @@ def main():
                     m = json.loads(meta)
                     rec["github_meta"] = {k: m.get(k) for k in ("full_name", "archived", "fork", "stargazers_count",
                                                                 "pushed_at", "default_branch")}
+                    # From record 92 on: use the canonical name (the label may name a renamed
+                    # repository; search does not follow renames, the other endpoints do).
+                    gr = m.get("full_name") or gr
                     readme = gh(f"repos/{gr}/readme", accept="application/vnd.github.raw")
                     texts["readme"] = readme or ""
                     rec["i3"] = i3(gr)
