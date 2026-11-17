@@ -126,3 +126,40 @@ empty Docker Hub description).
   not.
 - Coding stays on the fixed sources only: sources found outside them are never
   used for T12's codes.
+
+## Amendment 1.12.2 (2026-11-17, before coder A; coder B had coded 3 of 40)
+
+Asked for in chat: "you sure all them are good? i told you to do legwork and make
+it gapless homie / this is RESEARCH". After 1.12.1, 151 Docker Hub repositories
+still had no GitHub source, because their images carry no source label; coders
+would see only the Docker Hub description for them, though most projects keep a
+repository. This amendment finds that repository by fixed rules, with evidence,
+for every repository on the sheet that has none. It replaces the "planned
+follow-up" above for these repositories: the search happens now, before coding.
+
+**Rules, applied in order, for each repository without a GitHub source:**
+
+1. Candidates: every GitHub repository linked from its Docker Hub description,
+   plus every repository returned by GitHub code search for the exact image name
+   (`"<namespace>/<name>"`, up to 100 results).
+2. A candidate **builds the image** when the exact image name appears in one of
+   its build files: `Dockerfile*`, `.github/workflows/*`, `Makefile`,
+   `docker-bake.hcl`, `.drone.yml`, `.gitlab-ci.yml`, `.travis.yml`, `hooks/*`,
+   `*.sh`, `docker-compose*`. If several build it, prefer the one linked from the
+   Docker Hub description, then the one whose owner matches the Docker Hub
+   namespace, then the one with the most stars.
+3. Otherwise, a candidate linked from the Docker Hub description whose README or
+   any file names the exact image is accepted as **documents the image**, if it
+   is the only such candidate.
+4. Docker's per-architecture official namespaces (`arm32v6/<name>` and the like):
+   the source is `docker-library/<name>`, the repository Docker's official-images
+   program builds them from.
+5. Otherwise, a manual search, every step logged (URLs looked at, what each
+   showed). A repository is accepted only with a written back-reference: one of
+   its pages names the exact image, or the Docker Hub page links it as the
+   source. Otherwise the repository stays "no linked source", with what was
+   tried.
+
+Every accepted source records its rule and evidence (file path or URL). Coding
+uses only these sources, as before. If one of coder B's 3 coded repositories
+gains a source, coder B recodes it, and the notebook says so.
