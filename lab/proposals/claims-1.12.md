@@ -198,3 +198,11 @@ after this verification:
   Hub namespace, then linked from Docker Hub, then most stars.
 - No verified candidate: "no linked source", with every candidate and why it
   failed recorded.
+
+**Ranking fix (revision 2):** among verified candidates of the same kind, a
+repository whose name matches the image's name (`<name>`, `docker-<name>`,
+`<name>-docker`, `docker_<name>`, ignoring case) is preferred before stars. Found
+on review: `devilbox/nginx-mainline` went to `devilbox/docker-php-fpm` (more
+stars; its README lists sibling images) over the verified
+`devilbox/docker-nginx-mainline`. Decisions are re-ranked from the logged
+candidates, with no new search.

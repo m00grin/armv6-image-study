@@ -181,7 +181,9 @@ def main():
                 results.append(verify(meta["full_name"], image, ns, linked, meta))
             rec["candidates"] = results
             ok = [r for r in results if r["verified"]]
-            ok.sort(key=lambda r: (r["verified"] != "publishes", not r["owner_match"], not r["linked"], -(r["stars"] or 0)))
+            forms = {name.lower(), f"docker-{name}".lower(), f"{name}-docker".lower(), f"docker_{name}".lower()}
+            ok.sort(key=lambda r: (r["verified"] != "publishes", not r["owner_match"],
+                                   r["repo"].split("/")[1].lower() not in forms, not r["linked"], -(r["stars"] or 0)))
             if ok:
                 b = ok[0]
                 ev = b["publish_lines"][0] if b["publish_lines"] else "README names the image; repository has a Dockerfile"
