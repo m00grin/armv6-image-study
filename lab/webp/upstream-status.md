@@ -55,8 +55,18 @@ source named.
   earlier ARMv6 PHP crash the same way, by correcting a build flag
   (Launchpad #2012833, fix released 2023-07-23).
 
-## Not checked
+## The 1.6.0 binary (checked the same day, after approval in chat)
 
-- The 1.6.0-0.1 armhf binary itself (not downloaded). The packaging and
-  upstream CMake are unchanged in the relevant parts, so it is expected to
-  have the same function; only reading the binary would confirm it.
+- Downloaded `libwebp7_1.6.0-0.1_armhf.deb` from Raspbian's pool: 271,976 bytes,
+  SHA-256 `204b261757f73c531867957c43faf3892888eb04f9b7589e082dda47b741131b`; package fields Package libwebp7,
+  Version 1.6.0-0.1, Architecture armhf; every file matches the package's own
+  `md5sums` (the archive signature was not checked, as in T9).
+- `libwebp.so.7.2.0`: no `/proc/cpuinfo` or ` neon ` string, no `fopen`,
+  `fgets`, `strstr`, or `getauxval` import. `VP8GetCPUInfo` (`.data` at
+  `0x8000c`, `R_ARM_RELATIVE`) holds `0x00012308`, where the function is
+  `sub r0, r0, #6; clz r0, r0; lsr r0, r0, #5; bx lr`, i.e. `return feature ==
+  6`, and `kNEON` is 6 in v1.6.0's `src/dsp/cpu.h`. Build attributes:
+  `Tag_CPU_arch: v6`, `Tag_FP_arch: VFPv3`, `Tag_Advanced_SIMD_arch: NEONv1`.
+- **Result: 1.6.0-0.1 has the same always-yes NEON check as 1.5.0-0.1.** The
+  newest packaged libwebp, in Debian testing and unstable and in Raspbian, is
+  affected too (static reading, not run).

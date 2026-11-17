@@ -1093,3 +1093,8 @@ Machines:
   from autotools to CMake (Debian #1040972), and upstream's CMake build never
   sets `WEBP_HAVE_NEON_RTCD`, which only autotools sets; still so in v1.6.0 and
   on `main`. No report found in Debian's or Raspbian's trackers or on the web.
+  - Then, after approval in chat ("Yes check it please"): Raspbian's
+    `libwebp7_1.6.0-0.1_armhf.deb` (271,976 bytes) downloaded and read the same
+    way as in T9. **Same always-yes NEON check** (`return feature == 6`, no
+    `/proc/cpuinfo`). The newest packaged libwebp is affected too, by static
+    reading.
