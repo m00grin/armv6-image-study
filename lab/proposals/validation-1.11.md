@@ -1,7 +1,7 @@
 # Proposal for protocol 1.11: validation set on the Zero W (D2, T11)
 
-**Status: proposed 2026-11-17, not yet approved.** Written after T7 and before
-any run on the Zero W. The list is drawn by a script with a fixed seed and
+**Status: approved 2026-11-17 as protocol 1.11** (approval in chat: "Approve
+1.11"). Written (7cf40d6) after T7 and before any run on the Zero W. The list is drawn by a script with a fixed seed and
 committed before any P4 run.
 
 ## 1. Why

@@ -1,6 +1,6 @@
 # Test protocol
 
-**Version 1.10, 2026-11-17.** 1.0 (approved) plus: 1.1 set the T2 time limit
+**Version 1.11, 2026-11-17.** 1.0 (approved) plus: 1.1 set the T2 time limit
 (section 5) and which ready-state checks apply to the workstation (section 4); 1.2
 runs every container with `--init` (section 5), both before any run; 1.3 adopts the
 disassembly and benchmark tools in
@@ -25,7 +25,10 @@ image was downloaded; 1.9 adds T10, runs that test T9's libwebp prediction on
 emulation and on the boards, from [proposals/webp-1.9.md](proposals/webp-1.9.md),
 approved before any libwebp run; 1.10 gives every container `--dns 192.0.2.1
 --dns-search .` (section 5) and records how T7's `running` outcomes are handled
-(section 9), approved after T7 (approval in chat: "Yes, do it").
+(section 9), approved after T7 (approval in chat: "Yes, do it").; 1.11 adds T11, a validation set of
+66 images drawn from T7 and run on P4 and serially on P2, from
+[proposals/validation-1.11.md](proposals/validation-1.11.md), approved before any
+P4 run.
 
 This protocol checks the scanner's static verdicts by running the flagged code, on
 real ARMv6 and ARMv8 boards and under emulation, and measures each run. Every run
