@@ -1,0 +1,40 @@
+{
+ "test": "T8",
+ "protocol_version": "1.7",
+ "started_utc": "2026-11-17T16:57:54Z",
+ "gh_version": "gh version 2.45.0 (2025-07-18 Ubuntu 2.45.0-1ubuntu0.3)",
+ "v6_terms": [
+  "pi zero",
+  "zero w",
+  "pi 1",
+  "raspberry pi 1",
+  "model b+",
+  "pi model b",
+  "compute module 1",
+  "armv6",
+  "arm/v6",
+  "armel",
+  "arm11",
+  "bcm2835"
+ ],
+ "pi_terms": [
+  "raspberry",
+  "rpi",
+  "raspbian",
+  "zero 2"
+ ],
+ "issue_terms": [
+  "illegal instruction",
+  "pi zero",
+  "armv6",
+  "exec format error"
+ ],
+ "build_files": [
+  "docker-bake.hcl",
+  "Makefile",
+  ".goreleaser.yml",
+  ".goreleaser.yaml"
+ ],
+ "matching": "case-insensitive, whole words",
+ "finished_utc": "2026-11-17T17:56:11Z"
+}
