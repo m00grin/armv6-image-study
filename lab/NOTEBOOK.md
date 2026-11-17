@@ -1239,3 +1239,26 @@ Machines:
     stage, 18 to 19 s after start, same second as the `/etc/hosts` time). Its
     journal is kept in memory only, so the brief Zero W power-up cannot be seen
     there; nothing on disk points to it. zero2w's baseline stays valid.
+- **Zero W card, final** (2026-11-17, evening): a SanDisk Extreme 32 GB microSDHC
+  (A1, U3, V30), the second card of the 2-pack whose first card is zero2w's,
+  replaces the Silicon Power card.
+  - **Cause of every failed flash: the card reader, not the cards.** Imager's
+    verify failed on the SanDisk too (at 56%), with the same kernel signature as
+    on the Silicon Power card: a read stalls for 30 s, then a USB reset of the
+    SanDisk SDDR-409 reader. On a failed verify, Imager deliberately wipes the
+    card's first 1 MiB (partition table) so it cannot boot, which is why the
+    Silicon Power card had a zeroed first MiB and an otherwise exact image, and
+    why the Zero W stayed dark.
+  - **Written without Imager:** `dd` of the T9-verified image
+    (`2026-10-06-raspios-trixie-armhf-lite.img`) to the card, 35.5 s at 78.5
+    MB/s; then, after a pause, the **whole card compared with the image, byte
+    for byte, read from the card** (`blockdev --flushbufs`, `cmp`): identical.
+  - **First-boot settings copied from zero2w** so both boards are configured the
+    same way: zero2w's `user-data`, `network-config`, and `meta-data` from its
+    boot partition, with exactly two changes: hostname `zerow`, and a new
+    first-boot instance id (also added to `cmdline.txt` with the Wi-Fi country,
+    as Imager does). The files hold the Wi-Fi password and login hash; they are
+    kept outside the repository and never printed. On the card, 444 boot files:
+    the four settings files differ from the image, the other 440 are identical.
+  - The desktop automounted the root partition read-write for a few seconds
+    before it was unmounted; that changes only its mount count and time.
