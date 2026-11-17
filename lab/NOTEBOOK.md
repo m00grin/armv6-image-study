@@ -182,9 +182,16 @@ Machines:
   stranger's public repository name (for example `pravega/zookeeper` matching a
   host name, `pstauffer/curl` matching a time zone abbreviation), so the commit
   was clean, but the process was not.
-- 01:30: Fix: [`tools/privacy-check.sh`](../tools/privacy-check.sh) now runs before
+- 01:21: Fix (commit `336e2ae`): [`tools/privacy-check.sh`](../tools/privacy-check.sh) now runs before
   every commit and refuses it if staged changes or the commit email contain any of
   the author's exact private values, which are kept in a file outside the repo.
   Self-test: a staged file with a private network address was refused. Full
   history rechecked with the exact values: clean. One value (an old, generic host
   name) was dropped because it matched public repository names.
+- 01:22: Notebook correction: the fix above was first written as 01:30, an
+  estimate. Corrected to the commit time. From here on, times come from commit
+  timestamps, log files, or the clock, never estimates without "about".
+- 01:22: Selection started (`python3 -E -s -m armv6scan.candidates select`), in
+  the background. It checks all 561,179 candidates (Docker Hub and Quay plus the
+  GitHub list); those under the 100,000-pull cutoff are skipped without an API
+  call.
