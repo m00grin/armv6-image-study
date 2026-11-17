@@ -1087,3 +1087,9 @@ Machines:
   ready state holds, so results are unaffected. Tested with simulated readings.
   Applies to runs started after this commit; the T11 run started at about 17:31Z
   (`2026-11-17-t11-P2-1`) still has the old behavior. That run continues the list from image 18 (its `config.json` has `start_image: 18`). It took number 1, not 3, because moving the tooling check out had freed that name; so `t11-P2-2` holds images 1 to 17 and `t11-P2-1` images 18 to 66.
+- **libwebp, fixed yet?** (read-only checks from protocol 1.9 section 6, done
+  early on request; T10 is unaffected): [lab/webp/upstream-status.md](webp/upstream-status.md).
+  Trixie still has 1.5.0-0.1. Probable cause: Debian's libwebp packaging moved
+  from autotools to CMake (Debian #1040972), and upstream's CMake build never
+  sets `WEBP_HAVE_NEON_RTCD`, which only autotools sets; still so in v1.6.0 and
+  on `main`. No report found in Debian's or Raspbian's trackers or on the web.
