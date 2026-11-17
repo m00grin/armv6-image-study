@@ -177,3 +177,14 @@ Machines:
   finished 23:36 on 2026-11-16): 952 images from 563 repositories.
 - Raw API responses (48 MB) are kept locally in `data/raw/` and not committed yet;
   they will be reviewed before publishing.
+- 01:21: Checkpoint commit. A word-list privacy check run beforehand flagged
+  `data/candidates.csv`, but the commit was not gated on it. Every hit was a
+  stranger's public repository name (for example `pravega/zookeeper` matching a
+  host name, `pstauffer/curl` matching a time zone abbreviation), so the commit
+  was clean, but the process was not.
+- 01:30: Fix: [`tools/privacy-check.sh`](../tools/privacy-check.sh) now runs before
+  every commit and refuses it if staged changes or the commit email contain any of
+  the author's exact private values, which are kept in a file outside the repo.
+  Self-test: a staged file with a private network address was refused. Full
+  history rechecked with the exact values: clean. One value (an old, generic host
+  name) was dropped because it matched public repository names.
