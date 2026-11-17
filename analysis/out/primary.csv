@@ -1,0 +1,6 @@
+group,tags,broken_at_start,broken_on_use_only,broken_any,repos,repos_broken
+all,1685,99,442,541,1380,449
+Docker Official Images,41,1,4,5,36,5
+"Docker Hub, other",1370,78,357,435,1104,355
+GHCR and Quay,274,20,81,101,240,89
+GitHub-sourced,315,25,94,119,276,105

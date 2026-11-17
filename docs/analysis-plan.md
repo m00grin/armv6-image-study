@@ -108,3 +108,13 @@ Reported in three nested levels, from strictest to widest:
   `/usr/lib/raspi-firmware`. The main CPU never runs them. Files under a
   directory named `firmware` are now reported separately and never counted as
   broken or as mislabeling evidence.
+- **2026-11-17, after the scan, while writing the analysis script: re-pushed
+  copies (section 6).** Read literally ("tags whose arm/v6 layer digests all
+  appear in another sampled tag from a different namespace"), the rule removes
+  every image whose layers are a subset of another's. That removes base images
+  such as `alpine` (every Alpine-based image contains its layers) and both tags
+  of a copied pair. Implemented instead as: tags with an identical arm/v6 layer
+  set in different namespaces are copies, and the most-pulled one is kept. I
+  decided this after seeing the first output of the literal-equality version
+  (which removed both copies of each pair). Both gave a broken share of 31.8%;
+  the report gives the rule as implemented.
