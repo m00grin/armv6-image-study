@@ -351,3 +351,39 @@ Machines:
   reports `uv 0.13.4 (armv7-unknown-linux-musleabihf)`: the binary itself says it
   was built for ARMv7. No kernel log lines matched. Pulls took 0.8 to 3.6 s;
   all five test images removed afterward. Outputs checked: no private values.
+- 03:43 to 03:50: **Run `2026-11-17-P2-1`**, P2 (workstation,
+  `QEMU_CPU=arm1176`, emulating the Pi Zero CPU), protocol 1.2, 5 repeats
+  ([data](runs/2026-11-17-P2-1/)). All 11 tests gave the same result in all 5
+  repeats.
+
+  | Image | Test | P1 default QEMU | P2 arm1176 (5 of 5) | P2 median |
+  |---|---|---|---|---|
+  | C1 ph-intercept 1.5.4 | T1 startup | running | **SIGILL** (exit 132) | 10.0 s |
+  | C1 | T2 `markupsafe._speedups` | exit 0 | **SIGILL** | 1.8 s |
+  | C2 ph-intercept 1.5.5 | T1 startup | running | running | 30.0 s |
+  | C2 | T2 `markupsafe` | exit 0 | exit 0 | 1.4 s |
+  | C3 certbot | T1 startup | exit 1 (usage) | **SIGILL** | 4.8 s |
+  | C3 | T2 `uv --version` | exit 0 | **SIGILL** | 0.7 s |
+  | C3 | T2 `uvx --version` | exit 0 | **SIGILL** | 0.7 s |
+  | C3 | T2 `charset_normalizer.cd` | exit 0 | **SIGILL** | 1.4 s |
+  | C3 | T2 `charset_normalizer.md` | exit 0 | **SIGILL** | 1.4 s |
+  | C4 nginx:alpine | T1 startup | running | running | 30.0 s |
+  | C5 alpine | T1 startup | exit 0 | exit 0 | 0.3 s |
+
+  Findings, pending confirmation on real hardware:
+  - Every file the scanner marked incompatible crashes under the emulated ARMv6
+    CPU and runs under QEMU's default CPU. Every clean image runs under both.
+  - **Static "broken-on-use" understated two images.** The scanner put
+    ph-intercept 1.5.4 and certbot in "broken-on-use" because their entrypoint
+    binaries are fine, but both crash during startup, since the application
+    imports the bad module while starting. The startup classification needs to
+    follow imports, or be stated as a lower bound.
+  - **The crash is silent.** Every crashed run produced 0 bytes of stdout and
+    stderr; the only sign is exit code 132. Under P1 the same images print their
+    normal startup messages.
+  - nginx:alpine with the flagged `libdav1d` starts normally, consistent with the
+    suspected false positive (the library is not used at startup; disassembly
+    pending).
+  - No kernel log lines matched (under QEMU the fault is handled inside QEMU, not
+    by the host kernel). All test images removed afterward; outputs checked, no
+    private values.
