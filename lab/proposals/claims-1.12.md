@@ -174,3 +174,27 @@ pushing context (the matched text contains `-t `, `--tag`, `tags:`, `images:`,
 `push`, `repository:`, or an `IMAGE`-style variable), **and** the candidate is
 linked from the Docker Hub description or owned by the Docker Hub namespace.
 Dockerfiles and compose files do not count: they name the images they use.
+
+**Revision 2, after the rule-based pass and before any of its sources reached a
+coder.** A check of all 62 automatic picks found wrong ones: repositories that
+use, pull, chart, or document an image were taken as its source (for example
+`cytopia/bind` -> `cytopia/devilbox`, `hashicorp/vault-k8s` -> `hashicorp/vault-helm`,
+`arm32v6/nats` -> `docker-library/docs`). So the automatic picks become
+**candidates only**, and every source, for all 151 repositories, is accepted only
+after this verification:
+
+- Candidates: the automatic pick; every repository linked from the Docker Hub
+  description; and, under the Docker Hub namespace as GitHub owner, repositories
+  named `<name>`, `docker-<name>`, `<name>-docker`, `docker_<name>`.
+- Official images (`library/<name>`, and the per-architecture namespaces such as
+  `arm32v6/<name>`): the `GitRepo` named in `library/<name>` of
+  `docker-library/official-images` is the source.
+- A candidate is **verified as publishing the image** when one of its CI or build
+  files (read directly, not through search) builds, tags, or pushes the exact
+  image name. Otherwise it is **verified as documenting the image** when its
+  README tells users to pull or run the exact image and the repository contains
+  a Dockerfile.
+- Among verified candidates: publishing beats documenting, then owner = Docker
+  Hub namespace, then linked from Docker Hub, then most stars.
+- No verified candidate: "no linked source", with every candidate and why it
+  failed recorded.
