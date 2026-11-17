@@ -14,8 +14,11 @@ Machines:
   24.04 base), kernel 7.0.0-43, Docker 29.10.0, QEMU user mode 8.2.2, Python 3.12.3.
   Baseline: [workstation/2026-11-17-baseline.txt](workstation/2026-11-17-baseline.txt).
 - **zero2w:** Raspberry Pi Zero 2 W Rev 1.0, positive control (ARMv8 CPU running a
-  32-bit OS), SanDisk Extreme 32 GB microSD (microSDHC, A1, U3, V30; label checked 2026-11-17; part SDSQXAF-032G-GN6MN per my purchase record), made 09/2023. Baseline: [zero2w/2026-11-17-baseline.txt](zero2w/2026-11-17-baseline.txt).
-- **zerow:** Raspberry Pi Zero W, ARMv6 test board. Not yet set up.
+  32-bit OS), SanDisk Extreme 32 GB microSD (microSDHC, A1, U3, V30; label checked 2026-11-17; part SDSQXAF-032G-GN6MN per my purchase record), made 09/2023.
+  Enclosure: iUniker aluminum passive case with thermal pads, no fan. Power so far:
+  a USB 3 port on the workstation. Baseline: [zero2w/2026-11-17-baseline.txt](zero2w/2026-11-17-baseline.txt).
+- **zerow:** Raspberry Pi Zero W, ARMv6 test board. Not yet set up. Will run bare,
+  with no case or heatsink.
 
 ---
 
@@ -253,3 +256,10 @@ Machines:
   - Consequence for the protocol: tests need a defined ready state (boot finished,
     Docker started) and a state snapshot at test start, so results from a fresh
     boot and a long-running board are comparable.
+- 02:50: Hardware notes recorded. zero2w has been in an aluminum passive case with
+  thermal pads (no fan) for all steps so far; zerow will run bare. Both boards will
+  move to one wall charger, Nekmit FY-0503000 (5 V, 3.1 A total, dual USB port),
+  on 2026-11-17; the change and each board's cable will be logged when it happens.
+  Until then zero2w is powered from a workstation USB 3 port (900 mA rated); no
+  under-voltage has been reported (`get_throttled` 0x0 at 02:28 and after the
+  02:42 boot).
