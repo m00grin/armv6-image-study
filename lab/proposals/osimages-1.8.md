@@ -1,6 +1,7 @@
 # Proposal for protocol 1.8: offline scan of Raspberry Pi OS images (T9)
 
-**Status: proposed 2026-11-17, not yet approved.** Written and committed before
+**Status: approved 2026-11-17 as protocol 1.8**, together with both downloads
+(approval in chat: "Approve both"). Written and committed (30c0a7e) before
 either image was downloaded.
 
 ## 1. Why
