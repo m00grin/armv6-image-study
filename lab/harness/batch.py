@@ -5,7 +5,7 @@
     python3 -E -s lab/harness/batch.py --dry-run P1:probes P2:probes
 
 Each step is <platform>:<test>, test one of controls (run.py, T1 and T2), decode
-(T3), probes (T5), bench (benchmarks). Boards are found by name in
+(T3), probes (T5), bench (benchmarks), webp (T10, boards only). Boards are found by name in
 ~/.config/armv6-image-study/boards.env (private, outside the repo), so no address
 appears in commands, logs, or run records: P3 uses `zero2w`, P4 uses `zerow`.
 
@@ -33,7 +33,7 @@ ROOT = os.path.dirname(LAB)
 BOARDS_FILE = os.path.expanduser("~/.config/armv6-image-study/boards.env")
 BOARD_OF = {"P3": "zero2w", "P4": "zerow"}
 TESTS = {"controls": ("run.py", ""), "decode": ("decode.py", "decode-"), "probes": ("probes.py", "probes-"),
-         "bench": ("bench.py", "bench-")}
+         "bench": ("bench.py", "bench-"), "webp": ("webp.py", "webp-")}
 LOAD_WAIT_S, LOAD_POLL_S = 600, 30
 
 
