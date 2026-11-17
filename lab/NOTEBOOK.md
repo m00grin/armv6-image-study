@@ -387,3 +387,14 @@ Machines:
   - No kernel log lines matched (under QEMU the fault is handled inside QEMU, not
     by the host kernel). All test images removed afterward; outputs checked, no
     private values.
+- About 03:55: zero2w ready-state check before P3, all passed: system `running`,
+  Docker active, no containers or images, `get_throttled` 0x0, 33.8 °C, load 0.30,
+  `docker-init` present, kernel log readable. Still powered from the workstation's
+  USB 3 port.
+- About 03:56: **Run `2026-11-17-P3-1`** started on zero2w. Nothing else uses the
+  network while it runs, so its pull timings are not skewed.
+- 04:06: **Protocol 1.3 approved:** disassembly and benchmark tools
+  ([proposals/tools-1.3.md](proposals/tools-1.3.md)). Two limits recorded: stripped
+  files can make `objdump` decode Thumb code as ARM, so instruction counts are
+  evidence, not proof; storage benchmarks run on the boards only. Building the tools
+  image needs the network, so it waits until P3 finishes.

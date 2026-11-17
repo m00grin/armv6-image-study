@@ -1,8 +1,11 @@
 # Test protocol
 
-**Version 1.2, 2026-11-17.** 1.0 (approved) plus changes made before any run:
-1.1 set the T2 time limit (section 5) and which ready-state checks apply to the
-workstation (section 4); 1.2 runs every container with `--init` (section 5).
+**Version 1.3, 2026-11-17.** 1.0 (approved) plus: 1.1 set the T2 time limit
+(section 5) and which ready-state checks apply to the workstation (section 4); 1.2
+runs every container with `--init` (section 5), both before any run; 1.3 adopts the
+disassembly and benchmark tools in
+[proposals/tools-1.3.md](proposals/tools-1.3.md) (sections 7 and 8), approved
+after runs P1 and P2 and during P3, which they do not affect.
 Benchmark tools and settings (section 8) still need their own approval before any
 benchmark runs.
 
