@@ -1029,3 +1029,17 @@ Machines:
   level): 541 of 1,685 tags, 32.1% (95% CI 29.9 to 34.4). This is the static
   count before the validated correction (plan section 5); `system` files, which
   include runtime-dispatch libraries, are the largest origin (352 tags).
+- 2026-11-17T17:03:39Z: **protocol 1.11 approved** (bae33df; approval in chat:
+  "Approve 1.11").
+- **T11 validation list drawn** with [`lab/harness/validation.py`](harness/validation.py)
+  (seed 20261118): [lab/validation/t11-list.json](validation/t11-list.json), 66
+  images, 3,406 MiB compressed, 26 with a T2 command; 1 image over 300 MiB
+  skipped and replaced. Committed before any P4 run.
+  - Correction made on inspecting the first draw, before committing it: the same
+    arm/v6 image appeared under several names (NetAlertX three times, go2rtc
+    twice), which would count one test several times. The script now takes each
+    arm/v6 manifest digest once (alphabetically first name), and the list was
+    redrawn with the same seed. In T7, the 137 G1 tags are 116 distinct images.
+  - G1 strata (distinct images in T7, drawn): system 43, 9; other 25, 6;
+    python-wheel 20, 6; local 18, 5; mixed origins 10, 4. Seven of the nine
+    system picks are HashiCorp images, as in the population.
