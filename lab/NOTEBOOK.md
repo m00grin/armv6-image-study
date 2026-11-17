@@ -888,3 +888,72 @@ Machines:
     were removed and rerun with the opened path. The removed runs had the same
     exit code (132).
   - Still needed: P3 (zero2w) and P4 (Zero W) runs.
+- **Workstation benchmarks**, written up now from their records; they ran
+  10:33:10Z to 10:42:36Z, before T7 (protocol 1.4 limits; the records say 1.4 although
+  1.6 was in force when they ran: nothing about benchmarks changed between 1.4
+  and 1.6. `bench.py` now records the current version.)
+  - P2's first attempt, right after P1, stopped before starting: "1-minute load
+    average 8.04 is over 2.0". Rerun through `batch.py`, which waited from
+    10:37:19Z (load 6.13) to 10:38:49Z (load 1.36, 26.2 GiB available).
+  - **`2026-11-17-bench-P1-1`**, platform P1, protocol 1.4, 10:33:10 to 10:36:58 UTC, 30 runs.
+  
+    | Benchmark | Median | Min | Max | CV | Runs |
+    |---|---|---|---|---|---|
+    | cpu-1 | 20.89 events/s | 20.46 | 21.10 | 1.0% | 10 exit-0 |
+    | cpu-all | 199.19 events/s | 188.03 | 201.53 | 2.1% | 10 exit-0 |
+    | memory | 1,299.57 MiB/s | 1,299.16 | 1,300.63 | 0.0% | 10 exit-0 |
+  
+  - **`2026-11-17-bench-P2-1`**, platform P2, protocol 1.4, 10:38:49 to 10:42:36 UTC, 30 runs.
+  
+    | Benchmark | Median | Min | Max | CV | Runs |
+    |---|---|---|---|---|---|
+    | cpu-1 | 21.05 events/s | 20.71 | 21.22 | 0.6% | 10 exit-0 |
+    | cpu-all | 199.70 events/s | 193.94 | 200.23 | 1.0% | 10 exit-0 |
+    | memory | 1,299.78 MiB/s | 1,298.41 | 1,300.56 | 0.0% | 10 exit-0 |
+
+  - P1 and P2 are within 1% of each other on every benchmark. QEMU's CPU model
+    does not change the workstation's emulation speed.
+- **T7, emulated startup sweep** (protocol 1.6), run `2026-11-17-sweep-1`,
+  10:43:08Z to 16:35:07Z, 8 workers: 657 images, 5,962 runs
+  ([records](runs/2026-11-17-sweep-1/README.md)).
+  - Pulls: every image pulled. 449 from Docker Hub, 118 GHCR, 4 Quay, 80 from
+    mirror.gcr.io (42 more were not on the mirror and came from Docker Hub), 6
+    already present (not removed afterward).
+  - **Calibration held.** C1 on P2: SIGILL 5/5, 10.07 s median (alone, earlier:
+    9.96 s), with 9 to 10 other containers running at the same time (the median
+    for all T7 runs was 10). C3 on P2: SIGILL 5/5, 4.81 s (alone: 4.79 s). On P1,
+    C1 runs to the limit and C3 exits 1, as before.
+  - **Clean controls (114):** no SIGILL. P1 and P2 give the same outcome for 113;
+    `arm32v6/docker` errors at 21 to 57 s and once reached the limit on P2
+    (timing-sensitive under load).
+  - **Flagged (541):**
+    | Pattern | Images |
+    |---|---|
+    | SIGILL in all 5 P2 runs, never on P1 | 138 |
+    | same outcome on both: running at the limit | 195 |
+    | same outcome on both: error | 132 |
+    | same outcome on both: exit-0 | 47 |
+    | same outcome on both: infra | 19 |
+    | same outcome on both: crash-other | 6 |
+    | P1 and P2 differ, no SIGILL | 4 |
+  - The 4 differing: `alpine/crane` (see next item); `bonukai/mediatracker`
+    0.2.5 and `nriver/trilium-cn` 0.63.7 segfault on P2 only (139);
+    `lpsm-dev/docker-crypto-miner` exits 1 on P2 only, with its usage text.
+  - **Limit of the method, found in the results:** an arm/v6 image whose
+    programs are x86-64 or arm64 (wrong-arch class `mislabeled`, 26 in T7) is not
+    tested by this emulation. The workstation runs x86-64 programs natively and
+    hands arm64 ones to the arm64 emulator, so `QEMU_CPU=arm1176` never applies.
+    `alpine/crane` and `dragoneena12/docker-openvpn` show it: on P2 the arm64
+    emulator refuses the CPU name ("unable to find CPU model 'arm1176'"). On a
+    Pi Zero all 26 fail with "exec format error". Their T7 outcomes are reported
+    as not testable by emulation; the scanner's verdict rests on the ELF header.
+  - SIGILL timing: 700 SIGILL runs, longest 40.3 s, none at or above 45 s.
+  - **Privacy:** Docker copies the host's DNS address into containers even with
+    `--network none`. 94 output files contained it (applications printing failed
+    lookups or a `resolver` line). Redacted to `<host-dns>` before packing;
+    nothing was committed with it. Every tracked file, every commit, and the 30
+    compressed logs in history were checked: clean. `tools/privacy-check.sh` now
+    also reads `.gz` files (it saw them only as binary), tested on a scratch
+    repository.
+  - Open: whether to rerun `running` outcomes serially (protocol 1.6 says every
+    timeout is rerun); decision pending.

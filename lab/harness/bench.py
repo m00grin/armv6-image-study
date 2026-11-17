@@ -108,7 +108,7 @@ def main():
     os.makedirs(odir)
     print(f"run {run_id}", flush=True)
 
-    config = {"run_id": run_id, "protocol_version": "1.4", "platform": a.platform,
+    config = {"run_id": run_id, "protocol_version": "1.9", "platform": a.platform,
               "qemu_cpu": platform["qemu_cpu"], "image": IMAGE, "expected_image_ids": sorted(IMAGE_IDS),
               "repeats": REPEATS, "started_utc": utc()}
 

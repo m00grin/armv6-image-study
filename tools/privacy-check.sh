@@ -20,6 +20,16 @@ if git diff --cached -U0 --no-color | grep '^+' | grep -v '^+++' | grep -i -F -f
     done
     exit 1
 fi
+# Compressed files show only as "Binary files differ" above: read them decompressed.
+for f in $(git diff --cached --name-only --diff-filter=AM); do
+    case "$f" in
+        *.gz)
+            if git show ":$f" | gzip -dc 2>/dev/null | grep -q -i -F -f "$pat"; then
+                echo "privacy-check: compressed file contains a private value: $f" >&2
+                exit 1
+            fi ;;
+    esac
+done
 # Commit metadata: author and committer email.
 for e in "$(git config user.email)"; do
     if printf '%s\n' "$e" | grep -q -i -F -f "$pat"; then
