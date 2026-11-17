@@ -1,5 +1,5 @@
 {
- "protocol": "1.12",
+ "protocol": "1.12.1",
  "coder": "B",
  "items": [
   {
@@ -36,7 +36,7 @@
    "id": "R086",
    "repository": "ghcr.io/xtls/xray-core",
    "hub": null,
-   "readme": null
+   "readme": "https://github.com/XTLS/Xray-core/blob/82b5b76bc510d0f2d5afd04485d71f9e125de19d/README.md"
   },
   {
    "id": "R088",
@@ -54,7 +54,7 @@
    "id": "R093",
    "repository": "ghcr.io/hass-emulated-hue/core",
    "hub": null,
-   "readme": null
+   "readme": "https://github.com/hass-emulated-hue/core/blob/96081a33b220df842c17f83a968a6b1a19490cfe/README.md"
   },
   {
    "id": "R094",
@@ -66,13 +66,13 @@
    "id": "R099",
    "repository": "ghcr.io/jpillora/chisel",
    "hub": null,
-   "readme": null
+   "readme": "https://github.com/jpillora/chisel/blob/5ee6c74d60d96a75afb18bc866eb19327170aeed/README.md"
   },
   {
    "id": "R101",
    "repository": "ghcr.io/felipemarinho97/torrent-indexer",
    "hub": null,
-   "readme": null
+   "readme": "https://github.com/felipemarinho97/torrent-indexer/blob/14df4422029bc238d6e6030a2cc0810c78ddaad3/README.md"
   },
   {
    "id": "R102",
@@ -108,7 +108,7 @@
    "id": "R127",
    "repository": "ghcr.io/mrjackwills/oxker",
    "hub": null,
-   "readme": null
+   "readme": "https://github.com/mrjackwills/oxker/blob/791342c041031d3da9c2cc1b42439372e0f54258/README.md"
   },
   {
    "id": "R133",

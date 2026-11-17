@@ -11,5 +11,14 @@
  "coder_b": 40,
  "key_sha256": "26c57376be3948602edbafe4c94d020211e04516fae48b18f10216e65c07aafa",
  "key_note": "id -> group; kept outside the repository until both coders finish",
- "finished_utc": "2026-11-17T19:11:11Z"
+ "finished_utc": "2026-11-17T19:11:11Z",
+ "amendment_1_12_1": {
+  "finished_utc": "2026-11-17T19:44:11Z",
+  "readmes_added": 16,
+  "links_checked": 438,
+  "links_not_ok": 0,
+  "tags_checked": 395,
+  "tags_changed": 14,
+  "tags_errors": 0
+ }
 }

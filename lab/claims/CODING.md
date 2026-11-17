@@ -26,6 +26,9 @@ Notes:
 - "armhf" alone is level 1, even though some distributions build armhf for ARMv6.
 - A claim counts wherever it appears in the two sources, including badges,
   platform tables, and example commands (`--platform linux/arm/v6`).
+- On Docker Hub, only the Overview (the repository's description) is a source.
+  The Tags tab is not: it lists platforms per tag, often hides `latest` among
+  many newer tags, and says nothing the publisher wrote.
 
 Output, one line per repository, CSV with a header:
 

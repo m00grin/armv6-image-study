@@ -1169,3 +1169,20 @@ Machines:
   `containerd.io` 2.4.2, `qemu-user-static` 8.2.2, `binfmt-support` 2.2.2;
   kernel unchanged (7.0.0-43). The other upgrades in that update were graphics
   and sound packages, which no test uses.
+- **Amendment 1.12.1** (f6089b5, 19:29:37Z, before any coding; asked for in
+  chat): `lab/tools/claims-sources.py`, finished 19:44:11Z.
+  - Prompted by a question about `storjlabs/linksharing`, whose Docker Hub tag
+    page shows only amd64: its `latest` is unchanged since the freeze (digest
+    `70baec73...`) and lists amd64, arm/v6, and arm64; the repository has 4,636
+    tags, mostly per-commit amd64-only builds, and Docker Hub lists newest first,
+    so `latest` is buried. Both coders' instructions now say only the Docker Hub
+    Overview counts, not the Tags tab.
+  - Sources: 16 GHCR repositories without a source label got their GitHub source
+    from GitHub's own package-to-repository link; every GHCR repository now has
+    one. 25 repositories (Docker Hub, empty description, no label) still have no
+    readable source.
+  - Links: all 438 Docker Hub and pinned README links answered 200.
+  - Drift (context only): of 395 sampled tags, 381 still point to the frozen
+    image; 14 changed, and all 14 still list linux/arm/v6.
+  - Coder B's sheet republished with the completed links (now 2 of 40 with no
+    source, was 7). Still no coding by either coder.
