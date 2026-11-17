@@ -1076,9 +1076,8 @@ Machines:
   the collector's own exit status.
 - **T11 on P2, run `2026-11-17-t11-P2-2`**, 17:06:08Z to 17:22:39Z: images 1 to 17
   of 66 done, then **stopped by the ready-state rule** before image 18: the
-  workstation's 1-minute load stayed at or above 2 for 600 s (2.03 to 2.80), because
-  I had started using the workstation for something unrelated. The rule worked as
-  intended. All 17 images done gave the same T1 outcome set as in T7 (all G1,
+  workstation's 1-minute load stayed at or above 2 for 600 s (2.03 to 2.80). The
+  rule worked as intended. All 17 images done gave the same T1 outcome set as in T7 (all G1,
   `crash-sigill`), and all 10 with a T2 command gave `crash-sigill` in T2.
   `t11.py` gained `--start N` so the rest of the list continues as a new run
   from image 18, instead of repeating 1 to 17.
