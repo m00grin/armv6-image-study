@@ -1,6 +1,8 @@
 # Study plan (draft for approval)
 
-Working title: **How many arm/v6 container images are quietly broken?**
+Working title: **Illegal Instruction: When arm/v6 Container Images Ship ARMv7 Code**
+(chosen 2026-11-17; may change once results are in). Research question: how many
+arm/v6 container images are quietly broken?
 
 Author: Michael Ugrin ([ORCID 0009-0006-3909-9644](https://orcid.org/0009-0006-3909-9644)).
 Plan date: 2026-11-16. Status: approved 2026-11-16. Pilot done ([results](docs/pilot.md)).
