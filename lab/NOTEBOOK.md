@@ -260,6 +260,11 @@ Machines:
   thermal pads (no fan) for all steps so far; zerow will run bare. Both boards will
   move to one wall charger, Nekmit FY-0503000 (5 V, 3.1 A total, dual USB port),
   on 2026-11-17; the change and each board's cable will be logged when it happens.
+  - Update (2026-11-17, audit): not done yet. The Zero W board and the charger
+    arrived on 2026-11-17 (time not recorded); the SD card and cable have not.
+    The board's silkscreen reads "Raspberry Pi Zero W V1.1". A two-port USB-C
+    charger with USB-C to micro-USB cables is being considered instead; the
+    setup actually used is logged at the baseline.
   Until then zero2w is powered from a workstation USB 3 port (900 mA rated); no
   under-voltage has been reported (`get_throttled` 0x0 at 02:28 and after the
   02:42 boot).
@@ -325,6 +330,9 @@ Machines:
     (3 gave 3). Test image and containers removed afterward.
   - Two mistakes of mine during cleanup: a process check matched its own command
     line (fixed by matching the QEMU path from the start of the line).
+    - Correction (written 2026-11-17 during an audit of this notebook): this
+      says "two mistakes" but describes one. The second was not written down
+      here or in the session log, so it cannot be recovered.
 - 03:33: **Protocol 1.2**, before any run: every container runs with `--init`.
 - Open question for the boards, not yet in the protocol: what happens when a
   container's PID 1 itself hits a real illegal instruction (many images run their
@@ -832,6 +840,10 @@ Machines:
   containerd/platforms `compare.go` at commit 848e0109 before writing.
 - 2026-11-17T15:42:00Z: **protocol 1.7 approved** (f3a90e4), applies from T8 on.
   T7, running under 1.6, is not affected.
+- 2026-11-17T15:45:41Z: **proposal for protocol 1.8** committed (30c0a7e,
+  [proposals/osimages-1.8.md](proposals/osimages-1.8.md)): T9, offline scan of
+  the Bookworm and Trixie Lite images. Written before either download. Board
+  tests stay on Trixie only.
 - 2026-11-17T15:47:58Z: **protocol 1.8 approved** (702e641), with both downloads.
 - 2026-11-17T15:48:05Z to 15:48:56Z: both Raspberry Pi OS Lite images (2026-10-06,
   Bookworm 520,503,180 bytes, Trixie 569,747,828 bytes) downloaded; both match the
@@ -853,6 +865,16 @@ Machines:
     checking their code. That was wrong for libwebp; corrected here.
   - Still open: the few MOVW/MOVT, bit-field, and barrier instructions in
     OpenSSL, NSS, and libgcrypt, not yet placed inside a dispatched function.
+- 2026-11-17T16:02:57Z: **proposal for protocol 1.9** committed (3f4299d,
+  [proposals/webp-1.9.md](proposals/webp-1.9.md)): T10, run the libwebp
+  prediction on emulation, zero2w, and the Zero W, with expected outcomes written
+  in. 16:03:28Z: **approved** (fa18fb1).
+- T10 preparation, before any decode: both T9 root file systems imported as arm/v6
+  base images; test files W1 and W2 encoded once in E-bookworm under P1 and
+  committed with their hashes at 16:05:31Z (2b41610,
+  [lab/webp/README.md](webp/README.md)); runner `lab/harness/webp.py` committed
+  at 16:06:32Z (b52528e). While writing it I caught a half-written board loop of
+  mine and rewrote it before anything ran.
 - **T10, emulated (protocol 1.9).** T7 ended at 16:35:07Z; T10 started right after.
   - **`2026-11-17-webp-E-1`**, platform E, protocol 1.9, 16:35:25 to 16:36:27 UTC, 42 runs.
   
