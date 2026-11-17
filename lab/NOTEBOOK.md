@@ -504,7 +504,7 @@ Machines:
     not a check of that rating.
   - Afterward: test volume removed; no containers left. The tools image stays on the
     board on purpose for later runs. Outputs checked: no private values.
-- 07:00 to 07:25: **Prep for protocol 1.4** (decode test, workstation benchmark
+- 07:05 to 07:09: **Prep for protocol 1.4** (decode test, workstation benchmark
   limits). Draft: [proposals/decode-1.4.md](proposals/decode-1.4.md). Nothing built
   or run.
   - Tier 1 scan check at 07:05: 728 of 1,714 images written, 11 rate-limit waits so
@@ -521,10 +521,12 @@ Machines:
     container, and refuse to start if available memory is under 8 GiB, load is
     over 2, or the scan is running. Guard tested: it refuses now, naming the scan
     process. These limits take effect with protocol 1.4.
-- 07:25: **Protocol 1.4 approved** as drafted. Approved after P1 to P3 and before any
+- 07:09 to 07:10: **Protocol 1.4 approved** as drafted (between the draft commit at
+  07:08:43 and the first 1.4 file, `Dockerfile.encode`, at 07:10:23). Approved after P1 to P3 and before any
   T3 run or workstation benchmark. [PROTOCOL.md](PROTOCOL.md) now at 1.4;
   `bench.py` records 1.4 for runs from now on.
-- 07:30 to 08:05: **T3 tools built.**
+- 07:10 to 07:13: **T3 tools built** (file times: encoder Dockerfile 07:10:23,
+  final clips 07:12:22, decode image tar 07:12:53).
   - `armv6study-encode:1.4` (x86_64, same Alpine 3.24.4 base digest as the
     disassembly image, `aom 3.14.1-r0`, `dav1d 1.5.3-r0`).
   - Correction to the proposal, before any run: dav1d's "no assembly" switch is
@@ -545,7 +547,8 @@ Machines:
   - Harness: [`lab/harness/decode.py`](harness/decode.py).
   - Sanity check under emulation, same image: P1 reports `armv7l` with `neon`,
     P2 reports `armv6l` without it.
-- 08:05 to 08:20: **T3 runs** (20 runs each: 2 clips x 2 modes x 5 repeats).
+- 07:13:48 to 07:17:18: **T3 runs** (20 runs each: 2 clips x 2 modes x 5
+  repeats; times from each run's `config.json`).
 
   | Run | Platform | Outcome | Wall time, median (min to max) |
   |---|---|---|---|
@@ -563,3 +566,6 @@ Machines:
     that counts.
   - Wall time is mostly container start-up; these clips are too short to compare
     decoder speed between modes. T3 measures correctness, not speed.
+- 07:19: **Correction.** The four entries above first went into commit `29f00ee`
+  with estimated times (07:00 to 08:20), written before checking. Replaced with
+  times from the run configs, commit times, and file modification times.
