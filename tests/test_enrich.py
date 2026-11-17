@@ -73,6 +73,18 @@ class EnrichRules(unittest.TestCase):
         self.assertEqual(out["status_v2"], "broken-on-use")
         self.assertEqual(out["files"][0]["sha256"], "h")
 
+    def test_firmware_does_not_count(self):
+        entries = {"bin/app": elf("compatible", "exec"),
+                   "usr/lib/firmware/x/a.img": elf("incompatible", "exec"),
+                   "usr/lib/firmware/y/b.bin": elf("wrong-arch", "exec", "x86"),
+                   "usr/lib/firmware/y/c.bin": elf("wrong-arch", "exec", "x86")}
+        out = run(entries, [flagged("usr/lib/firmware/x/a.img", "incompatible"),
+                            flagged("usr/lib/firmware/y/b.bin", "wrong-arch", "x86"),
+                            flagged("usr/lib/firmware/y/c.bin", "wrong-arch", "x86")],
+                  [{"path": "/bin/app", "verdict": "compatible"}])
+        self.assertEqual(out["wrong_arch_class"], "none")
+        self.assertEqual(out["status_v2"], "clean")
+
 
 if __name__ == "__main__":
     unittest.main()

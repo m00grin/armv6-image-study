@@ -667,3 +667,44 @@ Machines:
   `ratelimit-remaining: 200;w=3600`, so the allowance came back in one step and
   the next retry should continue. T6 builds pull from Docker Hub, so they wait for
   the scan, as protocol 1.5 says.
+- **Scan of zero2w's own OS** (gap review A8, approved in chat: "Yes, scan it").
+  New tool [`armv6scan/scanfs.py`](../armv6scan/scanfs.py): same parser and rules
+  as image layers, reading a tar stream. Self-test on the 18 probe binaries: all
+  18 "incompatible", including the 6 controls, because they were all assembled
+  with `-march=armv7ve`. The controls run on ARMv6 (P2), so this is the build tag
+  overstating, as with libdav1d.
+  - Size first (read-only `du`): `/usr` 1.9 G, `/opt` empty. `/bin`, `/lib`,
+    `/sbin` are symlinks into `/usr`.
+  - 2026-11-17T08:12:36Z to 08:40:54Z: `tar -cf - --one-file-system -C / usr opt`
+    over SSH into `scanfs`, as my user (not root). tar exit 0, 0 error lines;
+    its stderr went to a temporary file on the board, deleted afterward. Before:
+    load 0.71, 36.5 °C, 0x0; after: load 0.40, 40.2 °C, 0x0.
+    [Result](zero2w/2026-11-17-rootfs-scan.json).
+  - 79,165 regular files, 2,102 ELF: 2,038 compatible, 8 mixed, 6 incompatible,
+    38 wrong-arch, 12 unknown.
+  - All 38 wrong-arch, 2 of the incompatible (MediaTek coprocessor, ARMv7E-M), and
+    8 of the unknown are **firmware for other processors** under
+    `/usr/lib/firmware` and `/usr/lib/raspi-firmware`. Added to the analysis plan
+    as a dated rule change (firmware never counts) and to `enrich.py`, with a test
+    (18 of 18 pass). The other 4 unknown are `vmlinux` in kernel header packages.
+  - The 4 remaining incompatible files are all **crypto libraries**:
+    `libcrypto.so.3` and `ossl-modules/legacy.so` (OpenSSL, `libssl3t64` and
+    `openssl-provider-legacy` 3.5.9-1~deb13u1+rpt1, `Tag_CPU_arch=v7`),
+    `libfreeblpriv3.so` (NSS, `libnss3` 2:3.110-1+deb13u5, v8-A), and
+    `libgcrypt.so.20.5.0` (`libgcrypt20` 1.11.0-7+deb13u1, v8-A). These libraries
+    choose their assembly at run time by CPU features, like dav1d, and the same
+    OS runs on Pi Zeros. So in a corpus whose truth is known, 4 of about 2,050
+    runnable CPU files are false positives of the runtime-dispatch kind.
+  - Natural test for P4: `sshd-session` links `libcrypto.so.3` (checked with
+    `ldd`), so every SSH login to the Zero W runs that library on ARMv6. Its
+    hash is recorded here (`9d61984c...` on zero2w); compare on the Zero W.
+  - Mixed (8): Abseil `randen_hwaes`, `libarmmem-v7l` (Raspberry Pi's memcpy
+    library, picked per CPU through `ld.so.preload`), FFTW, libjpeg, nettle,
+    sharpyuv, webp.
+- **Transfer speed check** (read-only), after the OS scan. 200 MiB of zeros
+  from the board's `/dev/zero` over SSH, so the SD card is not involved: default
+  cipher (negotiated `chacha20-poly1305@openssh.com`) 1.09 MiB/s,
+  `chacha20-poly1305` 1.06, `aes128-gcm` 1.00. The cipher makes no difference, so
+  the limit is the Wi-Fi link, not encryption or the card. Link at the time:
+  signal -65 dBm, rx 72.2 Mbit/s, tx 43.3 Mbit/s (nominal), about 9 Mbit/s real.
+  Load stayed under 0.4; 40.8 °C, 0x0 after.

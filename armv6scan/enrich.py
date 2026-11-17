@@ -11,6 +11,7 @@ cache, and adds (docs/analysis-plan.md, gap review items A3, A4, A7, F2):
 - arm32_elf / wrong_arch_elf counts (runnable files only) and wrong_arch_class:
     "none", "mislabeled" (the startup chain has a wrong-arch file, or runnable
     wrong-arch files outnumber runnable 32-bit ARM ones), or "bundled"
+- files under a directory named `firmware` never count (analysis plan, changes)
 - status_v2: the scan status under the plan's rules; bundled wrong-arch files no
   longer make an image broken, mislabeled images are broken at start, and only
   runnable incompatible files count
@@ -43,6 +44,11 @@ ENRICH_VERSION = "0.3.0"
 ENRICH_CACHE = "enrich-v1"
 FLAGGED = ("incompatible", "wrong-arch", "mixed")
 RUNNABLE = ("exec", "dyn")
+
+
+def is_firmware(path):
+    """Firmware for other processors (Wi-Fi chips, GPUs, coprocessors); never run by the CPU."""
+    return "/firmware/" in "/" + path.lstrip("/")
 OS_RELEASE = ("etc/os-release", "usr/lib/os-release")
 
 
@@ -99,10 +105,10 @@ def enrich(res, cache):
     fs = merge_layers(layer_docs)
 
     arm32 = wrong = 0
-    for e in fs.values():
+    for path, e in fs.items():
         if e.get("elf"):
             apply_verdict(e)
-            if (e.get("info") or {}).get("type") not in RUNNABLE:
+            if (e.get("info") or {}).get("type") not in RUNNABLE or is_firmware(path):
                 continue
             if e["verdict"] == "wrong-arch":
                 wrong += 1
@@ -120,7 +126,10 @@ def enrich(res, cache):
         e = fs.get(f["path"].lstrip("/")) or {}
         return (e.get("info") or {}).get("type")
 
-    incompatible = sum(f["verdict"] == "incompatible" and etype(f) in RUNNABLE for f in res["files"])
+    def counts(f):
+        return etype(f) in RUNNABLE and not is_firmware(f["path"])
+
+    incompatible = sum(f["verdict"] == "incompatible" and counts(f) for f in res["files"])
     chain_incompat = any(c["verdict"] == "incompatible" for c in res.get("startup_chain", []))
     if wclass == "mislabeled" or chain_incompat:
         status = "broken-at-start"

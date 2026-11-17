@@ -101,3 +101,10 @@ Reported in three nested levels, from strictest to widest:
   ELF types are reported, not counted. Implemented in `armv6scan/enrich.py`,
   with tests in `tests/test_enrich.py`. No result had been computed when this
   changed; the test runs only checked the rule's output on single images.
+- **2026-11-17, before the scan finished: firmware for other processors.** The
+  scan of Raspberry Pi OS (gap review A8) found 38 "wrong-arch" and 2
+  "incompatible" files that are all firmware for other chips (Wi-Fi chips,
+  VideoCore, a MediaTek Cortex-M coprocessor) under `/usr/lib/firmware` and
+  `/usr/lib/raspi-firmware`. The main CPU never runs them. Files under a
+  directory named `firmware` are now reported separately and never counted as
+  broken or as mislabeling evidence.
