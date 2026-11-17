@@ -7,7 +7,7 @@ writes data/candidates-github.csv for the select step.
 
     python3 -E -s -m armv6scan.github
 
-Uses the author's `gh` login (read-only calls only). Code search allows 10
+Uses your own `gh` login (read-only calls only). Code search allows 10
 requests per minute and at most 1,000 results per query, so the search is split
 by file size until every slice fits.
 """

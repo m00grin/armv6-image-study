@@ -1,5 +1,5 @@
 #!/bin/sh
-# Refuse to commit if staged changes contain any of the author's private values.
+# Refuse to commit if staged changes contain any of your private values.
 #
 # The values live outside the repo, one fixed string per line:
 #   ~/.config/armv6-image-study/private-patterns.txt   (chmod 600)

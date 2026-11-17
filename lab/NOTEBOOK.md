@@ -14,7 +14,7 @@ Machines:
   24.04 base), kernel 7.0.0-43, Docker 29.10.0, QEMU user mode 8.2.2, Python 3.12.3.
   Baseline: [workstation/2026-11-17-baseline.txt](workstation/2026-11-17-baseline.txt).
 - **zero2w:** Raspberry Pi Zero 2 W Rev 1.0, positive control (ARMv8 CPU running a
-  32-bit OS), SanDisk 32 GB microSD (made 09/2023). Baseline: [zero2w/2026-11-17-baseline.txt](zero2w/2026-11-17-baseline.txt).
+  32-bit OS), SanDisk Extreme 32 GB microSD (A1, U3, V30; part SDSQXAF-032G-GN6MN per my purchase record, consistent with the card's own report; label not checked), made 09/2023. Baseline: [zero2w/2026-11-17-baseline.txt](zero2w/2026-11-17-baseline.txt).
 - **zerow:** Raspberry Pi Zero W, ARMv6 test board. Not yet set up.
 
 ---
@@ -52,12 +52,12 @@ Machines:
 ### 23:06 to 23:40: candidate collection
 
 - 23:06: A Docker Hub personal access token (Public Repo Read-only, 30 days) was
-  created by the author and stored outside the repo, readable only by its owner.
+  created by me and stored outside the repo, readable only by me.
   With it, search pages past 200 results and the registry pull limit is 200 per
   hour (`ratelimit-limit: 200;w=3600`).
 - About 23:07: `python3 -E -s -m armv6scan.candidates collect` started.
 - About 23:10: GitHub collection started (`python3 -E -s -m armv6scan.github`),
-  read-only, with the author's GitHub login.
+  read-only, with my GitHub login.
 - About 23:25: Docker Hub collection stopped after 8 HTTP 429 responses from the
   search API, which sends no reset header. Fix: reuse saved responses, exponential
   back-off up to 900 s, 3 s pause between search calls. Restarted; it reused 104
@@ -70,7 +70,7 @@ Machines:
 
 ### 00:00 to 00:06: emulation setup on the workstation
 
-- 00:02: `qemu-user-static` and `binfmt-support` installed with apt. The author
+- 00:02: `qemu-user-static` and `binfmt-support` installed with apt. I
   also ran `docker run --privileged --rm tonistiigi/binfmt --install arm`; the
   distro QEMU stayed the registered handler (`/proc/sys/fs/binfmt_misc/qemu-arm`,
   interpreter `/usr/libexec/qemu-binfmt/arm-binfmt-P`, flags `POF`).
@@ -123,7 +123,7 @@ Machines:
 - 00:28: Docker install attempted over a non-interactive SSH session
   ([log](zero2w/2026-11-17-install-docker.log)). **Failed before any change:**
   `sudo` on this image requires the user's password. Nothing was installed.
-- About 00:30 to 00:44: The author ran the install interactively
+- About 00:30 to 00:44: I ran the install interactively
   (`sudo apt-get update && sudo apt-get install -y docker.io && sudo usermod -aG
   docker <user>`), then `sudo apt update && sudo apt upgrade`, which included a
   kernel update, then rebooted. Output of these steps was not captured; the
@@ -185,7 +185,7 @@ Machines:
   was clean, but the process was not.
 - 01:21: Fix (commit `336e2ae`): [`tools/privacy-check.sh`](../tools/privacy-check.sh) now runs before
   every commit and refuses it if staged changes or the commit email contain any of
-  the author's exact private values, which are kept in a file outside the repo.
+  my exact private values, which are kept in a file outside the repo.
   Self-test: a staged file with a private network address was refused. Full
   history rechecked with the exact values: clean. One value (an old, generic host
   name) was dropped because it matched public repository names.
@@ -197,7 +197,7 @@ Machines:
   GitHub list); those under the 100,000-pull cutoff are skipped without an API
   call.
 - 02:26 to 02:30: Baselines expanded to record everything about each machine that
-  could affect results, at the author's request. The first zero2w baseline left out
+  could affect results, at my request. The first zero2w baseline left out
   the SD card, which is part of the test machine.
   - [`lab/inventory.sh`](inventory.sh) now records board, full `/proc/cpuinfo`,
     clocks, throttling, temperature, voltages, firmware settings, SD card (maker,
@@ -221,3 +221,17 @@ Machines:
   - The workstation's Docker was upgraded to 29.10.0 at 15:58 on 2026-11-16, before
     any study step used Docker, so every emulated run so far used 29.10.0. Unlike the
     boards, the workstation is not frozen yet.
+- 02:36: Related work re-checked source by source, after I found broken links.
+  - Link check: 5 of 20 links failed. The IBM and York University pages for two
+    papers are gone (404); pypa/warehouse moved to pypi/warehouse (404 on the old
+    path); Stack Overflow and the Debian wiki block scripts (403 and a challenge
+    page) and were verified another way.
+  - Content check: every claim was compared with its source, not only its link.
+    Corrections: moby/moby#37647 is a Pi Zero pulling the arm/v7 image, not
+    specifically Raspberry Pi OS's Docker; PEP 825 is Provisional, not Draft;
+    claims from search summaries that the sources do not state (Zhao et al.'s
+    compressed size and tag coverage) were removed; a blog author's full name,
+    inferred from a domain, was replaced with the site's own name.
+  - Papers now cite DOIs from Crossref (all four resolve), with claims checked
+    against their abstracts. Web sources cite access dates. Style: numbered, IEEE.
+  - Public docs now use first person; tool comments address whoever runs them.

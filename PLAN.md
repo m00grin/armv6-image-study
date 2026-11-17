@@ -125,7 +125,7 @@ the problem started and whether it was ever fixed.
   - measured 2026-11-16: 100 anonymous manifest pulls per hour (`ratelimit-limit:
     100;w=3600`); HEAD requests are free, so tags are resolved with HEAD and cached
     manifests are reused
-  - a Docker Hub login (personal access token in a file only the author edits, see
+  - a Docker Hub login (my personal access token in a file only I can read, see
     `armv6scan/creds.py`) raises the pull limit and lets search page past 200 results;
     the scanner never prints, logs, or caches it
 - **Bandwidth estimate:** most arm/v6 images are 5 to 300 MB compressed. 150 images
@@ -169,14 +169,14 @@ the problem started and whether it was ever fixed.
   results, limits, and how to fix it (`PIP_NO_BINARY`, building wheels on v6, or dropping
   arm/v6).
 - **DOI:** publish the GitHub repo to Zenodo through its GitHub integration so each
-  release gets a DOI, with the author's ORCID iD in `CITATION.cff` and `.zenodo.json`.
+  release gets a DOI, with my ORCID iD in `CITATION.cff` and `.zenodo.json`.
 
 ## 7. Responsible disclosure
 
 - The report gives results in aggregate. Image names appear in the dataset because the
   images are public and the finding is reproducible, but the write-up does not single out
   maintainers.
-- Each maintainer contact is decided case by case by the author. Nothing is filed or
+- I decide on each maintainer contact case by case. Nothing is filed or
   sent automatically. Approach: send a short, friendly note with the fix, and give
   maintainers time to respond before the report is published.
 
