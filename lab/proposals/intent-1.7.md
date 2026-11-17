@@ -1,8 +1,9 @@
 # Proposal for protocol 1.7: was arm/v6 support intended? (T8)
 
-**Status: proposed 2026-11-17, not yet approved.** Written and committed while T7
-was still running, before any of the measurements below were taken and before
-T7's results were joined to anything.
+**Status: approved 2026-11-17 as protocol 1.7** (approval in chat: "Approve
+1.7"). Written and committed (b653a0b) while T7 was still running, before any of
+the measurements below were taken and before T7's results were joined to
+anything.
 
 ## 1. Why
 
