@@ -1,6 +1,8 @@
 # Test protocol
 
-**Version 0.1, DRAFT, not approved. Nothing in this document has been run.**
+**Version 1.0, approved 2026-11-17.** Draft 0.1 plus the repeat counts in section 5.
+Benchmark tools and settings (section 8) still need their own approval before any
+benchmark runs.
 
 This protocol checks the scanner's static verdicts by running the flagged code, on
 real ARMv6 and ARMv8 boards and under emulation, and measures each run. Every run
@@ -67,7 +69,9 @@ If any check fails, the batch does not start, and the failure goes in the notebo
 
 ## 5. Tests
 
-Each test runs **5 times** per platform. Containers run with `--rm --network none`,
+Each test runs **5 times** per platform. Any test whose 5 runs disagree is run
+**10 more times** on that platform to find out why. Benchmarks (section 8) run
+**10 times** each, since they measure time, where more samples help. Containers run with `--rm --network none`,
 no volumes, and a time limit.
 
 **T1, startup.** Run the image's default command, with no arguments or

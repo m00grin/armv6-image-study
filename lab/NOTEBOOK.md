@@ -295,3 +295,9 @@ Machines:
   several roles is one row.
 - 03:02: Test protocol version 0.1 drafted ([PROTOCOL.md](PROTOCOL.md)) for review.
   Not approved; nothing in it has been run.
+- 03:07: **Protocol 1.0 approved.** Changes from draft 0.1: T1 compares each platform
+  with the positive control instead of assuming each image's normal behaviour;
+  repeats set to 5 for T1 and T2, 10 more for any inconsistent test, 10 for
+  benchmarks. Reasoning for the repeat counts: a SIGILL crash is deterministic, so
+  repeats show consistency and give timing statistics rather than making a crash
+  more likely; estimated cost of 5 repeats is about 1 hour across P1 to P4.
