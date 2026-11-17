@@ -5,7 +5,7 @@
   {
    "id": "R004",
    "repository": "docker.io/storjlabs/linksharing",
-   "hub": "https://hub.docker.com/r/storjlabs/linksharing",
+   "hub": null,
    "readme": null
   },
   {
@@ -83,13 +83,13 @@
   {
    "id": "R112",
    "repository": "docker.io/aksw/jekyll-rdf",
-   "hub": "https://hub.docker.com/r/aksw/jekyll-rdf",
+   "hub": null,
    "readme": "https://github.com/AKSW/jekyll-rdf/blob/5b5de3f688453464221c8d90d7cc8b6293c0dd47/README.md"
   },
   {
    "id": "R118",
    "repository": "docker.io/huncrys/ofelia",
-   "hub": "https://hub.docker.com/r/huncrys/ofelia",
+   "hub": null,
    "readme": null
   },
   {
