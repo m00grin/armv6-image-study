@@ -145,3 +145,35 @@ Machines:
 
   From here on, zero2w is frozen: no package updates until testing is finished,
   unless recorded here with a new baseline.
+
+### 01:20: candidate collection finished (checkpoint)
+
+- 01:20: Docker Hub collection finished, after the restart at about 23:25 on
+  2026-11-16. 2 rate-limit pauses after the restart, none fatal. Steps: 181
+  Docker Official Images; 146 search queries, up to 1,000 results each; every
+  repository (up to 300 each, by pull count) of the 19,963 publishers that
+  appeared at least twice in search; the 1,000 most popular public Quay
+  repositories.
+- Result: [`data/candidates.csv`](../data/candidates.csv), 560,362 repositories.
+  A repository found by several sources is listed once with all its sources.
+
+  | Source | Repositories |
+  |---|---|
+  | Docker Official Images | 181 |
+  | Docker Hub search | 110,906 |
+  | Docker Hub publisher listings | 512,522 |
+  | Quay | 1,000 |
+
+  | Pull count (where known: 532,337) | Repositories |
+  |---|---|
+  | 1,000 or more | 293,246 |
+  | 10,000 or more | 113,720 |
+  | 100,000 or more (tier 1 cutoff) | 39,989 |
+  | 1,000,000 or more | 12,405 |
+
+  18,018 Docker Hub repositories have 100,000+ pulls and were not ruled out by
+  search as having no ARM image; the selection step checks each of them.
+- GitHub list ([`data/candidates-github.csv`](../data/candidates-github.csv),
+  finished 23:36 on 2026-11-16): 952 images from 563 repositories.
+- Raw API responses (48 MB) are kept locally in `data/raw/` and not committed yet;
+  they will be reviewed before publishing.
