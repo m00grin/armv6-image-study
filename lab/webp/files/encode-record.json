@@ -1,0 +1,14 @@
+{
+ "libwebp_encoder": "1.2.4",
+ "source_rgba_md5": "48f17888c0211072b3abfad4ba27f1f7",
+ "files": {
+  "w1-lossy.webp": {
+   "size": 31258,
+   "sha256": "aebfbaf74ec69c65dadcaeba1996f385adc2765b76a2a772ab7788a4edcb601e"
+  },
+  "w2-lossless.webp": {
+   "size": 107160,
+   "sha256": "ac0e6ba3f53ebb7a3d054e3ecef85baa3a5133e625c00d084c446b1158463a34"
+  }
+ }
+}
