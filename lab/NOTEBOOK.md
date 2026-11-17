@@ -1148,3 +1148,17 @@ Machines:
   writing [proposals/claims-1.12.md](proposals/claims-1.12.md) (proposed, not
   approved), which measures the same question with a fixed rubric, blinded
   coding, and two coders.
+- 2026-11-17T19:00:19Z: **protocol 1.12 approved** (a2690f8; approval in chat:
+  "Yeah this is good").
+- **T12 preparation**, before any coding: prep tool committed (be15759), run
+  until 19:11:11Z. 345 repositories (117 crashing, 117 of 332 flagged with no
+  crash, 111 clean), seed 20261119; sheet without groups, coder B's 40 drawn,
+  source texts fetched (244 Docker Hub descriptions, 34 empty; 178 READMEs, each
+  with its commit). The key (id to group) is kept outside the repository; its
+  SHA-256 `26c57376...07aafa` is in `lab/claims/config.json` (fd7778a).
+- Coder B's sheet (`lab/claims/coder-b-sheet/`) published as a private page that
+  saves each entry to its own storage, which I read back afterward. Its README
+  links are pinned to the fetched commits. One fix before publishing: where the
+  Docker Hub description was empty, the sheet first still linked the page, while
+  coder A gets no text for it; the link was removed so both coders see the same
+  sources (b79a523). Storage read back empty after publishing.
