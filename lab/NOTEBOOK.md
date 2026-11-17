@@ -1224,3 +1224,18 @@ Machines:
   1.2563 V, 33.8 °C (about 3 minutes after boot). The Zero W is on the other port
   of the same charger, through a micro-USB cable with an inline power switch.
   zero2w's package state is unchanged, so its baseline stays valid.
+- **Zero W does not boot from its Silicon Power card; the board itself works.**
+  With the card in, powered through PWR IN (charger, then a workstation USB 3
+  port, with two cables), the activity LED never lit and the board never joined
+  the network. With no card, it did not appear as a USB boot device either
+  (inconclusive: the cable's data wires were not proven). The decisive test: with
+  zero2w shut down cleanly, its SanDisk card went into the Zero W, which lit up at
+  once; it was unplugged within seconds and the card went back to zero2w.
+  - **zero2w checked afterward against its baseline** (read-only, fresh
+    inventory): package list identical (667 of 667, same versions); differences
+    only in live state and in the three test images loaded during this morning's
+    runs. Files changed in the last hour are `/etc/hosts`, `/etc/resolv.conf`, and
+    two netplan profiles, all written by zero2w's own boot (cloud-init's network
+    stage, 18 to 19 s after start, same second as the `/etc/hosts` time). Its
+    journal is kept in memory only, so the brief Zero W power-up cannot be seen
+    there; nothing on disk points to it. zero2w's baseline stays valid.
