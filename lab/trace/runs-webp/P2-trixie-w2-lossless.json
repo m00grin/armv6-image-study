@@ -1,0 +1,58 @@
+{
+ "platform": "P2",
+ "qemu_cpu": "arm1176",
+ "tag": "trixie-w2-lossless",
+ "image": "armv6study-webp-trixie:1.9",
+ "lib": "/lib/arm-linux-gnueabihf/libwebp.so.7",
+ "command": [
+  "docker",
+  "run",
+  "--rm",
+  "--init",
+  "--network",
+  "none",
+  "--platform",
+  "linux/arm/v6",
+  "--user",
+  "<uid>:<gid>",
+  "-v",
+  "<tmpdir>:/q",
+  "-e",
+  "QEMU_LOG=in_asm,nochain,strace",
+  "-e",
+  "QEMU_LOG_FILENAME=/q/qemu.log",
+  "-e",
+  "QEMU_CPU=arm1176",
+  "--entrypoint",
+  "python3",
+  "armv6study-webp-trixie:1.9",
+  "-I",
+  "/t10/decode.py",
+  "/t10/w2-lossless.webp"
+ ],
+ "start_utc": "2026-11-17T16:37:09.245751Z",
+ "wall_s": 1.657,
+ "exit_code": 132,
+ "stdout": "",
+ "stderr": "",
+ "blocks_total": 51126,
+ "lib_base": "0x415ef000",
+ "lib_blocks": 168,
+ "lib_bytes_covered": 4360,
+ "text_bytes": 398512,
+ "armv7_only_ran": {
+  "neon": {
+   "listed": 2592,
+   "ran": 0,
+   "ran_addresses": []
+  },
+  "vfp_d32": {
+   "listed": 1881,
+   "ran": 1,
+   "ran_addresses": [
+    "0x236f4"
+   ]
+  }
+ },
+ "movw_movt_in_blocks_with_neon": 0
+}

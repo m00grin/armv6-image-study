@@ -1,0 +1,19 @@
+{
+ "run_id": "2026-11-17-webp-E-1",
+ "test": "T10",
+ "protocol_version": "1.9",
+ "platform": "E",
+ "limit_s": 60,
+ "repeats": 5,
+ "files": [
+  "w1-lossy.webp",
+  "w2-lossless.webp"
+ ],
+ "started_utc": "2026-11-17T16:35:25Z",
+ "images": {
+  "bookworm": "sha256:04c17edd50f9cf17189d585a2341ef6fac4d9300862dd5554a8dfdd89912eac5",
+  "trixie": "sha256:53dff6cc54a0570bcb2510255dbeaafd682ff0bd02a37883ca0252d83d31be43"
+ },
+ "reference": "made in this run (first two records)",
+ "finished_utc": "2026-11-17T16:36:27Z"
+}

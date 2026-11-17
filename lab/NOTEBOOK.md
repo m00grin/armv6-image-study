@@ -853,3 +853,38 @@ Machines:
     checking their code. That was wrong for libwebp; corrected here.
   - Still open: the few MOVW/MOVT, bit-field, and barrier instructions in
     OpenSSL, NSS, and libgcrypt, not yet placed inside a dispatched function.
+- **T10, emulated (protocol 1.9).** T7 ended at 16:35:07Z; T10 started right after.
+  - **`2026-11-17-webp-E-1`**, platform E, protocol 1.9, 16:35:25 to 16:36:27 UTC, 42 runs.
+  
+    | Test | Outcomes | Wall time, median (min to max) |
+    |---|---|---|
+    | T10 E-bookworm P1 w1-lossy.webp | 5 ok | 0.79 s (0.78 to 0.85) |
+    | T10 E-bookworm P1 w2-lossless.webp | 5 ok | 0.79 s (0.78 to 0.81) |
+    | T10 E-bookworm P2 w1-lossy.webp | 5 ok | 0.75 s (0.74 to 0.77) |
+    | T10 E-bookworm P2 w2-lossless.webp | 5 ok | 0.74 s (0.74 to 0.75) |
+    | T10 E-trixie P1 w1-lossy.webp | 5 ok | 0.87 s (0.86 to 0.89) |
+    | T10 E-trixie P1 w2-lossless.webp | 5 ok | 0.84 s (0.82 to 0.88) |
+    | T10 E-trixie P2 w1-lossy.webp | 5 crash-sigill | 1.29 s (1.28 to 1.30) |
+    | T10 E-trixie P2 w2-lossless.webp | 5 crash-sigill | 1.30 s (1.26 to 1.31) |
+    | T10 E-trixie P2 w1-lossy.webp force-c | 1 ok | 0.84 s (0.84 to 0.84) |
+    | T10 E-trixie P2 w2-lossless.webp force-c | 1 ok | 0.84 s (0.84 to 0.84) |
+
+  - **Every prediction held.** Bookworm (libwebp 1.2.4) decodes both files
+    correctly under P1 and P2. Trixie (1.5.0) decodes correctly under P1 and
+    gets SIGILL in all 10 P2 runs. With `VP8GetCPUInfo` set to NULL (C path),
+    Trixie decodes both files correctly under P2.
+  - Output is bit-exact everywhere it decodes. 1.2.4 and 1.5.0 give the same
+    MD5s (W1 `f5d9ead2...`, W2 `48f17888...`). The lossless MD5 equals the
+    source pixels' MD5 from `encode-record.json`, an independent check.
+  - **T4 traces**, one per file, E-trixie under P2
+    ([lab/trace/runs-webp](trace/runs-webp)). Of libwebp's 2,592 NEON and 1,881
+    D16 to D31 instructions, exactly one ran in each, and QEMU's SIGILL address
+    is that instruction: `vldr d16, [sp, #...]` at file offset `0x27f94` (W1)
+    and `0x236f4` (W2). The Pi Zero's VFPv2 has only D0 to D15. The crash comes
+    at the first such instruction after the NEON check says yes.
+  - Tooling slip, fixed before recording: the first two trace runs gave the
+    library as `libwebp.so.7.1.10`, but Python opens it as
+    `/lib/arm-linux-gnueabihf/libwebp.so.7`, so the tool found no mapping. Both
+    were removed and rerun with the opened path. The removed runs had the same
+    exit code (132).
+  - Still needed: P3 (zero2w) and P4 (Zero W) runs.
