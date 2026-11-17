@@ -762,3 +762,42 @@ Machines:
     09:29:02 on `nginx:alpine` into a scratch cache: all 11 objects from the
     mirror, digests verified, Docker Hub allowance 4 before and 4 after, and the
     result identical to the tier 1 one (files, verdicts, counts, status).
+- **Tier 1 scan finished.** 09:41:20: main scan (0.2.0) stopped by me while it
+  waited at 4 pulls left with 3 tags to go (decided in chat: finish them through
+  the verified mirror rather than wait). 2026-11-17T09:41:29Z to 10:01:07Z:
+  `gobitfly/eth.store`, `aksw/jekyll-rdf`, `cmdjulian/mopy` with scanner 0.3.0,
+  `--mirror mirror.gcr.io`. The mirror had all three index manifests but not every
+  object: 7 of 23 objects came from it, 16 from Docker Hub, all checked against
+  their digests (recorded per result in `fetched_from`). Docker Hub was at 3 pulls
+  left, so the scan waited with free HEAD requests for 1,140 s until 200 were
+  back, then finished. All 1,714 tags have a result. These 3 carry
+  `scanner_version` 0.3.0; their parsing code is unchanged from 0.2.0.
+- **The 3 `error` results**, each retried once (first results kept in
+  `results/tier1-errors-first-try/`):
+  - `mc303/phpipam-agent`: `RemoteDisconnected` (network). Retry at
+    10:01:59 to 10:02:12 scanned it.
+  - `trollin/golang:alpine`: `AttributeError` in the scanner: a file starting
+    with the ELF signature but shorter than an ELF header made the parser return
+    nothing, and the caller assumed a result. Fixed (such files are recorded as
+    not ELF, with a note), test in `tests/test_scan_member.py`; the retry scanned
+    it.
+  - `webhookrelay/webhookrelay-operator:0.6.0`: `ReadError: unexpected end of
+    data`, on both tries. The 3 layers are intact (digests and sizes match,
+    `gzip -t` and GNU `tar -t` pass). Python's `tarfile` reads layer
+    `d5a68487...` fully in random-access mode (1,317 entries) but fails in stream
+    mode at entry 554. Cause: the layer is **3 gzip members back to back** (valid
+    gzip), and stream mode `r|gz` stops after the first member.
+- **This affects data quality beyond one image.** Tested (`tests/test_multigzip.py`):
+  when the cut between gzip members falls exactly on a file header, Python's
+  stream reader returns 5 of 20 entries and raises **no error**. So scanner 0.2.0
+  could have silently missed files in any multi-member layer. Fixes, scanner
+  0.3.0: `MultiGzip` decompresses every member itself (stream mode kept), plus a
+  fallback that rereads a layer from a temporary file in random-access mode if a
+  stream read still fails. 30 of 30 tests pass. 10:04:58: `webhookrelay-operator`
+  rescanned with the fix: read in stream mode, no fallback needed.
+- 2026-11-17T10:05:37Z: **audit of all 7,170 unique tier 1 layers** started
+  ([`lab/tools/gzip-audit.py`](tools/gzip-audit.py), 60.4 GiB, 8 parallel
+  downloads, digest checked for each layer, run under `systemd-inhibit` so the
+  workstation cannot idle-sleep). Every image with a multi-member layer gets
+  rescanned with 0.3.0. Enrichment, the T7 list, and the workstation benchmarks
+  wait for it (the benchmarks need an idle machine).

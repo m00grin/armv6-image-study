@@ -11,6 +11,7 @@ summaries are cached.
 import argparse
 import datetime as dt
 import gzip
+import hashlib
 import json
 import os
 import posixpath
@@ -18,6 +19,8 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import tempfile
+import zlib
 import threading
 import time
 
@@ -130,8 +133,53 @@ def _decompressed_stream(resp, media_type):
                 return out
             return resp.read(n)
 
-    mode = "r|gz" if head[:2] == b"\x1f\x8b" else "r|"
-    return Prefixed(), mode, lambda: None, head
+    if head[:2] == b"\x1f\x8b":
+        # Decompress here instead of tarfile's "r|gz": a gzip file may hold several
+        # members back to back (valid, and seen in tier 1), and tarfile's stream mode
+        # stops after the first one, which can silently drop the rest of the layer.
+        return MultiGzip(Prefixed()), "r|", lambda: None, head
+    return Prefixed(), "r|", lambda: None, head
+
+
+class MultiGzip:
+    """Readable stream of the concatenated output of every gzip member in `raw`.
+
+    Zero bytes between or after members are padding and are skipped. A stream that
+    ends inside a member is passed on as is, so tarfile reports the missing data.
+    """
+
+    def __init__(self, raw):
+        self.raw, self.buf, self.pending, self.done = raw, b"", b"", False
+        self.d = zlib.decompressobj(16 + zlib.MAX_WBITS)
+        self.members = 1
+
+    def _fill(self, n):
+        while len(self.buf) < n and not self.done:
+            chunk, self.pending = (self.pending, b"") if self.pending else (self.raw.read(1 << 16), b"")
+            if not chunk:
+                self.done = True
+                break
+            if self.d.eof:  # between members
+                chunk = chunk.lstrip(b"\0")
+                if not chunk:
+                    continue
+                self.d = zlib.decompressobj(16 + zlib.MAX_WBITS)
+                self.members += 1
+            self.buf += self.d.decompress(chunk)
+            if self.d.eof:
+                self.pending = self.d.unused_data
+
+    def read(self, n=-1):
+        if n is None or n < 0:
+            self._fill(float("inf"))
+            out, self.buf = self.buf, b""
+            return out
+        self._fill(n)
+        out, self.buf = self.buf[:n], self.buf[n:]
+        return out
+        self._fill(n)
+        out, self.buf = self.buf[:n], self.buf[n:]
+        return out
 
 
 def scan_layer(reg, cache, layer):
@@ -139,33 +187,20 @@ def scan_layer(reg, cache, layer):
     cached = cache.get(LAYER_CACHE, digest)
     if cached is not None:
         return cached
-    entries, whiteouts, opaque = {}, [], []
     resp = reg.open_blob(digest)
     stream, mode, cleanup, _ = _decompressed_stream(resp, layer.get("mediaType"))
     try:
         with tarfile.open(fileobj=stream, mode=mode) as tf:
-            for ti in tf:
-                path = _norm(ti.name)
-                if not path or path == ".":
-                    continue
-                base = posixpath.basename(path)
-                parent = posixpath.dirname(path)
-                if base == ".wh..wh..opq":
-                    opaque.append(parent)
-                    continue
-                if base.startswith(".wh."):
-                    whiteouts.append(posixpath.join(parent, base[4:]))
-                    continue
-                if ti.issym():
-                    entries[path] = {"t": "sym", "to": ti.linkname}
-                    continue
-                if ti.islnk():
-                    entries[path] = {"t": "hard", "to": _norm(ti.linkname)}
-                    continue
-                if not ti.isfile():
-                    continue
-                rec = _scan_member(tf, ti, path)
-                entries[path] = rec
+            entries, whiteouts, opaque = _read_tar(tf)
+    except tarfile.ReadError as e:
+        # Python's streaming tar reader fails on some valid layers that GNU tar and
+        # Python's random-access mode read fine (seen in tier 1). Download this one
+        # layer to a temporary file, verify it, and read it in random-access mode.
+        cleanup()
+        log(f"  stream read failed ({e}); rereading {digest[:19]} from a temporary file")
+        result = _scan_layer_from_file(reg, layer)
+        cache.put(LAYER_CACHE, digest, result)
+        return result
     finally:
         cleanup()
     if hasattr(resp, "verify"):  # fetched through a mirror: check every byte before caching
@@ -173,6 +208,54 @@ def scan_layer(reg, cache, layer):
     result = {"digest": digest, "entries": entries, "whiteouts": whiteouts, "opaque": opaque}
     cache.put(LAYER_CACHE, digest, result)
     return result
+
+
+def _scan_layer_from_file(reg, layer):
+    digest = layer["digest"]
+    resp = reg.open_blob(digest)
+    h = hashlib.sha256()
+    with tempfile.TemporaryFile() as tmp:
+        for chunk in iter(lambda: resp.read(1 << 20), b""):
+            h.update(chunk)
+            tmp.write(chunk)
+        if "sha256:" + h.hexdigest() != digest:
+            raise RuntimeError(f"layer {digest} did not match its digest on the second read")
+        tmp.seek(0)
+        head = tmp.read(4)
+        tmp.seek(0)
+        if "zstd" in (layer.get("mediaType") or "") or head == b"\x28\xb5\x2f\xfd":
+            raise RuntimeError("zstd layer failed in stream mode; no file fallback for zstd")
+        with tarfile.open(fileobj=tmp, mode="r:gz" if head[:2] == b"\x1f\x8b" else "r:") as tf:
+            entries, whiteouts, opaque = _read_tar(tf)
+    return {"digest": digest, "entries": entries, "whiteouts": whiteouts, "opaque": opaque,
+            "read_mode": "file-fallback"}
+
+
+def _read_tar(tf):
+    entries, whiteouts, opaque = {}, [], []
+    for ti in tf:
+        path = _norm(ti.name)
+        if not path or path == ".":
+            continue
+        base = posixpath.basename(path)
+        parent = posixpath.dirname(path)
+        if base == ".wh..wh..opq":
+            opaque.append(parent)
+            continue
+        if base.startswith(".wh."):
+            whiteouts.append(posixpath.join(parent, base[4:]))
+            continue
+        if ti.issym():
+            entries[path] = {"t": "sym", "to": ti.linkname}
+            continue
+        if ti.islnk():
+            entries[path] = {"t": "hard", "to": _norm(ti.linkname)}
+            continue
+        if not ti.isfile():
+            continue
+        rec = _scan_member(tf, ti, path)
+        entries[path] = rec
+    return entries, whiteouts, opaque
 
 
 def _scan_member(tf, ti, path):
@@ -184,6 +267,9 @@ def _scan_member(tf, ti, path):
             rec.update(elf=True, error="too large to read")
             return rec
         info = parse_elf(head + f.read())
+        if info is None:  # ELF magic, but shorter than an ELF header: not an ELF file
+            rec["note"] = "ELF magic but shorter than an ELF header"
+            return rec
         raw = info.pop("_raw", None)
         # Keep the raw attribute tags so verdicts can be recomputed from cache.
         rec.update(elf=True, size=ti.size, info=info, raw=raw)
