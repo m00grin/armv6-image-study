@@ -1001,3 +1001,31 @@ Machines:
 - **To the board validation set (D2)**, from T7: `bonukai/mediatracker:0.2.5` and
   `nriver/trilium-cn:0.63.7` (segfault on P2 only), and
   `lpsm-dev/docker-crypto-miner` (exits 1 on P2 only).
+- **Audit and report preparation** (while waiting for the Zero W).
+  - Every run folder (18) is in this notebook and committed; every run records the
+    protocol version in force, except the two workstation benchmarks (noted
+    above). Notebook fixes committed (6baad96): the incomplete "two mistakes"
+    note, the missing 1.8 and 1.9 proposal entries, T10 preparation, hardware
+    status.
+  - [docs/report-plan.md](../docs/report-plan.md) (ba22d8b): report outline mapped
+    to evidence, open items, and a publishing checklist. It found that the scan
+    results (`results/`) and raw API responses (`data/raw/`) are not in git; they
+    go to Zenodo after a privacy review.
+  - [proposals/validation-1.11.md](proposals/validation-1.11.md) (7cf40d6):
+    proposed, not approved.
+  - [P4-DAY.md](P4-DAY.md) (338632c): Zero W runbook, collecting every P4
+    prediction with where it was committed.
+- 16:57:54Z: **T8 collector committed** (32b9043) after a 3-repository tooling
+  check into a scratch folder (not a result). The check showed that GHCR images
+  without a source label get only I1, as the protocol specifies; reported as a
+  limit. Collection started right after, into `lab/intent/`, with no T7 outcome
+  in its output.
+- **Tier 1 analysis script** ([analysis/analyze.py](../analysis/analyze.py),
+  a50180f), implementing analysis plan sections 1 to 4 and 6. Two bugs of mine
+  found in the first output and fixed before commit: the join between scan
+  results and the sample used `name:tag` where results use `name:tag@digest`
+  (so "GitHub-sourced" read 0), and Docker Official Images were found by a name
+  heuristic instead of the sample's `official` source. Statically broken (either
+  level): 541 of 1,685 tags, 32.1% (95% CI 29.9 to 34.4). This is the static
+  count before the validated correction (plan section 5); `system` files, which
+  include runtime-dispatch libraries, are the largest origin (352 tags).
