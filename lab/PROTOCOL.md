@@ -1,6 +1,6 @@
 # Test protocol
 
-**Version 1.8, 2026-11-17.** 1.0 (approved) plus: 1.1 set the T2 time limit
+**Version 1.9, 2026-11-17.** 1.0 (approved) plus: 1.1 set the T2 time limit
 (section 5) and which ready-state checks apply to the workstation (section 4); 1.2
 runs every container with `--init` (section 5), both before any run; 1.3 adopts the
 disassembly and benchmark tools in
@@ -21,7 +21,9 @@ contact with maintainers), from [proposals/intent-1.7.md](proposals/intent-1.7.m
 approved during T7 and before any T8 measurement; 1.8 adds T9, an offline scan
 of the Raspberry Pi OS Bookworm and Trixie Lite images, from
 [proposals/osimages-1.8.md](proposals/osimages-1.8.md), approved before either
-image was downloaded.
+image was downloaded; 1.9 adds T10, runs that test T9's libwebp prediction on
+emulation and on the boards, from [proposals/webp-1.9.md](proposals/webp-1.9.md),
+approved before any libwebp run.
 
 This protocol checks the scanner's static verdicts by running the flagged code, on
 real ARMv6 and ARMv8 boards and under emulation, and measures each run. Every run

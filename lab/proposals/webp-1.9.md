@@ -1,7 +1,8 @@
 # Proposal for protocol 1.9: confirm the libwebp prediction by running it (T10)
 
-**Status: proposed 2026-11-17, not yet approved.** Written and committed before
-any run of libwebp, and before the test files below exist.
+**Status: approved 2026-11-17 as protocol 1.9** (approval in chat: "Approve
+1.9"). Written and committed (3f4299d) before any run of libwebp, and before the
+test files below existed.
 
 ## 1. Why
 
