@@ -1,8 +1,8 @@
 # Test protocol
 
-**Version 1.1, 2026-11-17.** 1.0 (approved) plus two clarifications made before
-any run: the T2 time limit (section 5), and which ready-state checks apply to the
-workstation (section 4).
+**Version 1.2, 2026-11-17.** 1.0 (approved) plus changes made before any run:
+1.1 set the T2 time limit (section 5) and which ready-state checks apply to the
+workstation (section 4); 1.2 runs every container with `--init` (section 5).
 Benchmark tools and settings (section 8) still need their own approval before any
 benchmark runs.
 
@@ -73,6 +73,11 @@ On the workstation, checks 3 and the board readings in 5 (`vcgencmd`, throttling
 temperature) do not apply; it records load, memory, disk, and its own inventory.
 
 ## 5. Tests
+
+Every container runs with `--init`, so the program under test is not PID 1. Linux
+shields a container's PID 1 from signals it does not handle; in a pre-flight check,
+a shell running as PID 1 that sent itself SIGILL did not die and hung under QEMU,
+while the same shell under `--init` exited with code 132 as expected.
 
 Each test runs **5 times** per platform. Any test whose 5 runs disagree is run
 **10 more times** on that platform to find out why. Benchmarks (section 8) run

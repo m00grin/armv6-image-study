@@ -307,3 +307,25 @@ Machines:
   to the workstation. Checked first: workstation load 0.09 on 16 threads, so the
   idle rule works as written; kernel log readable without sudo
   (`dmesg_restrict=0`).
+- 03:33: Test harness written ([`lab/harness/run.py`](harness/run.py)). It records
+  raw facts only (exit code, signal, stopped at the limit, wall time, full output);
+  outcome labels are applied in analysis. It never removes an image that was on the
+  machine before the run, and its snapshots list only its own test containers.
+- Pre-flight on the workstation with `alpine:latest` (arm/v6 digest
+  `sha256:24744e24...b4e3`):
+  - Pull by platform-manifest digest with `--platform linux/arm/v6`: works;
+    image reports arm/v6.
+  - `sh -c 'kill -ILL $$'` as the container's PID 1 under default QEMU **hung**
+    (stopped after more than 5 minutes; container and QEMU process removed). Linux
+    shields a container's PID 1 from signals it does not handle, so the signal was
+    ignored while QEMU waited to die from it.
+  - With every command now under a 60 s limit: with `--init`, the same command
+    exits 132 under default QEMU and under `QEMU_CPU=arm1176`; without `--init`, a
+    child shell (not PID 1) exits 132; `--init` passes ordinary exit codes through
+    (3 gave 3). Test image and containers removed afterward.
+  - Two mistakes of mine during cleanup: a process check matched its own command
+    line (fixed by matching the QEMU path from the start of the line).
+- 03:33: **Protocol 1.2**, before any run: every container runs with `--init`.
+- Open question for the boards, not yet in the protocol: what happens when a
+  container's PID 1 itself hits a real illegal instruction (many images run their
+  application as PID 1).
