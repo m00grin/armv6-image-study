@@ -1043,3 +1043,9 @@ Machines:
   - G1 strata (distinct images in T7, drawn): system 43, 9; other 25, 6;
     python-wheel 20, 6; local 18, 5; mixed origins 10, 4. Seven of the nine
     system picks are HashiCorp images, as in the population.
+- 17:05:36Z to 17:05:57Z: **T11 tooling check** on P2, first 2 images of the list
+  (not a result): both `crash-sigill` 5 of 5 in T1 and T2, as listed. Kept in
+  `lab/runs/tooling/2026-11-17-t11-P2-tooling-check/`. My first attempt to move it
+  there used `git mv -k`, which skips untracked folders without an error, so the
+  full run started at 17:06:08Z took the next number: **`2026-11-17-t11-P2-2`**
+  is the real P2 run of T11 (serial, one container at a time).

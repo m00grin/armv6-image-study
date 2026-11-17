@@ -1,0 +1,13 @@
+{
+ "run_id": "2026-11-17-t11-P2-1",
+ "test": "T11",
+ "protocol_version": "1.10",
+ "protocol_1_11": true,
+ "platform": "P2",
+ "images": 2,
+ "t1_limit_s": 60,
+ "t2_limit_s": 120,
+ "repeats": 5,
+ "started_utc": "2026-11-17T17:05:36.474125Z",
+ "finished_utc": "2026-11-17T17:05:57.980076Z"
+}
