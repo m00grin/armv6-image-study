@@ -2,7 +2,9 @@
 
 Written 2026-11-17, after T7, T9, and T10 (emulation) and before any Zero W run.
 It maps each part of the report to the records it will rest on, and lists what is
-still missing. The analysis itself follows [analysis-plan.md](analysis-plan.md),
+still missing. The structure follows the guides in [reporting-guides.md](reporting-guides.md)
+(ACM SIGSOFT Empirical Standards: General, Repository Mining, Benchmarking). The
+analysis itself follows [analysis-plan.md](analysis-plan.md),
 committed before the tier 1 scan finished; nothing here changes it.
 
 ## 1. Outline and evidence
@@ -25,6 +27,7 @@ committed before the tier 1 scan finished; nothing here changes it.
 | Benchmarks | Board and emulation speed, for context only | bench runs P1, P2, P3 | P4 missing |
 | Limits | Emulation is not hardware; T7 `running` is not "works"; mislabeled images untestable by emulation; build tags overstate for runtime dispatch; static scan cannot see hand-written `.inst` code; one build date per OS release; pull counts are not Pi Zero users | NOTEBOOK, analysis-plan section 7 | ready to write |
 | Disclosure | What was reported to whom, and when | none yet | after P4, with your OK |
+| Method: AI use | Which assistant, model, and setting; what it did and what I did; safeguards and the errors they caught (COPE: methods; ACM: methods, in detail; IEEE: acknowledgments) | `docs/ai-use.md`, NOTEBOOK corrections | ready; kept current |
 
 ## 2. Work that can be done before the Zero W is ready
 

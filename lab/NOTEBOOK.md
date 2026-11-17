@@ -1049,3 +1049,18 @@ Machines:
   there used `git mv -k`, which skips untracked folders without an error, so the
   full run started at 17:06:08Z took the next number: **`2026-11-17-t11-P2-2`**
   is the real P2 run of T11 (serial, one container at a time).
+- **AI use, recorded at my request** ([docs/ai-use.md](../docs/ai-use.md)). This
+  study is carried out with Claude (Anthropic), model Claude Opus 5.5, effort
+  setting "medium", through Claude Code in the Claude desktop app on the
+  workstation, and followed from a phone through the app's remote connection.
+  Disclosure rules read on their own pages first: COPE's position (methods
+  section; AI cannot be an author), ACM's policy updated 2026-05-14 (AI used in
+  the research itself described in detail in the methods), IEEE's guidelines
+  (acknowledgments). COPE's and ACM's pages refuse scripted requests, so they
+  were read in the app's browser.
+- **Reporting guides** ([docs/reporting-guides.md](../docs/reporting-guides.md)):
+  ACM SIGSOFT Empirical Standards (General, Repository Mining, Benchmarking; read
+  at commit 9da190db), and three peer-reviewed container image studies as
+  structural models. Writing that file, the assistant first gave a wrong title
+  for Zhao et al. from memory; corrected to the verified one in related work
+  before commit.
