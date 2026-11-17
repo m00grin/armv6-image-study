@@ -1186,3 +1186,8 @@ Machines:
     image; 14 changed, and all 14 still list linux/arm/v6.
   - Coder B's sheet republished with the completed links (now 2 of 40 with no
     source, was 7). Still no coding by either coder.
+- T12: an exploratory follow-up was added to the proposal before any result (a
+  manual source search for repositories coded "unreadable", after both coders
+  finish), prompted by coder B finding, outside the coding sources, where one
+  sheet repository's code lives. That repository stays coded from the fixed
+  sources only.

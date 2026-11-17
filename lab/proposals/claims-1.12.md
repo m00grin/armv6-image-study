@@ -106,3 +106,23 @@ links / do some legwork"). No repository had been coded by either coder.
   linux/arm/v6. The study's results stay tied to the frozen digests.
 - Both coders get the same completed sources. Tool:
   `lab/tools/claims-sources.py`.
+
+## Planned follow-up, exploratory (added 2026-11-17, before any T12 result)
+
+Prompted by a coder finding, outside the coding sources, where one sheet
+repository's code actually lives (a subdirectory of a monorepo under another
+name, with an older archived repository; the image has no source label and an
+empty Docker Hub description).
+
+- After both coders finish, and not before, the repositories coded "unreadable"
+  get a manual source search: their real source repository, found by hand
+  (links in other documentation, organization pages, archived repositories),
+  with each step recorded.
+- Their documentation is then coded with the same rubric, labeled exploratory,
+  and reported apart from T12's result. It shows whether "unreadable" hides
+  claims, or is mostly projects that never documented their images.
+- The report states the limit either way: T12's shares describe repositories
+  whose sources are findable from the image or its registry page; 25 of 345 were
+  not.
+- Coding stays on the fixed sources only: sources found outside them are never
+  used for T12's codes.
