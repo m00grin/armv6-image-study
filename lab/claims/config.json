@@ -1,0 +1,15 @@
+{
+ "test": "T12",
+ "protocol_version": "1.12",
+ "seed": 20261119,
+ "sample": 345,
+ "per_group": {
+  "clean control": 111,
+  "crashes": 117,
+  "flagged, no crash": 117
+ },
+ "coder_b": 40,
+ "key_sha256": "26c57376be3948602edbafe4c94d020211e04516fae48b18f10216e65c07aafa",
+ "key_note": "id -> group; kept outside the repository until both coders finish",
+ "finished_utc": "2026-11-17T19:11:11Z"
+}

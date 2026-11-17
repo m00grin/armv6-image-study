@@ -1,0 +1,218 @@
+<title>T12 Coding Sheet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one narrow reading column; a sticky progress bar; one card per repository, rubric folded at the top. */
+:root {
+  --bg: #f6f7f5; --panel: #ffffff; --fg: #1d2421; --muted: #5d6963; --line: #d9dfdb;
+  --accent: #1f7a6a; --accent-soft: #e0f0ec; --warn: #9a5b12; --warn-soft: #f7ecdc;
+  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141917; --panel: #1b2220; --fg: #e3e9e6; --muted: #98a59f; --line: #2f3936;
+  --accent: #5cc4ae; --accent-soft: #1d3a34; --warn: #e2a65a; --warn-soft: #3a2c19; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141917; --panel: #1b2220; --fg: #e3e9e6; --muted: #98a59f; --line: #2f3936;
+  --accent: #5cc4ae; --accent-soft: #1d3a34; --warn: #e2a65a; --warn-soft: #3a2c19; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 20px 60px; display: flex; flex-direction: column; gap: 14px; }
+h1 { font-size: 1.35rem; margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px;
+  border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.meter { flex: 1 1 160px; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.count { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: .9rem; }
+.state { font-size: .8rem; color: var(--muted); }
+.state.err { color: var(--warn); }
+details.rubric { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+details.rubric summary { cursor: pointer; font-weight: 600; }
+.rubric table { border-collapse: collapse; width: 100%; margin-top: 8px; font-size: .9rem; }
+.rubric td { border-top: 1px solid var(--line); padding: 6px 6px 6px 0; vertical-align: top; }
+.rubric td:first-child { font-family: var(--font-mono); font-weight: 600; width: 2.2em; }
+.rubric ul { margin: 8px 0 0; padding-left: 18px; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { font: inherit; font-size: .85rem; border: 1px solid var(--line); background: var(--panel); color: var(--fg);
+  border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.list { display: flex; flex-direction: column; gap: 10px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card.done { border-left: 4px solid var(--accent); }
+.head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; min-width: 0; }
+.id { font-family: var(--font-mono); font-weight: 600; color: var(--accent); }
+.repo { font-family: var(--font-mono); font-size: .9rem; overflow-wrap: anywhere; min-width: 0; }
+.links { display: flex; gap: 14px; flex-wrap: wrap; font-size: .9rem; }
+.links a { color: var(--accent); }
+.links span { color: var(--muted); }
+.levels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.lv { font: inherit; border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 6px;
+  padding: 6px 4px; cursor: pointer; text-align: center; line-height: 1.2; }
+.lv b { display: block; font-family: var(--font-mono); font-size: 1.05rem; }
+.lv small { color: var(--muted); font-size: .72rem; }
+.lv[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+.lv[aria-pressed="true"] small { color: var(--panel); }
+.flags { display: flex; gap: 16px; flex-wrap: wrap; font-size: .9rem; }
+.flags label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.note { font: inherit; width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--bg); color: var(--fg); padding: 6px 8px; }
+button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.empty { color: var(--muted); padding: 16px 0; }
+@media (prefers-reduced-motion: reduce) { .meter i { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>T12 coding sheet: your 40 repositories</h1>
+    <p class="sub">Protocol 1.12, coder B. For each one, read only its Docker Hub page and its GitHub README (the README link opens the exact version the other coder reads). Pick the strongest claim about running on ARMv6. Everything saves as you go.</p>
+  </header>
+
+  <details class="rubric" id="rubric">
+    <summary>Rubric</summary>
+    <table>
+      <tr><td>3</td><td><b>Hardware claim.</b> Names an ARMv6 board or CPU as supported: Raspberry Pi Zero or Zero W, Pi 1 (A, B, A+, B+), Compute Module 1, ARM11 or ARM1176, BCM2835; or says "all" or "any" Raspberry Pi models.</td></tr>
+      <tr><td>2</td><td><b>Platform claim.</b> Names arm/v6 as supported or built: <code>linux/arm/v6</code>, <code>arm/v6</code>, <code>armv6</code>, <code>armv6l</code>, <code>arm32v6</code>, or a platform list or table that includes it.</td></tr>
+      <tr><td>1</td><td><b>Vague.</b> Raspberry Pi without a model, or 32-bit ARM in general (<code>arm</code>, <code>arm32</code>, <code>armhf</code>, "ARM devices").</td></tr>
+      <tr><td>0</td><td><b>None</b> of the above.</td></tr>
+    </table>
+    <ul>
+      <li><b>Disclaims:</b> says ARMv6 or a Pi Zero is not supported, untested, or known to fail. Not a claim.</li>
+      <li><b>Unreadable:</b> neither page exists or loads.</li>
+      <li>Unsure? Pick the lower level and say why in the note. "Zero 2" alone is 1 (it isn't ARMv6). "armhf" alone is 1.</li>
+      <li>Claims count anywhere on the two pages: badges, platform tables, example commands.</li>
+      <li>Don't ask Claude about any of these while coding: it knows the study's results, which would break the blinding.</li>
+    </ul>
+  </details>
+
+  <div class="bar">
+    <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+    <span class="count" id="count">0 of 40 coded</span>
+    <span class="state" id="state">Connecting to storage…</span>
+  </div>
+
+  <div class="filters" role="group" aria-label="Show">
+    <button class="chip" id="f-all" aria-pressed="true">All</button>
+    <button class="chip" id="f-todo" aria-pressed="false">Not coded yet</button>
+  </div>
+
+  <div class="list" id="list"><p class="empty">Loading the list…</p></div>
+</div>
+
+<script>
+const LEVELS = [["0", "none"], ["1", "vague"], ["2", "platform"], ["3", "hardware"]];
+let items = [], codes = {}, db = null, filter = "all";
+const timers = {};
+const $ = (id) => document.getElementById(id);
+
+function setState(text, err) { const s = $("state"); s.textContent = text; s.classList.toggle("err", !!err); }
+
+function local(op, val) {
+  try { if (op === "get") return JSON.parse(localStorage.getItem("t12-codes") || "{}");
+        localStorage.setItem("t12-codes", JSON.stringify(val)); } catch (e) { return op === "get" ? {} : undefined; }
+}
+
+function progress() {
+  const n = items.filter(it => codes[it.id] && codes[it.id].level !== undefined && codes[it.id].level !== null).length;
+  $("count").textContent = `${n} of ${items.length || 40} coded`;
+  $("meter").style.width = items.length ? (100 * n / items.length) + "%" : "0";
+}
+
+function save(id) {
+  const body = Object.assign({}, codes[id], { updated: new Date().toISOString() });
+  codes[id] = body;
+  local("set", codes);
+  progress();
+  if (!db) { setState("Saved in this browser only (shared storage unavailable here)", true); return; }
+  clearTimeout(timers[id]);
+  setState("Saving…");
+  timers[id] = setTimeout(() => {
+    db.collection("codes").doc(id).set(body)
+      .then(() => setState("All changes saved"))
+      .catch(e => setState("Not saved: " + ((e && e.message) || "storage refused the write") + ". Kept in this browser.", true));
+  }, 500);
+}
+
+function card(it) {
+  const c = codes[it.id] || {};
+  const el = document.createElement("article");
+  el.className = "card" + (c.level !== undefined && c.level !== null ? " done" : "");
+  el.id = "card-" + it.id;
+  const head = document.createElement("div"); head.className = "head";
+  const idEl = document.createElement("span"); idEl.className = "id"; idEl.textContent = it.id;
+  const repo = document.createElement("span"); repo.className = "repo"; repo.textContent = it.repository;
+  head.append(idEl, repo);
+  const links = document.createElement("div"); links.className = "links";
+  for (const [label, url] of [["Docker Hub page", it.hub], ["GitHub README", it.readme]]) {
+    if (url) { const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = label + " ↗"; links.append(a); }
+    else { const s = document.createElement("span"); s.textContent = "No " + label; links.append(s); }
+  }
+  const levels = document.createElement("div"); levels.className = "levels"; levels.setAttribute("role", "group");
+  levels.setAttribute("aria-label", "Level for " + it.id);
+  for (const [v, name] of LEVELS) {
+    const b = document.createElement("button"); b.className = "lv"; b.id = `lv-${it.id}-${v}`;
+    b.setAttribute("aria-pressed", String(c.level === Number(v)));
+    b.innerHTML = `<b>${v}</b><small>${name}</small>`;
+    b.addEventListener("click", () => {
+      codes[it.id] = Object.assign({}, codes[it.id], { level: Number(v) });
+      levels.querySelectorAll(".lv").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      el.classList.add("done");
+      save(it.id);
+    });
+    levels.append(b);
+  }
+  const flags = document.createElement("div"); flags.className = "flags";
+  for (const [key, label] of [["disclaims", "Disclaims ARMv6"], ["unreadable", "Pages unreadable"]]) {
+    const lab = document.createElement("label");
+    const cb = document.createElement("input"); cb.type = "checkbox"; cb.id = `${key}-${it.id}`; cb.checked = !!c[key];
+    cb.addEventListener("change", () => { codes[it.id] = Object.assign({}, codes[it.id], { [key]: cb.checked }); save(it.id); });
+    lab.append(cb, document.createTextNode(label));
+    flags.append(lab);
+  }
+  const note = document.createElement("input"); note.className = "note"; note.id = "note-" + it.id;
+  note.placeholder = "Where you saw it, or why (optional)"; note.value = c.note || "";
+  note.addEventListener("input", () => { codes[it.id] = Object.assign({}, codes[it.id], { note: note.value }); save(it.id); });
+  el.append(head, links, levels, flags, note);
+  return el;
+}
+
+function render() {
+  const list = $("list"); list.replaceChildren();
+  const shown = items.filter(it => filter === "all" || !(codes[it.id] && codes[it.id].level !== undefined && codes[it.id].level !== null));
+  if (!shown.length) { const p = document.createElement("p"); p.className = "empty";
+    p.textContent = items.length ? "All 40 are coded. Tell Claude you're done." : "The list did not load. Reload the page."; list.append(p); }
+  shown.forEach(it => list.append(card(it)));
+  progress();
+}
+
+for (const [id, f] of [["f-all", "all"], ["f-todo", "todo"]]) {
+  $(id).addEventListener("click", () => { filter = f;
+    $("f-all").setAttribute("aria-pressed", String(f === "all")); $("f-todo").setAttribute("aria-pressed", String(f === "todo")); render(); });
+}
+
+(async function start() {
+  codes = local("get");
+  try { items = (await (await fetch("items.json")).json()).items; } catch (e) { items = []; }
+  render();
+  const fail = setTimeout(() => setState("Shared storage not answering; saving in this browser for now", true), 10000);
+  try { db = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch (e) { db = null; }
+  if (!db) { clearTimeout(fail); setState("Saving in this browser only (open in claude.ai to save for Claude)", true); return; }
+  let first = true;
+  db.collection("codes").onSnapshot(snap => {
+    clearTimeout(fail);
+    const remote = {};
+    snap.docs.forEach(d => { remote[d.id] = d.data() || {}; });
+    // Keep newer local edits; otherwise take the stored rows.
+    for (const id of Object.keys(remote)) {
+      const l = codes[id], r = remote[id];
+      if (!l || !l.updated || (r.updated && r.updated >= l.updated)) codes[id] = r;
+    }
+    local("set", codes);
+    if (first) { first = false; render(); setState("All changes saved"); }
+    else progress();
+  }, e => { clearTimeout(fail); setState("Storage error: " + ((e && e.message) || "unknown") + ". Saving in this browser.", true); db = null; });
+})();
+</script>
