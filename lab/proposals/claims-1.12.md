@@ -1,6 +1,7 @@
 # Proposal for protocol 1.12: how loudly does each image claim ARMv6 support? (T12)
 
-**Status: proposed 2026-11-17, not yet approved.** Written after T8. T8's term
+**Status: approved 2026-11-17 as protocol 1.12** (approval in chat: "Yeah this
+is good", answering whether to approve it as written). Written (eaf81c1) after T8. T8's term
 matching, and a first exploratory split of the crashing repositories by claim
 level (seen in chat before writing this, and recorded in the notebook), are
 known. This test measures the same question more carefully. Its rubric, sample,
