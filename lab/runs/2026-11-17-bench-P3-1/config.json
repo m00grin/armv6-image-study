@@ -1,0 +1,20 @@
+{
+ "run_id": "2026-11-17-bench-P3-1",
+ "protocol_version": "1.3",
+ "platform": "P3",
+ "qemu_cpu": null,
+ "image": "armv6study-bench:1.3",
+ "expected_image_ids": [
+  "sha256:1ccc978984c93899d8dec663fb653e01fa3077c791fd892273d1f16728c013d1",
+  "sha256:77ffa5061cebc0142b5f4491e84821c1b5e554dc847e0b9dfdfcd516e35385f0"
+ ],
+ "repeats": 10,
+ "started_utc": "2026-11-17T04:21:54.800414Z",
+ "image_transfer": {
+  "exit_code": 0,
+  "wall_s": 7.03
+ },
+ "image_id": "sha256:77ffa5061cebc0142b5f4491e84821c1b5e554dc847e0b9dfdfcd516e35385f0",
+ "cores": 4,
+ "finished_utc": "2026-11-17T04:57:44.754646Z"
+}

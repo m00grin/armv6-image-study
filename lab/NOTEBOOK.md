@@ -475,3 +475,32 @@ Machines:
     a protocol addition and approval.
   - Cleanup: the three test images pulled for this were removed, along with the
     copied files and the Alpine index image used for version checks.
+- 04:21 to 04:57: **Benchmark run `2026-11-17-bench-P3-1`** on zero2w, protocol
+  1.3 settings ([`lab/harness/bench.py`](harness/bench.py),
+  [data](runs/2026-11-17-bench-P3-1/)). Ready state checked first: system running,
+  Docker active, no containers, images, or volumes, 0x0, 35.9 °C, load 0.01, 25 GB
+  free.
+  - Tools image copied with `docker save | docker load` in 7.0 s. The same image has
+    two digests: Docker's containerd store on the workstation reports the manifest
+    digest (`1ccc9789...13d1`), the board's overlay2 store reports the config digest
+    (`77ffa506...385f0`). The harness first compared only one and would have refused
+    to run; fixed before the run to accept exactly these two.
+  - 70 runs, all exit 0. `get_throttled` 0x0 before every run; temperature 35.4 to
+    40.8 °C. 10 repeats each:
+
+    | Benchmark | Median | Min | Max | CV |
+    |---|---|---|---|---|
+    | CPU, 1 thread (sysbench, max prime 20,000) | 17.44 events/s | 17.42 | 17.44 | 0.0% |
+    | CPU, 4 threads | 69.50 events/s | 69.10 | 69.67 | 0.3% |
+    | Memory (1 MiB blocks, 2 GiB) | 574.5 MiB/s | 571.5 | 582.7 | 0.6% |
+    | Seq write, 1 MiB, O_DIRECT | 18.09 MiB/s | 17.99 | 18.14 | 0.3% |
+    | Seq read, 1 MiB, O_DIRECT | 22.00 MiB/s | 21.94 | 22.07 | 0.2% |
+    | Random read, 4 KiB, QD1 | 1,465 IOPS | 1,437 | 1,495 | 1.2% |
+    | Random write, 4 KiB, QD1 | 326 IOPS | 323 | 327 | 0.4% |
+
+  - Sequential read sits at the Pi Zero SD interface's practical ceiling (about
+    20 to 25 MB/s), so it measures the board, not the card. The random figures are
+    at queue depth 1 through ext4, not the A1 rating's test conditions, so they are
+    not a check of that rating.
+  - Afterward: test volume removed; no containers left. The tools image stays on the
+    board on purpose for later runs. Outputs checked: no private values.
