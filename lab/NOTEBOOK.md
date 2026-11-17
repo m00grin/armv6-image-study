@@ -504,3 +504,20 @@ Machines:
     not a check of that rating.
   - Afterward: test volume removed; no containers left. The tools image stays on the
     board on purpose for later runs. Outputs checked: no private values.
+- 07:00 to 07:25: **Prep for protocol 1.4** (decode test, workstation benchmark
+  limits). Draft: [proposals/decode-1.4.md](proposals/decode-1.4.md). Nothing built
+  or run.
+  - Tier 1 scan check at 07:05: 728 of 1,714 images written, 11 rate-limit waits so
+    far, still running. Not touched.
+  - C4 facts, read without pulling the image: base `alpine-minirootfs-3.24.4-armhf`
+    (config history in the scanner cache); `libdav1d 1.5.3-r0`, `musl 1.2.6-r3`
+    (apk database, top layer, streamed from the registry); SHA-256 of
+    `/usr/lib/libdav1d.so.7.0.0` is `293e2613...4f4b`. Blob downloads carried no
+    rate-limit header, so they did not use any of the scan's pulls.
+  - Alpine v3.24 package indexes (`main` and `community`, `armhf` and `x86_64`,
+    from dl-cdn.alpinelinux.org) checked: `dav1d 1.5.3-r0` and `musl 1.2.6-r3` on
+    armhf; `aom 3.14.1-r0` and `dav1d 1.5.3-r0` on x86_64.
+  - `bench.py`: workstation runs now capped at 2 GiB memory and 512 processes per
+    container, and refuse to start if available memory is under 8 GiB, load is
+    over 2, or the scan is running. Guard tested: it refuses now, naming the scan
+    process. These limits take effect with protocol 1.4.

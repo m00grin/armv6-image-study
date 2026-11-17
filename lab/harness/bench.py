@@ -18,6 +18,9 @@ Settings (fixed for protocol 1.3):
   rand-read  fio --rw=randread  --bs=4k --size=1G --runtime=30 --time_based
   rand-write fio --rw=randwrite --bs=4k --size=1G --runtime=30 --time_based
 The volume is removed at the end.
+On the workstation (protocol 1.4, section 6) each container is capped at 2 GiB of
+memory and 512 processes, and the run refuses to start unless the machine is idle
+and the tier 1 scan has finished.
 """
 
 import argparse
@@ -40,6 +43,28 @@ IMAGE_IDS = {"sha256:1ccc978984c93899d8dec663fb653e01fa3077c791fd892273d1f16728c
 IMAGE_TAR = os.path.join(LAB, "tools", "images", "armv6study-bench-1.3.tar.gz")
 REPEATS = 10
 VOLUME = "armv6study-bench-data"
+# Workstation only (protocol 1.4, section 6): caps per container, and when not to start.
+WS_LIMITS = ["--memory", "2g", "--memory-swap", "2g", "--pids-limit", "512"]
+WS_MIN_AVAILABLE_GIB = 8
+WS_MAX_LOAD1 = 2.0
+SCAN_PATTERN = "^python3 -E -s scan.py"
+
+
+def workstation_ok():
+    """Return None if the workstation is idle enough to benchmark, else the reason."""
+    avail = None
+    for ln in open("/proc/meminfo"):
+        if ln.startswith("MemAvailable:"):
+            avail = int(ln.split()[1]) / 1024 / 1024
+    load1 = os.getloadavg()[0]
+    scan = subprocess.run(["pgrep", "-f", SCAN_PATTERN], capture_output=True, text=True).stdout.split()
+    if avail is None or avail < WS_MIN_AVAILABLE_GIB:
+        return f"available memory {avail} GiB is under {WS_MIN_AVAILABLE_GIB} GiB"
+    if load1 > WS_MAX_LOAD1:
+        return f"1-minute load average {load1:.2f} is over {WS_MAX_LOAD1}"
+    if scan:
+        return f"the scan is still running (pid {', '.join(scan)})"
+    return None
 FIO = ["fio", "--name=t", "--filename=/data/testfile", "--direct=1", "--ioengine=psync",
        "--iodepth=1", "--output-format=json"]
 
@@ -67,6 +92,11 @@ def main():
         ap.error("boards need --ssh; workstation platforms must not use it")
     m = Machine(a.ssh)
     storage = platform["remote"]
+    if not platform["remote"]:
+        why = workstation_ok()
+        if why:
+            print(f"STOP before starting: {why}", flush=True)
+            return 1
 
     day = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     n = 1
@@ -109,6 +139,9 @@ def main():
     base = ["docker", "run", "--rm", "--init", "--network", "none", "--platform", "linux/arm/v6"]
     if platform["qemu_cpu"]:
         base += ["-e", f"QEMU_CPU={platform['qemu_cpu']}"]
+    if not platform["remote"]:
+        base += WS_LIMITS
+        config["workstation_limits"] = WS_LIMITS
     if storage:
         base += ["-v", f"{VOLUME}:/data"]
     for rep in range(1, REPEATS + 1):
