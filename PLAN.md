@@ -164,7 +164,8 @@ the problem started and whether it was ever fixed.
 - **Code:** a new git repo here (`armv6-image-study`) with the scanner, a README,
   `LICENSE` (MIT for code), `CITATION.cff`, and tests built around the validation cases.
 - **Dataset:** `data/results.csv` (one row per image) and `data/files.jsonl` (one row per
-  flagged file), licensed CC BY 4.0.
+  flagged file), licensed CC BY 4.0. Code: MIT. Report and data: CC BY 4.0 (confirmed
+  2026-11-17).
 - **Report:** a short paper-style write-up (Markdown, built to PDF): question, method,
   results, limits, and how to fix it (`PIP_NO_BINARY`, building wheels on v6, or dropping
   arm/v6).
@@ -177,8 +178,9 @@ the problem started and whether it was ever fixed.
   images are public and the finding is reproducible, but the write-up does not single out
   maintainers.
 - I decide on each maintainer contact case by case. Nothing is filed or
-  sent automatically. Approach: send a short, friendly note with the fix, and give
-  maintainers time to respond before the report is published.
+  sent automatically. Approach: send a short, friendly note with the fix. Maintainers
+  get **30 days** after notice before the report names their image (decided
+  2026-11-17; this is a compatibility bug, not a security issue).
 
 ## 8. Progress and next steps
 
