@@ -109,6 +109,8 @@ const LEVELS = [["0", "none"], ["1", "vague"], ["2", "platform"], ["3", "hardwar
 let items = [], codes = {}, db = null, filter = "all";
 const timers = {};
 const $ = (id) => document.getElementById(id);
+// Coded = a level chosen, or marked unreadable (unreadable repositories need no level).
+const isDone = (c) => !!c && ((c.level !== undefined && c.level !== null) || c.unreadable === true);
 
 function setState(text, err) { const s = $("state"); s.textContent = text; s.classList.toggle("err", !!err); }
 
@@ -118,7 +120,7 @@ function local(op, val) {
 }
 
 function progress() {
-  const n = items.filter(it => codes[it.id] && codes[it.id].level !== undefined && codes[it.id].level !== null).length;
+  const n = items.filter(it => isDone(codes[it.id])).length;
   $("count").textContent = `${n} of ${items.length || 40} coded`;
   $("meter").style.width = items.length ? (100 * n / items.length) + "%" : "0";
 }
@@ -141,7 +143,7 @@ function save(id) {
 function card(it) {
   const c = codes[it.id] || {};
   const el = document.createElement("article");
-  el.className = "card" + (c.level !== undefined && c.level !== null ? " done" : "");
+  el.className = "card" + (isDone(c) ? " done" : "");
   el.id = "card-" + it.id;
   const head = document.createElement("div"); head.className = "head";
   const idEl = document.createElement("span"); idEl.className = "id"; idEl.textContent = it.id;
@@ -170,7 +172,8 @@ function card(it) {
   for (const [key, label] of [["disclaims", "Disclaims ARMv6"], ["unreadable", "Pages unreadable"]]) {
     const lab = document.createElement("label");
     const cb = document.createElement("input"); cb.type = "checkbox"; cb.id = `${key}-${it.id}`; cb.checked = !!c[key];
-    cb.addEventListener("change", () => { codes[it.id] = Object.assign({}, codes[it.id], { [key]: cb.checked }); save(it.id); });
+    cb.addEventListener("change", () => { codes[it.id] = Object.assign({}, codes[it.id], { [key]: cb.checked });
+      el.classList.toggle("done", isDone(codes[it.id])); save(it.id); });
     lab.append(cb, document.createTextNode(label));
     flags.append(lab);
   }
@@ -183,7 +186,7 @@ function card(it) {
 
 function render() {
   const list = $("list"); list.replaceChildren();
-  const shown = items.filter(it => filter === "all" || !(codes[it.id] && codes[it.id].level !== undefined && codes[it.id].level !== null));
+  const shown = items.filter(it => filter === "all" || !isDone(codes[it.id]));
   if (!shown.length) { const p = document.createElement("p"); p.className = "empty";
     p.textContent = items.length ? "All 40 are coded. Tell Claude you're done." : "The list did not load. Reload the page."; list.append(p); }
   shown.forEach(it => list.append(card(it)));
