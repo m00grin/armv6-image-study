@@ -33,7 +33,7 @@ ROOT = os.path.dirname(LAB)
 BOARDS_FILE = os.path.expanduser("~/.config/armv6-image-study/boards.env")
 BOARD_OF = {"P3": "zero2w", "P4": "zerow"}
 TESTS = {"controls": ("run.py", ""), "decode": ("decode.py", "decode-"), "probes": ("probes.py", "probes-"),
-         "bench": ("bench.py", "bench-"), "webp": ("webp.py", "webp-")}
+         "bench": ("bench.py", "bench-"), "webp": ("webp.py", "webp-"), "t11": ("t11.py", "t11-")}
 LOAD_WAIT_S, LOAD_POLL_S = 600, 30
 
 
