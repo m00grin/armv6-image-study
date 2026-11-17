@@ -1,8 +1,16 @@
 # Proposal for protocol 1.4: libdav1d decode test, workstation benchmark limits
 
-**Status: draft, 2026-11-17. Nothing here has been built or run yet.** The idea of a
-decode test and of the workstation benchmarks was agreed in chat; this file fixes
-the details for approval.
+**Status: approved 2026-11-17, as protocol 1.4.** Changes found while building,
+before any run:
+- dav1d's switch for "no assembly" is `--cpumask 0`. `none` (written below
+  originally) is not a valid value; `dav1d --help` in the armhf build lists `0`,
+  `neon`, `dotprod`, and `i8mm`.
+- Clips: the first encodes (`--cq-level=40`, then 16 with almost no texture) were
+  only 11 to 23 KB, too little to exercise the decoder. The pattern got fine
+  texture and stronger noise; final clips are about 900 KB each. Final settings:
+  `aomenc --passes=1 --cpu-used=4 --end-usage=q --cq-level=16 --threads=1
+  --kf-max-dist=15 --limit=30 --ivf`, plus `--bit-depth=10 --input-bit-depth=10`
+  for clip B. The x86_64 decoder gives the same MD5 with and without assembly.
 
 ## 1. Why a decode test
 
@@ -68,11 +76,11 @@ COPY clip-a.ivf clip-b.ivf /clips/
 
 ```
 docker run --rm --init --network none --platform linux/arm/v6 \
-  --entrypoint dav1d <test image> -i /clips/clip-X.ivf --muxer md5 -o -  [--cpumask none]
+  --entrypoint dav1d <test image> -i /clips/clip-X.ivf --muxer md5 -o -  [--cpumask 0]
 ```
 
 - Two modes per clip: **auto** (dav1d picks its own code by CPU features) and
-  **C only** (`--cpumask none`, no assembly at all).
+  **C only** (`--cpumask 0`, no assembly at all).
 - 2 clips x 2 modes x 5 repeats, on every platform (P1 to P4, then the secondary
   CPUs). Time limit 600 s per run (the Zero W is slow).
 - Outcomes as in section 6, plus **ok-wrong-output** when the run exits 0 but the

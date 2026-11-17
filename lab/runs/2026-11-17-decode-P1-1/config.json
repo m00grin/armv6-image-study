@@ -1,0 +1,31 @@
+{
+ "run_id": "2026-11-17-decode-P1-1",
+ "protocol_version": "1.4",
+ "test": "T3",
+ "platform": "P1",
+ "platform_desc": "workstation, QEMU default CPU",
+ "qemu_cpu": null,
+ "image": "armv6study-decode:1.4",
+ "expected_image_ids": [
+  "sha256:1a7043883655d088403331869303313e3ae4b6b22673b431aa3f12679be52083",
+  "sha256:700098330309fcb0ab115fb4708c5aa9ec043835b43b4894cd2cc65e8ed3939f",
+  "sha256:cc6e99d0bbcc37ef0b12701b19cb8cd2964708f4e4ebced5a0c7b4118a01df41"
+ ],
+ "reference_md5": {
+  "clip-a": "aa658f6366f0017d59138bba2b39558b",
+  "clip-b": "f823d16c265397f8afde6a89a50f8f1a"
+ },
+ "modes": {
+  "auto": [],
+  "c-only": [
+   "--cpumask",
+   "0"
+  ]
+ },
+ "repeats": 5,
+ "limit_s": 600,
+ "started_utc": "2026-11-17T07:13:48.083602Z",
+ "image_id": "sha256:700098330309fcb0ab115fb4708c5aa9ec043835b43b4894cd2cc65e8ed3939f",
+ "kernel_log": "available",
+ "finished_utc": "2026-11-17T07:14:02.713773Z"
+}

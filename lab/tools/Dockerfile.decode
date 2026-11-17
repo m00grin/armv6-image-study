@@ -1,0 +1,13 @@
+# Decode test image for protocol 1.4 (lab/proposals/decode-1.4.md).
+# C4 (nginx:alpine, arm/v6 manifest, by digest) plus Alpine's dav1d decoder at the
+# same version as the libdav1d C4 already ships. The build fails unless the library
+# is byte-identical to C4's.
+FROM --platform=linux/arm/v6 docker.io/library/nginx@sha256:4e57cc6f25c92d88b452640a71db9b9072e1df98ba3ef613bb283e4aac6f24f4
+RUN echo "293e261381f5691f3c2bdff5b40768bc998ccc4941cf5c07f404e0f62d3b4f4b  /usr/lib/libdav1d.so.7.0.0" > /tmp/lib.sha256 \
+ && sha256sum -c /tmp/lib.sha256 \
+ && apk info -v | sort > /c4-packages.txt \
+ && apk add --no-cache dav1d=1.5.3-r0 \
+ && sha256sum -c /tmp/lib.sha256 \
+ && apk info -v | sort > /decode-packages.txt \
+ && rm /tmp/lib.sha256
+COPY clip-a.ivf clip-b.ivf SHA256SUMS /clips/

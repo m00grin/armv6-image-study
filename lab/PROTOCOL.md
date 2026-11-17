@@ -1,13 +1,14 @@
 # Test protocol
 
-**Version 1.3, 2026-11-17.** 1.0 (approved) plus: 1.1 set the T2 time limit
+**Version 1.4, 2026-11-17.** 1.0 (approved) plus: 1.1 set the T2 time limit
 (section 5) and which ready-state checks apply to the workstation (section 4); 1.2
 runs every container with `--init` (section 5), both before any run; 1.3 adopts the
 disassembly and benchmark tools in
 [proposals/tools-1.3.md](proposals/tools-1.3.md) (sections 7 and 8), approved
-after runs P1 and P2 and during P3, which they do not affect.
-Benchmark tools and settings (section 8) still need their own approval before any
-benchmark runs.
+after runs P1 and P2 and during P3, which they do not affect; 1.4 adds test T3, a
+libdav1d decode test (sections 5 and 6), and limits for workstation benchmarks
+(section 8), from [proposals/decode-1.4.md](proposals/decode-1.4.md), approved
+after P1 to P3 and before any T3 run or workstation benchmark.
 
 This protocol checks the scanner's static verdicts by running the flagged code, on
 real ARMv6 and ARMv8 boards and under emulation, and measures each run. Every run
@@ -102,8 +103,16 @@ stopped and recorded as `running`.
 - Time limit for every T2 run: 120 s. A run that reaches it is stopped and
   recorded as `timeout`.
 - Shared library with no Python in the image (C4): there is no meaningful way to
-  run its code in isolation. It is recorded as **not executable** and judged by
-  disassembly only (section 7).
+  run its code in isolation from C4 itself. It is recorded as **not executable** in
+  T2 and tested by T3 instead.
+
+**T3, decode (C4's libdav1d, from 1.4).** The test image `armv6study-decode:1.4` is
+C4 plus Alpine's `dav1d 1.5.3-r0` program; the build checks that
+`/usr/lib/libdav1d.so.7.0.0` stays byte-identical to C4's. It decodes two committed
+AV1 clips (`lab/decode/`: A 8-bit, B 10-bit, 352x288, 30 frames) in two modes,
+`auto` and `c-only` (`--cpumask 0`), 5 repeats each, 600 s limit per run. The MD5
+of the decoded frames must match the x86_64 reference. Details:
+[proposals/decode-1.4.md](proposals/decode-1.4.md).
 
 C2 and C5 have no flagged files. For them, T2 imports the same modules as their
 broken counterparts (C2: `markupsafe`) to show the unflagged versions run.
@@ -117,7 +126,8 @@ Each run gets exactly one outcome:
 | `crash-sigill` | Killed by SIGILL (exit code 132 from Docker, or signal 4) |
 | `crash-other` | Killed by another signal, recorded |
 | `error` | Exited non-zero without a signal, for example a Python ImportError |
-| `ok` | Did what the test asks (T2), or exited the same way as on P3 (T1) |
+| `ok` | Did what the test asks (T2, T3 with the reference MD5), or exited the same way as on P3 (T1) |
+| `ok-wrong-output` | T3 only: exited 0 but the MD5 differs from the reference |
 | `running` | Still running at the T1 time limit, then stopped |
 | `timeout` | Hit the time limit (T2) |
 | `infra` | The test could not run (pull failure, Docker error); not counted as a result |
@@ -160,9 +170,10 @@ Once per machine per protocol version, after the control tests:
 - **CPU:** a short, fixed workload for comparing raw speed across boards and
   emulation.
 
-Benchmark tools run inside containers pinned by digest. They write only to a
-temporary file inside the container, which is deleted afterward. The exact tools
-and settings will be proposed as protocol version 0.2 before any benchmark runs.
+Benchmark tools and settings: [proposals/tools-1.3.md](proposals/tools-1.3.md)
+(1.3). On the workstation (1.4), each benchmark container is capped at 2 GiB of
+memory and 512 processes, and a batch starts only with 8 GiB or more available,
+1-minute load at most 2, and the tier 1 scan finished.
 
 ## 9. Order and isolation
 

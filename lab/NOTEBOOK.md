@@ -521,3 +521,45 @@ Machines:
     container, and refuse to start if available memory is under 8 GiB, load is
     over 2, or the scan is running. Guard tested: it refuses now, naming the scan
     process. These limits take effect with protocol 1.4.
+- 07:25: **Protocol 1.4 approved** as drafted. Approved after P1 to P3 and before any
+  T3 run or workstation benchmark. [PROTOCOL.md](PROTOCOL.md) now at 1.4;
+  `bench.py` records 1.4 for runs from now on.
+- 07:30 to 08:05: **T3 tools built.**
+  - `armv6study-encode:1.4` (x86_64, same Alpine 3.24.4 base digest as the
+    disassembly image, `aom 3.14.1-r0`, `dav1d 1.5.3-r0`).
+  - Correction to the proposal, before any run: dav1d's "no assembly" switch is
+    `--cpumask 0`; `none` is not a valid value (`dav1d --help`, both x86_64 and
+    armhf builds). Proposal and protocol updated.
+  - Clips: first encodes were 11 KB (`--cq-level=40`) and 23 KB (`--cq-level=16`),
+    too little coded data to exercise the decoder. Added fine texture and stronger
+    noise to `make-y4m.py`; final clips about 900 KB each ([lab/decode](decode/)).
+    The x86_64 reference decode gives the same MD5 with and without assembly.
+  - `armv6study-decode:1.4`: `FROM` C4 by digest. Build log shows
+    `libdav1d.so.7.0.0: OK` against `293e2613...4f4b` before and after
+    `apk add dav1d=1.5.3-r0`; the only package added is `dav1d-1.5.3-r0`
+    ([package list](tools/decode-1.4-packages.txt)). Image digests: list
+    `70009833...939f`, manifest `cc6e99d0...df41`, config `1a704388...2083`. Saved
+    tar SHA-256 `8b613d16...97e1` (not committed; rebuilt from the Dockerfile).
+  - The build pulled C4 from Docker Hub once (a few manifest requests shared with
+    the scan's hourly allowance).
+  - Harness: [`lab/harness/decode.py`](harness/decode.py).
+  - Sanity check under emulation, same image: P1 reports `armv7l` with `neon`,
+    P2 reports `armv6l` without it.
+- 08:05 to 08:20: **T3 runs** (20 runs each: 2 clips x 2 modes x 5 repeats).
+
+  | Run | Platform | Outcome | Wall time, median (min to max) |
+  |---|---|---|---|
+  | `2026-11-17-decode-P1-1` | default QEMU | 20 of 20 `ok` | 0.70 s (0.66 to 0.78) |
+  | `2026-11-17-decode-P2-1` | QEMU arm1176 | 20 of 20 `ok` | 0.75 s (0.71 to 0.81) |
+  | `2026-11-17-decode-P3-1` | zero2w | 20 of 20 `ok` | 2.91 s (2.57 to 4.53) |
+
+  - Every MD5 matches the x86_64 reference, in both modes, for both clips.
+  - P3: ready state checked first (running, 0x0, 33.2 °C, load 0.00, no containers
+    or volumes). Image copied over SSH; temperature 33.8 to 35.4 °C, 0x0 before
+    every run. No matching kernel log lines on any platform.
+  - Under P2 there is no NEON, so auto mode runs the C code and any non-NEON
+    assembly, and it still decodes correctly. That points to the 273 MOVW/MOVT not
+    being on the decode paths these clips use, but P2 is emulation; P4 is the test
+    that counts.
+  - Wall time is mostly container start-up; these clips are too short to compare
+    decoder speed between modes. T3 measures correctness, not speed.
