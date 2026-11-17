@@ -1,0 +1,147 @@
+# Lab notebook
+
+A dated record of every action taken for this study: the command, the result, and
+anything that went wrong. Times are UTC. Times marked "about" were reconstructed
+afterward from file timestamps and the session log; all others were recorded when
+the step ran. Raw output for hardware steps is in `lab/<board>/`.
+
+Network addresses, user names, and other details of the test network are left out
+on purpose. Commands show them as `<user>` and `<board>`.
+
+Machines:
+
+- **Workstation:** x86_64, Linux Mint, Python 3.12.3, QEMU user mode 8.2.2
+  (`qemu-user-static 1:8.2.2+ds-0ubuntu1.18`).
+- **zero2w:** Raspberry Pi Zero 2 W Rev 1.0, positive control (ARMv8 CPU running a
+  32-bit OS). Baseline: [zero2w/2026-11-17-baseline.txt](zero2w/2026-11-17-baseline.txt).
+- **zerow:** Raspberry Pi Zero W, ARMv6 test board. Not yet set up.
+
+---
+
+## 2026-11-16 (UTC)
+
+### 22:17 to 22:35: plan, scanner, validation, pilot
+
+- 22:17: Study folder created. Plan drafted ([PLAN.md](../PLAN.md)) and approved.
+- About 22:25: Scanner v0.1.0 written (`armv6scan/`), standard library only.
+- 22:30: Validation scan of `ghcr.io/m00grin/ph-intercept:1.5.4` and `:1.5.5`.
+  - First result: both flagged, because Alpine's musl loader
+    (`/lib/ld-musl-armhf.so.1`) is marked Thumb-2 on an ARMv6KZ baseline.
+  - Decision: Thumb-2, NEON, or VFPv3 markers on an ARMv6 baseline indicate code
+    chosen at run time, not proof of breakage. New verdict "mixed", not counted as
+    broken. Only `Tag_CPU_arch` newer than ARMv6KZ counts as incompatible.
+  - Rescan: 1.5.4 broken-on-use (MarkupSafe `_speedups`, wheel tag
+    `cp314-cp314-musllinux_1_2_armv7l`, `Tag_CPU_arch=v7`); 1.5.5 clean. Matches
+    the known bug and its fix.
+- 22:30 to 22:32: Pilot on 12 more images ([docs/pilot.md](../docs/pilot.md)).
+  certbot/certbot shows the same wheel bug; nginx:alpine `libdav1d` flagged, likely
+  a false positive. Docker Hub anonymous limit measured: 100 manifest pulls per
+  hour (`ratelimit-limit: 100;w=3600`); the pilot used 9.
+
+### 22:40 to 22:58: Go support, candidate collector
+
+- Go build info reader added: `GOARM` read from the `\xff Go buildinf:` block.
+  traefik and AdGuard Home both `GOARM=6`, so compatible instead of unknown.
+- Candidate collector and tag selector written. Small test: 15 of the first 40
+  popular repositories had an arm/v6 tag. Many official images build arm/v6 only
+  on Alpine tags, so the selector also picks the Alpine tag.
+- Docker Hub search without login stops at 200 results per query
+  ("pagination too large for anonymous requests").
+
+### 23:06 to 23:40: candidate collection
+
+- 23:06: A Docker Hub personal access token (Public Repo Read-only, 30 days) was
+  created by the author and stored outside the repo, readable only by its owner.
+  With it, search pages past 200 results and the registry pull limit is 200 per
+  hour (`ratelimit-limit: 200;w=3600`).
+- About 23:07: `python3 -E -s -m armv6scan.candidates collect` started.
+- About 23:10: GitHub collection started (`python3 -E -s -m armv6scan.github`),
+  read-only, with the author's GitHub login.
+- About 23:25: Docker Hub collection stopped after 8 HTTP 429 responses from the
+  search API, which sends no reset header. Fix: reuse saved responses, exponential
+  back-off up to 900 s, 3 s pause between search calls. Restarted; it reused 104
+  saved responses.
+- 23:36: GitHub collection done: 4,357 workflow files in 3,267 repositories; 563
+  repositories with 50+ stars (not forks, not archived) naming 952 candidate
+  images (637 GHCR, 303 Docker Hub, 12 Quay).
+
+## 2026-11-17 (UTC)
+
+### 00:00 to 00:06: emulation setup on the workstation
+
+- 00:02: `qemu-user-static` and `binfmt-support` installed with apt. The author
+  also ran `docker run --privileged --rm tonistiigi/binfmt --install arm`; the
+  distro QEMU stayed the registered handler (`/proc/sys/fs/binfmt_misc/qemu-arm`,
+  interpreter `/usr/libexec/qemu-binfmt/arm-binfmt-P`, flags `POF`).
+- About 00:05: What an arm/v6 container reports as its CPU:
+
+  ```bash
+  docker run --rm --network none --platform linux/arm/v6 alpine:latest uname -m
+  docker run --rm --network none --platform linux/arm/v6 -e QEMU_CPU=arm1176 alpine:latest uname -m
+  ```
+
+  | Emulation | `uname -m` |
+  |---|---|
+  | Default QEMU | `armv7l` |
+  | `QEMU_CPU=arm1176` | `armv6l` |
+
+  This is the mechanism behind the ph-intercept bug: under default QEMU, pip sees
+  `armv7l` and chooses armv7l wheels. Containers removed on exit; the image was
+  removed afterward.
+
+### 00:00 to 00:47: Pi Zero 2 W setup
+
+- About 00:00: The Zero 2 W's SD card held an unrelated earlier install. Decision:
+  reflash for the study.
+- About 00:05: First flash with Raspberry Pi Imager **1.8.5** (Ubuntu package
+  `rpi-imager 1.8.5+noembed-0ubuntu5`): Raspberry Pi OS Lite (32-bit), Trixie,
+  image 2026-10-06; hostname `zero2w`, Wi-Fi, SSH with public key only. A 5 GHz
+  network was first selected and corrected to 2.4 GHz before writing, since Pi
+  Zero boards have no 5 GHz radio.
+- About 00:15: **Failure.** The board never joined the network (no `zero2w.local`
+  name, no new Raspberry Pi MAC address in a ping sweep of the local subnet).
+  Likely cause: Trixie-based Raspberry Pi OS applies first-boot settings through
+  cloud-init, and Imager 1.8.5 writes them in the older format, so Wi-Fi, user, and
+  SSH were not applied. Not confirmed by inspecting the card.
+- 00:18: Raspberry Pi Imager **2.0.12** (AppImage) downloaded from
+  raspberrypi.com. Reflashed with the same choices.
+- About 00:24: Board joined Wi-Fi (2.4 GHz). First SSH attempt: "Connection
+  refused", still booting. Port 22 opened about 20 s later.
+- 00:26: First SSH connection (`StrictHostKeyChecking=accept-new`), host key saved.
+  Read-only check:
+
+  | Check | Result |
+  |---|---|
+  | `hostname` | `zero2w` |
+  | `uname -m` | `armv7l` |
+  | Board | Raspberry Pi Zero 2 W Rev 1.0 |
+  | OS | Raspbian GNU/Linux 13 (trixie) |
+  | Memory | 424 MiB total, about 308 MiB available |
+  | Root disk | 29 GB, 2.1 GB used |
+
+- 00:28: Docker install attempted over a non-interactive SSH session
+  ([log](zero2w/2026-11-17-install-docker.log)). **Failed before any change:**
+  `sudo` on this image requires the user's password. Nothing was installed.
+- About 00:30 to 00:44: The author ran the install interactively
+  (`sudo apt-get update && sudo apt-get install -y docker.io && sudo usermod -aG
+  docker <user>`), then `sudo apt update && sudo apt upgrade`, which included a
+  kernel update, then rebooted. Output of these steps was not captured; the
+  resulting state is recorded in the baseline below.
+- 00:44:16: Board booted on the updated kernel.
+- 00:47: Baseline inventory taken with [`lab/inventory.sh`](inventory.sh)
+  ([output](zero2w/2026-11-17-baseline.txt)). The first run printed the boot time
+  in local time labeled as UTC; the script was fixed to compute it from
+  `/proc/uptime` and rerun. Key values:
+
+  | Item | Value |
+  |---|---|
+  | CPU | ARMv7 Processor rev 4 (v7l); features include `neon vfpv3 vfpv4 idiva` |
+  | Kernel | `6.18.60+rpt-rpi-v7` (Raspbian `1:6.18.60-1+rpt1`, 2026-11-03) |
+  | Firmware | build of 2026-09-14, `a86983925695a7e63166327d7c002d64040ed31d` |
+  | OS image | Raspberry Pi reference 2026-10-06, pi-gen `291c62c1` stage2, armhf |
+  | Docker | `docker.io 26.1.5+dfsg1` (linux/arm), overlay2, cgroup v2 |
+  | containerd / runc | `1.7.24~ds1-6+deb13u1` / `1.1.15+ds1-2` |
+  | Packages | 667 |
+
+  From here on, zero2w is frozen: no package updates until testing is finished,
+  unless recorded here with a new baseline.

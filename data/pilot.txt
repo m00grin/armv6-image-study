@@ -1,0 +1,19 @@
+# Pilot sample, frozen 2026-11-16. Mix of Docker Official Images and popular
+# self-hosted images expected to publish linux/arm/v6. Not a random sample.
+# Validation pair (the motivating case):
+ghcr.io/m00grin/ph-intercept:1.5.4
+ghcr.io/m00grin/ph-intercept:1.5.5
+# Docker Official Images
+alpine:latest
+python:3-alpine
+redis:alpine
+nginx:alpine
+haproxy:alpine
+eclipse-mosquitto:latest
+traefik:latest
+telegraf:alpine
+# Community / self-hosted
+pihole/pihole:latest
+adguard/adguardhome:latest
+nodered/node-red:latest
+certbot/certbot:latest

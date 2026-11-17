@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software or dataset, please cite it as below."
+title: "armv6-image-study: How many linux/arm/v6 container images are quietly broken?"
+type: software
+authors:
+  - given-names: Michael
+    family-names: Ugrin
+    orcid: "https://orcid.org/0009-0006-3909-9644"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/m00grin/armv6-image-study"
+abstract: >-
+  A read-only scanner and dataset measuring how many container images that
+  publish a linux/arm/v6 variant contain native code built for ARMv7 or newer,
+  which crashes with "Illegal instruction" on Raspberry Pi Zero, Zero W, and
+  Pi 1 hardware. The scanner reads ELF headers and ARM build attributes from
+  registry layers without pulling or running images.
+keywords:
+  - containers
+  - Docker
+  - ARMv6
+  - Raspberry Pi
+  - Python wheels
+  - multi-architecture builds
+  - QEMU

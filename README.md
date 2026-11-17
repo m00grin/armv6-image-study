@@ -1,0 +1,140 @@
+# armv6-image-study
+
+**How many `linux/arm/v6` container images are quietly broken?**
+
+Many multi-arch images publish a `linux/arm/v6` build for the Raspberry Pi Zero,
+Zero W, and Pi 1. Those images are usually built on x86 machines under QEMU,
+and QEMU tells the build it is running on an ARMv7 CPU. pip believes it and
+installs ARMv7 wheels. The image builds, CI passes, and the first time anyone runs
+it on real ARMv6 hardware, a compiled module crashes with "Illegal instruction".
+
+This repository holds a read-only scanner that finds such images without pulling
+or running them, the dataset it produces, and the write-up.
+
+## Why this study exists
+
+I found this bug in my own project. [ph-intercept][phi] 1.5.4 shipped an arm/v6
+image with the ARMv7 build of MarkupSafe (wheel tag
+`cp314-cp314-musllinux_1_2_armv7l`). It passed every check I had, because none of
+them ran on an ARMv6 CPU. Release 1.5.5 fixed it by building MarkupSafe from
+source on arm/v6 ([changelog][phi-changelog], [fix][phi-fix]). If it happened to
+me with one dependency, it is likely happening elsewhere, and nobody has counted.
+This study counts.
+
+The scanner's first test is that case: it must flag 1.5.4 and pass 1.5.5. It does
+([pilot results](docs/pilot.md)).
+
+## How it works
+
+For each image the scanner:
+
+1. Reads the image index from the registry with an anonymous token (Docker Hub,
+   GHCR, or any OCI registry) and picks the `linux/arm/v6` manifest.
+2. Streams each layer and reads it as a tar archive in memory. Nothing is written
+   to disk except small JSON summaries, and nothing is executed.
+3. Applies the layers in order, including deletions, to get the final file tree.
+4. Reads the ELF header and the `.ARM.attributes` section of every executable and
+   shared library. These build attributes record the CPU the compiler targeted.
+   Go binaries have no such section, so for those it reads `GOARM` from the build
+   info Go embeds (the same data `go version -m` prints).
+5. Traces where each file came from: a Python wheel (using `*.dist-info/RECORD`
+   and the wheel tag in `WHEEL`), a Node addon, the distro, or the app.
+6. Follows the image's `Entrypoint` and `Cmd` to check whether the container can
+   start at all.
+
+### Verdicts per file
+
+The Pi Zero, Zero W, and Pi 1 use the ARM1176JZF-S: ARMv6KZ, VFPv2, no Thumb-2, no
+NEON.
+
+| Verdict | Meaning |
+|---|---|
+| `incompatible` | Baseline (`Tag_CPU_arch`) is v6T2, v7, or newer. Counted as broken. |
+| `mixed` | ARMv6 baseline, plus code marked Thumb-2, NEON, or VFPv3. This is how code that checks the CPU at run time looks. Reported, not counted as broken. |
+| `compatible` | ARMv6 or older, nothing newer marked. |
+| `unknown` | No build attributes and no Go build info. |
+
+For Go binaries, `GOARM=5` or `6` is compatible and `GOARM=7` is incompatible.
+| `wrong-arch` | Not 32-bit ARM at all. Counted as broken. |
+
+### Verdicts per image
+
+| Status | Meaning |
+|---|---|
+| `broken-at-start` | A file the default command needs to start is broken. |
+| `broken-on-use` | It starts, but some module or tool is broken and fails when used. |
+| `clean` | No broken files. |
+| `no-armv6` | The image does not publish `linux/arm/v6`. |
+
+## Usage
+
+Python 3.10 or newer, standard library only. `zstd` is needed for zstd layers.
+
+```bash
+python3 -E -s scan.py ghcr.io/m00grin/ph-intercept:1.5.4
+```
+
+```bash
+python3 -E -s scan.py --list data/pilot.txt
+```
+
+```bash
+python3 -E -s -m armv6scan.summarize results data/pilot
+```
+
+Building the sample:
+
+```bash
+python3 -E -s -m armv6scan.candidates collect
+```
+
+```bash
+python3 -E -s -m armv6scan.candidates select
+```
+
+```bash
+python3 -E -s -m unittest discover -s tests -t .
+```
+
+An optional Docker Hub login raises the limits. Put a personal access token in
+`~/.config/armv6-image-study/dockerhub.env` (`chmod 600`) as `DOCKERHUB_USERNAME=`
+and `DOCKERHUB_TOKEN=` lines. The scanner reads it and never prints or stores it.
+
+Per-image results go to `results/`, layer summaries to `cache/`. The scanner stops
+before Docker Hub's anonymous limit runs out (it reads the `ratelimit-remaining`
+header) and a rerun picks up where it left off.
+
+## Limits
+
+- Build attributes record what the compiler was told to target, not every
+  instruction in the file. Files with hand-written assembly can be marked v7 while
+  only using it behind a CPU check. Flagged files are confirmed by disassembly and
+  on a real Pi Zero W before any result is published.
+- Go binaries built before Go 1.18 have no readable build settings and are reported
+  as unknown.
+- Only the default tag of each image is scanned unless a list says otherwise.
+
+## Documents
+
+- [Study plan](PLAN.md)
+- [Related work](docs/related-work.md)
+- [Pilot results](docs/pilot.md)
+
+## Disclosure
+
+Results are reported in aggregate. Maintainers of affected images are contacted
+privately with a suggested fix before the report names any image.
+
+## Citing
+
+See [`CITATION.cff`](CITATION.cff). A DOI will be added when the first release is
+archived on Zenodo.
+
+## License
+
+Code: MIT ([LICENSE](LICENSE)). Data and documents in `data/` and `docs/`:
+CC BY 4.0.
+
+[phi]: https://github.com/m00grin/ph-intercept
+[phi-changelog]: https://github.com/m00grin/ph-intercept/blob/main/CHANGELOG.md
+[phi-fix]: https://github.com/m00grin/ph-intercept/commit/aec7f44
