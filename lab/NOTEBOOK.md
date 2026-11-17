@@ -569,3 +569,19 @@ Machines:
 - 07:19: **Correction.** The four entries above first went into commit `29f00ee`
   with estimated times (07:00 to 08:20), written before checking. Replaced with
   times from the run configs, commit times, and file modification times.
+- **Protocol 1.5 draft and gap review** (times from file modification times and
+  `date -u`; nothing run under the protocol).
+  - 07:23: feasibility check for a coverage trace, outside any test batch: one P2
+    decode of clip A with `QEMU_LOG=in_asm,nochain` and `QEMU_LOG_FILENAME` passed
+    as environment variables. QEMU wrote 8,364 block addresses with raw bytes; the
+    MD5 was still correct. Log deleted afterward. Alpine v3.24 indexes have no
+    dav1d debug package; `aomenc 3.14.1` lists `--film-grain-test`.
+  - 07:25:12: [proposals/decode-1.5.md](proposals/decode-1.5.md) written (clips
+    C to F: film grain, 4:4:4, 12-bit; T4 coverage trace). Draft, not approved.
+  - 07:26:18: tier 1 category totals recounted from 946 result files, only to size
+    gaps (not results).
+  - 07:26:23: [proposals/gaps-2026-11-17.md](proposals/gaps-2026-11-17.md)
+    written. New finds while sizing: 42 images are bad only because of
+    "wrong-arch" files (2,744 x86_64 files across 64 images), so that rule needs
+    splitting into "mislabeled image" and "bundled foreign files"; "system"
+    origin mixes ARMv7 distribution ports with runtime-dispatch libraries.
