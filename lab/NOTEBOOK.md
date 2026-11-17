@@ -824,3 +824,11 @@ Machines:
   114 clean controls (10% of 1,144), C1 and C3 calibration; 657 images (535
   Docker Hub, 118 GHCR, 4 Quay). One repository name contains "michael"; it is a
   public Docker Hub namespace of someone else, not a personal detail.
+- 2026-11-17T15:24:22Z: **proposal for protocol 1.7** committed (b653a0b,
+  [proposals/intent-1.7.md](proposals/intent-1.7.md)): T8, whether each T7
+  repository intended to support ARMv6 hardware (v7 sibling build, documented
+  support, origin of the platform list, issue reports). Written during T7, before
+  any T8 measurement. The arm fallback chain it relies on was read in
+  containerd/platforms `compare.go` at commit 848e0109 before writing.
+- 2026-11-17T15:42:00Z: **protocol 1.7 approved** (f3a90e4), applies from T8 on.
+  T7, running under 1.6, is not affected.
