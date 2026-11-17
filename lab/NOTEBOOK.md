@@ -1141,3 +1141,10 @@ Machines:
     `crash-sigill` (its T1 exits 1 before reaching xmrig). So "broken on use" is
     real for at least two images that start fine.
   - Ready for the P4 half of T11 on the Zero W.
+- **Claim level, first look (exploratory, before any protocol):** the 117 crashing
+  repositories split by the strongest claim T8's term matching found in their
+  docs: 1 names ARMv6 hardware, 17 name the arm/v6 platform only, 4 name
+  Raspberry Pi generally, 82 say nothing, 13 have no docs found. Seen before
+  writing [proposals/claims-1.12.md](proposals/claims-1.12.md) (proposed, not
+  approved), which measures the same question with a fixed rubric, blinded
+  coding, and two coders.

@@ -1,0 +1,88 @@
+# Proposal for protocol 1.12: how loudly does each image claim ARMv6 support? (T12)
+
+**Status: proposed 2026-11-17, not yet approved.** Written after T8. T8's term
+matching, and a first exploratory split of the crashing repositories by claim
+level (seen in chat before writing this, and recorded in the notebook), are
+known. This test measures the same question more carefully. Its rubric, sample,
+and analysis are fixed here, before any repository is read for it.
+
+## 1. Why
+
+Every image in this study claims arm/v6 implicitly: its index lists
+`linux/arm/v6`, and Docker Hub shows that platform. What differs is whether the
+publisher also says so in words. A crash in an image whose documentation names
+the Pi Zero breaks a promise made to the people it was meant for; a crash in an
+image that only inherits arm/v6 from a copied platform list does not. T8's
+automatic term matching cannot tell these apart well: it misses wording such as
+"all Raspberry Pi models", cannot see a platform table drawn as an image, and
+cannot tell support from a warning.
+
+## 2. Rubric (fixed now)
+
+Each repository gets one level, the strongest claim found in its sources:
+
+| Level | Name | The documentation... |
+|---|---|---|
+| 3 | hardware claim | names an ARMv6 board or CPU as supported: Raspberry Pi Zero or Zero W, Pi 1 (A, B, A+, B+), Compute Module 1, ARM11 or ARM1176, BCM2835; or says it runs on "all" or "any" Raspberry Pi models |
+| 2 | platform claim | names arm/v6 as a supported or built platform: `linux/arm/v6`, `arm/v6`, `armv6`, `armv6l`, `arm32v6`, or a table or list of platforms that includes it |
+| 1 | vague | mentions Raspberry Pi without a model, or 32-bit ARM in general (`arm`, `arm32`, `armhf`, "ARM devices") |
+| 0 | none | none of the above |
+
+Plus two flags, recorded next to the level:
+- **disclaims:** says ARMv6 or a Pi Zero is not supported, untested, or known to fail
+- **unreadable:** the sources could not be read (none exist, or they failed to load)
+
+Where it is unclear, the lower level is chosen, with a one-line reason.
+
+## 3. Sources (fixed now)
+
+For each repository, exactly two: its Docker Hub description (Docker Hub
+repositories), and the README on the default branch of its GitHub source
+repository (from the image's `org.opencontainers.image.source` label, as in T8).
+No other pages. The text is fetched once into a local folder that is not
+committed, since it is other people's text; the records keep each source's URL,
+fetch time, SHA-256, and for READMEs the commit it came from.
+
+## 4. Sample (fixed now)
+
+From the 560 repositories of T8, grouped as in T8 (crashes on P2 / flagged, no
+crash / clean control): all 117 crashing, a random 117 of the 332 flagged with no
+crash, and all 111 clean controls: 345 repositories. Seed 20261119.
+
+## 5. Coders and blinding
+
+- **Coding sheet:** the 345 repositories in random order (seed 20261119), with
+  only the repository name and the links to its two sources. No group, no T7
+  outcome, no scan verdict, no image tag.
+- **Coder A, every repository:** a fresh Claude session (Claude Opus 5.5), started
+  for this task alone, given only the rubric, the sheet, and the fetched texts in
+  a folder outside the repository, and told not to read anything else. This
+  session (which has seen T7 and T8) does not code. The instruction and the
+  session's tool calls are kept, so it can be checked that it read nothing else.
+- **Coder B, a random 40 of the 345** (seed 20261119), drawn before coder A starts:
+  me, from the same sheet and sources, without seeing coder A's codes.
+- Not fully blind: both coders may recognize some repository names from earlier
+  work in this study. Reported as a limit.
+
+## 6. Analysis
+
+- Agreement on the 40: Cohen's kappa, weighted (linear, since the levels are
+  ordered) and unweighted, before any discussion. Then the two of us settle each
+  disagreement, and the agreed code replaces coder A's for those 40; the report
+  gives both the before and after counts.
+- Main result: the share at each level, per group, with Wilson 95% intervals; and
+  the share with an explicit claim (level 2 or 3) in crashing against
+  non-crashing repositories (flagged-no-crash and clean together, and each
+  apart), as a difference with a Newcombe 95% interval. Two-sided; no direction
+  is assumed.
+- Repositories marked unreadable are counted and left out of the shares.
+- Disclaimers are reported separately and never counted as a claim.
+
+## 7. Cost and order
+
+- Coder B: 40 repositories, probably 1 to 2 hours in total.
+- Fetching: 345 Docker Hub requests at least 1 s apart, and up to 345 GitHub
+  README reads (already within T8's limits).
+- Order: proposal approved, then the sheet, both samples, and the fetch committed
+  (hashes only), then coder B's 40 and coder A's 345 in either order, without
+  either seeing the other's codes, then the comparison.
