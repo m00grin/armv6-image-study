@@ -1262,3 +1262,10 @@ Machines:
     the four settings files differ from the image, the other 440 are identical.
   - The desktop automounted the root partition read-write for a few seconds
     before it was unmounted; that changes only its mount count and time.
+- 2026-11-17T23:05:07Z: **Zero W first boot, read-only check** (HARDWARE-SETUP
+  step 2): hostname `zerow`, `uname -m` **`armv6l`**, Raspberry Pi Zero W Rev 1.1,
+  Raspbian GNU/Linux 13 (trixie), 426 MiB memory, root file system expanded to
+  29 GB (2.1 GB used), `get_throttled` 0x0 on the shared Nekmit charger, 43.3 °C
+  (bare board), up 7 minutes. SSH answered about 100 s after first being tried,
+  after first boot's own reboot. The board's address is reserved on the router
+  and kept only in the private boards file.
