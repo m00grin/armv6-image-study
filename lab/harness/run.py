@@ -23,7 +23,7 @@ import sys
 import time
 import uuid
 
-PROTOCOL_VERSION = "1.2"
+PROTOCOL_VERSION = "1.10"
 REPEATS = 5
 T1_LIMIT = 30
 T2_LIMIT = 120
@@ -127,7 +127,7 @@ def classify_raw(rc, stopped):
 
 
 def docker_run(m, platform, ref, name, argv, limit, outdir, tag):
-    base = ["docker", "run", "--rm", "--init", "--name", name, "--network", "none", "--platform", "linux/arm/v6"]
+    base = ["docker", "run", "--rm", "--init", "--name", name, "--network", "none", "--dns", "192.0.2.1", "--dns-search", ".", "--platform", "linux/arm/v6"]
     if platform["qemu_cpu"]:
         base += ["-e", f"QEMU_CPU={platform['qemu_cpu']}"]
     if argv:

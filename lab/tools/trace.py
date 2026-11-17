@@ -92,7 +92,7 @@ def main():
     os.makedirs(a.out, exist_ok=True)
 
     tmp = tempfile.mkdtemp(prefix="armv6trace-")
-    cmd = ["docker", "run", "--rm", "--init", "--network", "none", "--platform", "linux/arm/v6",
+    cmd = ["docker", "run", "--rm", "--init", "--network", "none", "--dns", "192.0.2.1", "--dns-search", ".", "--platform", "linux/arm/v6",
            "--user", f"{os.getuid()}:{os.getgid()}", "-v", f"{tmp}:/q",
            "-e", "QEMU_LOG=in_asm,nochain,strace", "-e", "QEMU_LOG_FILENAME=/q/qemu.log"]
     if platform["qemu_cpu"]:

@@ -108,7 +108,7 @@ def main():
     os.makedirs(odir)
     print(f"run {run_id}", flush=True)
 
-    config = {"run_id": run_id, "protocol_version": "1.9", "platform": a.platform,
+    config = {"run_id": run_id, "protocol_version": "1.10", "platform": a.platform,
               "qemu_cpu": platform["qemu_cpu"], "image": IMAGE, "expected_image_ids": sorted(IMAGE_IDS),
               "repeats": REPEATS, "started_utc": utc()}
 
@@ -136,7 +136,7 @@ def main():
         m.run(["docker", "volume", "create", VOLUME], timeout=60)
 
     out = open(os.path.join(rdir, "bench.jsonl"), "w")
-    base = ["docker", "run", "--rm", "--init", "--network", "none", "--platform", "linux/arm/v6"]
+    base = ["docker", "run", "--rm", "--init", "--network", "none", "--dns", "192.0.2.1", "--dns-search", ".", "--platform", "linux/arm/v6"]
     if platform["qemu_cpu"]:
         base += ["-e", f"QEMU_CPU={platform['qemu_cpu']}"]
     if not platform["remote"]:

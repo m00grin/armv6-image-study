@@ -1,6 +1,6 @@
 # Test protocol
 
-**Version 1.9, 2026-11-17.** 1.0 (approved) plus: 1.1 set the T2 time limit
+**Version 1.10, 2026-11-17.** 1.0 (approved) plus: 1.1 set the T2 time limit
 (section 5) and which ready-state checks apply to the workstation (section 4); 1.2
 runs every container with `--init` (section 5), both before any run; 1.3 adopts the
 disassembly and benchmark tools in
@@ -23,7 +23,9 @@ of the Raspberry Pi OS Bookworm and Trixie Lite images, from
 [proposals/osimages-1.8.md](proposals/osimages-1.8.md), approved before either
 image was downloaded; 1.9 adds T10, runs that test T9's libwebp prediction on
 emulation and on the boards, from [proposals/webp-1.9.md](proposals/webp-1.9.md),
-approved before any libwebp run.
+approved before any libwebp run; 1.10 gives every container `--dns 192.0.2.1
+--dns-search .` (section 5) and records how T7's `running` outcomes are handled
+(section 9), approved after T7 (approval in chat: "Yes, do it").
 
 This protocol checks the scanner's static verdicts by running the flagged code, on
 real ARMv6 and ARMv8 boards and under emulation, and measures each run. Every run
@@ -101,7 +103,11 @@ while the same shell under `--init` exited with code 132 as expected.
 Each test runs **5 times** per platform. Any test whose 5 runs disagree is run
 **10 more times** on that platform to find out why. Benchmarks (section 8) run
 **10 times** each, since they measure time, where more samples help. Containers run with `--rm --network none`,
-no volumes, and a time limit.
+no volumes, and a time limit. From 1.10 also `--dns 192.0.2.1 --dns-search .`:
+without them Docker copies the host's DNS server and search domain into the
+container even with no network, and applications can print them. 192.0.2.1 is
+reserved for documentation (RFC 5737). With no network this changes nothing an
+application can do.
 
 **T1, startup.** Run the image's default command, with no arguments or
 configuration added, for at most 30 s; a container still running at 30 s is
@@ -221,6 +227,17 @@ memory and 512 processes, and a batch starts only with 8 GiB or more available,
 - One machine under test at a time. From 1.6, outcome-only tests on the
   workstation (T4, T5, T7) may run up to 8 containers at once; their wall times
   are marked parallel and never compared. Timed tests and boards stay serial.
+- **T7 `running` outcomes (1.10).** proposals/parallel-1.6.md says every T7
+  timeout is rerun serially. After T7, the records showed this would not change
+  any result: the calibration control C1 took 10.07 s on P2 next to 9 to 10
+  other containers against 9.96 s alone (about 1% slower), and of 700 SIGILL
+  runs the slowest came at 40.3 s, none at or above 45 s. A serial rerun could
+  only catch a crash in roughly the last 0.6 s before the 60 s limit. So
+  `running` outcomes are logged as they are, not rerun, except images whose own
+  runs end close to the limit (any outcome at or above 45 s that differs from
+  `running` among their runs): those are rerun serially, 5 runs per platform.
+  Images whose P1 and P2 outcomes differ without SIGILL go to the board
+  validation set (gap review D2).
 - Order per machine: ready state, pull C1 to C5, T1 then T2 for each image, after
   snapshot, remove test images, final snapshot.
 - Platform order: P1, P2, P3, then P4 once the Zero W is set up, then the secondary

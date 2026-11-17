@@ -25,7 +25,7 @@ import uuid
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from run import LAB, PLATFORMS, Machine, docker_run, kernel_log_lines, snapshot, utc, KERNEL_LOG_RE  # noqa: E402
 
-PROTOCOL_VERSION = "1.5"
+PROTOCOL_VERSION = "1.10"
 IMAGE = "armv6study-decode:1.5"
 # One image, three digests: the manifest list (what the workstation's containerd
 # store reports), the arm/v6 manifest, and the config (what a board's overlay2

@@ -1,0 +1,2 @@
+role,ref,repository,registry,armv6_digest,status_v2
+clean-control,arm32v6/docker:latest@sha256:a6db64471285af5dda53fe745c4e848581bf634c27543805f03522a5f64b5816,arm32v6/docker,registry-1.docker.io,sha256:5446fec52a661b828049fb6b8f0fdeba4dd4355a4f5fcfc351512c6bea6c2893,clean

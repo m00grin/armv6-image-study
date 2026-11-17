@@ -37,7 +37,7 @@ STRINGS = re.compile(r"/proc/cpuinfo|/proc/self/auxv|AT_HWCAP|OPENSSL_armcap|arm
 
 
 def tool(src, *args):
-    return subprocess.run(["docker", "run", "--rm", "--network", "none", "-v", f"{src}:/in:ro", IMAGE] + list(args),
+    return subprocess.run(["docker", "run", "--rm", "--network", "none", "--dns", "192.0.2.1", "--dns-search", ".", "-v", f"{src}:/in:ro", IMAGE] + list(args),
                           capture_output=True, text=True).stdout
 
 

@@ -21,7 +21,7 @@ import uuid
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from run import LAB, PLATFORMS, Machine, docker_run, kernel_log_lines, snapshot, utc, KERNEL_LOG_RE  # noqa: E402
 
-PROTOCOL_VERSION = "1.5"
+PROTOCOL_VERSION = "1.10"
 IMAGE = "armv6study-probe:1.5"
 IMAGE_IDS = {"sha256:d690f16294f4d0fe63ad57bcee8987dd957009fff89c39859ba2bf71708563ae",   # list
              "sha256:3ed1d580f213f42a8090c73c4a39449640c3db223c1f94ef59d223cc89a6ea7d",   # manifest

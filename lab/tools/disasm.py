@@ -61,14 +61,14 @@ def kinds(mnemonic, operands, raw, thumb):
 
 
 def analyse(path_in_container, name, all_addresses=False):
-    sym = subprocess.run(["docker", "run", "--rm", "--network", "none", "-v", f"{SRC}:/in:ro", IMAGE,
+    sym = subprocess.run(["docker", "run", "--rm", "--network", "none", "--dns", "192.0.2.1", "--dns-search", ".", "-v", f"{SRC}:/in:ro", IMAGE,
                           OBJDUMP, "-t", path_in_container], capture_output=True, text=True)
     mapping = {"$a": 0, "$t": 0, "$d": 0}
     for ln in sym.stdout.splitlines():
         parts = ln.split()
         if parts and parts[-1] in mapping:
             mapping[parts[-1]] += 1
-    proc = subprocess.Popen(["docker", "run", "--rm", "--network", "none", "-v", f"{SRC}:/in:ro", IMAGE,
+    proc = subprocess.Popen(["docker", "run", "--rm", "--network", "none", "--dns", "192.0.2.1", "--dns-search", ".", "-v", f"{SRC}:/in:ro", IMAGE,
                              OBJDUMP, "-d", "--wide", path_in_container],
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     counts, examples, total, every = {}, {}, 0, {}
@@ -102,6 +102,6 @@ if __name__ == "__main__":
     ALL = "--all" in sys.argv[1:]
     SRC = os.path.abspath([a for a in sys.argv[1:] if a != "--all"][0])
     results = [analyse(f"/in/{f}", f, ALL) for f in sorted(os.listdir(SRC)) if os.path.isfile(os.path.join(SRC, f))]
-    tool = subprocess.run(["docker", "run", "--rm", "--network", "none", IMAGE, OBJDUMP, "--version"],
+    tool = subprocess.run(["docker", "run", "--rm", "--network", "none", "--dns", "192.0.2.1", "--dns-search", ".", IMAGE, OBJDUMP, "--version"],
                           capture_output=True, text=True).stdout.splitlines()[0]
     json.dump({"tool": tool, "image": IMAGE, "results": results}, sys.stdout, indent=1)

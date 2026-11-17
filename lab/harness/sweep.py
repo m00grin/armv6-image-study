@@ -38,7 +38,7 @@ from run import CONTROL_SET, LAB, utc  # noqa: E402
 sys.path.insert(0, os.path.dirname(LAB))
 from armv6scan.registry import Registry, parse_ref  # noqa: E402
 
-PROTOCOL_VERSION = "1.6"
+PROTOCOL_VERSION = "1.10"
 LIMIT = 60
 EXTRA = 4
 SEED = 20261117
@@ -129,7 +129,7 @@ class Runner:
 
     def t1(self, row, ref, platform, rep):
         name = f"armv6test-{uuid.uuid4().hex[:12]}"
-        cmd = ["docker", "run", "--rm", "--init", "--name", name, "--network", "none",
+        cmd = ["docker", "run", "--rm", "--init", "--name", name, "--network", "none", "--dns", "192.0.2.1", "--dns-search", ".",
                "--platform", "linux/arm/v6"] + CAPS
         if PLATFORMS[platform]:
             cmd += ["-e", f"QEMU_CPU={PLATFORMS[platform]}"]

@@ -31,7 +31,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.dirname(HERE)
 WEBP = os.path.join(LAB, "webp")
-PROTOCOL_VERSION = "1.9"
+PROTOCOL_VERSION = "1.10"
 LIMIT = 60
 REPEATS = 5
 FILES = ["w1-lossy.webp", "w2-lossless.webp"]
@@ -115,7 +115,7 @@ def build_images():
 
 
 def e_run(rec, rel, platform, clip, rep, ref, force_c=False):
-    cmd = ["docker", "run", "--rm", "--init", "--network", "none", "--platform", "linux/arm/v6"] + CAPS
+    cmd = ["docker", "run", "--rm", "--init", "--network", "none", "--dns", "192.0.2.1", "--dns-search", ".", "--platform", "linux/arm/v6"] + CAPS
     if QEMU[platform]:
         cmd += ["-e", f"QEMU_CPU={QEMU[platform]}"]
     cmd += [f"armv6study-webp-{rel}:1.9", "timeout", str(LIMIT), "python3", "-I", "/t10/decode.py", f"/t10/{clip}"]
