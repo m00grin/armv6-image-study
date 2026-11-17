@@ -1085,5 +1085,5 @@ Machines:
   load or memory shortfall now pauses a run until the ready state is met, instead
   of stopping it after 10 minutes. Boards keep the stop. Nothing runs before the
   ready state holds, so results are unaffected. Tested with simulated readings.
-  Applies to runs started after this commit; the T11 run started at 17:31Z
-  (`2026-11-17-t11-P2-3`) still has the old behavior.
+  Applies to runs started after this commit; the T11 run started at about 17:31Z
+  (`2026-11-17-t11-P2-1`) still has the old behavior. That run continues the list from image 18 (its `config.json` has `start_image: 18`). It took number 1, not 3, because moving the tooling check out had freed that name; so `t11-P2-2` holds images 1 to 17 and `t11-P2-1` images 18 to 66.
