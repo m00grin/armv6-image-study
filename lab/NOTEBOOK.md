@@ -1269,3 +1269,25 @@ Machines:
   (bare board), up 7 minutes. SSH answered about 100 s after first being tried,
   after first boot's own reboot. The board's address is reserved on the router
   and kept only in the private boards file.
+- **Zero W setup completed** (HARDWARE-SETUP steps 3 to 5). Logs, with the board
+  address and user name redacted: [update](zerow/2026-11-17-update.log) (`apt-get
+  update && full-upgrade`: 45 upgraded, 11 new, then reboot) and
+  [Docker install](zerow/2026-11-17-install-docker.log) (`docker.io`, 19 new
+  packages; user added to the `docker` group).
+  - Docker 26.1.5 (`linux/arm`) runs without `sudo`; kernel `6.18.60+rpt-rpi-v6`;
+    system `running`, 0x0, 43.3 °C.
+  - **Baseline** [zerow/2026-11-17-baseline.txt](zerow/2026-11-17-baseline.txt):
+    669 packages. Against zero2w's 667: every package the tests use is the same
+    version (libwebp7 1.5.0-0.1, libssl3t64 3.5.9, libnss3, libgcrypt20,
+    docker.io, containerd, runc, python3.13, raspi-firmware, libc6). The
+    differences: camera libraries released after zero2w's update (libcamera,
+    rpicam), `rpi-eeprom` (Pi 4 and 5 only), and arm64 kernel packages neither
+    board boots.
+  - **Hashes:** `libcrypto.so.3` is `9d61984c...` on both boards; `libwebp.so.7.1.10`
+    is `daeb8528...` on both boards and in the T9 Trixie image.
+  - **`dpkg --verify`:** the same 12 changed files on both boards (Raspberry Pi
+    OS's own edits under `/etc`, and `/usr/lib/modprobe.d/g_ether.conf`), plus 2
+    files a normal user cannot read; every other packaged file, the kernel and
+    firmware on the boot partition included, matches.
+  - From here on, zerow is frozen like zero2w: no package changes until testing
+    is finished, unless recorded here with a new baseline.
