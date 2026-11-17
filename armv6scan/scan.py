@@ -19,6 +19,7 @@ import subprocess
 import sys
 import tarfile
 import threading
+import time
 
 from . import __version__
 from .elfarm import ELF_MAGIC, armv6_verdict, parse_elf
@@ -450,6 +451,8 @@ def main(argv=None):
     ap.add_argument("--min-remaining", type=int, default=5,
                     help="stop when Docker Hub reports fewer manifest pulls left than this")
     ap.add_argument("--rescan", action="store_true", help="ignore existing result files")
+    ap.add_argument("--wait-on-limit", type=int, default=0, metavar="SECONDS",
+                    help="when rate limited, wait this long and retry instead of stopping")
     ap.add_argument("--compare-v7", action="store_true",
                     help="also fetch the arm/v7 manifest to count shared layers (costs one more pull)")
     a = ap.parse_args(argv)
@@ -473,8 +476,15 @@ def main(argv=None):
         try:
             res, reg = scan_image(ref, cache, a.min_remaining, a.compare_v7)
         except RateLimited as e:
-            log(f"stopping: {e}. Rerun later; finished images are kept.")
-            return 3
+            if not a.wait_on_limit:
+                log(f"stopping: {e}. Rerun later; finished images are kept.")
+                return 3
+            # Docker Hub's anonymous and personal limits use a rolling window and send
+            # no reset time, so wait in steps and retry the same image.
+            log(f"rate limited: {e}. Waiting {a.wait_on_limit} s, then retrying {ref}.")
+            time.sleep(a.wait_on_limit)
+            refs.insert(refs.index(ref) + 1, ref)
+            continue
         except Exception as e:  # keep going; record the failure
             res = {"ref": ref, "status": "error", "error": f"{type(e).__name__}: {e}"}
             rc = 1

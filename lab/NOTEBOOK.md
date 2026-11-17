@@ -427,3 +427,11 @@ Machines:
     installations use different storage back ends. Sizes compare within a machine
     only.
   - No kernel log lines matched. Outputs checked: no private values.
+- 04:17: Scanner version 0.2.0 (Go build info, pull-count parser fix) with a new
+  `--wait-on-limit` option: on a Docker Hub rate limit it waits and retries the
+  same image instead of stopping. Tested on two tier 1 entries pinned by digest
+  (Docker Hub and GHCR); results match the pilot for the same digest.
+- 04:17: **Full tier 1 scan started** in the background:
+  `python3 -E -s scan.py --list data/tier1-sample.txt --out results/tier1 --cache
+  cache --wait-on-limit 600`. 1,714 tags. Expected to take several hours because of
+  Docker Hub's limit (200 manifest pulls per hour with my login).
