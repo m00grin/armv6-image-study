@@ -87,3 +87,22 @@ crash, and all 111 clean controls: 345 repositories. Seed 20261119.
 - Order: proposal approved, then the sheet, both samples, and the fetch committed
   (hashes only), then coder B's 40 and coder A's 345 in either order, without
   either seeing the other's codes, then the comparison.
+
+## Amendment 1.12.1 (2026-11-17, before any coding)
+
+Asked for in chat after the sheets were made ("do better on this list before i
+take my crack at it pls / get it as ready and complete as you can and check all
+links / do some legwork"). No repository had been coded by either coder.
+
+- **Sources, one addition to section 3:** for a GHCR image whose config has no
+  GitHub source label, the repository that GitHub itself links the package to
+  (read from the public package page, which GitHub serves under that
+  repository's path) is used as its GitHub source. Nothing else changes: Docker
+  Hub repositories without a label still have only their Docker Hub description.
+- **Link check:** every Docker Hub and pinned README link given to the coders is
+  requested once and its status recorded.
+- **Drift record (context only, not shown to coders):** whether each sampled tag
+  still points to its frozen digest today, and if not, whether it still lists
+  linux/arm/v6. The study's results stay tied to the frozen digests.
+- Both coders get the same completed sources. Tool:
+  `lab/tools/claims-sources.py`.
