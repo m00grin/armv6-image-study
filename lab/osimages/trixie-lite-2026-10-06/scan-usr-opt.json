@@ -1,0 +1,797 @@
+{
+ "label": "trixie-lite-2026-10-06 usr+opt",
+ "scanner_version": "0.3.0",
+ "python_version": "3.12.3",
+ "tar_members": 70187,
+ "regular_files": 58904,
+ "elf_counts": {
+  "unknown": 10,
+  "compatible": 1878,
+  "mixed": 8,
+  "incompatible": 6,
+  "wrong-arch": 38
+ },
+ "runnable_elf_counts": {
+  "unknown": 10,
+  "compatible": 1864,
+  "mixed": 8,
+  "incompatible": 6,
+  "wrong-arch": 38
+ },
+ "elf_types": {
+  "exec": 950,
+  "dyn": 976,
+  "rel": 14
+ },
+ "files": [
+  {
+   "path": "/usr/src/linux-headers-6.18.50+rpt-rpi-v6/vmlinux",
+   "verdict": "unknown",
+   "reasons": [
+    "no .ARM.attributes section"
+   ],
+   "elf_type": "exec",
+   "machine": "arm",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 240
+  },
+  {
+   "path": "/usr/src/linux-headers-6.18.50+rpt-rpi-v7/vmlinux",
+   "verdict": "unknown",
+   "reasons": [
+    "no .ARM.attributes section"
+   ],
+   "elf_type": "exec",
+   "machine": "arm",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 240
+  },
+  {
+   "path": "/usr/lib/arm-linux-gnueabihf/libfftw3f.so.3.6.10",
+   "verdict": "mixed",
+   "reasons": [
+    "Tag_FP_arch=VFPv3",
+    "NEON=NEONv1"
+   ],
+   "elf_type": "dyn",
+   "machine": "arm",
+   "cpu_arch": "v6",
+   "cpu_name": "6",
+   "size": 1193280
+  },
+  {
+   "path": "/usr/lib/arm-linux-gnueabihf/libarmmem-v7l.so",
+   "verdict": "mixed",
+   "reasons": [
+    "Thumb-2",
+    "Tag_FP_arch=VFPv3",
+    "NEON=NEONv1"
+   ],
+   "elf_type": "dyn",
+   "machine": "arm",
+   "cpu_arch": "v6",
+   "cpu_name": "6",
+   "size": 66692
+  },
+  {
+   "path": "/usr/lib/arm-linux-gnueabihf/libwebp.so.7.1.10",
+   "verdict": "mixed",
+   "reasons": [
+    "Tag_FP_arch=VFPv3",
+    "NEON=NEONv1"
+   ],
+   "elf_type": "dyn",
+   "machine": "arm",
+   "cpu_arch": "v6",
+   "cpu_name": "6",
+   "size": 403668
+  },
+  {
+   "path": "/usr/lib/arm-linux-gnueabihf/libabsl_random_internal_randen_hwaes_impl.so.20240722.0.0",
+   "verdict": "mixed",
+   "reasons": [
+    "Tag_FP_arch=VFPv3",
+    "NEON=NEONv1"
+   ],
+   "elf_type": "dyn",
+   "machine": "arm",
+   "cpu_arch": "v6",
+   "cpu_name": "6",
+   "size": 5572
+  },
+  {
+   "path": "/usr/lib/arm-linux-gnueabihf/libabsl_random_internal_randen_hwaes.so.20240722.0.0",
+   "verdict": "mixed",
+   "reasons": [
+    "Tag_FP_arch=VFPv3",
+    "NEON=NEONv1"
+   ],
+   "elf_type": "dyn",
+   "machine": "arm",
+   "cpu_arch": "v6",
+   "cpu_name": "6",
+   "size": 5572
+  },
+  {
+   "path": "/usr/lib/arm-linux-gnueabihf/libfreeblpriv3.so",
+   "verdict": "incompatible",
+   "reasons": [
+    "Tag_CPU_arch=v8-A",
+    "Thumb-2",
+    "Tag_FP_arch=ARMv8-FP",
+    "NEON=ARMv8-AdvSIMD"
+   ],
+   "elf_type": "dyn",
+   "machine": "arm",
+   "cpu_arch": "v8-A",
+   "cpu_name": "8-A",
+   "size": 853564
+  },
+  {
+   "path": "/usr/lib/arm-linux-gnueabihf/libgcrypt.so.20.5.0",
+   "verdict": "incompatible",
+   "reasons": [
+    "Tag_CPU_arch=v8-A",
+    "Thumb-2",
+    "Tag_FP_arch=ARMv8-FP",
+    "NEON=ARMv8-AdvSIMD"
+   ],
+   "elf_type": "dyn",
+   "machine": "arm",
+   "cpu_arch": "v8-A",
+   "cpu_name": "8-A",
+   "size": 1201492
+  },
+  {
+   "path": "/usr/lib/arm-linux-gnueabihf/libnettle.so.8.10",
+   "verdict": "mixed",
+   "reasons": [
+    "Tag_FP_arch=VFPv3",
+    "NEON=NEONv1"
+   ],
+   "elf_type": "dyn",
+   "machine": "arm",
+   "cpu_arch": "v6",
+   "cpu_name": "6",
+   "size": 320976
+  },
+  {
+   "path": "/usr/lib/arm-linux-gnueabihf/libjpeg.so.62.3.0",
+   "verdict": "mixed",
+   "reasons": [
+    "Tag_FP_arch=VFPv3",
+    "NEON=NEONv1"
+   ],
+   "elf_type": "dyn",
+   "machine": "arm",
+   "cpu_arch": "v6",
+   "cpu_name": "6",
+   "size": 271776
+  },
+  {
+   "path": "/usr/lib/arm-linux-gnueabihf/libcrypto.so.3",
+   "verdict": "incompatible",
+   "reasons": [
+    "Tag_CPU_arch=v7",
+    "Thumb-2",
+    "Tag_FP_arch=VFPv3",
+    "NEON=NEONv1"
+   ],
+   "elf_type": "dyn",
+   "machine": "arm",
+   "cpu_arch": "v7",
+   "cpu_name": "7-A",
+   "size": 4200584
+  },
+  {
+   "path": "/usr/lib/arm-linux-gnueabihf/ossl-modules/legacy.so",
+   "verdict": "incompatible",
+   "reasons": [
+    "Tag_CPU_arch=v7",
+    "Thumb-2",
+    "Tag_FP_arch=VFPv3",
+    "NEON=NEONv1"
+   ],
+   "elf_type": "dyn",
+   "machine": "arm",
+   "cpu_arch": "v7",
+   "cpu_name": "7-A",
+   "size": 132412
+  },
+  {
+   "path": "/usr/lib/arm-linux-gnueabihf/libsharpyuv.so.0.1.1",
+   "verdict": "mixed",
+   "reasons": [
+    "Tag_FP_arch=VFPv3",
+    "NEON=NEONv1"
+   ],
+   "elf_type": "dyn",
+   "machine": "arm",
+   "cpu_arch": "v6",
+   "cpu_name": "6",
+   "size": 17796
+  },
+  {
+   "path": "/usr/lib/raspi-firmware/start_x.elf",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=137 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "137",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 3769800
+  },
+  {
+   "path": "/usr/lib/raspi-firmware/start.elf",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=137 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "137",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 3023104
+  },
+  {
+   "path": "/usr/lib/raspi-firmware/start4db.elf",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=137 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "137",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 3796936
+  },
+  {
+   "path": "/usr/lib/raspi-firmware/start_cd.elf",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=137 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "137",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 844380
+  },
+  {
+   "path": "/usr/lib/raspi-firmware/start4x.elf",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=137 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "137",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 3046152
+  },
+  {
+   "path": "/usr/lib/raspi-firmware/start_db.elf",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=137 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "137",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 4868936
+  },
+  {
+   "path": "/usr/lib/raspi-firmware/start4cd.elf",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=137 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "137",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 844380
+  },
+  {
+   "path": "/usr/lib/raspi-firmware/start4.elf",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=137 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "137",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 2298912
+  },
+  {
+   "path": "/usr/lib/firmware/ath10k/WCN3990/hw1.0/qcm2290/wlanmdsp.mbn",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=164 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "164",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 3828228
+  },
+  {
+   "path": "/usr/lib/firmware/ath10k/WCN3990/hw1.0/wlanmdsp.mbn",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=164 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "164",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 3725044
+  },
+  {
+   "path": "/usr/lib/firmware/ath12k/WCN7850/hw2.0/amss.bin",
+   "verdict": "unknown",
+   "reasons": [
+    "no .ARM.attributes section"
+   ],
+   "elf_type": "exec",
+   "machine": "arm",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 6090816
+  },
+  {
+   "path": "/usr/lib/firmware/ath12k/WCN7850/hw2.0/ncm865/amss.bin",
+   "verdict": "unknown",
+   "reasons": [
+    "no .ARM.attributes section"
+   ],
+   "elf_type": "exec",
+   "machine": "arm",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 6111296
+  },
+  {
+   "path": "/usr/lib/firmware/ath12k/WCN7850/hw2.0/m3.bin",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "x86",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 299660
+  },
+  {
+   "path": "/usr/lib/firmware/ath12k/IPQ5424/hw1.0/iu_fw.mbn",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "x86",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 348152
+  },
+  {
+   "path": "/usr/lib/firmware/ath12k/IPQ5424/hw1.0/q6_fw0.mbn",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=164 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "164",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 878224
+  },
+  {
+   "path": "/usr/lib/firmware/ath12k/IPQ5424/hw1.0/q6_fw1.mbn",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=164 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "164",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 5623872
+  },
+  {
+   "path": "/usr/lib/firmware/ath12k/IPQ5424/hw1.0/qdsp6sw_dtb.mbn",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=1 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "1",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 20404
+  },
+  {
+   "path": "/usr/lib/firmware/qca/msbtfw11.mbn",
+   "verdict": "unknown",
+   "reasons": [
+    "no .ARM.attributes section"
+   ],
+   "elf_type": "exec",
+   "machine": "arm",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 202508
+  },
+  {
+   "path": "/usr/lib/firmware/ath11k/IPQ5018/hw1.0/m3_fw.b00",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "x86",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 148
+  },
+  {
+   "path": "/usr/lib/firmware/ath11k/IPQ5018/hw1.0/m3_fw.mdt",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "x86",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 284
+  },
+  {
+   "path": "/usr/lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.b00",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=164 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "164",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 532
+  },
+  {
+   "path": "/usr/lib/firmware/ath11k/IPQ5018/hw1.0/q6_fw.mdt",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=164 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "164",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 1052
+  },
+  {
+   "path": "/usr/lib/firmware/ath11k/WCN6750/hw1.0/qcm6490/wpss.mbn",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=164 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "164",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 7734064
+  },
+  {
+   "path": "/usr/lib/firmware/ath11k/WCN6750/hw1.0/sc7280/wpss.mbn",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=164 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "164",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 7463728
+  },
+  {
+   "path": "/usr/lib/firmware/ath11k/IPQ8074/hw2.0/m3_fw.b00",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "x86",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 148
+  },
+  {
+   "path": "/usr/lib/firmware/ath11k/IPQ8074/hw2.0/m3_fw.mdt",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "x86",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 284
+  },
+  {
+   "path": "/usr/lib/firmware/ath11k/IPQ8074/hw2.0/q6_fw.b00",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=164 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "164",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 340
+  },
+  {
+   "path": "/usr/lib/firmware/ath11k/IPQ8074/hw2.0/q6_fw.mdt",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=164 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "164",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 668
+  },
+  {
+   "path": "/usr/lib/firmware/ath11k/WCN6855/hw2.0/amss.bin",
+   "verdict": "unknown",
+   "reasons": [
+    "no .ARM.attributes section"
+   ],
+   "elf_type": "exec",
+   "machine": "arm",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 4988928
+  },
+  {
+   "path": "/usr/lib/firmware/ath11k/WCN6855/hw2.0/m3.bin",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "x86",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 266684
+  },
+  {
+   "path": "/usr/lib/firmware/ath11k/QCA2066/hw2.1/amss.bin",
+   "verdict": "unknown",
+   "reasons": [
+    "no .ARM.attributes section"
+   ],
+   "elf_type": "exec",
+   "machine": "arm",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 5349376
+  },
+  {
+   "path": "/usr/lib/firmware/ath11k/QCA2066/hw2.1/m3.bin",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "x86",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 266684
+  },
+  {
+   "path": "/usr/lib/firmware/ath11k/QCN9074/hw1.0/amss.bin",
+   "verdict": "unknown",
+   "reasons": [
+    "no .ARM.attributes section"
+   ],
+   "elf_type": "exec",
+   "machine": "arm",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 4227408
+  },
+  {
+   "path": "/usr/lib/firmware/ath11k/QCN9074/hw1.0/m3.bin",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "x86",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 340108
+  },
+  {
+   "path": "/usr/lib/firmware/ath11k/IPQ6018/hw1.0/m3_fw.b00",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "x86",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 148
+  },
+  {
+   "path": "/usr/lib/firmware/ath11k/IPQ6018/hw1.0/m3_fw.mdt",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "x86",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 6860
+  },
+  {
+   "path": "/usr/lib/firmware/ath11k/IPQ6018/hw1.0/q6_fw.b00",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=164 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "164",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 340
+  },
+  {
+   "path": "/usr/lib/firmware/ath11k/IPQ6018/hw1.0/q6_fw.mdt",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=164 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "164",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 7340
+  },
+  {
+   "path": "/usr/lib/firmware/ath11k/QCA6390/hw2.0/amss.bin",
+   "verdict": "unknown",
+   "reasons": [
+    "no .ARM.attributes section"
+   ],
+   "elf_type": "exec",
+   "machine": "arm",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 3628672
+  },
+  {
+   "path": "/usr/lib/firmware/ath11k/QCA6390/hw2.0/m3.bin",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "x86",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 266684
+  },
+  {
+   "path": "/usr/lib/firmware/ath11k/QCA6698AQ/hw2.1/amss.bin",
+   "verdict": "unknown",
+   "reasons": [
+    "no .ARM.attributes section"
+   ],
+   "elf_type": "exec",
+   "machine": "arm",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 5079040
+  },
+  {
+   "path": "/usr/lib/firmware/ath11k/QCA6698AQ/hw2.1/m3.bin",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86 class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "x86",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 266684
+  },
+  {
+   "path": "/usr/lib/firmware/mediatek/mt8188/scp_c0.img",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=riscv class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "riscv",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 636548
+  },
+  {
+   "path": "/usr/lib/firmware/mediatek/mt8195/scp.img",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=riscv class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "riscv",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 635532
+  },
+  {
+   "path": "/usr/lib/firmware/mediatek/mt8192/scp.img",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=riscv class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "riscv",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 309164
+  },
+  {
+   "path": "/usr/lib/firmware/mediatek/mt8189/scp.img",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=riscv class=32"
+   ],
+   "elf_type": "exec",
+   "machine": "riscv",
+   "cpu_arch": null,
+   "cpu_name": null,
+   "size": 6588300
+  },
+  {
+   "path": "/usr/lib/firmware/mediatek/mt8186/scp.img",
+   "verdict": "incompatible",
+   "reasons": [
+    "Tag_CPU_arch=v7E-M",
+    "Thumb-2",
+    "Tag_FP_arch=VFPv4-D16"
+   ],
+   "elf_type": "exec",
+   "machine": "arm",
+   "cpu_arch": "v7E-M",
+   "cpu_name": "7E-M",
+   "size": 419348
+  },
+  {
+   "path": "/usr/lib/firmware/mediatek/mt8183/scp.img",
+   "verdict": "incompatible",
+   "reasons": [
+    "Tag_CPU_arch=v7E-M",
+    "Thumb-2",
+    "Tag_FP_arch=VFPv4-D16"
+   ],
+   "elf_type": "exec",
+   "machine": "arm",
+   "cpu_arch": "v7E-M",
+   "cpu_name": "7E-M",
+   "size": 1030776
+  }
+ ]
+}

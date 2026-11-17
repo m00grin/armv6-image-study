@@ -1,0 +1,52 @@
+{
+ "test": "T9",
+ "protocol_version": "1.8",
+ "label": "trixie-lite-2026-10-06",
+ "started_utc": "2026-11-17T15:50:06Z",
+ "image_xz": {
+  "file": "2026-10-06-raspios-trixie-armhf-lite.img.xz",
+  "size": 569747828,
+  "sha256": "2c302771f34c67a0b7ae7aa2e0dcdd3eac660504be59193c011ba79d412e1632"
+ },
+ "tools": {
+  "xz": "xz (XZ Utils) 5.4.5",
+  "debugfs": "debugfs 1.47.0 (5-Feb-2023)",
+  "sfdisk": "sfdisk from util-linux 2.39.3",
+  "tar": "tar (GNU tar) 1.35"
+ },
+ "image": {
+  "file": "2026-10-06-raspios-trixie-armhf-lite.img",
+  "size": 2785017856,
+  "sha256": "acf39427d33c997fc2bbc237cc48a30f3b00c9cd60b831d67fedc9e3205fa816"
+ },
+ "partition_table": {
+  "label": "dos",
+  "id": "0x4c032286",
+  "unit": "sectors",
+  "sectorsize": 512,
+  "partitions": [
+   {
+    "node": "2026-10-06-raspios-trixie-armhf-lite.img1",
+    "start": 16384,
+    "size": 1048576,
+    "type": "c"
+   },
+   {
+    "node": "2026-10-06-raspios-trixie-armhf-lite.img2",
+    "start": 1064960,
+    "size": 4374528,
+    "type": "83"
+   }
+  ]
+ },
+ "root_partition_offset": 545259520,
+ "debugfs_exit": 0,
+ "debugfs_stderr_lines": 68672,
+ "os_files": {
+  "etc/os-release": "PRETTY_NAME=\"Raspbian GNU/Linux 13 (trixie)\"\nNAME=\"Raspbian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.6\nID=raspbian\nID_LIKE=debian\nHOME_URL=\"http://www.raspbian.org/\"\nSUPPORT_URL=\"http://www.raspbian.org/RaspbianForums\"\nBUG_REPORT_URL=\"http://www.raspbian.org/RaspbianBugs\"\n",
+  "usr/lib/os-release": "PRETTY_NAME=\"Raspbian GNU/Linux 13 (trixie)\"\nNAME=\"Raspbian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.6\nID=raspbian\nID_LIKE=debian\nHOME_URL=\"http://www.raspbian.org/\"\nSUPPORT_URL=\"http://www.raspbian.org/RaspbianForums\"\nBUG_REPORT_URL=\"http://www.raspbian.org/RaspbianBugs\"\n",
+  "etc/rpi-issue": "Raspberry Pi reference 2026-10-06\nGenerated using pi-gen, https://github.com/RPi-Distro/pi-gen, 291c62c1108d03f594dbed65507e97eb0d9a2b0e, stage2\n"
+ },
+ "flagged": 12,
+ "finished_utc": "2026-11-17T15:50:46Z"
+}

@@ -1,0 +1,379 @@
+{
+ "tool": "GNU objdump (GNU Binutils) 2.45.1",
+ "image": "armv6study-disasm:1.3",
+ "results": [
+  {
+   "file": "usr__lib__arm-linux-gnueabihf__libabsl_random_internal_randen_hwaes.so.20240722.0.0",
+   "instructions": 101,
+   "mapping_symbols": {
+    "$a": 0,
+    "$t": 0,
+    "$d": 0
+   },
+   "armv7_only_counts": {},
+   "examples": {},
+   "objdump_exit": 0,
+   "objdump_stderr": ""
+  },
+  {
+   "file": "usr__lib__arm-linux-gnueabihf__libabsl_random_internal_randen_hwaes_impl.so.20240722.0.0",
+   "instructions": 151,
+   "mapping_symbols": {
+    "$a": 0,
+    "$t": 0,
+    "$d": 0
+   },
+   "armv7_only_counts": {},
+   "examples": {},
+   "objdump_exit": 0,
+   "objdump_stderr": ""
+  },
+  {
+   "file": "usr__lib__arm-linux-gnueabihf__libarmmem-v7l.so",
+   "instructions": 3042,
+   "mapping_symbols": {
+    "$a": 0,
+    "$t": 0,
+    "$d": 0
+   },
+   "armv7_only_counts": {
+    "neon": 576,
+    "vfp_d32": 96
+   },
+   "examples": {
+    "neon": [
+     "0x500: vld1.32 {d16}, [r3 :64]!",
+     "0x504: vld1.32 {d20}, [r1 :64]!",
+     "0x508: vld1.32 {d17}, [r3 :64]!",
+     "0x50c: vld1.32 {d21}, [r1 :64]!",
+     "0x510: vld1.32 {d18}, [r3 :64]!"
+    ],
+    "vfp_d32": [
+     "0x500: vld1.32 {d16}, [r3 :64]!",
+     "0x504: vld1.32 {d20}, [r1 :64]!",
+     "0x508: vld1.32 {d17}, [r3 :64]!",
+     "0x50c: vld1.32 {d21}, [r1 :64]!",
+     "0x510: vld1.32 {d18}, [r3 :64]!"
+    ]
+   },
+   "objdump_exit": 0,
+   "objdump_stderr": ""
+  },
+  {
+   "file": "usr__lib__arm-linux-gnueabihf__libcrypto.so.3",
+   "instructions": 692955,
+   "mapping_symbols": {
+    "$a": 0,
+    "$t": 0,
+    "$d": 0
+   },
+   "armv7_only_counts": {
+    "vfp_d32": 2372,
+    "bitfield": 5,
+    "neon": 3909,
+    "movw_movt": 15,
+    "barrier": 1
+   },
+   "examples": {
+    "vfp_d32": [
+     "0x85ac4: vstrhi d28, [fp, #280]\t@ 0x118",
+     "0x85bdc: vldrge d29, [fp, #472]\t@ 0x1d8",
+     "0x85c1c: vmla.i <illegal width 64>\td23, d25, d11",
+     "0x85c48: vcls.s16 d31, d7",
+     "0x86814: vabdl.s8 q6, d27, d29"
+    ],
+    "bitfield": [
+     "0x85ac8: sbfxvs fp, r9, #29, #31",
+     "0x866ac: sbfxcs r7, sp, #3, #26",
+     "0x1c145c: sbfxlt lr, sp, #5, #28",
+     "0x241f98: sbfxge r7, r8, #19, #9",
+     "0x24325c: sbfxge r7, r8, #19, #9"
+    ],
+    "neon": [
+     "0x85c48: vcls.s16 d31, d7",
+     "0x866a4: vst2.32 @ <UNDEFINED> instruction: 0xf48e7978",
+     "0x86728: vqsub.u8 <illegal reg q7.5>, <illegal reg q11.5>, q8",
+     "0x86814: vabdl.s8 q6, d27, d29",
+     "0x87c38: veor q0, q0, q0"
+    ],
+    "movw_movt": [
+     "0x8690c: movthi r9, #64168\t@ 0xfaa8",
+     "0x891ac: movweq r0, #26892\t@ 0x690c",
+     "0x891d4: movweq r0, #18702\t@ 0x490e",
+     "0x891e0: movweq r0, #31503\t@ 0x7b0f",
+     "0x891fc: movweq r0, #31503\t@ 0x7b0f"
+    ],
+    "barrier": [
+     "0x237650: dmb sy"
+    ]
+   },
+   "objdump_exit": 0,
+   "objdump_stderr": ""
+  },
+  {
+   "file": "usr__lib__arm-linux-gnueabihf__libfftw3f.so.3.6.10",
+   "instructions": 262944,
+   "mapping_symbols": {
+    "$a": 0,
+    "$t": 0,
+    "$d": 0
+   },
+   "armv7_only_counts": {
+    "vfp_d32": 25882,
+    "neon": 48087
+   },
+   "examples": {
+    "vfp_d32": [
+     "0x54d48: vstrcc d31, [r8, #-192]\t@ 0xffffff40",
+     "0x67820: vstrcc d31, [r8, #-192]\t@ 0xffffff40",
+     "0x70cfc: vdupcc.16 d31, r1",
+     "0x73edc: vdupcc.16 d31, r1",
+     "0x77224: vdupcc.16 d31, r1"
+    ],
+    "neon": [
+     "0x73348: vmovcc.u8 sp, d4[1]",
+     "0x76204: vmovcc.u8 sp, d4[1]",
+     "0xabefc: vld1.32 {d16}, [r3], r9",
+     "0xabf00: vld1.32 {d17}, [r3]",
+     "0xabf08: vld1.32 {d18}, [r3]"
+    ]
+   },
+   "objdump_exit": 0,
+   "objdump_stderr": ""
+  },
+  {
+   "file": "usr__lib__arm-linux-gnueabihf__libfreeblpriv3.so",
+   "instructions": 179441,
+   "mapping_symbols": {
+    "$a": 0,
+    "$t": 0,
+    "$d": 0
+   },
+   "armv7_only_counts": {
+    "vfp_d32": 410,
+    "neon": 555,
+    "movw_movt": 6
+   },
+   "examples": {
+    "vfp_d32": [
+     "0x3d7c: vfnmsvs.f64 d30, d25, d17",
+     "0x58cc: vcmla.f16 d19, d5, d12, #270",
+     "0xce74: vcmla.f32 d15, d4, d27[0], #90",
+     "0x51c1c: vtbx.8 d12, {d25-d27}, d2",
+     "0x51c30: vtbx.8 d12, {d25-d27}, d2"
+    ],
+    "neon": [
+     "0x5900: vld1.16 {d2-d5}, [r9], r4",
+     "0x775c: vst3.32 {d3,d5,d7}, [lr], r5",
+     "0x10808: vext.8 q6, <illegal reg q6.5>, q4, #9",
+     "0x10aec: vqdmlal.s <illegal width 64>\tq6, d13, d8",
+     "0xa2408: vst3.8 @ <UNDEFINED> instruction: 0xf483c27e"
+    ],
+    "movw_movt": [
+     "0x5928: movwge r4, #4884\t@ 0x1314",
+     "0x6464c: movwcs r3, #19885\t@ 0x4dad",
+     "0x65914: movwcs r3, #19885\t@ 0x4dad",
+     "0x6756c: movwcs r3, #19885\t@ 0x4dad",
+     "0x9b344: movwge r2, #44051\t@ 0xac13"
+    ]
+   },
+   "objdump_exit": 0,
+   "objdump_stderr": ""
+  },
+  {
+   "file": "usr__lib__arm-linux-gnueabihf__libgcrypt.so.20.5.0",
+   "instructions": 216020,
+   "mapping_symbols": {
+    "$a": 0,
+    "$t": 0,
+    "$d": 0
+   },
+   "armv7_only_counts": {
+    "movw_movt": 5,
+    "neon": 10619,
+    "vfp_d32": 1942,
+    "bitfield": 2
+   },
+   "examples": {
+    "movw_movt": [
+     "0x3e91c: movweq r0, #13059\t@ 0x3303",
+     "0x53af4: movw r0, #42118\t@ 0xa486",
+     "0x6eac8: movtvc r6, #50347\t@ 0xc4ab",
+     "0x9d478: movwge r4, #4884\t@ 0x1314",
+     "0xbd1c8: movtpl r4, #50494\t@ 0xc53e"
+    ],
+    "neon": [
+     "0x74a98: vld1.8 {d0-d1}, [r2]",
+     "0x74ab0: vmov.i8 q1, #0\t@ 0x00",
+     "0x74abc: vmov.i8 q2, #0\t@ 0x00",
+     "0x74ac8: vmov.i8 q3, #0\t@ 0x00",
+     "0x74ad4: vmov.i8 q8, #0\t@ 0x00"
+    ],
+    "vfp_d32": [
+     "0x74aa4: vldmia r0, {d16-d31}",
+     "0x74b50: vldmia r0!, {d30-d31}",
+     "0x74b94: vldmia r0, {d16-d31}",
+     "0x74c40: vldmia r0!, {d30-d31}",
+     "0x74ca8: vldmiacc r0!, {d16-d31}"
+    ],
+    "bitfield": [
+     "0xb4118: sbfxge r7, r8, #19, #9",
+     "0xb554c: sbfxge r7, r8, #19, #9"
+    ]
+   },
+   "objdump_exit": 0,
+   "objdump_stderr": ""
+  },
+  {
+   "file": "usr__lib__arm-linux-gnueabihf__libjpeg.so.62.3.0",
+   "instructions": 61431,
+   "mapping_symbols": {
+    "$a": 0,
+    "$t": 0,
+    "$d": 0
+   },
+   "armv7_only_counts": {
+    "neon": 4515,
+    "vfp_d32": 4462
+   },
+   "examples": {
+    "neon": [
+     "0x32c44: vld3.8 {d16,d18,d20}, [r2]!",
+     "0x32c4c: vld3.8 {d17,d19,d21}, [r2]",
+     "0x32c54: vmovl.u8 q1, d17",
+     "0x32c58: vmovl.u8 q15, d18",
+     "0x32c5c: vmovl.u8 q14, d19"
+    ],
+    "vfp_d32": [
+     "0x32c44: vld3.8 {d16,d18,d20}, [r2]!",
+     "0x32c4c: vld3.8 {d17,d19,d21}, [r2]",
+     "0x32c54: vmovl.u8 q1, d17",
+     "0x32c58: vmovl.u8 q15, d18",
+     "0x32c5c: vmovl.u8 q14, d19"
+    ]
+   },
+   "objdump_exit": 0,
+   "objdump_stderr": ""
+  },
+  {
+   "file": "usr__lib__arm-linux-gnueabihf__libnettle.so.8.10",
+   "instructions": 51827,
+   "mapping_symbols": {
+    "$a": 0,
+    "$t": 0,
+    "$d": 0
+   },
+   "armv7_only_counts": {
+    "vfp_d32": 418,
+    "neon": 916
+   },
+   "examples": {
+    "vfp_d32": [
+     "0x1f6dc: vfnmsvs.f64 d30, d25, d17",
+     "0x24934: vfnmsvs.f64 d30, d25, d17",
+     "0x26b88: vfnmsvs.f64 d30, d25, d17",
+     "0x2d654: vshll.u16 q4, d18, #8",
+     "0x37934: vld1.32 {d30-d31}, [ip]"
+    ],
+    "neon": [
+     "0x205ec: vld1.16 {d2-d5}, [r9], r4",
+     "0x2d654: vshll.u16 q4, d18, #8",
+     "0x2d6d4: vcvt.u32.f32 q2, q0, #15",
+     "0x37924: vld1.32 {d0-d3}, [r1]",
+     "0x37928: vld1.32 {d4-d7}, [r3]"
+    ]
+   },
+   "objdump_exit": 0,
+   "objdump_stderr": ""
+  },
+  {
+   "file": "usr__lib__arm-linux-gnueabihf__libsharpyuv.so.0.1.1",
+   "instructions": 3252,
+   "mapping_symbols": {
+    "$a": 0,
+    "$t": 0,
+    "$d": 0
+   },
+   "armv7_only_counts": {
+    "neon": 76,
+    "vfp_d32": 31
+   },
+   "examples": {
+    "neon": [
+     "0x90c: vld1.16 {d16-d17}, [r4]!",
+     "0x914: vld1.16 {d20-d21}, [r5]!",
+     "0x918: vld1.16 {d18-d19}, [ip]",
+     "0x91c: vsub.i16 q8, q8, q10",
+     "0x920: vadd.i16 q8, q8, q9"
+    ],
+    "vfp_d32": [
+     "0x90c: vld1.16 {d16-d17}, [r4]!",
+     "0x914: vld1.16 {d20-d21}, [r5]!",
+     "0x918: vld1.16 {d18-d19}, [ip]",
+     "0x924: vst1.16 {d16-d17}, [ip]!",
+     "0x9d8: vld1.16 {d30-d31}, [r6]"
+    ]
+   },
+   "objdump_exit": 0,
+   "objdump_stderr": ""
+  },
+  {
+   "file": "usr__lib__arm-linux-gnueabihf__libwebp.so.7.1.10",
+   "instructions": 84933,
+   "mapping_symbols": {
+    "$a": 0,
+    "$t": 0,
+    "$d": 0
+   },
+   "armv7_only_counts": {
+    "neon": 2592,
+    "vfp_d32": 1881
+   },
+   "examples": {
+    "neon": [
+     "0x1ecf0: vld4.8 {d16,d18,d20,d22}, [r3]!",
+     "0x1ecf4: vld4.8 {d17,d19,d21,d23}, [r3]",
+     "0x1ecf8: vst1.8 {d18-d19}, [ip]!",
+     "0x1eddc: vmov.i8 d20, #255\t@ 0xff",
+     "0x1edf8: vld4.8 {d16-d19}, [ip]!"
+    ],
+    "vfp_d32": [
+     "0x1ecf0: vld4.8 {d16,d18,d20,d22}, [r3]!",
+     "0x1ecf4: vld4.8 {d17,d19,d21,d23}, [r3]",
+     "0x1ecf8: vst1.8 {d18-d19}, [ip]!",
+     "0x1eddc: vmov.i8 d20, #255\t@ 0xff",
+     "0x1edf8: vld4.8 {d16-d19}, [ip]!"
+    ]
+   },
+   "objdump_exit": 0,
+   "objdump_stderr": ""
+  },
+  {
+   "file": "usr__lib__arm-linux-gnueabihf__ossl-modules__legacy.so",
+   "instructions": 16508,
+   "mapping_symbols": {
+    "$a": 0,
+    "$t": 0,
+    "$d": 0
+   },
+   "armv7_only_counts": {
+    "neon": 15,
+    "movw_movt": 1
+   },
+   "examples": {
+    "neon": [
+     "0x3260: vorr q0, q0, q0",
+     "0x3288: vmull.p64 q0, d0, d0",
+     "0x32b0: veor q0, q0, q0",
+     "0x32b4: veor q1, q1, q1",
+     "0x32b8: veor q2, q2, q2"
+    ],
+    "movw_movt": [
+     "0xeb90: movwge r4, #4884\t@ 0x1314"
+    ]
+   },
+   "objdump_exit": 0,
+   "objdump_stderr": ""
+  }
+ ]
+}

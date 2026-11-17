@@ -1,0 +1,52 @@
+{
+ "test": "T9",
+ "protocol_version": "1.8",
+ "label": "bookworm-lite-2026-10-06",
+ "started_utc": "2026-11-17T15:49:25Z",
+ "image_xz": {
+  "file": "2026-10-06-raspios-bookworm-armhf-lite.img.xz",
+  "size": 520503180,
+  "sha256": "6332f7a232acd7d05f9499273e9a28783bbf1d23e3b1053784167793159044dd"
+ },
+ "tools": {
+  "xz": "xz (XZ Utils) 5.4.5",
+  "debugfs": "debugfs 1.47.0 (5-Feb-2023)",
+  "sfdisk": "sfdisk from util-linux 2.39.3",
+  "tar": "tar (GNU tar) 1.35"
+ },
+ "image": {
+  "file": "2026-10-06-raspios-bookworm-armhf-lite.img",
+  "size": 2524971008,
+  "sha256": "340d17e344724aebe42f5ca7d16fa569d99a64ceb9304942b551defed4edc4b9"
+ },
+ "partition_table": {
+  "label": "dos",
+  "id": "0x8c9453e7",
+  "unit": "sectors",
+  "sectorsize": 512,
+  "partitions": [
+   {
+    "node": "2026-10-06-raspios-bookworm-armhf-lite.img1",
+    "start": 16384,
+    "size": 1048576,
+    "type": "c"
+   },
+   {
+    "node": "2026-10-06-raspios-bookworm-armhf-lite.img2",
+    "start": 1064960,
+    "size": 3866624,
+    "type": "83"
+   }
+  ]
+ },
+ "root_partition_offset": 545259520,
+ "debugfs_exit": 0,
+ "debugfs_stderr_lines": 63974,
+ "os_files": {
+  "etc/os-release": "PRETTY_NAME=\"Raspbian GNU/Linux 12 (bookworm)\"\nNAME=\"Raspbian GNU/Linux\"\nVERSION_ID=\"12\"\nVERSION=\"12 (bookworm)\"\nVERSION_CODENAME=bookworm\nID=raspbian\nID_LIKE=debian\nHOME_URL=\"http://www.raspbian.org/\"\nSUPPORT_URL=\"http://www.raspbian.org/RaspbianForums\"\nBUG_REPORT_URL=\"http://www.raspbian.org/RaspbianBugs\"\n",
+  "usr/lib/os-release": "PRETTY_NAME=\"Raspbian GNU/Linux 12 (bookworm)\"\nNAME=\"Raspbian GNU/Linux\"\nVERSION_ID=\"12\"\nVERSION=\"12 (bookworm)\"\nVERSION_CODENAME=bookworm\nID=raspbian\nID_LIKE=debian\nHOME_URL=\"http://www.raspbian.org/\"\nSUPPORT_URL=\"http://www.raspbian.org/RaspbianForums\"\nBUG_REPORT_URL=\"http://www.raspbian.org/RaspbianBugs\"\n",
+  "etc/rpi-issue": "Raspberry Pi reference 2026-10-06\nGenerated using pi-gen, https://github.com/RPi-Distro/pi-gen, 85f8b74ed50204023a71df998e9a8b1eed0dc449, stage2\n"
+ },
+ "flagged": 12,
+ "finished_utc": "2026-11-17T15:49:59Z"
+}

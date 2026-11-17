@@ -1,0 +1,216 @@
+[
+ {
+  "path": "/usr/lib/arm-linux-gnueabihf/libfftw3f.so.3.6.10",
+  "verdict": "mixed",
+  "reasons": [
+   "Tag_FP_arch=VFPv3",
+   "NEON=NEONv1"
+  ],
+  "elf_type": "dyn",
+  "machine": "arm",
+  "cpu_arch": "v6",
+  "cpu_name": "6",
+  "size": 1246528,
+  "package": "libfftw3-single3:armhf",
+  "package_version": "3.3.10-1",
+  "sha256": "04228ae136406bc22b2943b164a26551eef9a2b93bd2539d23cc9b17cf31f413",
+  "disasm_name": "usr__lib__arm-linux-gnueabihf__libfftw3f.so.3.6.10"
+ },
+ {
+  "path": "/usr/lib/arm-linux-gnueabihf/libaom.so.3.6.0",
+  "verdict": "mixed",
+  "reasons": [
+   "Tag_FP_arch=VFPv3",
+   "NEON=NEONv1"
+  ],
+  "elf_type": "dyn",
+  "machine": "arm",
+  "cpu_arch": "v6",
+  "cpu_name": "6",
+  "size": 3579188,
+  "package": "libaom3:armhf",
+  "package_version": "3.6.0-1+deb12u2",
+  "sha256": "0515103ae706ffa1ddc544fd48c0b6788dd3a047260aa945c3c5a59de0d4e455",
+  "disasm_name": "usr__lib__arm-linux-gnueabihf__libaom.so.3.6.0"
+ },
+ {
+  "path": "/usr/lib/arm-linux-gnueabihf/libarmmem-v7l.so",
+  "verdict": "mixed",
+  "reasons": [
+   "Thumb-2",
+   "Tag_FP_arch=VFPv3",
+   "NEON=NEONv1"
+  ],
+  "elf_type": "dyn",
+  "machine": "arm",
+  "cpu_arch": "v6",
+  "cpu_name": "6",
+  "size": 17708,
+  "package": "raspi-copies-and-fills",
+  "package_version": "0.13",
+  "sha256": "b3941992067e5d6c94cc59ab8d8bd97c716a94f4345827d452084c7f51ab4f17",
+  "disasm_name": "usr__lib__arm-linux-gnueabihf__libarmmem-v7l.so"
+ },
+ {
+  "path": "/usr/lib/arm-linux-gnueabihf/libnettle.so.8.6",
+  "verdict": "mixed",
+  "reasons": [
+   "Tag_FP_arch=VFPv3",
+   "NEON=NEONv1"
+  ],
+  "elf_type": "dyn",
+  "machine": "arm",
+  "cpu_arch": "v6",
+  "cpu_name": "6",
+  "size": 329168,
+  "package": "libnettle8:armhf",
+  "package_version": "3.8.1-2",
+  "sha256": "9d9bc8b1e28e7837f25b7313c2032be9c4d833485a5ce9d74afd1ea480a6c84d",
+  "disasm_name": "usr__lib__arm-linux-gnueabihf__libnettle.so.8.6"
+ },
+ {
+  "path": "/usr/lib/arm-linux-gnueabihf/libwebp.so.7.1.5",
+  "verdict": "mixed",
+  "reasons": [
+   "Tag_FP_arch=VFPv3",
+   "NEON=NEONv1"
+  ],
+  "elf_type": "dyn",
+  "machine": "arm",
+  "cpu_arch": "v6",
+  "cpu_name": "6",
+  "size": 342240,
+  "package": "libwebp7:armhf",
+  "package_version": "1.2.4-0.2+deb12u1",
+  "sha256": "3d0f48d9559fab31447afef2e6cc09617dedd8dc5a84bd780f8b119a26949396",
+  "disasm_name": "usr__lib__arm-linux-gnueabihf__libwebp.so.7.1.5"
+ },
+ {
+  "path": "/usr/lib/arm-linux-gnueabihf/libfreeblpriv3.so",
+  "verdict": "incompatible",
+  "reasons": [
+   "Tag_CPU_arch=v8-A",
+   "Thumb-2",
+   "Tag_FP_arch=ARMv8-FP",
+   "NEON=ARMv8-AdvSIMD"
+  ],
+  "elf_type": "dyn",
+  "machine": "arm",
+  "cpu_arch": "v8-A",
+  "cpu_name": "8-A",
+  "size": 554560,
+  "package": "libnss3:armhf",
+  "package_version": "2:3.87.1-1+deb12u4",
+  "sha256": "b52664d6fefe5b0778eb42bba49d6250f3380ef08b161b88919e715dae7cd714",
+  "disasm_name": "usr__lib__arm-linux-gnueabihf__libfreeblpriv3.so"
+ },
+ {
+  "path": "/usr/lib/arm-linux-gnueabihf/libgcrypt.so.20.4.1",
+  "verdict": "incompatible",
+  "reasons": [
+   "Tag_CPU_arch=v8-A",
+   "Thumb-2",
+   "Tag_FP_arch=ARMv8-FP",
+   "NEON=ARMv8-AdvSIMD"
+  ],
+  "elf_type": "dyn",
+  "machine": "arm",
+  "cpu_arch": "v8-A",
+  "cpu_name": "8-A",
+  "size": 1431436,
+  "package": "libgcrypt20:armhf",
+  "package_version": "1.10.1-3+deb12u1",
+  "sha256": "a5500b89afc44eda1a3bf463c37d55e776dd068ca842bc4fbb399723f3033284",
+  "disasm_name": "usr__lib__arm-linux-gnueabihf__libgcrypt.so.20.4.1"
+ },
+ {
+  "path": "/usr/lib/arm-linux-gnueabihf/libabsl_random_internal_randen_hwaes.so.20220623.0.0",
+  "verdict": "mixed",
+  "reasons": [
+   "Tag_FP_arch=VFPv3",
+   "NEON=NEONv1"
+  ],
+  "elf_type": "dyn",
+  "machine": "arm",
+  "cpu_arch": "v6",
+  "cpu_name": "6",
+  "size": 5572,
+  "package": "libabsl20220623:armhf",
+  "package_version": "20220623.1-1+rpi1+deb12u2",
+  "sha256": "f7eaf0073372aa15e8711001b9da9fea7d08af4aa5819b6ce56830ccb1d0b64e",
+  "disasm_name": "usr__lib__arm-linux-gnueabihf__libabsl_random_internal_randen_hwaes.so.20220623.0.0"
+ },
+ {
+  "path": "/usr/lib/arm-linux-gnueabihf/libabsl_random_internal_randen_hwaes_impl.so.20220623.0.0",
+  "verdict": "mixed",
+  "reasons": [
+   "Tag_FP_arch=VFPv3",
+   "NEON=NEONv1"
+  ],
+  "elf_type": "dyn",
+  "machine": "arm",
+  "cpu_arch": "v6",
+  "cpu_name": "6",
+  "size": 5572,
+  "package": "libabsl20220623:armhf",
+  "package_version": "20220623.1-1+rpi1+deb12u2",
+  "sha256": "43473a58fbd3a200a8bfbb2afecb18e403605e18b39ef979fc74e126d8065930",
+  "disasm_name": "usr__lib__arm-linux-gnueabihf__libabsl_random_internal_randen_hwaes_impl.so.20220623.0.0"
+ },
+ {
+  "path": "/usr/lib/arm-linux-gnueabihf/libjpeg.so.62.3.0",
+  "verdict": "mixed",
+  "reasons": [
+   "Thumb-2",
+   "Tag_FP_arch=VFPv3",
+   "NEON=NEONv1"
+  ],
+  "elf_type": "dyn",
+  "machine": "arm",
+  "cpu_arch": "v6",
+  "cpu_name": "6",
+  "size": 329120,
+  "package": "libjpeg62-turbo:armhf",
+  "package_version": "1:2.1.5-2",
+  "sha256": "597ff3c2c358d1197c9a6ad942fec27fde9085da9db2186e73619a7ff7f4108f",
+  "disasm_name": "usr__lib__arm-linux-gnueabihf__libjpeg.so.62.3.0"
+ },
+ {
+  "path": "/usr/lib/arm-linux-gnueabihf/libcrypto.so.3",
+  "verdict": "incompatible",
+  "reasons": [
+   "Tag_CPU_arch=v7",
+   "Thumb-2",
+   "Tag_FP_arch=VFPv3",
+   "NEON=NEONv1"
+  ],
+  "elf_type": "dyn",
+  "machine": "arm",
+  "cpu_arch": "v7",
+  "cpu_name": "7-A",
+  "size": 3466892,
+  "package": "libssl3:armhf",
+  "package_version": "3.0.20-1~deb12u2+rpt1",
+  "sha256": "2da06e4a805d63488cabc8f35c744eaba2c9e64090e007d315281dc43f28c20e",
+  "disasm_name": "usr__lib__arm-linux-gnueabihf__libcrypto.so.3"
+ },
+ {
+  "path": "/usr/lib/arm-linux-gnueabihf/ossl-modules/legacy.so",
+  "verdict": "incompatible",
+  "reasons": [
+   "Tag_CPU_arch=v7",
+   "Thumb-2",
+   "Tag_FP_arch=VFPv3",
+   "NEON=NEONv1"
+  ],
+  "elf_type": "dyn",
+  "machine": "arm",
+  "cpu_arch": "v7",
+  "cpu_name": "7-A",
+  "size": 87488,
+  "package": "libssl3:armhf",
+  "package_version": "3.0.20-1~deb12u2+rpt1",
+  "sha256": "db95fa35863eb01a130b5f57050a27e377b50fcf3ecaa79a97831bb92f885235",
+  "disasm_name": "usr__lib__arm-linux-gnueabihf__ossl-modules__legacy.so"
+ }
+]

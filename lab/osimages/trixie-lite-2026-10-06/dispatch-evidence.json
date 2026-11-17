@@ -1,0 +1,401 @@
+{
+ "image": "armv6study-disasm:1.3",
+ "results": [
+  {
+   "file": "usr__lib__arm-linux-gnueabihf__libabsl_random_internal_randen_hwaes.so.20240722.0.0",
+   "feature_imports": [
+    "getauxval"
+   ],
+   "feature_strings": {},
+   "exported_functions": 1,
+   "armv7_only_counts": {},
+   "nearest_exported_symbol": {}
+  },
+  {
+   "file": "usr__lib__arm-linux-gnueabihf__libabsl_random_internal_randen_hwaes_impl.so.20240722.0.0",
+   "feature_imports": [],
+   "feature_strings": {},
+   "exported_functions": 4,
+   "armv7_only_counts": {},
+   "nearest_exported_symbol": {}
+  },
+  {
+   "file": "usr__lib__arm-linux-gnueabihf__libarmmem-v7l.so",
+   "feature_imports": [],
+   "feature_strings": {},
+   "exported_functions": 7,
+   "armv7_only_counts": {
+    "neon": 576,
+    "vfp_d32": 96
+   },
+   "nearest_exported_symbol": {
+    "neon": {
+     "memcpy": 251,
+     "memmove": 173,
+     "memcmp": 139,
+     "memset": 7,
+     "strlen": 6
+    },
+    "vfp_d32": {
+     "memcmp": 96
+    }
+   }
+  },
+  {
+   "file": "usr__lib__arm-linux-gnueabihf__libcrypto.so.3",
+   "feature_imports": [
+    "getauxval",
+    "sigaction",
+    "signal"
+   ],
+   "feature_strings": {
+    "Bit-sliced AES for NEON, CRYPTOGAMS by <appro@openssl.org>": 1,
+    "GF(2^m) Multiplication for ARMv4/NEON, CRYPTOGAMS by <appro@openssl.org>": 1,
+    "Montgomery multiplication for ARMv4/NEON, CRYPTOGAMS by <appro@openssl.org>": 1,
+    "GHASH for ARMv4/NEON, CRYPTOGAMS by <appro@openssl.org>": 1,
+    "Poly1305 for ARMv4/NEON, CRYPTOGAMS by <appro@openssl.org>": 1,
+    "Keccak-1600 absorb and squeeze for ARMv4/NEON, CRYPTOGAMS by <appro@openssl.org>": 1,
+    "SHA1 block transform for ARMv4/NEON/ARMv8, CRYPTOGAMS by <appro@openssl.org>": 1,
+    "SHA256 block transform for ARMv4/NEON/ARMv8, CRYPTOGAMS by <appro@openssl.org>": 1,
+    "SHA512 block transform for ARMv4/NEON, CRYPTOGAMS by <appro@openssl.org>": 1,
+    "OPENSSL_armcap": 1,
+    "CPUINFO: OPENSSL_armcap=0x%x": 1
+   },
+   "exported_functions": 5856,
+   "armv7_only_counts": {
+    "vfp_d32": 2372,
+    "bitfield": 5,
+    "neon": 3909,
+    "movw_movt": 15,
+    "barrier": 1
+   },
+   "nearest_exported_symbol": {
+    "vfp_d32": {
+     "SHA224_Final": 901,
+     "BIO_sock_should_retry": 498,
+     "AES_unwrap_key": 322,
+     "SEED_ofb128_encrypt": 186,
+     "PKCS7_decrypt": 185,
+     "CRYPTO_gcm128_release": 125,
+     "SHA1_Init": 106,
+     "CAST_set_key": 40,
+     "(before first exported symbol)": 4,
+     "AES_set_decrypt_key": 1,
+     "DSO_global_lookup": 1,
+     "MD4_Init": 1,
+     "RIPEMD160_Init": 1,
+     "EVP_sm3": 1
+    },
+    "bitfield": {
+     "EVP_sm3": 2,
+     "(before first exported symbol)": 1,
+     "AES_set_decrypt_key": 1,
+     "OPENSSL_gmtime_adj": 1
+    },
+    "neon": {
+     "AES_unwrap_key": 1642,
+     "BIO_sock_should_retry": 508,
+     "SHA224_Final": 431,
+     "SEED_ofb128_encrypt": 385,
+     "PKCS7_decrypt": 304,
+     "CRYPTO_gcm128_release": 228,
+     "CAST_set_key": 225,
+     "SHA1_Init": 165,
+     "CRYPTO_memcmp": 14,
+     "AES_set_decrypt_key": 3,
+     "EVP_sm3": 2,
+     "(before first exported symbol)": 1,
+     "MD5_Init": 1
+    },
+    "movw_movt": {
+     "AES_unwrap_key": 4,
+     "SHA224_Final": 4,
+     "CRYPTO_gcm128_release": 2,
+     "AES_set_decrypt_key": 1,
+     "BIO_sock_should_retry": 1,
+     "ENGINE_ctrl_cmd_string": 1,
+     "EVP_CIPHER_do_all_provided": 1,
+     "MD5_Init": 1
+    },
+    "barrier": {
+     "SHA224_Final": 1
+    }
+   }
+  },
+  {
+   "file": "usr__lib__arm-linux-gnueabihf__libfftw3f.so.3.6.10",
+   "feature_imports": [
+    "getauxval"
+   ],
+   "feature_strings": {
+    "fftwf_codelet_n1fv_2_neon": 2,
+    "fftwf_codelet_n1fv_3_neon": 2,
+    "fftwf_codelet_n1fv_4_neon": 2,
+    "fftwf_codelet_n1fv_5_neon": 2,
+    "fftwf_codelet_n1fv_6_neon": 2,
+    "fftwf_codelet_n1fv_7_neon": 2,
+    "fftwf_codelet_n1fv_8_neon": 2,
+    "fftwf_codelet_n1fv_9_neon": 2,
+    "fftwf_codelet_n1fv_10_neon": 2,
+    "fftwf_codelet_n1fv_11_neon": 2,
+    "fftwf_codelet_n1fv_12_neon": 2,
+    "fftwf_codelet_n1fv_13_neon": 2,
+    "fftwf_codelet_n1fv_14_neon": 2,
+    "fftwf_codelet_n1fv_15_neon": 2,
+    "fftwf_codelet_n1fv_16_neon": 2,
+    "fftwf_codelet_n1fv_32_neon": 2,
+    "fftwf_codelet_n1fv_64_neon": 2,
+    "fftwf_codelet_n1fv_128_neon": 2,
+    "fftwf_codelet_n1fv_20_neon": 2,
+    "fftwf_codelet_n1fv_25_neon": 2
+   },
+   "exported_functions": 801,
+   "armv7_only_counts": {
+    "vfp_d32": 25882,
+    "neon": 48087
+   },
+   "nearest_exported_symbol": {
+    "vfp_d32": {
+     "fftwf_codelet_n1fv_64_neon": 978,
+     "fftwf_codelet_q1bv_5_neon": 955,
+     "fftwf_codelet_n1bv_64_neon": 952,
+     "fftwf_codelet_q1fv_5_neon": 917,
+     "fftwf_codelet_n2sv_32_neon": 820,
+     "fftwf_codelet_t1bv_32_neon": 640,
+     "fftwf_codelet_t1fv_32_neon": 635,
+     "fftwf_codelet_n1fv_32_neon": 528,
+     "fftwf_codelet_hc2cbdftv_16_neon": 485,
+     "fftwf_codelet_n1bv_32_neon": 479,
+     "fftwf_codelet_n2sv_16_neon": 475,
+     "fftwf_codelet_t3bv_20_neon": 448,
+     "fftwf_codelet_hc2cfdftv_16_neon": 432,
+     "fftwf_codelet_t3bv_16_neon": 430,
+     "fftwf_codelet_t3fv_16_neon": 421
+    },
+    "neon": {
+     "fftwf_codelet_n1fv_64_neon": 2269,
+     "fftwf_codelet_n1bv_64_neon": 2264,
+     "fftwf_codelet_n2sv_32_neon": 2056,
+     "fftwf_codelet_t1bv_32_neon": 1139,
+     "fftwf_codelet_t1fv_32_neon": 1133,
+     "fftwf_codelet_t2bv_32_neon": 1124,
+     "fftwf_codelet_t2fv_32_neon": 1117,
+     "fftwf_codelet_t2sv_16_neon": 1001,
+     "fftwf_codelet_n1bv_32_neon": 929,
+     "fftwf_codelet_n1fv_32_neon": 893,
+     "fftwf_codelet_n2bv_32_neon": 871,
+     "fftwf_codelet_n2fv_32_neon": 855,
+     "fftwf_codelet_q1fv_5_neon": 843,
+     "fftwf_codelet_t1sv_16_neon": 829,
+     "fftwf_codelet_q1bv_5_neon": 821
+    }
+   }
+  },
+  {
+   "file": "usr__lib__arm-linux-gnueabihf__libfreeblpriv3.so",
+   "feature_imports": [
+    "getauxval"
+   ],
+   "feature_strings": {
+    "/proc/cpuinfo": 1,
+    "NSS_DISABLE_ARM_NEON": 1
+   },
+   "exported_functions": 2,
+   "armv7_only_counts": {
+    "vfp_d32": 410,
+    "neon": 555,
+    "movw_movt": 6
+   },
+   "nearest_exported_symbol": {
+    "vfp_d32": {
+     "NSSLOW_GetVector": 410
+    },
+    "neon": {
+     "NSSLOW_GetVector": 555
+    },
+    "movw_movt": {
+     "NSSLOW_GetVector": 6
+    }
+   }
+  },
+  {
+   "file": "usr__lib__arm-linux-gnueabihf__libgcrypt.so.20.5.0",
+   "feature_imports": [
+    "getauxval"
+   ],
+   "feature_strings": {
+    "arm-neon": 1,
+    "/proc/cpuinfo": 1,
+    "/proc/self/auxv": 1,
+    "neon": 1
+   },
+   "exported_functions": 221,
+   "armv7_only_counts": {
+    "movw_movt": 5,
+    "neon": 10619,
+    "vfp_d32": 1942,
+    "bitfield": 2
+   },
+   "nearest_exported_symbol": {
+    "movw_movt": {
+     "gcry_is_secure": 5
+    },
+    "neon": {
+     "gcry_is_secure": 10619
+    },
+    "vfp_d32": {
+     "gcry_is_secure": 1942
+    },
+    "bitfield": {
+     "gcry_is_secure": 2
+    }
+   }
+  },
+  {
+   "file": "usr__lib__arm-linux-gnueabihf__libjpeg.so.62.3.0",
+   "feature_imports": [],
+   "feature_strings": {
+    "/proc/cpuinfo": 1,
+    "neon": 1,
+    "JSIMD_FORCENEON": 1
+   },
+   "exported_functions": 121,
+   "armv7_only_counts": {
+    "neon": 4515,
+    "vfp_d32": 4462
+   },
+   "nearest_exported_symbol": {
+    "neon": {
+     "jinit_arith_decoder": 4515
+    },
+    "vfp_d32": {
+     "jinit_arith_decoder": 4462
+    }
+   }
+  },
+  {
+   "file": "usr__lib__arm-linux-gnueabihf__libnettle.so.8.10",
+   "feature_imports": [],
+   "feature_strings": {
+    "neon": 2,
+    "_nettle_umac_nh_neon": 1,
+    "_nettle_sha512_compress_neon": 1,
+    "_nettle_umac_nh_n_neon": 1,
+    "_nettle_sha3_permute_neon": 1,
+    "/proc/cpuinfo": 1,
+    "libnettle: enabling neon code.": 1,
+    "libnettle: not enabling neon code.": 1,
+    ",neon": 1
+   },
+   "exported_functions": 523,
+   "armv7_only_counts": {
+    "vfp_d32": 418,
+    "neon": 916
+   },
+   "nearest_exported_symbol": {
+    "vfp_d32": {
+     "_nettle_sha512_compress_neon": 262,
+     "_nettle_sha3_permute_neon": 68,
+     "_nettle_umac_nh_n_neon": 57,
+     "_nettle_umac_nh_neon": 14,
+     "_nettle_salsa20_2core": 9,
+     "_nettle_chacha_3core": 3,
+     "nettle_md2_digest": 1,
+     "_nettle_ripemd160_compress": 1,
+     "_nettle_sha1_compress_c": 1,
+     "nettle_sha3_256_shake_output": 1,
+     "_nettle_chacha_3core32": 1
+    },
+    "neon": {
+     "_nettle_sha512_compress_neon": 535,
+     "_nettle_chacha_3core": 135,
+     "_nettle_salsa20_2core": 99,
+     "_nettle_umac_nh_n_neon": 84,
+     "_nettle_sha3_permute_neon": 42,
+     "_nettle_umac_nh_neon": 13,
+     "_nettle_chacha_3core32": 5,
+     "nettle_sha3_256_shake_output": 2,
+     "nettle_md5_compress": 1
+    }
+   }
+  },
+  {
+   "file": "usr__lib__arm-linux-gnueabihf__libsharpyuv.so.0.1.1",
+   "feature_imports": [],
+   "feature_strings": {},
+   "exported_functions": 7,
+   "armv7_only_counts": {
+    "neon": 76,
+    "vfp_d32": 31
+   },
+   "nearest_exported_symbol": {
+    "neon": {
+     "(before first exported symbol)": 76
+    },
+    "vfp_d32": {
+     "(before first exported symbol)": 31
+    }
+   }
+  },
+  {
+   "file": "usr__lib__arm-linux-gnueabihf__libwebp.so.7.1.10",
+   "feature_imports": [],
+   "feature_strings": {
+    "./src/dsp/filters_neon.c": 1,
+    "./src/dsp/rescaler_neon.c": 1,
+    "./src/dsp/upsampling_neon.c": 1,
+    "./src/dsp/cost_neon.c": 1,
+    "VerticalUnfilter_NEON": 1,
+    "DoGradientFilter_NEON": 1,
+    "DoVerticalFilter_NEON": 1,
+    "DoHorizontalFilter_NEON": 1,
+    "RescalerExportRowShrink_NEON": 1,
+    "RescalerExportRowExpand_NEON": 1,
+    "4UpsampleRgba4444LinePair_NEON": 1,
+    "UpsampleRgb565LinePair_NEON": 1,
+    "UpsampleBgraLinePair_NEON": 1,
+    "UpsampleBgrLinePair_NEON": 1,
+    "UpsampleArgbLinePair_NEON": 1,
+    "UpsampleRgbLinePair_NEON": 1,
+    "UpsampleRgbaLinePair_NEON": 1,
+    "GetResidualCost_NEON": 1
+   },
+   "exported_functions": 84,
+   "armv7_only_counts": {
+    "neon": 2592,
+    "vfp_d32": 1881
+   },
+   "nearest_exported_symbol": {
+    "neon": {
+     "WebPDecode": 2592
+    },
+    "vfp_d32": {
+     "WebPDecode": 1881
+    }
+   }
+  },
+  {
+   "file": "usr__lib__arm-linux-gnueabihf__ossl-modules__legacy.so",
+   "feature_imports": [
+    "getauxval"
+   ],
+   "feature_strings": {
+    "OPENSSL_armcap": 1
+   },
+   "exported_functions": 1,
+   "armv7_only_counts": {
+    "neon": 15,
+    "movw_movt": 1
+   },
+   "nearest_exported_symbol": {
+    "neon": {
+     "(before first exported symbol)": 14,
+     "OSSL_provider_init": 1
+    },
+    "movw_movt": {
+     "OSSL_provider_init": 1
+    }
+   }
+  }
+ ]
+}

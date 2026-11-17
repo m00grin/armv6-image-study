@@ -832,3 +832,24 @@ Machines:
   containerd/platforms `compare.go` at commit 848e0109 before writing.
 - 2026-11-17T15:42:00Z: **protocol 1.7 approved** (f3a90e4), applies from T8 on.
   T7, running under 1.6, is not affected.
+- 2026-11-17T15:47:58Z: **protocol 1.8 approved** (702e641), with both downloads.
+- 2026-11-17T15:48:05Z to 15:48:56Z: both Raspberry Pi OS Lite images (2026-10-06,
+  Bookworm 520,503,180 bytes, Trixie 569,747,828 bytes) downloaded; both match the
+  published SHA-256.
+- 2026-11-17T15:49:25Z to 15:49:59Z (Bookworm) and 15:50:06Z to 15:50:46Z
+  (Trixie): **T9 scan** ([results](osimages/README.md)). debugfs reported only
+  ownership warnings (normal user); every path in each dpkg database was present.
+  Per release, 12 flagged runnable files (4 incompatible, 8 mixed, firmware
+  excluded). Disassembly and dispatch evidence collected afterward with the new
+  `lab/tools/dispatch-evidence.py`.
+  - 11 of 12 (Bookworm) have run-time CPU checks in the code, or are never loaded
+    on ARMv6 (`libarmmem-v7l`). Same on Trixie except libwebp.
+  - **libwebp 1.5.0 on Trixie has its NEON check compiled out:**
+    `VP8GetCPUInfo` points to `return feature == kNEON`, checked against
+    libwebp v1.5.0's source. Bookworm's 1.2.4 reads `/proc/cpuinfo`. The code
+    predicts SIGILL when decoding WebP on an ARMv6 CPU under Trixie. Not yet
+    observed; a run needs a protocol addition.
+  - The zero2w note above (A8) called all 8 mixed files "picked per CPU" without
+    checking their code. That was wrong for libwebp; corrected here.
+  - Still open: the few MOVW/MOVT, bit-field, and barrier instructions in
+    OpenSSL, NSS, and libgcrypt, not yet placed inside a dispatched function.
