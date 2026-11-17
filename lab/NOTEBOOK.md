@@ -10,10 +10,11 @@ on purpose. Commands show them as `<user>` and `<board>`.
 
 Machines:
 
-- **Workstation:** x86_64, Linux Mint, Python 3.12.3, QEMU user mode 8.2.2
-  (`qemu-user-static 1:8.2.2+ds-0ubuntu1.18`).
+- **Workstation:** x86_64 (AMD Ryzen 7 5800X, 32 GB), Linux Mint 22.3 (Ubuntu
+  24.04 base), kernel 7.0.0-43, Docker 29.10.0, QEMU user mode 8.2.2, Python 3.12.3.
+  Baseline: [workstation/2026-11-17-baseline.txt](workstation/2026-11-17-baseline.txt).
 - **zero2w:** Raspberry Pi Zero 2 W Rev 1.0, positive control (ARMv8 CPU running a
-  32-bit OS). Baseline: [zero2w/2026-11-17-baseline.txt](zero2w/2026-11-17-baseline.txt).
+  32-bit OS), SanDisk 32 GB microSD (made 09/2023). Baseline: [zero2w/2026-11-17-baseline.txt](zero2w/2026-11-17-baseline.txt).
 - **zerow:** Raspberry Pi Zero W, ARMv6 test board. Not yet set up.
 
 ---
@@ -195,3 +196,28 @@ Machines:
   the background. It checks all 561,179 candidates (Docker Hub and Quay plus the
   GitHub list); those under the 100,000-pull cutoff are skipped without an API
   call.
+- 02:26 to 02:30: Baselines expanded to record everything about each machine that
+  could affect results, at the author's request. The first zero2w baseline left out
+  the SD card, which is part of the test machine.
+  - [`lab/inventory.sh`](inventory.sh) now records board, full `/proc/cpuinfo`,
+    clocks, throttling, temperature, voltages, firmware settings, SD card (maker,
+    model code, size, date), partitions and mounts, swap, boot configuration,
+    kernel command line and modules, OS release, APT sources, time sync, services,
+    network drivers, emulation handlers, full Docker configuration, host Python,
+    and every package. Serial numbers, CIDs, addresses, UUIDs, and the cloud-init
+    instance ID are left out or masked.
+  - zero2w baseline retaken at 02:28. Same boot as before (00:44:16), and the
+    package list is unchanged, so this adds detail without any change to the board.
+    SD card: SanDisk (`manfid 0x03`, `oemid SD`), `SN32G`, 31,902,400,512 bytes,
+    made 09/2023. No throttling (`0x0`), 35 °C, ARM clock 1,000 MHz.
+  - Findings worth keeping in mind for the protocol: the kernel boots with
+    `cgroup_disable=memory`, so Docker cannot enforce memory limits on this board;
+    dpkg lists `arm64` as a foreign architecture on this 32-bit OS.
+  - New [`lab/inventory-workstation.sh`](inventory-workstation.sh) for the machine
+    that runs scans and emulated tests: OS, kernel, CPU, memory, QEMU and its
+    binfmt entry, Docker, test-relevant package versions, Python. Unrelated
+    software, personal container and image counts, and local network settings are
+    left out. Baseline taken at 02:29.
+  - The workstation's Docker was upgraded to 29.10.0 at 15:58 on 2026-11-16, before
+    any study step used Docker, so every emulated run so far used 29.10.0. Unlike the
+    boards, the workstation is not frozen yet.

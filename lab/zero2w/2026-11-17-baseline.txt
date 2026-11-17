@@ -1,36 +1,454 @@
 # Baseline inventory
-taken_utc: 2026-11-17T00:47:24Z
+taken_utc: 2026-11-17T02:29:04Z
 booted_utc: 2026-11-17T00:44:16Z
 
-## Board and CPU
-Raspberry Pi Zero 2 W Rev 1.0
+## Board
+model: Raspberry Pi Zero 2 W Rev 1.0
+compatible: raspberrypi,model-zero-2-w brcm,bcm2837 
+cpus online: 4
+MemTotal:         435192 kB
+SwapTotal:        434172 kB
+
+## CPU (/proc/cpuinfo, serial omitted)
+processor	: 0
 model name	: ARMv7 Processor rev 4 (v7l)
+BogoMIPS	: 64.00
 Features	: half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt vfpd32 lpae evtstrm crc32 
+CPU implementer	: 0x41
 CPU architecture: 7
-uname -m: armv7l
-dpkg arch: armhf
+CPU variant	: 0x0
+CPU part	: 0xd03
+CPU revision	: 4
 
-## Kernel and firmware
-Linux 6.18.60+rpt-rpi-v7 #1 SMP Raspbian 1:6.18.60-1+rpt1 (2026-11-03)
-Sep 14 2026 14:50:41 
-Copyright (c) 2012 Broadcom
-version a86983925695a7e63166327d7c002d64040ed31d (clean) (release) (start)
+processor	: 1
+model name	: ARMv7 Processor rev 4 (v7l)
+BogoMIPS	: 64.00
+Features	: half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt vfpd32 lpae evtstrm crc32 
+CPU implementer	: 0x41
+CPU architecture: 7
+CPU variant	: 0x0
+CPU part	: 0xd03
+CPU revision	: 4
 
-## OS image
+processor	: 2
+model name	: ARMv7 Processor rev 4 (v7l)
+BogoMIPS	: 64.00
+Features	: half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt vfpd32 lpae evtstrm crc32 
+CPU implementer	: 0x41
+CPU architecture: 7
+CPU variant	: 0x0
+CPU part	: 0xd03
+CPU revision	: 4
+
+processor	: 3
+model name	: ARMv7 Processor rev 4 (v7l)
+BogoMIPS	: 64.00
+Features	: half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt vfpd32 lpae evtstrm crc32 
+CPU implementer	: 0x41
+CPU architecture: 7
+CPU variant	: 0x0
+CPU part	: 0xd03
+CPU revision	: 4
+
+Hardware	: BCM2835
+Revision	: 902120
+Model		: Raspberry Pi Zero 2 W Rev 1.0
+
+## CPU frequency
+scaling_governor: ondemand
+cpuinfo_min_freq: 600000
+cpuinfo_max_freq: 1000000
+scaling_min_freq: 600000
+scaling_max_freq: 1000000
+
+## Firmware measurements (vcgencmd)
+version: Sep 14 2026 14:50:41  Copyright (c) 2012 Broadcom version a86983925695a7e63166327d7c002d64040ed31d (clean) (release) (start) 
+get_throttled: throttled=0x0 
+measure_temp: temp=35.4'C 
+measure_clock arm: frequency(48)=1000000000 
+measure_clock core: frequency(1)=400000000 
+measure_volts core: volt=1.2563V 
+get_mem arm: arm=448M 
+get_mem gpu: gpu=64M 
+
+## Firmware settings (vcgencmd get_config)
+aphy_params_current=819
+arm_boost=1
+arm_freq=1000
+arm_freq_min=600
+audio_pwm_mode=514
+auto_initramfs=1
+camera_auto_detect=1
+config_hdmi_boost=5
+core_freq=400
+desired_osc_freq=0x331df0
+disable_commandline_tags=2
+disable_fw_kms_setup=1
+disable_l2cache=1
+disable_overscan=1
+display_auto_detect=1
+display_hdmi_rotate=-1
+display_lcd_rotate=-1
+dphy_params_current=547
+dvfs=3
+enable_tvout=1
+force_eeprom_read=1
+force_ethernet_phy_address=-1
+force_pwm_open=1
+framebuffer_ignore_alpha=1
+framebuffer_swap=1
+gpu_freq=300
+hdmi_enable_4kp60=-1
+ignore_lcd=1
+init_uart_clock=0x2dc6c00
+initial_turbo=60
+mask_gpu_interrupt0=3072
+mask_gpu_interrupt1=26370
+max_framebuffers=2
+over_voltage_avs=6250
+pause_burst_frames=1
+pciex4_reset=1
+pmic_turbo_threshold=600
+program_serial_random=1
+sdram_freq=450
+total_mem=512
+hdmi_force_cec_address:0=65535
+hdmi_force_cec_address:1=65535
+hdmi_pixel_freq_limit:0=0x9a7ec80
+device_tree=-
+overlay_prefix=overlays/
+hdmi_cvt:0=
+hdmi_cvt:1=
+hdmi_edid_filename:0=
+hdmi_edid_filename:1=
+hdmi_timings:0=
+hdmi_timings:1=
+
+## Storage: boot SD card (serial number and CID omitted)
+type: SD
+name: SN32G
+manfid: 0x000003
+oemid: 0x5344
+date: 09/2023
+hwrev: 0x8
+fwrev: 0x0
+size_bytes: 31902400512
+
+## Storage: partitions and mounts
+NAME               SIZE TYPE FSTYPE MOUNTPOINTS
+loop0         444596224 loop swap   
+mmcblk0     31902400512 disk        
+├─mmcblk0p1   536870912 part vfat   /boot/firmware
+└─mmcblk0p2 31357140992 part ext4   /
+zram0         444596224 disk swap   [SWAP]
+/ ext4 rw,noatime
+/boot/firmware vfat rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,errors=remount-ro
+Mounted on       1B-blocks       Used       Avail
+/              30799925248 2815344640 26692833280
+/boot/firmware   528592896   87678464   440914432
+swap:
+Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	434172		4264		100
+
+## Boot configuration
+### /boot/firmware/config.txt
+dtparam=audio=on
+camera_auto_detect=1
+display_auto_detect=1
+auto_initramfs=1
+dtoverlay=vc4-kms-v3d
+max_framebuffers=2
+disable_fw_kms_setup=1
+disable_overscan=1
+arm_boost=1
+[cm4]
+otg_mode=1
+[cm5]
+dtoverlay=dwc2,dr_mode=host
+[pi5]
+dtoverlay=nospi10
+[all]
+### /boot/firmware/cmdline.txt
+console=serial0,115200 console=tty1 root=PARTUUID=<id> rootfstype=ext4 fsck.repair=yes rootwait ds=nocloud;i=<instance-id> cfg80211.ieee80211_regdom=US
+
+## Kernel
+Linux 6.18.60+rpt-rpi-v7 #1 SMP Raspbian 1:6.18.60-1+rpt1 (2026-11-03) armv7l
+cmdline: coherent_pool=1M 8250.nr_uarts=0 snd_bcm2835.enable_headphones=0 cgroup_disable=memory snd_bcm2835.enable_hdmi=1 snd_bcm2835.enable_hdmi=0  smsc95xx.macaddr=<mac> vc_mem.mem_base=0x1ec00000 vc_mem.mem_size=0x20000000  console=ttyS0,115200 console=tty1 root=PARTUUID=<id> rootfstype=ext4 fsck.repair=yes rootwait ds=nocloud;i=<instance-id> cfg80211.ieee80211_regdom=US
+tainted: 1024
+config: /proc/config.gz not present
+modules loaded:
+  aes_arm
+  aes_arm_bs
+  af_alg
+  algif_hash
+  algif_skcipher
+  backlight
+  bcm2835_codec
+  bcm2835_isp
+  bcm2835_mmal_vchiq
+  bcm2835_v4l2
+  binfmt_misc
+  bluetooth
+  bnep
+  brcmfmac
+  brcmfmac_cyw
+  brcmutil
+  bridge
+  br_netfilter
+  btbcm
+  cec
+  cfg80211
+  drm
+  drm_client_lib
+  drm_display_helper
+  drm_dma_helper
+  drm_exec
+  drm_kms_helper
+  drm_panel_orientation_quirks
+  ecc
+  ecdh_generic
+  fixed
+  fuse
+  hci_uart
+  i2c_bcm2835
+  ipv6
+  llc
+  lz4_compress
+  mc
+  nf_conntrack
+  nf_conntrack_netlink
+  nf_defrag_ipv4
+  nf_defrag_ipv6
+  nf_nat
+  nfnetlink
+  nf_tables
+  nft_chain_nat
+  nft_compat
+  overlay
+  raspberrypi_gpiomem
+  raspberrypi_hwmon
+  rfcomm
+  rfkill
+  sch_fq_codel
+  snd
+  snd_bcm2835
+  snd_compress
+  snd_pcm
+  snd_pcm_dmaengine
+  snd_soc_core
+  snd_soc_hdmi_codec
+  snd_timer
+  stp
+  v4l2_mem2mem
+  vc4
+  vc_sm_cma
+  videobuf2_common
+  videobuf2_dma_contig
+  videobuf2_memops
+  videobuf2_v4l2
+  videobuf2_vmalloc
+  videodev
+  x_tables
+  xt_addrtype
+  xt_conntrack
+  xt_MASQUERADE
+  zram
+
+## OS image and release
+### /boot/firmware/issue.txt
 Raspberry Pi reference 2026-10-06
 Generated using pi-gen, https://github.com/RPi-Distro/pi-gen, 291c62c1108d03f594dbed65507e97eb0d9a2b0e, stage2
 PRETTY_NAME="Raspbian GNU/Linux 13 (trixie)"
+NAME="Raspbian GNU/Linux"
 VERSION_ID="13"
+VERSION="13 (trixie)"
 VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.6
+ID=raspbian
+ID_LIKE=debian
+HOME_URL="http://www.raspbian.org/"
+SUPPORT_URL="http://www.raspbian.org/RaspbianForums"
+BUG_REPORT_URL="http://www.raspbian.org/RaspbianBugs"
+debian_version: 13.6
+dpkg arch: armhf
+foreign archs: arm64 
+
+## APT sources
+### /etc/apt/sources.list
+### /etc/apt/sources.list.d/raspbian.sources
+Types: deb
+URIs: http://raspbian.raspberrypi.com/raspbian/
+Architectures: armhf
+Suites: trixie
+Components: main contrib non-free rpi
+Signed-By: /usr/share/keyrings/raspbian-archive-keyring.gpg
+### /etc/apt/sources.list.d/raspi.sources
+Types: deb
+URIs: http://archive.raspberrypi.com/debian/
+Suites: trixie
+Components: main
+Signed-By: /usr/share/keyrings/raspberrypi-archive-keyring.pgp
+
+## Time sync (time zone omitted)
+CanNTP=yes
+NTP=yes
+NTPSynchronized=yes
+
+## Services
+running:
+  avahi-daemon.service
+  bluetooth.service
+  containerd.service
+  cron.service
+  dbus.service
+  docker.service
+  getty@tty1.service
+  NetworkManager.service
+  ssh.service
+  systemd-journald.service
+  systemd-logind.service
+  systemd-timedated.service
+  systemd-timesyncd.service
+  systemd-udevd.service
+  user@1000.service
+  wpa_supplicant.service
+enabled:
+  apparmor.service
+  avahi-daemon.service
+  bluetooth.service
+  cloud-config.service
+  cloud-final.service
+  cloud-init-local.service
+  cloud-init-main.service
+  cloud-init-network.service
+  console-setup.service
+  containerd.service
+  cron.service
+  docker.service
+  e2scrub_reap.service
+  getty@.service
+  keyboard-setup.service
+  NetworkManager-dispatcher.service
+  NetworkManager-wait-online.service
+  NetworkManager.service
+  regenerate_ssh_host_keys.service
+  rpi-eeprom-update.service
+  ssh.service
+  sshd-keygen.service
+  sshswitch.service
+  systemd-pstore.service
+  systemd-timesyncd.service
+  udisks2.service
+  wpa_supplicant.service
+  avahi-daemon.socket
+  cloud-init-hotplugd.socket
+  docker.socket
+  remote-fs.target
+  apt-daily-upgrade.timer
+  apt-daily.timer
+  dpkg-db-backup.timer
+  e2scrub_all.timer
+  fstrim.timer
+  logrotate.timer
+  man-db.timer
+
+## Network interfaces (names and drivers only; no addresses)
+docker0: driver=none state=down
+lo: driver=none state=unknown
+wlan0: driver=brcmfmac state=up
+
+## Emulation handlers (binfmt_misc)
+python3.13
 
 ## Docker
-client 26.1.5+dfsg1 (linux/arm)
-server 26.1.5+dfsg1 (linux/arm)
-storage driver: overlay2
-cgroup: v2 systemd
-runtimes default: runc
+Client:
+ Version:           26.1.5+dfsg1
+ API version:       1.45
+ Go version:        go1.24.4
+ Git commit:        a72d7cd
+ Built:             Thu Aug 13 05:35:47 2026
+ OS/Arch:           linux/arm
+ Context:           default
+
+Server:
+ Engine:
+  Version:          26.1.5+dfsg1
+  API version:      1.45 (minimum version 1.24)
+  Go version:       go1.24.4
+  Git commit:       411e817
+  Built:            Thu Aug 13 05:35:47 2026
+  OS/Arch:          linux/arm
+  Experimental:     false
+ containerd:
+  Version:          1.7.24~ds1
+  GitCommit:        1.7.24~ds1-6+deb13u1
+ runc:
+  Version:          1.1.15+ds1
+  GitCommit:        1.1.15+ds1-2
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        
+
+Client:
+ Version:    26.1.5+dfsg1
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  0.13.1+ds1
+    Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+
+Server:
+ Containers: 0
+  Running: 0
+  Paused: 0
+  Stopped: 0
+ Images: 0
+ Server Version: 26.1.5+dfsg1
+ Storage Driver: overlay2
+  Backing Filesystem: extfs
+  Supports d_type: true
+  Using metacopy: false
+  Native Overlay Diff: true
+  userxattr: false
+ Logging Driver: json-file
+ Cgroup Driver: systemd
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ Swarm: inactive
+ Runtimes: io.containerd.runc.v2 runc
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: 1.7.24~ds1-6+deb13u1
+ runc version: 1.1.15+ds1-2
+ init version: 
+ Security Options:
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 6.18.60+rpt-rpi-v7
+ Operating System: Raspbian GNU/Linux 13 (trixie)
+ OSType: linux
+ Architecture: armv7l
+ CPUs: 4
+ Total Memory: 425MiB
+ Debug Mode: false
+ Experimental: false
+ Insecure Registries:
+  127.0.0.0/8
+ Live Restore Enabled: false
+
+WARNING: No memory limit support
+WARNING: No swap limit support
+### /etc/docker/daemon.json: not present
 containerd: 1.7.24~ds1-6+deb13u1
 runc: 1.1.15+ds1-2
+
+## Python on the host (images bring their own)
+Python 3.13.5
 
 ## Installed packages (name version arch)
 7zip 25.01+dfsg-1~deb13u2 armhf
