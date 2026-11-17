@@ -1162,3 +1162,10 @@ Machines:
   Docker Hub description was empty, the sheet first still linked the page, while
   coder A gets no text for it; the link was removed so both coders see the same
   sources (b79a523). Storage read back empty after publishing.
+- 2026-11-17T19:41:49Z (from `/var/log/dpkg.log`, local time converted): a system
+  update on the workstation upgraded `docker-compose-plugin` from 5.7.1 to 5.8.0,
+  which the workstation baseline lists. No test uses Compose (every harness calls
+  `docker run`). The held packages are unchanged: `docker-ce` 29.10.0,
+  `containerd.io` 2.4.2, `qemu-user-static` 8.2.2, `binfmt-support` 2.2.2;
+  kernel unchanged (7.0.0-43). The other upgrades in that update were graphics
+  and sound packages, which no test uses.
