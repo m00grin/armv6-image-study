@@ -17,7 +17,10 @@ ARMv6:
 Flags, next to the level:
 - **disclaims** (yes/no): says ARMv6 or a Pi Zero is not supported, untested,
   or known to fail. A disclaimer is not a claim.
-- **unreadable** (yes/no): no source exists or none could be read.
+- **unreadable** (yes/no): neither source is available: the image links no source
+  repository and its Docker Hub description is empty or missing. This means no
+  linked source, not that the project has no documentation anywhere. Do not code
+  from pages found outside the two sources.
 
 Where it is unclear, choose the lower level, and say why in one line.
 

@@ -85,7 +85,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
       <li>Unsure? Pick the lower level and say why in the note. "Zero 2" alone is 1 (it isn't ARMv6). "armhf" alone is 1.</li>
       <li>Claims count anywhere on the two pages: badges, platform tables, example commands.</li>
       <li>On Docker Hub, read only the Overview (the description). The Tags tab doesn't count: it lists platforms per tag, often buries <code>latest</code> under newer tags, and isn't anything the publisher wrote.</li>
-      <li>No links on a card means neither source exists: tick "Pages unreadable".</li>
+      <li>A missing link means the image doesn't point to that source (no source label, or an empty Docker Hub description), not that none exists. With no links at all, tick "No linked source". Don't code from pages you find yourself.</li>
       <li>Don't ask Claude about any of these while coding: it knows the study's results, which would break the blinding.</li>
     </ul>
   </details>
@@ -152,7 +152,7 @@ function card(it) {
   const links = document.createElement("div"); links.className = "links";
   for (const [label, url] of [["Docker Hub page", it.hub], ["GitHub README", it.readme]]) {
     if (url) { const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = label + " ↗"; links.append(a); }
-    else { const s = document.createElement("span"); s.textContent = "No " + label; links.append(s); }
+    else { const s = document.createElement("span"); s.textContent = label === "GitHub README" ? "No GitHub source linked from the image" : "No Docker Hub description"; links.append(s); }
   }
   const levels = document.createElement("div"); levels.className = "levels"; levels.setAttribute("role", "group");
   levels.setAttribute("aria-label", "Level for " + it.id);
@@ -169,7 +169,7 @@ function card(it) {
     levels.append(b);
   }
   const flags = document.createElement("div"); flags.className = "flags";
-  for (const [key, label] of [["disclaims", "Disclaims ARMv6"], ["unreadable", "Pages unreadable"]]) {
+  for (const [key, label] of [["disclaims", "Disclaims ARMv6"], ["unreadable", "No linked source"]]) {
     const lab = document.createElement("label");
     const cb = document.createElement("input"); cb.type = "checkbox"; cb.id = `${key}-${it.id}`; cb.checked = !!c[key];
     cb.addEventListener("change", () => { codes[it.id] = Object.assign({}, codes[it.id], { [key]: cb.checked });

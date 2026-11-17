@@ -1191,3 +1191,10 @@ Machines:
   finish), prompted by coder B finding, outside the coding sources, where one
   sheet repository's code lives. That repository stays coded from the fixed
   sources only.
+- T12 wording, at coder B's correction: a missing source means **the image links
+  none** (no source label, empty Docker Hub description), not that none exists;
+  one sheet repository's GitHub repository exists but is not linked from its
+  image. The sheet now says "No GitHub source linked from the image" and names
+  the flag "No linked source"; `CODING.md` defines `unreadable` the same way. The
+  report uses "no linked source" for these 25, never "no documentation". The
+  rubric and the codes' meaning are unchanged.
