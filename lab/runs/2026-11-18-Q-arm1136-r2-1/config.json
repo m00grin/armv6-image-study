@@ -1,0 +1,102 @@
+{
+ "run_id": "2026-11-18-Q-arm1136-r2-1",
+ "protocol_version": "1.14",
+ "platform": "Q-arm1136-r2",
+ "platform_desc": "workstation, QEMU_CPU=arm1136-r2",
+ "qemu_cpu": "arm1136-r2",
+ "repeats": 5,
+ "t1_limit_s": 30,
+ "t2_limit_s": 120,
+ "harness_commit": "ef169b8",
+ "started_utc": "2026-11-18T15:06:33.234911Z",
+ "control_set": [
+  {
+   "id": "C1",
+   "image": "ghcr.io/m00grin/ph-intercept",
+   "digest": "sha256:fe58fb012d342aa6b9f5420646d21d28bd8f8127ac0012fca31d35fe25a781c1",
+   "t2": [
+    "/usr/local/lib/python3.14/site-packages/markupsafe/_speedups.cpython-314-arm-linux-musleabihf.so"
+   ]
+  },
+  {
+   "id": "C2",
+   "image": "ghcr.io/m00grin/ph-intercept",
+   "digest": "sha256:ffb14a4e0ba071c3868e229f5bdcc1324df0983672d66db343f48d1c57826132",
+   "t2": [
+    "markupsafe (unflagged counterpart of C1)"
+   ]
+  },
+  {
+   "id": "C3",
+   "image": "docker.io/certbot/certbot",
+   "digest": "sha256:f277d69dff93f2209b32115bff6bc1d62669fae1c8e3b145314238b3b8c06d60",
+   "t2": [
+    "/usr/local/bin/uv",
+    "/usr/local/bin/uvx",
+    "/usr/local/lib/python3.14/site-packages/charset_normalizer/cd.cpython-314-arm-linux-musleabihf.so",
+    "/usr/local/lib/python3.14/site-packages/charset_normalizer/md.cpython-314-arm-linux-musleabihf.so"
+   ]
+  },
+  {
+   "id": "C4",
+   "image": "docker.io/library/nginx",
+   "digest": "sha256:4e57cc6f25c92d88b452640a71db9b9072e1df98ba3ef613bb283e4aac6f24f4",
+   "t2": []
+  },
+  {
+   "id": "C5",
+   "image": "docker.io/library/alpine",
+   "digest": "sha256:24744e247e00c323a54ca655da31f3ac39761bab0247939599b711d7f7a4b0e3",
+   "t2": []
+  }
+ ],
+ "kernel_log_readable": true,
+ "pulls": [
+  {
+   "id": "C1",
+   "ref": "ghcr.io/m00grin/ph-intercept@sha256:fe58fb012d342aa6b9f5420646d21d28bd8f8127ac0012fca31d35fe25a781c1",
+   "preexisting": false,
+   "exit_code": 0,
+   "wall_s": 2.348,
+   "size_bytes": 82973296,
+   "removed": true
+  },
+  {
+   "id": "C2",
+   "ref": "ghcr.io/m00grin/ph-intercept@sha256:ffb14a4e0ba071c3868e229f5bdcc1324df0983672d66db343f48d1c57826132",
+   "preexisting": false,
+   "exit_code": 0,
+   "wall_s": 2.398,
+   "size_bytes": 91661399,
+   "removed": true
+  },
+  {
+   "id": "C3",
+   "ref": "docker.io/certbot/certbot@sha256:f277d69dff93f2209b32115bff6bc1d62669fae1c8e3b145314238b3b8c06d60",
+   "preexisting": false,
+   "exit_code": 0,
+   "wall_s": 2.296,
+   "size_bytes": 234081102,
+   "removed": true
+  },
+  {
+   "id": "C4",
+   "ref": "docker.io/library/nginx@sha256:4e57cc6f25c92d88b452640a71db9b9072e1df98ba3ef613bb283e4aac6f24f4",
+   "preexisting": false,
+   "exit_code": 0,
+   "wall_s": 0.549,
+   "size_bytes": 67626143,
+   "removed": true
+  },
+  {
+   "id": "C5",
+   "ref": "docker.io/library/alpine@sha256:24744e247e00c323a54ca655da31f3ac39761bab0247939599b711d7f7a4b0e3",
+   "preexisting": false,
+   "exit_code": 0,
+   "wall_s": 0.516,
+   "size_bytes": 11219567,
+   "removed": true
+  }
+ ],
+ "finished_utc": "2026-11-18T15:07:16.448937Z"
+}

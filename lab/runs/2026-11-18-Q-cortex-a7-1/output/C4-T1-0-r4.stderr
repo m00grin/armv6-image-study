@@ -1,0 +1,38 @@
+2026/11/18 15:39:10 [notice] 7#7: using the "epoll" event method
+2026/11/18 15:39:10 [notice] 7#7: nginx/1.31.8
+2026/11/18 15:39:10 [notice] 7#7: built by gcc 15.2.0 (Alpine 15.2.0) 
+2026/11/18 15:39:10 [notice] 7#7: OS: Linux 7.0.0-43-generic
+2026/11/18 15:39:10 [notice] 7#7: getrlimit(RLIMIT_NOFILE): 1024:524288
+2026/11/18 15:39:10 [notice] 7#7: start worker processes
+2026/11/18 15:39:10 [notice] 7#7: start worker process 74
+2026/11/18 15:39:10 [notice] 7#7: start worker process 76
+2026/11/18 15:39:10 [notice] 7#7: start worker process 78
+2026/11/18 15:39:10 [notice] 7#7: start worker process 80
+2026/11/18 15:39:10 [notice] 7#7: start worker process 82
+2026/11/18 15:39:10 [notice] 7#7: start worker process 84
+2026/11/18 15:39:10 [notice] 7#7: start worker process 86
+2026/11/18 15:39:10 [notice] 7#7: start worker process 88
+2026/11/18 15:39:10 [notice] 7#7: start worker process 90
+2026/11/18 15:39:10 [notice] 7#7: start worker process 92
+2026/11/18 15:39:10 [notice] 7#7: start worker process 94
+2026/11/18 15:39:10 [notice] 7#7: start worker process 96
+2026/11/18 15:39:10 [notice] 7#7: start worker process 98
+2026/11/18 15:39:10 [notice] 7#7: start worker process 100
+2026/11/18 15:39:10 [notice] 7#7: start worker process 101
+2026/11/18 15:39:10 [emerg] 74#74: io_setup() failed (38: Function not implemented)
+2026/11/18 15:39:10 [emerg] 76#76: io_setup() failed (38: Function not implemented)
+2026/11/18 15:39:10 [emerg] 78#78: io_setup() failed (38: Function not implemented)
+2026/11/18 15:39:10 [notice] 7#7: start worker process 102
+2026/11/18 15:39:10 [emerg] 80#80: io_setup() failed (38: Function not implemented)
+2026/11/18 15:39:10 [emerg] 90#90: io_setup() failed (38: Function not implemented)
+2026/11/18 15:39:10 [emerg] 94#94: io_setup() failed (38: Function not implemented)
+2026/11/18 15:39:10 [emerg] 84#84: io_setup() failed (38: Function not implemented)
+2026/11/18 15:39:10 [emerg] 82#82: io_setup() failed (38: Function not implemented)
+2026/11/18 15:39:10 [emerg] 98#98: io_setup() failed (38: Function not implemented)
+2026/11/18 15:39:10 [emerg] 92#92: io_setup() failed (38: Function not implemented)
+2026/11/18 15:39:10 [emerg] 100#100: io_setup() failed (38: Function not implemented)
+2026/11/18 15:39:10 [emerg] 96#96: io_setup() failed (38: Function not implemented)
+2026/11/18 15:39:10 [emerg] 88#88: io_setup() failed (38: Function not implemented)
+2026/11/18 15:39:10 [emerg] 86#86: io_setup() failed (38: Function not implemented)
+2026/11/18 15:39:10 [emerg] 102#102: io_setup() failed (38: Function not implemented)
+2026/11/18 15:39:10 [emerg] 101#101: io_setup() failed (38: Function not implemented)

@@ -1799,3 +1799,33 @@ expected (`lab/probes-1.14/EXPECTED.md`). The real ARM1176 traps on CBZ and IT
 `QEMU_CPU=arm1176` runs both as ARMv6T2 instructions. With 1.13.1, this is the
 second way QEMU arm1176 and the real CPU differ: QEMU traps some Thumb-2 code the
 CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
+
+### 15:06 to 15:46: protocol 1.14, the secondary QEMU CPUs (sections 3a, 3b)
+
+- One batch on the workstation (`logs/batch-secondary-1.14.log`, exit 0, no
+  stop): controls, probes 1.5, 1.13, and 1.14 on `Q-arm1136-r2`, `Q-arm1136`,
+  `Q-arm11mpcore`, `Q-cortex-a7`, 16 runs (`lab/runs/2026-11-18-*Q-*`).
+- Scored by [`lab/tools/secondary-analyze.py`](tools/secondary-analyze.py),
+  result [`lab/sweep/secondary-1.14.md`](sweep/secondary-1.14.md): **130 of 132
+  cells as expected, 1 miss, 1 without a firm prediction.**
+- **arm1136, arm11mpcore:** identical to P2 (QEMU arm1176) on every control and
+  every probe, CBZ and IT included. So QEMU's differences from the real ARM1176
+  (1.13, 1.13.1, 1.14 probes) belong to its ARMv6 decoder, not to the arm1176
+  model: picking another ARMv6 model in QEMU does not avoid them.
+- **cortex-a7:** identical to P1 on everything.
+- **arm1136-r2:** SIGILL on every control case, including C2, C4 (no firm
+  prediction), and C5, and on `ctl-v6k-clrex` as expected.
+- **The miss, C5 T1 on arm1136-r2: expected exit 0, got SIGILL x5.** Look on P2
+  (`lab/trace/secondary-1.14/`): the trap is `mrc p15, 0, r0, c13, c0, 3`, a
+  read of TPIDRURO (user thread ID register), which musl uses for thread-local
+  storage. In QEMU 8.2.2, TPIDRURO is in `v6k_cp_reginfo` (`target/arm/helper.c`
+  line 2406), registered only for V6K cores (line 8308). My source read in the
+  proposal covered the instruction decoder (`translate.c`) and not the
+  coprocessor register tables, so it missed this. Every musl program starts by
+  reading TPIDRURO, so on `arm1136-r2` these images trap at startup whatever
+  else they contain. The C2 prediction came true, but probably for this reason,
+  not the CPython one I gave. The records cannot tell the two apart, so the C2
+  cells do not support that reasoning.
+- So `arm1136-r2` (plain ARMv6, no V6K) cannot run these images at all, and
+  tells nothing about ARMv7 code in them. The ARM1176 is ARMv6KZ and has
+  TPIDRURO, and P4 runs C2, C4, and C5.
