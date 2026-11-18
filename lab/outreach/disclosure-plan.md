@@ -125,3 +125,4 @@ with the image's own `GOARM`.
   the 3 that dropped arm/v6. Drafts: `disclosure-drafts.md`.
 
 - 2026-11-18, in chat ("Use GitHub mirror"): alertmanager_matrix gets its issue on the GitHub mirror `silkeh/alertmanager_matrix` (issues enabled), not on GitLab; the issue notes that the project's home is on GitLab.
+- 2026-11-18, in chat ("30 days after sending"): each message gives a publish date 30 days after the day it is sent (`make-drafts.py --publish-date YYYY-MM-DD`). The report names an image no earlier than that, or sooner if its maintainer replies that it is fixed or that they do not mind.
