@@ -123,3 +123,5 @@ with the image's own `GOARM`.
   `hashicorp/boundary` is archived on GitHub, so its channel is still to find.
 - **Result:** 27 GitHub issues, 1 for Boundary (channel to find), 1 GitLab issue, 1 comment, and no message for
   the 3 that dropped arm/v6. Drafts: `disclosure-drafts.md`.
+
+- 2026-11-18, in chat ("Use GitHub mirror"): alertmanager_matrix gets its issue on the GitHub mirror `silkeh/alertmanager_matrix` (issues enabled), not on GitLab; the issue notes that the project's home is on GitLab.
