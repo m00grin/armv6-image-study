@@ -1,4 +1,4 @@
-# Fix verification (2026-11-18, in progress)
+# Fix verification (2026-11-18, second pass done)
 
 Read-only: build files that mention arm/v6, `GOARM`, or platforms in each
 target repository (GitHub API, default branch, read today). **Verified**: the
@@ -33,3 +33,33 @@ enough yet.
   "KubeSolo requires ARMv7 or newer; ARMv6 boards are not supported", and its
   `:latest` no longer has `linux/arm/v6`.
 - MediaTracker (not messaged): PR #670 removed the arm builds.
+
+## Second pass (Dockerfiles and build scripts read)
+
+Every target's fix is now based on its own build files; the drafts quote them
+(`lab/outreach/make-drafts.py`, `FIXES`). Facts checked against their sources:
+
+- **Go cross-compiling defaults to `GOARM=7`:** `go help environment`
+  (`src/cmd/go/internal/help/helpdoc.go`, golang/go at 8931a196a1ea): "When the
+  Go tools are not built on an arm system (that is, when building a
+  cross-compiler), the default value is 7." So a `FROM --platform=$BUILDPLATFORM
+  golang` stage with `GOARCH=${TARGETARCH}` and no `GOARM` builds ARMv7 for
+  `linux/arm/v6`. Seen in olareg, regclient, chatlogger-api-go, gonic, go2rtc,
+  vals-operator, vgist/dockerfiles (frp), and alertmanager_matrix.
+- **s6-overlay:** its README maps `arm/v6` to the `armhf` build ("Raspberry
+  Pi 1") and `arm/v7` to `arm`; nginx-ui uses `arm` for `arm/v6`.
+- **xmrig:** `cmake/cpu.cmake` sets `ARM_TARGET 7` when
+  `CMAKE_SYSTEM_PROCESSOR` matches `armv7l` (what QEMU's default CPU reports),
+  and `cmake/flags.cmake` then adds `-march=armv7-a -mfpu=neon`. ARM flags are
+  added only when `ARM_TARGET` is greater than 6.
+- **aria2 (P3TERX):** `aria2-install.sh` in P3TERX/Aria2-Pro-Core maps every
+  `arm*` architecture to the `armhf` static build, cross-built with
+  `arm-linux-gnueabihf`; the scan shows that binary is ARMv7.
+- **Python wheels:** the affected distributions per image are named from the
+  scan's `dist` field (charset-normalizer in all seven; aiohttp and its family
+  in two; uv in certbot's image).
+
+Still marked **to verify** in the drafts: which pipeline builds storj's
+published arm32v6 binaries (their scripts pass `GOARM=6`, the published binary
+is `GOARM=7`), which goreleaser build netbox-ssot's arm/v6 image copies, the
+NetAlertX capability fix, and HashiCorp's channel.

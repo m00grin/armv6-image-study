@@ -1963,3 +1963,10 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   s6-overlay's `arm` build, and HashiCorp's images copy the `GOARM=7` release
   binary (one message, not seven). The rest are open until each Dockerfile is
   read.
+- Fix verification, second pass: Dockerfiles and build scripts read for every
+  target; fixes now quote each project's own files. Go's cross-compiler default
+  of `GOARM=7` checked in `go help environment`. Two more causes of the same
+  kind as T6 found: xmrig's CMake and aria2's installer choose ARMv7 from the
+  build machine's architecture, which QEMU's default CPU reports as `armv7l`.
+  HashiCorp's 8 images merged into one message. 24 drafts; 4 points still to
+  verify (`lab/outreach/fix-verification.md`). Nothing sent.
