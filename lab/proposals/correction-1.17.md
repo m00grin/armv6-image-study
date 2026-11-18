@@ -21,7 +21,7 @@ and mislabeled images left out):
 | Pool | Images |
 |---|---|
 | Flagged, with a T2 command (a file that can be loaded directly) | 126 |
-| Flagged, without a T2 command (mostly system libraries) | 268 |
+| Flagged, without a T2 command (213 of them mainly system-library files) | 268 |
 | Clean controls | 92 |
 
 - **A, flagged:** 30 images at random from the 126 with a T2 command.
