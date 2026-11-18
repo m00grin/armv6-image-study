@@ -58,16 +58,20 @@ repository (link once public).
 
 ---
 
-## 2. Where to send it (to confirm before sending)
+## 2. Where to send it (checked 2026-11-18)
 
-1. **Upstream libwebp:** the CMake build is where the define goes missing.
-   Tracker to confirm: the project's own issue tracker (I have not checked its
-   current address).
-2. **Raspberry Pi OS:** the crash is on their supported hardware. Channel to
-   confirm.
-3. **Debian BTS, source package `libwebp`:** the packaging change that exposed
-   it. Read the open and archived bugs again first (none matched on
-   2026-11-17).
+1. **Raspberry Pi OS:** GitHub `raspberrypi/trixie-feedback` (issues open; no
+   issue mentions webp). Can be posted with `gh` from the study owner's account.
+   Title: "libwebp7 crashes with SIGILL on Pi Zero / Zero W / Pi 1 (no runtime
+   NEON check in the CMake build)".
+2. **Upstream libwebp:** the WebP component of `issues.webmproject.org` (the
+   README's "Bugs" section links it). Needs a Google sign-in: the study owner
+   files it by hand from a paste-ready copy.
+3. **Debian BTS (`libwebp`):** reports go by email, which publishes the
+   sender's address. Optional, and only if the study owner wants to.
+
+The text in section 1 is used as is, laid out as **What's wrong**, **Why**,
+and **How to fix**, like the image issues.
 
 ## 3. Before sending
 
