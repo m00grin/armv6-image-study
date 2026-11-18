@@ -1957,3 +1957,9 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   `lab/outreach/make-drafts.py` (committed), with board and OS versions, the
   exact `docker run` command by digest, the build attribute to check, and a
   QEMU `arm1176` reproducer, asserted against the P2 records per image.
+- Fix verification started (`lab/outreach/fix-verification.md`): build files
+  read for all targets. Three first guesses were wrong: theohbrothers ship the
+  upstream release binary (`GOARM` cannot fix it), nginx-ui's flagged files are
+  s6-overlay's `arm` build, and HashiCorp's images copy the `GOARM=7` release
+  binary (one message, not seven). The rest are open until each Dockerfile is
+  read.
