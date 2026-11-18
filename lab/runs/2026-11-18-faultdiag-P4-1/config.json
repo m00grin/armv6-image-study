@@ -1,0 +1,37 @@
+{
+ "run_id": "2026-11-18-faultdiag-P4-1",
+ "test": "T5/4b fault diagnostic (not a result)",
+ "protocol_version": "1.13",
+ "platform": "P4",
+ "harness_commit": "c05ff9d",
+ "print_fatal_signals_before": "1",
+ "cases": [
+  [
+   "C1",
+   "T2",
+   "/usr/local/lib/python3.14/site-packages/markupsafe/_speedups.cpython-314-arm-linux-musleabihf.so"
+  ],
+  [
+   "C3",
+   "T1",
+   null
+  ]
+ ],
+ "started_utc": "2026-11-18T02:44:02.181247Z",
+ "pulls": [
+  {
+   "ref": "ghcr.io/m00grin/ph-intercept@sha256:fe58fb012d342aa6b9f5420646d21d28bd8f8127ac0012fca31d35fe25a781c1",
+   "preexisting": false,
+   "exit_code": 0,
+   "removed": true
+  },
+  {
+   "ref": "docker.io/certbot/certbot@sha256:f277d69dff93f2209b32115bff6bc1d62669fae1c8e3b145314238b3b8c06d60",
+   "preexisting": false,
+   "exit_code": 0,
+   "removed": true
+  }
+ ],
+ "print_fatal_signals_after": "1",
+ "finished_utc": "2026-11-18T02:49:26.331999Z"
+}

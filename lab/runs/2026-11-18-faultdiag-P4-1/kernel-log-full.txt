@@ -1,0 +1,29 @@
+### C1-T2-_speedups.cpython-314-arm-linux-musleabihf.so (2026-11-18T02:48:09.768305Z)
+[12286.944242] python3.14: python3: potentially unexpected fatal signal 11.
+[12286.944303] CPU: 0 UID: 1000 PID: 8020 Comm: python3 Tainted: G         C          6.18.60+rpt-rpi-v6 #1 VOLUNTARY  Raspbian 1:6.18.60-1+rpt1 
+[12286.944334] Tainted: [C]=CRAP
+[12286.944343] Hardware name: BCM2835
+[12286.944352] PC is at 0xb67ba4b6
+[12286.944373] LR is at 0xb64094b8
+[12286.944386] pc : [<b67ba4b6>]    lr : [<b64094b8>]    psr: 80000030
+[12286.944399] sp : be880598  ip : b6f41ba4  fp : b672b650
+[12286.944410] r10: b67bbeec  r9 : 00484ce4  r8 : b6f86f08
+[12286.944422] r7 : b6f86ea8  r6 : b67bbeec  r5 : b6f86f40  r4 : b672b650
+[12286.944435] r3 : b67ba4b5  r2 : 00000000  r1 : 00000000  r0 : 00000000
+[12286.944448] Flags: Nzcv  IRQs on  FIQs on  Mode USER_32  ISA Thumb  Segment user
+[12286.944463] Control: 00c5387d  Table: 04050008  DAC: 00000055
+### C3-T1-default (2026-11-18T02:48:24.172845Z)
+[12286.944473] Call trace: 
+[12313.664225] python3.14: certbot: potentially unexpected fatal signal 11.
+[12313.664286] CPU: 0 UID: 0 PID: 8140 Comm: certbot Tainted: G         C          6.18.60+rpt-rpi-v6 #1 VOLUNTARY  Raspbian 1:6.18.60-1+rpt1 
+[12313.664316] Tainted: [C]=CRAP
+[12313.664326] Hardware name: BCM2835
+[12313.664335] PC is at 0xb4f272c6
+[12313.664356] LR is at 0xb4b762c8
+[12313.664369] pc : [<b4f272c6>]    lr : [<b4b762c8>]    psr: 80000030
+[12313.664382] sp : bef6ca38  ip : b6f646d4  fp : b5458ec0
+[12313.664394] r10: b4f3bc40  r9 : b63e8bd4  r8 : b6fa9efc
+[12313.664405] r7 : b6fa9e9c  r6 : b4f3bc40  r5 : b6fa9f34  r4 : b5458ec0
+[12313.664418] r3 : b4f272c5  r2 : 00000000  r1 : 00000000  r0 : 00000000
+[12313.664544] Flags: Nzcv  IRQs on  FIQs on  Mode USER_32  ISA Thumb  Segment user
+[12313.664568] Control: 00c5387d  Table: 02140008  DAC: 00000055

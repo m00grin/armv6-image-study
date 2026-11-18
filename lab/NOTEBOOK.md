@@ -1487,3 +1487,42 @@ held). Run records below, as written by `notebook-entry.py`:
   | T5 thumb2-addw-r0 | 5 crash-sigill | 0.68 s (0.67 to 0.70) |
 
 - **All 8 cells of [probes-1.13/EXPECTED.md](probes-1.13/EXPECTED.md) as predicted:** the control exits 1 everywhere; `thumb2-addw-r0` exits 1 on P1 and P3, SIGILL on P2, and 0 on P4. QEMU arm1176 traps the instruction the real ARM1176 runs as something else.
+
+### 02:48 to 03:05: section 4b, fault addresses on the Zero W
+
+- **Board change, with approval ("go"):** the user ran
+  `sudo sysctl kernel.print-fatal-signals=1` on zerow (run time only). Then
+  `faultdiag.py --ssh <zerow> C1:T2 C3:T1`, one run each, run
+  `2026-11-18-faultdiag-P4-1` (not a result run): both SIGSEGV (exit 139), as in
+  the batch; the kernel logged a register dump for each
+  (`kernel-log-full.txt`). The user then ran `sudo sysctl
+  kernel.print-fatal-signals=0`; I read it back as 0 before anything else ran.
+  Both images were pulled for this and removed afterward; zerow has 0 containers.
+- **Both crashes: CPU in Thumb state** (`psr 80000030`, "ISA Thumb", user mode),
+  r0 = r1 = r2 = 0, r3 = PC - 1.
+- **Located, offline on the workstation** (files copied out of the same image
+  digests with `docker create` and `docker cp`/`export`, then removed;
+  disassembly with the pinned `armv6study-disasm:1.3`):
+  - **C1:** markupsafe `_speedups...so` (SHA-256
+    `8c5ca5233f4f19b8e3800e2c0b279325957adc0528d729e8cc6f201310a829ac`, tags
+    v7, Thumb-2, VFPv3-D16). r6 = r10 = base + 0x1eec (its `.fini_array`)
+    gives base `b67ba000`, so PC = offset **0x4b6**. At 0x4b4 is `frame_dummy`,
+    the library's `.init_array` entry (`0x4b5`, Thumb), whose first instruction
+    is `f44f 5c80` (`mov.w ip, #4096`, compiler stack-probe code).
+  - **C3:** of the 113 shared libraries in the certbot image, 4 keep a
+    `frame_dummy` symbol; exactly one has `.fini_array - frame_dummy` = r6 -
+    (PC - 2) = 0x1497c: charset_normalizer `cd...so` (SHA-256
+    `1429568ac9a741f7bcfbbc53a3a8738c33fa78b59d1c8f25733b7074acac65f1`).
+    Its `frame_dummy` is at 0x62c4 (`.init_array` = `0x62c5`), and its first
+    instruction is the same `f44f 5c80`.
+- **The ARMv6 reading predicts both register dumps exactly.** Read as Thumb-1
+  (ARM DDI 0100I A7.1.17), `f44f` is a BL first half: LR = entry + 4 +
+  (SignExtend(0x44f) << 12) = entry + 4 - 0x3b1000. For C1 that is
+  `b64094b8`, for C3 `b4b762c8`: both equal to the logged LR. The next
+  halfword, `5c80`, is a 16-bit `ldrb r0, [r0, r2]`, a load from address 0
+  (r0 = r2 = 0), so the fault is at entry + 2: the logged PC in both cases.
+- **So:** on the Zero W, these two images die in a library constructor that
+  runs when Python loads the extension, before any of the package's own code,
+  at the first Thumb-2 instruction, and the kernel reports SIGSEGV rather than
+  SIGILL because the CPU ran that instruction as two older ones. QEMU arm1176
+  reports SIGILL for the same instruction.
