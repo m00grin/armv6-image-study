@@ -240,6 +240,10 @@ def main():
         out += ["", "Other signals (listed apart): " + "; ".join(
             f"{i['n']} `{i['name']}`: " + ", ".join(SIG.get(s, str(s)) for s in i["other_sig"])
             for i in items if i["other_sig"]) + "."]
+    out += ["", "## Follow-up (protocol 1.13.1)", "",
+            "Images 64 and 66: the P4 SIGILL is at `cbz` in `frame_dummy` of `better_sqlite3.node` (fault registers, "
+            "`lab/runs/2026-11-18-faultdiag-P4-3` and `-2`); QEMU arm1176 executes that CBZ and crashes later "
+            "(`lab/trace/t11-look/`). See the notebook. The tables above do not change."]
     print("\n".join(out))
 
 

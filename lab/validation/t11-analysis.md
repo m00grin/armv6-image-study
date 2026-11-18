@@ -140,3 +140,7 @@ Among images with a CPU fault on both. The tag says Thumb-2 was allowed in a fla
 | 64 | G4 | `nriver/trilium-cn:0.63.7` | none | SIGSEGV x5 |  | SIGILL x5 |  | no | yes | yes |
 | 65 | G4 | `ghcr.io/lpsm-dev/docker-crypto-miner:latest` | none | exit 1 x5 | SIGILL x5 | exit 1 x5 | SIGILL x5 | yes | yes | yes |
 | 66 | G4 | `bonukai/mediatracker:0.2.5` | none | SIGSEGV x5 |  | SIGILL x5 |  | no | yes | yes |
+
+## Follow-up (protocol 1.13.1)
+
+Images 64 and 66: the P4 SIGILL is at `cbz` in `frame_dummy` of `better_sqlite3.node` (fault registers, `lab/runs/2026-11-18-faultdiag-P4-3` and `-2`); QEMU arm1176 executes that CBZ and crashes later (`lab/trace/t11-look/`). See the notebook. The tables above do not change.
