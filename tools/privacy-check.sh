@@ -1,5 +1,6 @@
 #!/bin/sh
-# Refuse to commit if staged changes contain any of your private values.
+# Refuse to commit if changes to tracked files (staged or not, so `git commit -a`
+# is covered too) contain any of your private values.
 #
 # The values live outside the repo, one fixed string per line:
 #   ~/.config/armv6-image-study/private-patterns.txt   (chmod 600)
@@ -12,19 +13,19 @@ if [ ! -s "$pat" ]; then
     echo "privacy-check: no pattern file at $pat; refusing to pass" >&2
     exit 2
 fi
-# Added lines only, in every staged file (text and data alike).
-if git diff --cached -U0 --no-color | grep '^+' | grep -v '^+++' | grep -i -F -f "$pat" >/dev/null; then
-    echo "privacy-check: staged changes contain a private value. Matching files:" >&2
-    for f in $(git diff --cached --name-only); do
-        git show ":$f" 2>/dev/null | grep -q -i -F -f "$pat" && echo "  $f" >&2
+# Added lines only, in every changed tracked file against HEAD (text and data alike).
+if git diff HEAD -U0 --no-color | grep '^+' | grep -v '^+++' | grep -i -F -f "$pat" >/dev/null; then
+    echo "privacy-check: changes contain a private value. Matching files:" >&2
+    for f in $(git diff HEAD --name-only); do
+        cat "$f" 2>/dev/null | grep -q -i -F -f "$pat" && echo "  $f" >&2
     done
     exit 1
 fi
 # Compressed files show only as "Binary files differ" above: read them decompressed.
-for f in $(git diff --cached --name-only --diff-filter=AM); do
+for f in $(git diff HEAD --name-only --diff-filter=AM); do
     case "$f" in
         *.gz)
-            if git show ":$f" | gzip -dc 2>/dev/null | grep -q -i -F -f "$pat"; then
+            if gzip -dc < "$f" 2>/dev/null | grep -q -i -F -f "$pat"; then
                 echo "privacy-check: compressed file contains a private value: $f" >&2
                 exit 1
             fi ;;
