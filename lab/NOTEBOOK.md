@@ -1442,3 +1442,26 @@ held). Run records below, as written by `notebook-entry.py`:
   `probes.py --set 1.13` runs them (outcome `exit-<n>`); batch step
   `probes113`. Expected outcomes: [probes-1.13/EXPECTED.md](probes-1.13/EXPECTED.md),
   committed before any run.
+
+### 02:12 to 02:15: protocol 1.13 probes on the boards (section 4a)
+
+`batch.py P4:probes113 P3:probes113` (log `logs/batch-probes113-boards.log`, exit 0). A first batch with P1 first was stopped by me before any run, because the workstation was not idle and the boards would have waited behind it (no run folder was made). P1 and P2 run later, when the workstation is idle.
+
+- **`2026-11-18-probes113-P4-1`**, platform P4, protocol 1.13, 02:12:07 to 02:14:09 UTC, 10 runs.
+  - Matching kernel log lines: 0.
+
+  | Test | Outcomes | Wall time, median (min to max) |
+  |---|---|---|
+  | T5 ctl-thumb1-r0 | 5 exit-1 | 5.67 s (5.49 to 6.13) |
+  | T5 thumb2-addw-r0 | 5 exit-0 | 5.72 s (5.47 to 6.01) |
+
+- **`2026-11-18-probes113-P3-1`**, platform P3, protocol 1.13, 02:14:11 to 02:15:18 UTC, 10 runs.
+  - Matching kernel log lines: 0.
+
+  | Test | Outcomes | Wall time, median (min to max) |
+  |---|---|---|
+  | T5 ctl-thumb1-r0 | 5 exit-1 | 2.36 s (2.00 to 6.96) |
+  | T5 thumb2-addw-r0 | 5 exit-1 | 2.48 s (2.22 to 3.28) |
+
+- **As predicted ([probes-1.13/EXPECTED.md](probes-1.13/EXPECTED.md)):** on the Zero W, `thumb2-addw-r0` exits 0 in 5 of 5 runs while the control `ctl-thumb1-r0` exits 1; on the Zero 2 W both exit 1. The ARM1176 ran `add.w r0, r0, #1` without trapping and without adding: it executed something else. This fits the reading of ARM DDI 0100I A7.1.17 in the proposal (an unpaired BL first half, then `movs r1, r0`), and rules out "the add happened".
+- `lab/harness/faultdiag.py` (section 4b) written; it checked `kernel.print-fatal-signals` on zerow (0) and refused to run, as designed. Nothing on the board was changed.
