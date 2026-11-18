@@ -21,3 +21,4 @@
 {"target": "vgist/dockerfiles", "repo": "vgist/dockerfiles", "kind": "issue", "exit": 0, "url": "https://github.com/vgist/dockerfiles/issues/52", "stderr": "", "sent_utc": "2026-11-18T19:16:49Z"}
 {"target": "P3TERX/Aria2-Pro-Docker", "repo": "P3TERX/Aria2-Pro-Docker", "kind": "issue", "exit": 0, "url": "https://github.com/P3TERX/Aria2-Pro-Docker/issues/183", "stderr": "", "sent_utc": "2026-11-18T19:17:15Z"}
 {"target": "lpsm-dev/docker-crypto-miner", "repo": "lpsm-dev/docker-crypto-miner", "kind": "issue", "exit": 0, "url": "https://github.com/lpsm-dev/docker-crypto-miner/issues/242", "stderr": "", "sent_utc": "2026-11-18T19:17:41Z"}
+{"target": "certbot/certbot", "repo": "certbot/certbot", "kind": "discussion (Bugs)", "exit": 0, "url": "https://github.com/certbot/certbot/discussions/10831", "stderr": "", "sent_utc": "2026-11-18T19:20:18Z"}

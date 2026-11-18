@@ -2008,3 +2008,8 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   script stopped at that error as designed, then sent the rest with certbot
   skipped. Paste-ready text for certbot's Bug Report form:
   `lab/outreach/certbot-issue.md`, for the study owner to file by hand.
+- certbot: issues are limited to collaborators (seen on the form page). Posted
+  instead, after a yes in chat ("Yes, post it"), as a Discussion in certbot's
+  "Bugs" category with the same reviewed text:
+  https://github.com/certbot/certbot/discussions/10831 (in `sent.jsonl`). All
+  24 messages are now out. `certbot-issue.md` (form text) is unused.
