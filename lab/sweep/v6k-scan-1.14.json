@@ -1,0 +1,2036 @@
+{
+ "started_utc": "2026-11-18T14:56:49.368256Z",
+ "tools_image": "armv6study-disasm:1.3",
+ "images": [
+  {
+   "id": "C1",
+   "ref": "ghcr.io/m00grin/ph-intercept@sha256:fe58fb012d342aa6b9f5420646d21d28bd8f8127ac0012fca31d35fe25a781c1",
+   "preexisting": false,
+   "elf_files": 110,
+   "files_with_hits": [
+    {
+     "path": "/usr/lib/libcrypto.so.3",
+     "counts": {
+      "ldrexd/arm": 10,
+      "strexd/arm": 8
+     },
+     "examples": {
+      "ldrexd/arm": [
+       "0x18a718",
+       "0x18a764",
+       "0x18ac98",
+       "0x18adfc",
+       "0x18ae30"
+      ],
+      "strexd/arm": [
+       "0x18a724",
+       "0x18aca4",
+       "0x18ae08",
+       "0x18ae3c",
+       "0x18af3c"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/libpython3.14.so.1.0",
+     "counts": {
+      "ldrexb/arm": 297,
+      "ldrexd/arm": 262,
+      "strexb/arm": 297,
+      "strexd/arm": 169
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x94fe4",
+       "0x95058",
+       "0x14ab0c",
+       "0x14ad04",
+       "0x14aec0"
+      ],
+      "ldrexd/arm": [
+       "0x40cbc",
+       "0x40cc8",
+       "0xca454",
+       "0x138088",
+       "0x1380ac"
+      ],
+      "strexb/arm": [
+       "0x94ff0",
+       "0x95064",
+       "0x14ab18",
+       "0x14ad10",
+       "0x14aecc"
+      ],
+      "strexd/arm": [
+       "0xca460",
+       "0x138094",
+       "0x1380b8",
+       "0x138104",
+       "0x138130"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_asyncio.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 6,
+      "strexb/arm": 6
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x6da4",
+       "0x6e94",
+       "0x7784",
+       "0x784c",
+       "0x7a50"
+      ],
+      "strexb/arm": [
+       "0x6db0",
+       "0x6ea0",
+       "0x7790",
+       "0x7858",
+       "0x7a5c"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_blake2.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 10,
+      "strexb/arm": 10
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0xb0dc",
+       "0xb1dc",
+       "0xb304",
+       "0xb354",
+       "0xb4c4"
+      ],
+      "strexb/arm": [
+       "0xb0e8",
+       "0xb1e8",
+       "0xb310",
+       "0xb360",
+       "0xb4d0"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_hashlib.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 22,
+      "strexb/arm": 22
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x29a0",
+       "0x29e8",
+       "0x2b20",
+       "0x2b68",
+       "0x2cc0"
+      ],
+      "strexb/arm": [
+       "0x29ac",
+       "0x29f4",
+       "0x2b2c",
+       "0x2b74",
+       "0x2ccc"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_hmac.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 11,
+      "strexb/arm": 11
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x9e90",
+       "0x9ed4",
+       "0x9f98",
+       "0xd938",
+       "0xdb9c"
+      ],
+      "strexb/arm": [
+       "0x9e9c",
+       "0x9ee0",
+       "0x9fa4",
+       "0xd944",
+       "0xdba8"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_interpchannels.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 7,
+      "strexb/arm": 7
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x7020",
+       "0x706c",
+       "0x715c",
+       "0x71a8",
+       "0x73f0"
+      ],
+      "strexb/arm": [
+       "0x702c",
+       "0x7078",
+       "0x7168",
+       "0x71b4",
+       "0x73fc"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_interpqueues.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 5,
+      "strexb/arm": 5
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x1dc8",
+       "0x1e14",
+       "0x44d0",
+       "0x451c",
+       "0x469c"
+      ],
+      "strexb/arm": [
+       "0x1dd4",
+       "0x1e20",
+       "0x44dc",
+       "0x4528",
+       "0x46a8"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_lsprof.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 4,
+      "strexb/arm": 4
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x2da4",
+       "0x2e18",
+       "0x2ed4",
+       "0x2f40"
+      ],
+      "strexb/arm": [
+       "0x2db0",
+       "0x2e24",
+       "0x2ee0",
+       "0x2f4c"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_md5.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 8,
+      "strexb/arm": 8
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x1c70",
+       "0x1d4c",
+       "0x1e9c",
+       "0x1ee0",
+       "0x1fa0"
+      ],
+      "strexb/arm": [
+       "0x1c7c",
+       "0x1d58",
+       "0x1ea8",
+       "0x1eec",
+       "0x1fac"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_sha1.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 8,
+      "strexb/arm": 8
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x17f8",
+       "0x18dc",
+       "0x1a30",
+       "0x1a74",
+       "0x1b34"
+      ],
+      "strexb/arm": [
+       "0x1804",
+       "0x18e8",
+       "0x1a3c",
+       "0x1a80",
+       "0x1b40"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_sha2.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 18,
+      "strexb/arm": 18
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0xd824",
+       "0xd91c",
+       "0xd9a8",
+       "0xda9c",
+       "0xdb94"
+      ],
+      "strexb/arm": [
+       "0xd830",
+       "0xd928",
+       "0xd9b4",
+       "0xdaa8",
+       "0xdba0"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_sha3.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 8,
+      "strexb/arm": 8
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x29d4",
+       "0x2a24",
+       "0x3098",
+       "0x30d8",
+       "0x5738"
+      ],
+      "strexb/arm": [
+       "0x29e0",
+       "0x2a30",
+       "0x30a4",
+       "0x30e4",
+       "0x5744"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_socket.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexd/arm": 5,
+      "strexd/arm": 2
+     },
+     "examples": {
+      "ldrexd/arm": [
+       "0x30f0",
+       "0x3968",
+       "0x6638",
+       "0xc7c4",
+       "0xcd0c"
+      ],
+      "strexd/arm": [
+       "0xc7c8",
+       "0xcd10"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_ssl.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 12,
+      "strexb/arm": 12
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0xd5ec",
+       "0xd630",
+       "0x1115c",
+       "0x11198",
+       "0x158dc"
+      ],
+      "strexb/arm": [
+       "0xd5f8",
+       "0xd63c",
+       "0x11168",
+       "0x111a4",
+       "0x158e8"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_testcapi.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 28,
+      "ldrexd/arm": 38,
+      "ldrexh/arm": 28,
+      "strexb/arm": 28,
+      "strexd/arm": 32,
+      "strexh/arm": 28
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x2a398",
+       "0x2a3f4",
+       "0x2a42c",
+       "0x2b444",
+       "0x2b4a0"
+      ],
+      "ldrexd/arm": [
+       "0x2aab0",
+       "0x2ab14",
+       "0x2ab54",
+       "0x2bb5c",
+       "0x2bbc0"
+      ],
+      "ldrexh/arm": [
+       "0x2a5f4",
+       "0x2a650",
+       "0x2a688",
+       "0x2b6a0",
+       "0x2b6fc"
+      ],
+      "strexb/arm": [
+       "0x2a3a4",
+       "0x2a400",
+       "0x2a438",
+       "0x2b450",
+       "0x2b4ac"
+      ],
+      "strexd/arm": [
+       "0x2aac0",
+       "0x2ab20",
+       "0x2ab60",
+       "0x2bb6c",
+       "0x2bbcc"
+      ],
+      "strexh/arm": [
+       "0x2a600",
+       "0x2a65c",
+       "0x2a694",
+       "0x2b6ac",
+       "0x2b708"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_testinternalcapi.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 12,
+      "strexb/arm": 12
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0xc5ac",
+       "0xc5fc",
+       "0xc754",
+       "0xc788",
+       "0xc8bc"
+      ],
+      "strexb/arm": [
+       "0xc5b8",
+       "0xc608",
+       "0xc760",
+       "0xc794",
+       "0xc8c8"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_zstd.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 22,
+      "strexb/arm": 22
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x41a0",
+       "0x41fc",
+       "0x4808",
+       "0x48c8",
+       "0x48ec"
+      ],
+      "strexb/arm": [
+       "0x41ac",
+       "0x4208",
+       "0x4814",
+       "0x48d4",
+       "0x48f8"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/grp.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 2,
+      "strexb/arm": 2
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x144c",
+       "0x14e4"
+      ],
+      "strexb/arm": [
+       "0x1458",
+       "0x14f0"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "ref": "ghcr.io/m00grin/ph-intercept@sha256:ffb14a4e0ba071c3868e229f5bdcc1324df0983672d66db343f48d1c57826132",
+   "preexisting": false,
+   "elf_files": 113,
+   "files_with_hits": [
+    {
+     "path": "/usr/lib/libcrypto.so.3",
+     "counts": {
+      "ldrexd/arm": 10,
+      "strexd/arm": 8
+     },
+     "examples": {
+      "ldrexd/arm": [
+       "0x18a718",
+       "0x18a764",
+       "0x18ac98",
+       "0x18adfc",
+       "0x18ae30"
+      ],
+      "strexd/arm": [
+       "0x18a724",
+       "0x18aca4",
+       "0x18ae08",
+       "0x18ae3c",
+       "0x18af3c"
+      ]
+     }
+    },
+    {
+     "path": "/usr/lib/libstdc++.so.6.0.34",
+     "counts": {
+      "ldrexb/arm": 1,
+      "strexb/arm": 1
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0xa1504"
+      ],
+      "strexb/arm": [
+       "0xa1508"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/libpython3.15.so.1.0",
+     "counts": {
+      "ldrexb/arm": 319,
+      "ldrexd/arm": 266,
+      "strexb/arm": 319,
+      "strexd/arm": 171
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0xa1808",
+       "0xa187c",
+       "0x15f2b4",
+       "0x15f5cc",
+       "0x15f6e4"
+      ],
+      "ldrexd/arm": [
+       "0x49910",
+       "0x4991c",
+       "0xd59e8",
+       "0x14d54c",
+       "0x14d578"
+      ],
+      "strexb/arm": [
+       "0xa1814",
+       "0xa1888",
+       "0x15f2c0",
+       "0x15f5d8",
+       "0x15f6f0"
+      ],
+      "strexd/arm": [
+       "0xd59f4",
+       "0x14d558",
+       "0x14d5b0",
+       "0x14d5e0",
+       "0x14d688"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.15/lib-dynload/_blake2.cpython-315-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 12,
+      "strexb/arm": 12
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0xb148",
+       "0xb238",
+       "0xb350",
+       "0xb3bc",
+       "0xb52c"
+      ],
+      "strexb/arm": [
+       "0xb154",
+       "0xb244",
+       "0xb35c",
+       "0xb3c8",
+       "0xb538"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.15/lib-dynload/_bz2.cpython-315-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 8,
+      "strexb/arm": 8
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x1538",
+       "0x1580",
+       "0x165c",
+       "0x16ac",
+       "0x1c04"
+      ],
+      "strexb/arm": [
+       "0x1544",
+       "0x158c",
+       "0x1668",
+       "0x16b8",
+       "0x1c10"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.15/lib-dynload/_hashlib.cpython-315-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 28,
+      "strexb/arm": 28
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x2d68",
+       "0x2d9c",
+       "0x2e14",
+       "0x2e44",
+       "0x2e78"
+      ],
+      "strexb/arm": [
+       "0x2d74",
+       "0x2da8",
+       "0x2e20",
+       "0x2e50",
+       "0x2e84"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.15/lib-dynload/_hmac.cpython-315-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 11,
+      "strexb/arm": 11
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0xd5d0",
+       "0xd610",
+       "0xd6cc",
+       "0xd710",
+       "0xdde0"
+      ],
+      "strexb/arm": [
+       "0xd5dc",
+       "0xd61c",
+       "0xd6d8",
+       "0xd71c",
+       "0xddec"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.15/lib-dynload/_interpchannels.cpython-315-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 7,
+      "strexb/arm": 7
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x7028",
+       "0x7074",
+       "0x7164",
+       "0x71b0",
+       "0x73f8"
+      ],
+      "strexb/arm": [
+       "0x7034",
+       "0x7080",
+       "0x7170",
+       "0x71bc",
+       "0x7404"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.15/lib-dynload/_interpqueues.cpython-315-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 5,
+      "strexb/arm": 5
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x2024",
+       "0x2070",
+       "0x2b40",
+       "0x2b8c",
+       "0x2d0c"
+      ],
+      "strexb/arm": [
+       "0x2030",
+       "0x207c",
+       "0x2b4c",
+       "0x2b98",
+       "0x2d18"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.15/lib-dynload/_lsprof.cpython-315-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 4,
+      "strexb/arm": 4
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x2e68",
+       "0x2edc",
+       "0x2f98",
+       "0x3004"
+      ],
+      "strexb/arm": [
+       "0x2e74",
+       "0x2ee8",
+       "0x2fa4",
+       "0x3010"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.15/lib-dynload/_lzma.cpython-315-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 8,
+      "strexb/arm": 8
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x233c",
+       "0x25dc",
+       "0x2e88",
+       "0x2ed0",
+       "0x2fac"
+      ],
+      "strexb/arm": [
+       "0x2348",
+       "0x25e8",
+       "0x2e94",
+       "0x2edc",
+       "0x2fb8"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.15/lib-dynload/_md5.cpython-315-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 10,
+      "strexb/arm": 10
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x1cf0",
+       "0x1dc0",
+       "0x1ee0",
+       "0x1f14",
+       "0x1fd4"
+      ],
+      "strexb/arm": [
+       "0x1cfc",
+       "0x1dcc",
+       "0x1eec",
+       "0x1f20",
+       "0x1fe0"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.15/lib-dynload/_sha1.cpython-315-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 10,
+      "strexb/arm": 10
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x1840",
+       "0x1918",
+       "0x1a38",
+       "0x1a6c",
+       "0x1b2c"
+      ],
+      "strexb/arm": [
+       "0x184c",
+       "0x1924",
+       "0x1a44",
+       "0x1a78",
+       "0x1b38"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.15/lib-dynload/_sha2.cpython-315-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 22,
+      "strexb/arm": 22
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0xd4b4",
+       "0xd59c",
+       "0xd618",
+       "0xd70c",
+       "0xd7e8"
+      ],
+      "strexb/arm": [
+       "0xd4c0",
+       "0xd5a8",
+       "0xd624",
+       "0xd718",
+       "0xd7f4"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.15/lib-dynload/_sha3.cpython-315-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 14,
+      "strexb/arm": 14
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x2af0",
+       "0x2bc4",
+       "0x3260",
+       "0x3298",
+       "0x3308"
+      ],
+      "strexb/arm": [
+       "0x2afc",
+       "0x2bd0",
+       "0x326c",
+       "0x32a4",
+       "0x3314"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.15/lib-dynload/_socket.cpython-315-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexd/arm": 5,
+      "strexd/arm": 2
+     },
+     "examples": {
+      "ldrexd/arm": [
+       "0x390c",
+       "0x3cf4",
+       "0x73c0",
+       "0xc934",
+       "0xce7c"
+      ],
+      "strexd/arm": [
+       "0xc938",
+       "0xce80"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.15/lib-dynload/_ssl.cpython-315-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 8,
+      "strexb/arm": 8
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0xda94",
+       "0xdad8",
+       "0x123ac",
+       "0x123e8",
+       "0x16a84"
+      ],
+      "strexb/arm": [
+       "0xdaa0",
+       "0xdae4",
+       "0x123b8",
+       "0x123f4",
+       "0x16a90"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.15/lib-dynload/_testcapi.cpython-315-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 28,
+      "ldrexd/arm": 38,
+      "ldrexh/arm": 28,
+      "strexb/arm": 28,
+      "strexd/arm": 32,
+      "strexh/arm": 28
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x2c484",
+       "0x2c4e0",
+       "0x2c518",
+       "0x2d534",
+       "0x2d590"
+      ],
+      "ldrexd/arm": [
+       "0x2cb9c",
+       "0x2cc00",
+       "0x2cc40",
+       "0x2dc4c",
+       "0x2dcb0"
+      ],
+      "ldrexh/arm": [
+       "0x2c6e0",
+       "0x2c73c",
+       "0x2c774",
+       "0x2d790",
+       "0x2d7ec"
+      ],
+      "strexb/arm": [
+       "0x2c490",
+       "0x2c4ec",
+       "0x2c524",
+       "0x2d540",
+       "0x2d59c"
+      ],
+      "strexd/arm": [
+       "0x2cbac",
+       "0x2cc0c",
+       "0x2cc4c",
+       "0x2dc5c",
+       "0x2dcbc"
+      ],
+      "strexh/arm": [
+       "0x2c6ec",
+       "0x2c748",
+       "0x2c780",
+       "0x2d79c",
+       "0x2d7f8"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.15/lib-dynload/_testinternalcapi.cpython-315-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 18,
+      "strexb/arm": 18
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x11b38",
+       "0x11b94",
+       "0x11bc8",
+       "0x11d74",
+       "0x11da8"
+      ],
+      "strexb/arm": [
+       "0x11b44",
+       "0x11ba0",
+       "0x11bd4",
+       "0x11d80",
+       "0x11db4"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.15/lib-dynload/_zstd.cpython-315-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 22,
+      "strexb/arm": 22
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x426c",
+       "0x42c8",
+       "0x48d4",
+       "0x4994",
+       "0x49b8"
+      ],
+      "strexb/arm": [
+       "0x4278",
+       "0x42d4",
+       "0x48e0",
+       "0x49a0",
+       "0x49c4"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.15/lib-dynload/grp.cpython-315-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 2,
+      "strexb/arm": 2
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x1454",
+       "0x14ec"
+      ],
+      "strexb/arm": [
+       "0x1460",
+       "0x14f8"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.15/lib-dynload/syslog.cpython-315-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 2,
+      "strexb/arm": 2
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0xe40",
+       "0xe80"
+      ],
+      "strexb/arm": [
+       "0xe4c",
+       "0xe8c"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.15/lib-dynload/zlib.cpython-315-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 37,
+      "strexb/arm": 37
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x3a48",
+       "0x3a84",
+       "0x3af4",
+       "0x3b30",
+       "0x3ba0"
+      ],
+      "strexb/arm": [
+       "0x3a54",
+       "0x3a90",
+       "0x3b00",
+       "0x3b3c",
+       "0x3bac"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "ref": "docker.io/certbot/certbot@sha256:f277d69dff93f2209b32115bff6bc1d62669fae1c8e3b145314238b3b8c06d60",
+   "preexisting": false,
+   "elf_files": 154,
+   "files_with_hits": [
+    {
+     "path": "/usr/lib/libcrypto.so.3",
+     "counts": {
+      "ldrexd/arm": 10,
+      "strexd/arm": 8
+     },
+     "examples": {
+      "ldrexd/arm": [
+       "0x18a718",
+       "0x18a764",
+       "0x18ac98",
+       "0x18adfc",
+       "0x18ae30"
+      ],
+      "strexd/arm": [
+       "0x18a724",
+       "0x18aca4",
+       "0x18ae08",
+       "0x18ae3c",
+       "0x18af3c"
+      ]
+     }
+    },
+    {
+     "path": "/usr/lib/libjansson.so.4.14.1",
+     "counts": {
+      "ldrexb/arm": 1,
+      "strexb/arm": 1
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x35a0"
+      ],
+      "strexb/arm": [
+       "0x35a4"
+      ]
+     }
+    },
+    {
+     "path": "/usr/lib/libstdc++.so.6.0.34",
+     "counts": {
+      "ldrexb/arm": 1,
+      "strexb/arm": 1
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0xa1504"
+      ],
+      "strexb/arm": [
+       "0xa1508"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/bin/uv",
+     "counts": {
+      "clrex/arm": 3547,
+      "ldrexb/arm": 981,
+      "ldrexd/arm": 693,
+      "strexb/arm": 781,
+      "strexd/arm": 462
+     },
+     "examples": {
+      "clrex/arm": [
+       "0x13c00",
+       "0x13c98",
+       "0x144f8",
+       "0x145f4",
+       "0x20168"
+      ],
+      "ldrexb/arm": [
+       "0x2ca20",
+       "0x2ca80",
+       "0x2cb54",
+       "0x2cbb4",
+       "0x38d60"
+      ],
+      "ldrexd/arm": [
+       "0x13c94",
+       "0x2699c",
+       "0x269a8",
+       "0x26a88",
+       "0x26b44"
+      ],
+      "strexb/arm": [
+       "0x2ca30",
+       "0x2ca8c",
+       "0x2cb64",
+       "0x2cbc0",
+       "0x38d74"
+      ],
+      "strexd/arm": [
+       "0x269ac",
+       "0x26a8c",
+       "0x26b54",
+       "0x29c1c",
+       "0x29ca0"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/bin/uvx",
+     "counts": {
+      "clrex/arm": 28,
+      "ldrexb/arm": 3,
+      "ldrexd/arm": 16,
+      "strexb/arm": 3,
+      "strexd/arm": 10
+     },
+     "examples": {
+      "clrex/arm": [
+       "0x108e4",
+       "0x108f0",
+       "0x10c64",
+       "0x14b98",
+       "0x14c30"
+      ],
+      "ldrexb/arm": [
+       "0x269e4",
+       "0x27038",
+       "0x4b374"
+      ],
+      "ldrexd/arm": [
+       "0x17bd4",
+       "0x17bf8",
+       "0x17c5c",
+       "0x267a4",
+       "0x4beac"
+      ],
+      "strexb/arm": [
+       "0x269e8",
+       "0x27044",
+       "0x4b378"
+      ],
+      "strexd/arm": [
+       "0x17c10",
+       "0x17c60",
+       "0x4bed8",
+       "0x4bf54",
+       "0x4c018"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/libpython3.14.so.1.0",
+     "counts": {
+      "ldrexb/arm": 297,
+      "ldrexd/arm": 262,
+      "strexb/arm": 297,
+      "strexd/arm": 169
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x94fe4",
+       "0x95058",
+       "0x14ab0c",
+       "0x14ad04",
+       "0x14aec0"
+      ],
+      "ldrexd/arm": [
+       "0x40cbc",
+       "0x40cc8",
+       "0xca454",
+       "0x138088",
+       "0x1380ac"
+      ],
+      "strexb/arm": [
+       "0x94ff0",
+       "0x95064",
+       "0x14ab18",
+       "0x14ad10",
+       "0x14aecc"
+      ],
+      "strexd/arm": [
+       "0xca460",
+       "0x138094",
+       "0x1380b8",
+       "0x138104",
+       "0x138130"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_asyncio.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 6,
+      "strexb/arm": 6
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x6da4",
+       "0x6e94",
+       "0x7784",
+       "0x784c",
+       "0x7a50"
+      ],
+      "strexb/arm": [
+       "0x6db0",
+       "0x6ea0",
+       "0x7790",
+       "0x7858",
+       "0x7a5c"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_blake2.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 10,
+      "strexb/arm": 10
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0xb0dc",
+       "0xb1dc",
+       "0xb304",
+       "0xb354",
+       "0xb4c4"
+      ],
+      "strexb/arm": [
+       "0xb0e8",
+       "0xb1e8",
+       "0xb310",
+       "0xb360",
+       "0xb4d0"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_hashlib.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 22,
+      "strexb/arm": 22
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x29a0",
+       "0x29e8",
+       "0x2b20",
+       "0x2b68",
+       "0x2cc0"
+      ],
+      "strexb/arm": [
+       "0x29ac",
+       "0x29f4",
+       "0x2b2c",
+       "0x2b74",
+       "0x2ccc"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_hmac.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 11,
+      "strexb/arm": 11
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x9e90",
+       "0x9ed4",
+       "0x9f98",
+       "0xd938",
+       "0xdb9c"
+      ],
+      "strexb/arm": [
+       "0x9e9c",
+       "0x9ee0",
+       "0x9fa4",
+       "0xd944",
+       "0xdba8"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_interpchannels.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 7,
+      "strexb/arm": 7
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x7020",
+       "0x706c",
+       "0x715c",
+       "0x71a8",
+       "0x73f0"
+      ],
+      "strexb/arm": [
+       "0x702c",
+       "0x7078",
+       "0x7168",
+       "0x71b4",
+       "0x73fc"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_interpqueues.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 5,
+      "strexb/arm": 5
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x1dc8",
+       "0x1e14",
+       "0x44d0",
+       "0x451c",
+       "0x469c"
+      ],
+      "strexb/arm": [
+       "0x1dd4",
+       "0x1e20",
+       "0x44dc",
+       "0x4528",
+       "0x46a8"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_lsprof.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 4,
+      "strexb/arm": 4
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x2da4",
+       "0x2e18",
+       "0x2ed4",
+       "0x2f40"
+      ],
+      "strexb/arm": [
+       "0x2db0",
+       "0x2e24",
+       "0x2ee0",
+       "0x2f4c"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_md5.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 8,
+      "strexb/arm": 8
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x1c70",
+       "0x1d4c",
+       "0x1e9c",
+       "0x1ee0",
+       "0x1fa0"
+      ],
+      "strexb/arm": [
+       "0x1c7c",
+       "0x1d58",
+       "0x1ea8",
+       "0x1eec",
+       "0x1fac"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_sha1.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 8,
+      "strexb/arm": 8
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x17f8",
+       "0x18dc",
+       "0x1a30",
+       "0x1a74",
+       "0x1b34"
+      ],
+      "strexb/arm": [
+       "0x1804",
+       "0x18e8",
+       "0x1a3c",
+       "0x1a80",
+       "0x1b40"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_sha2.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 18,
+      "strexb/arm": 18
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0xd824",
+       "0xd91c",
+       "0xd9a8",
+       "0xda9c",
+       "0xdb94"
+      ],
+      "strexb/arm": [
+       "0xd830",
+       "0xd928",
+       "0xd9b4",
+       "0xdaa8",
+       "0xdba0"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_sha3.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 8,
+      "strexb/arm": 8
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x29d4",
+       "0x2a24",
+       "0x3098",
+       "0x30d8",
+       "0x5738"
+      ],
+      "strexb/arm": [
+       "0x29e0",
+       "0x2a30",
+       "0x30a4",
+       "0x30e4",
+       "0x5744"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_socket.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexd/arm": 5,
+      "strexd/arm": 2
+     },
+     "examples": {
+      "ldrexd/arm": [
+       "0x30f0",
+       "0x3968",
+       "0x6638",
+       "0xc7c4",
+       "0xcd0c"
+      ],
+      "strexd/arm": [
+       "0xc7c8",
+       "0xcd10"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_ssl.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 12,
+      "strexb/arm": 12
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0xd5ec",
+       "0xd630",
+       "0x1115c",
+       "0x11198",
+       "0x158dc"
+      ],
+      "strexb/arm": [
+       "0xd5f8",
+       "0xd63c",
+       "0x11168",
+       "0x111a4",
+       "0x158e8"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_testcapi.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 28,
+      "ldrexd/arm": 38,
+      "ldrexh/arm": 28,
+      "strexb/arm": 28,
+      "strexd/arm": 32,
+      "strexh/arm": 28
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x2a398",
+       "0x2a3f4",
+       "0x2a42c",
+       "0x2b444",
+       "0x2b4a0"
+      ],
+      "ldrexd/arm": [
+       "0x2aab0",
+       "0x2ab14",
+       "0x2ab54",
+       "0x2bb5c",
+       "0x2bbc0"
+      ],
+      "ldrexh/arm": [
+       "0x2a5f4",
+       "0x2a650",
+       "0x2a688",
+       "0x2b6a0",
+       "0x2b6fc"
+      ],
+      "strexb/arm": [
+       "0x2a3a4",
+       "0x2a400",
+       "0x2a438",
+       "0x2b450",
+       "0x2b4ac"
+      ],
+      "strexd/arm": [
+       "0x2aac0",
+       "0x2ab20",
+       "0x2ab60",
+       "0x2bb6c",
+       "0x2bbcc"
+      ],
+      "strexh/arm": [
+       "0x2a600",
+       "0x2a65c",
+       "0x2a694",
+       "0x2b6ac",
+       "0x2b708"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_testinternalcapi.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 12,
+      "strexb/arm": 12
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0xc5ac",
+       "0xc5fc",
+       "0xc754",
+       "0xc788",
+       "0xc8bc"
+      ],
+      "strexb/arm": [
+       "0xc5b8",
+       "0xc608",
+       "0xc760",
+       "0xc794",
+       "0xc8c8"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/_zstd.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 22,
+      "strexb/arm": 22
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x41a0",
+       "0x41fc",
+       "0x4808",
+       "0x48c8",
+       "0x48ec"
+      ],
+      "strexb/arm": [
+       "0x41ac",
+       "0x4208",
+       "0x4814",
+       "0x48d4",
+       "0x48f8"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/lib-dynload/grp.cpython-314-arm-linux-musleabihf.so",
+     "counts": {
+      "ldrexb/arm": 2,
+      "strexb/arm": 2
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x144c",
+       "0x14e4"
+      ],
+      "strexb/arm": [
+       "0x1458",
+       "0x14f0"
+      ]
+     }
+    },
+    {
+     "path": "/usr/local/lib/python3.14/site-packages/cryptography/hazmat/bindings/_rust.abi3.so",
+     "counts": {
+      "ldrexb/arm": 2,
+      "ldrexd/arm": 12,
+      "strexb/arm": 2,
+      "strexd/arm": 6
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x33f318",
+       "0x341494"
+      ],
+      "ldrexd/arm": [
+       "0x2aec4",
+       "0x2aeec",
+       "0x31e758",
+       "0x31e788",
+       "0x3413b8"
+      ],
+      "strexb/arm": [
+       "0x33f324",
+       "0x341498"
+      ],
+      "strexd/arm": [
+       "0x2af04",
+       "0x31e77c",
+       "0x3433f8",
+       "0x35888c",
+       "0x358910"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "ref": "docker.io/library/nginx@sha256:4e57cc6f25c92d88b452640a71db9b9072e1df98ba3ef613bb283e4aac6f24f4",
+   "preexisting": false,
+   "elf_files": 124,
+   "files_with_hits": [
+    {
+     "path": "/usr/bin/njs",
+     "counts": {
+      "ldrexb/arm": 7,
+      "ldrexd/arm": 9,
+      "ldrexh/arm": 7,
+      "strexb/arm": 7,
+      "strexd/arm": 8,
+      "strexh/arm": 7
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0xf3344",
+       "0xf342c",
+       "0xf3448",
+       "0xf3464",
+       "0xf3480"
+      ],
+      "ldrexd/arm": [
+       "0xf3758",
+       "0xf377c",
+       "0xf379c",
+       "0xf37bc",
+       "0xf37dc"
+      ],
+      "ldrexh/arm": [
+       "0xf3500",
+       "0xf3528",
+       "0xf3544",
+       "0xf3560",
+       "0xf357c"
+      ],
+      "strexb/arm": [
+       "0xf334c",
+       "0xf3434",
+       "0xf3450",
+       "0xf346c",
+       "0xf3488"
+      ],
+      "strexd/arm": [
+       "0xf3764",
+       "0xf3788",
+       "0xf37a8",
+       "0xf37c8",
+       "0xf37e8"
+      ],
+      "strexh/arm": [
+       "0xf3508",
+       "0xf3530",
+       "0xf354c",
+       "0xf3568",
+       "0xf3584"
+      ]
+     }
+    },
+    {
+     "path": "/usr/lib/libcrypto.so.3",
+     "counts": {
+      "ldrexd/arm": 10,
+      "strexd/arm": 8
+     },
+     "examples": {
+      "ldrexd/arm": [
+       "0x18a718",
+       "0x18a764",
+       "0x18ac98",
+       "0x18adfc",
+       "0x18ae30"
+      ],
+      "strexd/arm": [
+       "0x18a724",
+       "0x18aca4",
+       "0x18ae08",
+       "0x18ae3c",
+       "0x18af3c"
+      ]
+     }
+    },
+    {
+     "path": "/usr/lib/libstdc++.so.6.0.34",
+     "counts": {
+      "ldrexb/arm": 1,
+      "strexb/arm": 1
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0xa1504"
+      ],
+      "strexb/arm": [
+       "0xa1508"
+      ]
+     }
+    },
+    {
+     "path": "/usr/lib/nginx/modules/ngx_http_js_module-debug.so",
+     "counts": {
+      "ldrexb/arm": 7,
+      "ldrexd/arm": 9,
+      "ldrexh/arm": 7,
+      "strexb/arm": 7,
+      "strexd/arm": 8,
+      "strexh/arm": 7
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x99804",
+       "0x998ec",
+       "0x99908",
+       "0x99924",
+       "0x99940"
+      ],
+      "ldrexd/arm": [
+       "0x99c18",
+       "0x99c3c",
+       "0x99c5c",
+       "0x99c7c",
+       "0x99c9c"
+      ],
+      "ldrexh/arm": [
+       "0x999c0",
+       "0x999e8",
+       "0x99a04",
+       "0x99a20",
+       "0x99a3c"
+      ],
+      "strexb/arm": [
+       "0x9980c",
+       "0x998f4",
+       "0x99910",
+       "0x9992c",
+       "0x99948"
+      ],
+      "strexd/arm": [
+       "0x99c24",
+       "0x99c48",
+       "0x99c68",
+       "0x99c88",
+       "0x99ca8"
+      ],
+      "strexh/arm": [
+       "0x999c8",
+       "0x999f0",
+       "0x99a0c",
+       "0x99a28",
+       "0x99a44"
+      ]
+     }
+    },
+    {
+     "path": "/usr/lib/nginx/modules/ngx_http_js_module.so",
+     "counts": {
+      "ldrexb/arm": 7,
+      "ldrexd/arm": 9,
+      "ldrexh/arm": 7,
+      "strexb/arm": 7,
+      "strexd/arm": 8,
+      "strexh/arm": 7
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x985e4",
+       "0x986cc",
+       "0x986e8",
+       "0x98704",
+       "0x98720"
+      ],
+      "ldrexd/arm": [
+       "0x989f8",
+       "0x98a1c",
+       "0x98a3c",
+       "0x98a5c",
+       "0x98a7c"
+      ],
+      "ldrexh/arm": [
+       "0x987a0",
+       "0x987c8",
+       "0x987e4",
+       "0x98800",
+       "0x9881c"
+      ],
+      "strexb/arm": [
+       "0x985ec",
+       "0x986d4",
+       "0x986f0",
+       "0x9870c",
+       "0x98728"
+      ],
+      "strexd/arm": [
+       "0x98a04",
+       "0x98a28",
+       "0x98a48",
+       "0x98a68",
+       "0x98a88"
+      ],
+      "strexh/arm": [
+       "0x987a8",
+       "0x987d0",
+       "0x987ec",
+       "0x98808",
+       "0x98824"
+      ]
+     }
+    },
+    {
+     "path": "/usr/lib/nginx/modules/ngx_stream_js_module-debug.so",
+     "counts": {
+      "ldrexb/arm": 7,
+      "ldrexd/arm": 9,
+      "ldrexh/arm": 7,
+      "strexb/arm": 7,
+      "strexd/arm": 8,
+      "strexh/arm": 7
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x902cc",
+       "0x903b4",
+       "0x903d0",
+       "0x903ec",
+       "0x90408"
+      ],
+      "ldrexd/arm": [
+       "0x906e0",
+       "0x90704",
+       "0x90724",
+       "0x90744",
+       "0x90764"
+      ],
+      "ldrexh/arm": [
+       "0x90488",
+       "0x904b0",
+       "0x904cc",
+       "0x904e8",
+       "0x90504"
+      ],
+      "strexb/arm": [
+       "0x902d4",
+       "0x903bc",
+       "0x903d8",
+       "0x903f4",
+       "0x90410"
+      ],
+      "strexd/arm": [
+       "0x906ec",
+       "0x90710",
+       "0x90730",
+       "0x90750",
+       "0x90770"
+      ],
+      "strexh/arm": [
+       "0x90490",
+       "0x904b8",
+       "0x904d4",
+       "0x904f0",
+       "0x9050c"
+      ]
+     }
+    },
+    {
+     "path": "/usr/lib/nginx/modules/ngx_stream_js_module.so",
+     "counts": {
+      "ldrexb/arm": 7,
+      "ldrexd/arm": 9,
+      "ldrexh/arm": 7,
+      "strexb/arm": 7,
+      "strexd/arm": 8,
+      "strexh/arm": 7
+     },
+     "examples": {
+      "ldrexb/arm": [
+       "0x8f18c",
+       "0x8f274",
+       "0x8f290",
+       "0x8f2ac",
+       "0x8f2c8"
+      ],
+      "ldrexd/arm": [
+       "0x8f5a0",
+       "0x8f5c4",
+       "0x8f5e4",
+       "0x8f604",
+       "0x8f624"
+      ],
+      "ldrexh/arm": [
+       "0x8f348",
+       "0x8f370",
+       "0x8f38c",
+       "0x8f3a8",
+       "0x8f3c4"
+      ],
+      "strexb/arm": [
+       "0x8f194",
+       "0x8f27c",
+       "0x8f298",
+       "0x8f2b4",
+       "0x8f2d0"
+      ],
+      "strexd/arm": [
+       "0x8f5ac",
+       "0x8f5d0",
+       "0x8f5f0",
+       "0x8f610",
+       "0x8f630"
+      ],
+      "strexh/arm": [
+       "0x8f350",
+       "0x8f378",
+       "0x8f394",
+       "0x8f3b0",
+       "0x8f3cc"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "ref": "docker.io/library/alpine@sha256:24744e247e00c323a54ca655da31f3ac39761bab0247939599b711d7f7a4b0e3",
+   "preexisting": false,
+   "elf_files": 17,
+   "files_with_hits": [
+    {
+     "path": "/usr/lib/libcrypto.so.3",
+     "counts": {
+      "ldrexd/arm": 10,
+      "strexd/arm": 8
+     },
+     "examples": {
+      "ldrexd/arm": [
+       "0x18a718",
+       "0x18a764",
+       "0x18ac98",
+       "0x18adfc",
+       "0x18ae30"
+      ],
+      "strexd/arm": [
+       "0x18a724",
+       "0x18aca4",
+       "0x18ae08",
+       "0x18ae3c",
+       "0x18af3c"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "finished_utc": "2026-11-18T15:02:16.141879Z"
+}

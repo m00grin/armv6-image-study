@@ -140,3 +140,30 @@ versus P4 differences.
 4. 3c on P1 and P2 (workstation), then P3 and P4 (`batch.py`).
 5. 3a and 3b on the four secondary CPUs (workstation).
 6. Notebook entry and analysis.
+
+## Amendment after 3d (written before any secondary CPU or 1.14 probe run)
+
+`lab/tools/v6k-scan.py`, result `lab/sweep/v6k-scan-1.14.json`
+(2026-11-18T14:56:49Z to 15:02:16Z). Every control image has files with
+ARMv6K-only instructions, all in ARM state (no Thumb CLREX found):
+
+- `libcrypto.so.3` (LDREXD/STREXD) in all five images.
+- `libpython3.14`/`3.15` and most of its extension modules (LDREXB/STREXB,
+  LDREXD/STREXD) in C1, C2, C3.
+- `uv` and `uvx` (CLREX, LDREXB, LDREXD, ...) in C3; `njs` and nginx's js
+  modules in C4; `libstdc++` in C2, C3, C4; one Rust extension in C3.
+
+A file that contains an instruction does not mean the instruction runs, so the
+`arm1136-r2` column is amended only where I have a reason to expect it runs:
+
+| Case | arm1136-r2, amended | Reason |
+|---|---|---|
+| C1 T1, C1 T2, C3 T1, C3 T2 (cd, md) | SIGILL (unchanged label) | CPython 3.13 and later use one-byte atomic locks (`PyMutex`) during startup; on this build they compile to LDREXB/STREXB. The SIGILL may come from there, not from the flagged code: the label is the same, the cause is not. |
+| C3 T2 (uv, uvx) | SIGILL (unchanged label) | Rust atomics in `uv` (LDREXB, CLREX); same note. |
+| C2 T1 | **SIGILL** (was running) | as C1, without the flagged file |
+| C2 T2 | **SIGILL** (was exit 0) | as C1 |
+| C4 T1 | **no firm prediction** (running or SIGILL) | nginx links `libcrypto`, whose LDREXD is in 64-bit atomic helpers; whether startup calls them is not known to me |
+| C5 T1 | exit 0 (unchanged) | `/bin/sh` (busybox) loads no file with a hit |
+
+The C2 cells are the test: if C2 runs on `arm1136-r2`, my reading of CPython's
+startup is wrong. The other columns of section 4 do not change.

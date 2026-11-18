@@ -1777,3 +1777,11 @@ refused it), which the scanner did not class as mislabeled.
   `sha256:57ae6694...`; saved as `lab/tools/images/armv6study-probe-1.14.tar.gz`
   (not committed; SHA-256 `e41427bb...`). Expected outcomes in
   `lab/probes-1.14/EXPECTED.md`, committed before any run.
+- **14:56 to 15:02: section 3d, ARMv6K-only instructions in the controls**
+  (`lab/sweep/v6k-scan-1.14.json`). Found in all five images, all ARM state.
+  The `arm1136-r2` expectations are amended in the proposal (C2 now expected
+  SIGILL, C4 no firm prediction), committed before any run. The scan's
+  temporary images were not on the workstation before and were removed.
+  Side note, not a result: these Alpine and Python builds use ARMv6K
+  instructions (the ARM1176 is ARMv6KZ), so they would not run on a plain
+  ARMv6 CPU either.
