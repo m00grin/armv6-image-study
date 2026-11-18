@@ -2049,3 +2049,7 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   1.2.4 decodes on the ARM1176, and Trixie's 1.5.0 is killed by SIGILL.
 - Note: `config.json`'s `tar_sha256` was left empty by the tool; the archives'
   SHA-256 are in the 1.16 preparation entry above.
+- **First disclosure responses** (`lab/outreach/responses.md`): go2rtc fixed it
+  as suggested (`GOARM="${TARGETVARIANT#v}"`, commit 9c63677) within about an
+  hour; sabnzbd_exporter dropped `linux/arm/v6` (PR #36) and closed the issue.
+  Neither is counted as fixed until the published image is rescanned.
