@@ -1,6 +1,6 @@
 # Proposal for protocol 1.17: a validation extension, so the corrected prevalence can be computed
 
-**Status: proposed, not approved.** Nothing in this proposal has been drawn or run.
+**Status: approved 2026-11-18 as protocol 1.17** (approval in chat: "Approve 1.17"; draft 0ba2e0c, 3259336). Nothing in this proposal has been drawn or run.
 
 ## 1. Why
 

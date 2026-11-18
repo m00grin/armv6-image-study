@@ -1,6 +1,6 @@
 # Test protocol
 
-**Version 1.16, 2026-11-18.** 1.0 (approved) plus: 1.1 set the T2 time limit
+**Version 1.17, 2026-11-18.** 1.0 (approved) plus: 1.1 set the T2 time limit
 (section 5) and which ready-state checks apply to the workstation (section 4); 1.2
 runs every container with `--init` (section 5), both before any run; 1.3 adopts the
 disassembly and benchmark tools in
@@ -55,7 +55,10 @@ outcomes, from [proposals/build-1.15.md](proposals/build-1.15.md), approved
 before any build. 1.16 runs T10's Bookworm and Trixie environment images on
 the Zero W as containers, from
 [proposals/webp-bookworm-1.16.md](proposals/webp-bookworm-1.16.md), approved
-before any such run.
+before any such run. 1.17 extends T11's validation set with 30 flagged and 30
+clean images drawn at random, so analysis plan section 5's corrected estimate
+can be computed, from [proposals/correction-1.17.md](proposals/correction-1.17.md),
+approved before the draw.
 
 This protocol checks the scanner's static verdicts by running the flagged code, on
 real ARMv6 and ARMv8 boards and under emulation, and measures each run. Every run

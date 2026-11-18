@@ -40,7 +40,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.dirname(HERE)
 WEBP = os.path.join(LAB, "webp")
-PROTOCOL_VERSION = "1.16"
+PROTOCOL_VERSION = "1.17"
 LIMIT = 60
 REPEATS = 5
 FILES = ["w1-lossy.webp", "w2-lossless.webp"]

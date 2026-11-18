@@ -2025,3 +2025,9 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   mentions `xx` only in a tip. Draft issue: `lab/outreach/docker-docs-draft.md`
   (not sent). That the guide is where these projects copied it from is a
   likely explanation, not shown.
+
+### Protocol 1.17 approved
+
+- [proposals/correction-1.17.md](proposals/correction-1.17.md) approved in chat
+  ("Approve 1.17"), before the draw. Version strings set to 1.17. (The 1.16
+  run already in progress records 1.16, set when it started.)
