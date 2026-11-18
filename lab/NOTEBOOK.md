@@ -1541,3 +1541,44 @@ held). Run records below, as written by `notebook-entry.py`:
   `lab/claims/manual.jsonl`. The sheet is not changed by the tool: every
   proposed source is read by hand (its evidence line) and accepted or rejected
   here, with a reason, before it reaches a coder.
+- **Wider search ran** 03:16 to 03:26 UTC (`logs/t12-manual.log`, exit 0):
+  68 repositories, new candidates verified as in revision 2; 17 proposals,
+  51 none. **Read by hand, decisions** (`lab/claims/manual-decisions.json`):
+  - **Accepted (6).** `storj/edge` for R004 `storjlabs/linksharing`, R057
+    `storjlabs/authservice`, R110 `storjlabs/gateway-mt`: its Makefile line 1
+    lists `gateway-mt authservice linksharing simplegateway`, and lines 204 to
+    243 build and push `storjlabs/$$c` for each (the tool's evidence line, a
+    `docker run` of the image in an integration test, was not itself publishing;
+    the loop was found by reading the file). `storj/gateway-st` for R247
+    `storjlabs/gateway` (`scripts/build-image.sh:55`, `-t storjlabs/gateway`).
+    `nats-io/nats-operator` for R226 `natsio/nats-operator` (`Makefile:46`,
+    `--tag natsio/nats-operator`). `drone/drone-git` for R261 `drone/git`: its
+    `.drone.yml` publish step (`plugins/docker`, `repo: drone/git`); the tool
+    proposed `wings-software/drone-git`, a 1-star copy, and missed the
+    original because `repo:` is not in its publishing pattern.
+  - **Rejected (11):** every other proposal is a project that uses the image
+    (its README tells readers to run it; owner unrelated to the namespace, not
+    linked from Docker Hub): R003, R026, R098, R121, R139, R141, R199, R205,
+    R208, R293 ("documents" by a third party), R119 (`orgitcog/ATenBound-UI`,
+    a workflow that checks out `hashicorp/boundary-enterprise` as code), and
+    R240 (`seifrajhi/...`, a teaching repository holding a copy of whoami).
+  - **Near miss, left without a source:** R240 `containous/whoami`. GitHub
+    redirects `containous/whoami` to `traefik/whoami` (the organization was
+    renamed), but no file there names `containous/whoami` and Docker Hub does
+    not link it, so rule 5's back-reference is missing.
+  - 62 repositories stay "no linked source".
+- **Coder B:** of the 3 coded, **R004 gained a source** (`storj/edge`): it is
+  recoded. R032 and R071 are unchanged. Five uncoded items also gained a
+  README link since the sheet was published (R136, R198, R246, R304, R310), and
+  R164's link was corrected (below). Items regenerated (protocol 1.12.2) and
+  the sheet republished at the same address.
+- **Link check, all sources** (`lab/tools/claims-linkcheck.py`,
+  `links-1.12.2.jsonl`): 561 of 561 resolve (278 Docker Hub, 283 READMEs pinned
+  to their commit). A first pass got HTTP 429 from Docker Hub for 87; the tool
+  now paces and retries, and the rerun is the record. READMEs: 280 identical
+  bytes; 3 identical after CRLF to LF (R106, R161, R332: the fetch tools read
+  through text mode, which converts line endings; the coders see the same
+  text). certbot's `README.rst` (9 items) is a symbolic link to
+  `certbot/README.rst`; the stored text is the target's, and the coder link now
+  points at the target path at the same commit (the old link would have shown
+  GitHub's symlink page).

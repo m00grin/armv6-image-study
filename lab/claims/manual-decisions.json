@@ -1,0 +1,32 @@
+{
+ "R004": [
+  "storj/edge",
+  "manual-publishes",
+  "Makefile:1 COMPONENTLIST := gateway-mt authservice linksharing simplegateway; Makefile:204-243 builds and pushes storjlabs/$$c for each (read by hand, commit 9b471b32)"
+ ],
+ "R057": [
+  "storj/edge",
+  "manual-publishes",
+  "Makefile:1 COMPONENTLIST includes authservice; Makefile:204-243 builds and pushes storjlabs/$$c (read by hand, commit 9b471b32)"
+ ],
+ "R110": [
+  "storj/edge",
+  "manual-publishes",
+  "Makefile:1 COMPONENTLIST includes gateway-mt; Makefile:204-243 builds and pushes storjlabs/$$c (read by hand, commit 9b471b32)"
+ ],
+ "R247": [
+  "storj/gateway-st",
+  "publishes",
+  "scripts/build-image.sh:55: -t storjlabs/gateway:\"$BUILD_NUMBER\" ."
+ ],
+ "R226": [
+  "nats-io/nats-operator",
+  "publishes",
+  "Makefile:46: --tag natsio/nats-operator:$(ver) --tag natsio/nats-operator:latest"
+ ],
+ "R261": [
+  "drone/drone-git",
+  "manual-publishes",
+  ".drone.yml:21-25 publish step, plugins/docker with repo: drone/git (read by hand, commit 39d233b3)"
+ ]
+}

@@ -1,12 +1,12 @@
 {
- "protocol": "1.12.1",
+ "protocol": "1.12.2",
  "coder": "B",
  "items": [
   {
    "id": "R004",
    "repository": "docker.io/storjlabs/linksharing",
    "hub": null,
-   "readme": null
+   "readme": "https://github.com/storj/edge/blob/9b471b3238c33e29996d39cc914fdc7ebad17f14/README.md"
   },
   {
    "id": "R032",
@@ -120,7 +120,7 @@
    "id": "R136",
    "repository": "docker.io/jaymoulin/google-musicmanager-dedup-api",
    "hub": "https://hub.docker.com/r/jaymoulin/google-musicmanager-dedup-api",
-   "readme": null
+   "readme": "https://github.com/jaymoulin/google-musicmanager-dedup-api/blob/a4c6e87a56527077843325d5e8bd401809017e9c/README.md"
   },
   {
    "id": "R143",
@@ -138,7 +138,7 @@
    "id": "R164",
    "repository": "docker.io/certbot/dns-google",
    "hub": "https://hub.docker.com/r/certbot/dns-google",
-   "readme": "https://github.com/certbot/certbot/blob/a7b4a547468a83f7c928ae3ef1effc650bc74f54/README.rst"
+   "readme": "https://github.com/certbot/certbot/blob/a7b4a547468a83f7c928ae3ef1effc650bc74f54/certbot/README.rst"
   },
   {
    "id": "R168",
@@ -186,7 +186,7 @@
    "id": "R198",
    "repository": "docker.io/azinchen/duplicacy",
    "hub": "https://hub.docker.com/r/azinchen/duplicacy",
-   "readme": null
+   "readme": "https://github.com/azinchen/duplicacy/blob/f45b6524ce0819cf752a62c9fff0233959a22fd7/README.md"
   },
   {
    "id": "R215",
@@ -204,7 +204,7 @@
    "id": "R246",
    "repository": "docker.io/cytopia/jsonlint",
    "hub": "https://hub.docker.com/r/cytopia/jsonlint",
-   "readme": null
+   "readme": "https://github.com/cytopia/docker-jsonlint/blob/34e6216f02065a1557eb706d7f0be3b94266ebd9/README.md"
   },
   {
    "id": "R248",
@@ -228,13 +228,13 @@
    "id": "R304",
    "repository": "docker.io/mannkind/wsdot2mqtt",
    "hub": "https://hub.docker.com/r/mannkind/wsdot2mqtt",
-   "readme": null
+   "readme": "https://github.com/mannkind/wsdot2mqtt/blob/f9a6227ba7c89b26e79814d5c253c94e34e45f7b/README.md"
   },
   {
    "id": "R310",
    "repository": "docker.io/jaymoulin/google-cloudprint",
    "hub": "https://hub.docker.com/r/jaymoulin/google-cloudprint",
-   "readme": null
+   "readme": "https://github.com/jaymoulin/docker-google-cloudprint/blob/3629a19474c3779b526f9fe0557d618a58c82d03/README.md"
   },
   {
    "id": "R314",

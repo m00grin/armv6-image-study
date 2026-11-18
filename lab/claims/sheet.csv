@@ -2,7 +2,7 @@ id,repository,docker_hub,github,github_via
 R001,docker.io/jlesage/nginx-proxy-manager,https://hub.docker.com/r/jlesage/nginx-proxy-manager,https://github.com/jlesage/docker-nginx-proxy-manager,documents
 R002,docker.io/mietzen/porkbun-ddns,https://hub.docker.com/r/mietzen/porkbun-ddns,https://github.com/mietzen/porkbun-ddns,documents
 R003,docker.io/alpine/sqlite,https://hub.docker.com/r/alpine/sqlite,,
-R004,docker.io/storjlabs/linksharing,https://hub.docker.com/r/storjlabs/linksharing,,
+R004,docker.io/storjlabs/linksharing,https://hub.docker.com/r/storjlabs/linksharing,https://github.com/storj/edge,manual-publishes
 R005,docker.io/jlesage/video-duplicate-finder,https://hub.docker.com/r/jlesage/video-duplicate-finder,https://github.com/jlesage/docker-video-duplicate-finder,documents
 R006,ghcr.io/infinityofspace/certbot_dns_duckdns,,https://github.com/infinityofspace/certbot_dns_duckdns,package-page
 R007,docker.io/zoeyvid/cloudflared,https://hub.docker.com/r/zoeyvid/cloudflared,https://github.com/ZoeyVid/cloudflared,documents
@@ -55,7 +55,7 @@ R053,docker.io/gists/rutorrent,https://hub.docker.com/r/gists/rutorrent,https://
 R054,docker.io/certbot/dns-digitalocean,https://hub.docker.com/r/certbot/dns-digitalocean,https://github.com/certbot/certbot,label
 R055,docker.io/anonaddy/anonaddy,https://hub.docker.com/r/anonaddy/anonaddy,https://github.com/anonaddy/docker,label
 R056,docker.io/librenms/librenms,https://hub.docker.com/r/librenms/librenms,https://github.com/librenms/docker,label
-R057,docker.io/storjlabs/authservice,https://hub.docker.com/r/storjlabs/authservice,,
+R057,docker.io/storjlabs/authservice,https://hub.docker.com/r/storjlabs/authservice,https://github.com/storj/edge,manual-publishes
 R058,docker.io/tianon/network-toolbox,https://hub.docker.com/r/tianon/network-toolbox,,
 R059,ghcr.io/autobrr/qui,,https://github.com/autobrr/qui,label
 R060,ghcr.io/olareg/olareg,,https://github.com/olareg/olareg,label
@@ -108,7 +108,7 @@ R106,ghcr.io/cyb3r-jak3/cloudflare-utils,,https://github.com/Cyb3r-Jak3/cloudfla
 R107,docker.io/hashicorp/sentinel,https://hub.docker.com/r/hashicorp/sentinel,https://github.com/hashicorp/docker-sentinel,documents
 R108,docker.io/haproxytech/kubernetes-ingress,https://hub.docker.com/r/haproxytech/kubernetes-ingress,https://github.com/haproxytech/kubernetes-ingress,label
 R109,docker.io/hashicorp/terraform,https://hub.docker.com/r/hashicorp/terraform,https://github.com/hashicorp/terraform,label
-R110,docker.io/storjlabs/gateway-mt,https://hub.docker.com/r/storjlabs/gateway-mt,,
+R110,docker.io/storjlabs/gateway-mt,https://hub.docker.com/r/storjlabs/gateway-mt,https://github.com/storj/edge,manual-publishes
 R111,docker.io/drone/drone-runner-docker,https://hub.docker.com/r/drone/drone-runner-docker,https://github.com/drone-runners/drone-runner-docker,label
 R112,docker.io/aksw/jekyll-rdf,https://hub.docker.com/r/aksw/jekyll-rdf,https://github.com/AKSW/jekyll-rdf,label
 R113,docker.io/sentriz/gonic,https://hub.docker.com/r/sentriz/gonic,https://github.com/sentriz/gonic,label
@@ -224,7 +224,7 @@ R222,docker.io/felddy/weewx,https://hub.docker.com/r/felddy/weewx,https://github
 R223,docker.io/ctmagazin/ctnodered,https://hub.docker.com/r/ctmagazin/ctnodered,https://github.com/ct-Open-Source/ct-Smart-Home,label
 R224,docker.io/cloudfleetai/busybox,https://hub.docker.com/r/cloudfleetai/busybox,,
 R225,docker.io/dchesterton/amcrest2mqtt,https://hub.docker.com/r/dchesterton/amcrest2mqtt,https://github.com/dchesterton/amcrest2mqtt,documents
-R226,docker.io/natsio/nats-operator,https://hub.docker.com/r/natsio/nats-operator,,
+R226,docker.io/natsio/nats-operator,https://hub.docker.com/r/natsio/nats-operator,https://github.com/nats-io/nats-operator,publishes
 R227,docker.io/snowdreamtech/frps,https://hub.docker.com/r/snowdreamtech/frps,https://github.com/snowdreamtech/frp,label
 R228,quay.io/promhippie/github-exporter,,https://github.com/promhippie/github_exporter,label
 R229,docker.io/allangood/rtlamr2mqtt,https://hub.docker.com/r/allangood/rtlamr2mqtt,https://github.com/allangood/rtlamr2mqtt,label
@@ -245,7 +245,7 @@ R243,ghcr.io/bakito/adguardhome-sync,,https://github.com/bakito/adguardhome-sync
 R244,docker.io/jlesage/qdirstat,https://hub.docker.com/r/jlesage/qdirstat,https://github.com/jlesage/docker-qdirstat,documents
 R245,docker.io/zydou/v2ray,https://hub.docker.com/r/zydou/v2ray,,
 R246,docker.io/cytopia/jsonlint,https://hub.docker.com/r/cytopia/jsonlint,https://github.com/cytopia/docker-jsonlint,publishes
-R247,docker.io/storjlabs/gateway,https://hub.docker.com/r/storjlabs/gateway,,
+R247,docker.io/storjlabs/gateway,https://hub.docker.com/r/storjlabs/gateway,https://github.com/storj/gateway-st,publishes
 R248,ghcr.io/jfarseneau/antennas,,https://github.com/jfarseneau/antennas,label
 R249,docker.io/donaldrich/kali-linux,https://hub.docker.com/r/donaldrich/kali-linux,,
 R250,ghcr.io/lzwme/m3u8-dl,,https://github.com/lzwme/m3u8-dl,label
@@ -259,7 +259,7 @@ R257,docker.io/certbot/certbot,https://hub.docker.com/r/certbot/certbot,https://
 R258,docker.io/tianon/gosu,https://hub.docker.com/r/tianon/gosu,https://github.com/tianon/gosu,documents
 R259,docker.io/qmcgaw/private-internet-access,https://hub.docker.com/r/qmcgaw/private-internet-access,https://github.com/passteque/gluetun,label
 R260,docker.io/bubuntux/riot-web,https://hub.docker.com/r/bubuntux/riot-web,,
-R261,docker.io/drone/git,https://hub.docker.com/r/drone/git,,
+R261,docker.io/drone/git,https://hub.docker.com/r/drone/git,https://github.com/drone/drone-git,manual-publishes
 R262,docker.io/webhippie/piwik,https://hub.docker.com/r/webhippie/piwik,https://github.com/dockhippie/piwik,label
 R263,docker.io/d3fk/python_in_bottle,https://hub.docker.com/r/d3fk/python_in_bottle,https://github.com/Angatar/python_in_bottle,label
 R264,docker.io/crazymax/firefox-syncserver,https://hub.docker.com/r/crazymax/firefox-syncserver,https://github.com/crazy-max/docker-firefox-syncserver,label
