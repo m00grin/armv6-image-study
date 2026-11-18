@@ -1526,3 +1526,8 @@ held). Run records below, as written by `notebook-entry.py`:
   at the first Thumb-2 instruction, and the kernel reports SIGSEGV rather than
   SIGILL because the CPU ran that instruction as two older ones. QEMU arm1176
   reports SIGILL for the same instruction.
+- Housekeeping (logs are not committed): a cleanup command meant for one
+  dry-run log also deleted batch.py's own copies of the three probe batch logs
+  of 02:01, 02:12, and 02:15. Their content survives line for line in the
+  redirected logs the notebook cites (`logs/batch-probes113-*.log`) and in the
+  per-step logs; the run records are untouched.
