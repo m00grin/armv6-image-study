@@ -1,6 +1,6 @@
 # Proposal for protocol 1.15: how T6, the build experiment, is run and what I expect
 
-**Status: proposed, not approved.** T6 was approved in protocol 1.5 (gap review
+**Status: approved 2026-11-18 as protocol 1.15** (approval in chat: "Approve 1.15"; draft 9326cbc). T6 was approved in protocol 1.5 (gap review
 item C3): "the same minimal arm/v6 image (`python:3.14-alpine` by digest, `pip
 install markupsafe==3.0.4`) built four ways: default QEMU builder, builder with
 `QEMU_CPU=arm1176`, default builder with `PIP_NO_BINARY=markupsafe`, and

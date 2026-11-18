@@ -23,7 +23,7 @@ import sys
 import time
 import uuid
 
-PROTOCOL_VERSION = "1.14"
+PROTOCOL_VERSION = "1.15"
 REPEATS = 5
 T1_LIMIT = 30
 T2_LIMIT = 120

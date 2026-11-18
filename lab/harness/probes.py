@@ -25,7 +25,7 @@ import uuid
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from run import LAB, PLATFORMS, Machine, docker_run, kernel_log_lines, snapshot, utc, KERNEL_LOG_RE  # noqa: E402
 
-PROTOCOL_VERSION = "1.14"
+PROTOCOL_VERSION = "1.15"
 SETS = {
     "1.5": {"image": "armv6study-probe:1.5", "dir": "probes", "exit_status": False,
             "ids": {"sha256:d690f16294f4d0fe63ad57bcee8987dd957009fff89c39859ba2bf71708563ae",   # list

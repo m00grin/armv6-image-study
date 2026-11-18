@@ -1829,3 +1829,10 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - So `arm1136-r2` (plain ARMv6, no V6K) cannot run these images at all, and
   tells nothing about ARMv7 code in them. The ARM1176 is ARMv6KZ and has
   TPIDRURO, and P4 runs C2, C4, and C5.
+
+### Protocol 1.15 approved
+
+- [proposals/build-1.15.md](proposals/build-1.15.md), draft 9326cbc, approved in
+  chat ("Approve 1.15"), before any build. Version strings set to 1.15.
+  `lab/build/Dockerfile` and `requirements.txt` committed as written in section
+  3, before any build.
