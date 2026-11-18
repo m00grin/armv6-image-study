@@ -1934,3 +1934,10 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   (synthetic data, Newcombe's published example (a), a textbook 2x2 kappa,
   and hand-computed weighted kappa); all 40 tests in `tests/` pass. Committed
   before either coder's codes or the key were opened.
+
+### Disclosure: decision and plan
+
+- Decision in chat: "Contact maintainers first" (keep the README's promise).
+  Plan and per-image facts in `lab/outreach/disclosure-plan.md`: 34 images
+  confirmed broken on the Zero W, 26 owners. Scope, channel, and waiting time
+  are still to be decided; nothing has been sent.
