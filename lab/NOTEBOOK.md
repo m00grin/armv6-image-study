@@ -2013,3 +2013,15 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   "Bugs" category with the same reviewed text:
   https://github.com/certbot/certbot/discussions/10831 (in `sent.jsonl`). All
   24 messages are now out. `certbot-issue.md` (form text) is unused.
+
+### Upstream causes: Docker's Go cross-compilation guide
+
+- docker/docs (f8d4abc33303), `content/manuals/build/building/multi-platform.md`
+  and `bake/targets.md`: the Go example passes `GOOS`/`GOARCH` from
+  `TARGETOS`/`TARGETARCH` and never `GOARM`, and only shows `linux/arm/v7`.
+  That is the exact pattern in 9 of the projects messaged; Go's cross-compile
+  default then gives ARMv7 for arm/v6. Docker's own `xx-go` (tonistiigi/xx
+  b34e6596056f, `src/xx-go`) maps `TARGETVARIANT` v6 to `GOARM=6`, but the guide
+  mentions `xx` only in a tip. Draft issue: `lab/outreach/docker-docs-draft.md`
+  (not sent). That the guide is where these projects copied it from is a
+  likely explanation, not shown.
