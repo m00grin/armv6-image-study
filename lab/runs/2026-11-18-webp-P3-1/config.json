@@ -1,0 +1,21 @@
+{
+ "run_id": "2026-11-18-webp-P3-1",
+ "test": "T10",
+ "protocol_version": "1.10",
+ "platform": "P3",
+ "limit_s": 60,
+ "repeats": 5,
+ "files": [
+  "w1-lossy.webp",
+  "w2-lossless.webp"
+ ],
+ "started_utc": "2026-11-18T00:44:19Z",
+ "board_libwebp": {
+  "file": "libwebp.so.7.1.10",
+  "sha256": "daeb8528d59059445bb1c9f313441157023d481763ad132f9055e42737fcecac",
+  "package": "libwebp7 1.5.0-0.1",
+  "python": "Python 3.13.5",
+  "machine": "armv7l"
+ },
+ "finished_utc": "2026-11-18T00:44:33Z"
+}

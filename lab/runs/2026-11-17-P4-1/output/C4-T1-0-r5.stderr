@@ -1,0 +1,7 @@
+2026/11/18 00:02:35 [notice] 8#8: using the "epoll" event method
+2026/11/18 00:02:35 [notice] 8#8: nginx/1.31.8
+2026/11/18 00:02:35 [notice] 8#8: built by gcc 15.2.0 (Alpine 15.2.0) 
+2026/11/18 00:02:35 [notice] 8#8: OS: Linux 6.18.60+rpt-rpi-v6
+2026/11/18 00:02:35 [notice] 8#8: getrlimit(RLIMIT_NOFILE): 536870908:536870908
+2026/11/18 00:02:35 [notice] 8#8: start worker processes
+2026/11/18 00:02:35 [notice] 8#8: start worker process 32

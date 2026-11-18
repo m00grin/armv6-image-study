@@ -1,0 +1,49 @@
+{
+ "run_id": "2026-11-18-decode-P4-1",
+ "protocol_version": "1.10",
+ "test": "T3",
+ "platform": "P4",
+ "platform_desc": "zerow, Pi Zero W",
+ "qemu_cpu": null,
+ "image": "armv6study-decode:1.5",
+ "expected_image_ids": [
+  "sha256:18be913d01a7ccb6b61558eb5bb6b99c7e0c4d443de5093274d648b6679dd212",
+  "sha256:5da299993f1e216dc12393e18cefa2659aac8a947c5833ef99a5bf85ee4217ae",
+  "sha256:9c0542239a4a5f11cc015ba951f08a79770b47bf7973d6217a708ecf7bbe9a6b"
+ ],
+ "reference_md5": {
+  "clip-a": "aa658f6366f0017d59138bba2b39558b",
+  "clip-b": "f823d16c265397f8afde6a89a50f8f1a",
+  "clip-c": "be880290d176d5f270fec53da9ecdc57",
+  "clip-d": "ad6486ced5d07d10d907f0501d1fea8f",
+  "clip-e": "eea1048fb4cd5e90a264edb917dcded4",
+  "clip-f": "09dbba7b97dd81e315a530fd2b3f49f5"
+ },
+ "modes": {
+  "auto": [],
+  "c-only": [
+   "--cpumask",
+   "0"
+  ]
+ },
+ "clip_args": {
+  "clip-c": [
+   "--filmgrain",
+   "1"
+  ],
+  "clip-d": [
+   "--filmgrain",
+   "1"
+  ]
+ },
+ "repeats": 5,
+ "limit_s": 600,
+ "started_utc": "2026-11-18T00:09:58.040936Z",
+ "image_transfer": {
+  "exit_code": 0,
+  "wall_s": 45.123
+ },
+ "image_id": "sha256:18be913d01a7ccb6b61558eb5bb6b99c7e0c4d443de5093274d648b6679dd212",
+ "kernel_log": "available",
+ "finished_utc": "2026-11-18T00:24:30.841104Z"
+}

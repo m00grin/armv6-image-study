@@ -1291,3 +1291,131 @@ Machines:
     firmware on the boot partition included, matches.
   - From here on, zerow is frozen like zero2w: no package changes until testing
     is finished, unless recorded here with a new baseline.
+
+## 2026-11-18 (UTC)
+
+### 2026-11-17T23:42 to 01:34: first batch on the Zero W (P4)
+
+`batch.py P4:controls P4:decode P4:probes P4:webp P3:webp P4:bench`, protocol
+1.10, log `logs/batch-P4.log` (exit 0). Every step started from the ready state;
+`get_throttled` 0x0 throughout, 37.9 to 47.1 °C before runs. No stop rule was
+hit. Every SSH session logged in (the `sshd-session` and `libcrypto` prediction
+held). Run records below, as written by `notebook-entry.py`:
+
+- **`2026-11-17-P4-1`**, platform P4, protocol 1.10, 23:42:15 to 00:04:32 UTC, 55 runs.
+  - Matching kernel log lines: 0.
+
+  | Test | Outcomes | Wall time, median (min to max) |
+  |---|---|---|
+  | C1 T1 | 5 stopped-at-limit | 30.02 s (30.01 to 30.03) |
+  | C1 T2 _speedups.cpython-314-arm-linux-musleabihf.so | 5 signal-11 | 9.35 s (9.21 to 9.82) |
+  | C2 T1 | 5 stopped-at-limit | 30.03 s (30.02 to 30.03) |
+  | C2 T2 markupsafe (unflagged counterpart of C1) | 5 exit-0 | 9.60 s (9.40 to 10.15) |
+  | C3 T1 | 5 signal-11 | 23.77 s (22.82 to 24.71) |
+  | C3 T2 uv | 5 signal-11 | 6.07 s (5.95 to 6.63) |
+  | C3 T2 uvx | 5 signal-11 | 6.29 s (5.96 to 6.78) |
+  | C3 T2 cd.cpython-314-arm-linux-musleabihf.so | 5 signal-11 | 8.57 s (8.09 to 9.06) |
+  | C3 T2 md.cpython-314-arm-linux-musleabihf.so | 5 signal-11 | 8.19 s (8.16 to 8.57) |
+  | C4 T1 | 5 stopped-at-limit | 30.03 s (30.00 to 30.03) |
+  | C5 T1 | 5 exit-0 | 5.51 s (5.45 to 6.28) |
+
+- **`2026-11-18-decode-P4-1`**, platform P4, protocol 1.10, 00:09:58 to 00:24:30 UTC, 60 runs.
+  - Before each run: 42.2 to 46.0 °C; get_throttled throttled=0x0.
+  - Matching kernel log lines: 0.
+
+  | Test | Outcomes | Wall time, median (min to max) |
+  |---|---|---|
+  | T3 clip-a auto | 5 ok | 9.57 s (9.51 to 10.38) |
+  | T3 clip-a c-only | 5 ok | 9.52 s (9.36 to 9.63) |
+  | T3 clip-b auto | 5 ok | 9.73 s (9.72 to 10.53) |
+  | T3 clip-b c-only | 5 ok | 10.12 s (9.77 to 12.21) |
+  | T3 clip-c auto | 5 ok | 9.76 s (9.55 to 10.18) |
+  | T3 clip-c c-only | 5 ok | 9.97 s (9.85 to 10.41) |
+  | T3 clip-d auto | 5 ok | 10.26 s (10.19 to 10.92) |
+  | T3 clip-d c-only | 5 ok | 10.67 s (10.40 to 11.42) |
+  | T3 clip-e auto | 5 ok | 12.06 s (11.59 to 12.40) |
+  | T3 clip-e c-only | 5 ok | 12.01 s (11.71 to 12.34) |
+  | T3 clip-f auto | 5 ok | 10.12 s (9.95 to 10.29) |
+  | T3 clip-f c-only | 5 ok | 10.28 s (9.95 to 10.70) |
+
+- **`2026-11-18-probes-P4-1`**, platform P4, protocol 1.10, 00:26:59 to 00:38:28 UTC, 90 runs.
+  - Matching kernel log lines: 0.
+
+  | Test | Outcomes | Wall time, median (min to max) |
+  |---|---|---|
+  | T5 ctl-nop | 5 ok | 5.81 s (5.47 to 6.17) |
+  | T5 ctl-thumb1 | 5 ok | 5.62 s (5.51 to 7.57) |
+  | T5 ctl-v6-ldrex | 5 ok | 5.74 s (5.63 to 5.89) |
+  | T5 ctl-v6-rev | 5 ok | 5.48 s (5.44 to 6.11) |
+  | T5 ctl-v6k-clrex | 5 ok | 5.97 s (5.68 to 6.32) |
+  | T5 ctl-vfpv2-add | 5 ok | 5.73 s (5.49 to 5.85) |
+  | T5 dep-swp | 5 ok | 5.90 s (5.61 to 6.30) |
+  | T5 neon-vadd | 5 crash-sigill | 5.84 s (5.60 to 5.93) |
+  | T5 thumb2-addw | 5 ok | 5.62 s (5.54 to 6.03) |
+  | T5 v6t2-movt | 5 crash-sigill | 5.79 s (5.54 to 6.65) |
+  | T5 v6t2-movw | 5 crash-sigill | 5.73 s (5.57 to 6.21) |
+  | T5 v6t2-rbit | 5 crash-sigill | 5.74 s (5.38 to 6.14) |
+  | T5 v6t2-ubfx | 5 crash-sigill | 5.80 s (5.60 to 6.38) |
+  | T5 v7-dmb | 5 crash-sigill | 5.92 s (5.48 to 8.29) |
+  | T5 v7-isb | 5 crash-sigill | 5.72 s (5.54 to 6.25) |
+  | T5 v7ve-sdiv | 5 crash-sigill | 5.74 s (5.57 to 5.92) |
+  | T5 vfpd32-d16 | 5 crash-sigill | 5.65 s (5.39 to 6.24) |
+  | T5 vfpv3-vmovimm | 5 crash-sigill | 5.69 s (5.50 to 5.96) |
+
+- **`2026-11-18-webp-P4-1`**, platform P4, protocol 1.10, 00:43:51 to 00:44:14 UTC, 10 runs.
+
+  | Test | Outcomes | Wall time, median (min to max) |
+  |---|---|---|
+  | T10 P4-native P4 w1-lossy.webp | 5 crash-sigill | 1.82 s (1.79 to 2.19) |
+  | T10 P4-native P4 w2-lossless.webp | 5 crash-sigill | 1.80 s (1.79 to 1.90) |
+
+- **`2026-11-18-webp-P3-1`**, platform P3, protocol 1.10, 00:44:19 to 00:44:33 UTC, 10 runs.
+
+  | Test | Outcomes | Wall time, median (min to max) |
+  |---|---|---|
+  | T10 P3-native P3 w1-lossy.webp | 5 ok | 0.80 s (0.75 to 1.09) |
+  | T10 P3-native P3 w2-lossless.webp | 5 ok | 0.88 s (0.74 to 1.31) |
+
+- **`2026-11-18-bench-P4-1`**, platform P4, protocol 1.10, 00:50:37 to 01:33:56 UTC, 70 runs.
+  - Before each run: 40.1 to 47.1 °C; get_throttled throttled=0x0.
+
+  | Benchmark | Median | Min | Max | CV | Runs |
+  |---|---|---|---|---|---|
+  | cpu-1 | 11.61 events/s | 11.17 | 11.65 | 1.2% | 10 exit-0 |
+  | cpu-all | 11.61 events/s | 11.15 | 11.67 | 1.3% | 10 exit-0 |
+  | memory | 407.31 MiB/s | 396.13 | 409.62 | 0.9% | 10 exit-0 |
+  | seq-write | 16.71 MiB/s | 16.59 | 16.80 | 0.4% | 10 exit-0 |
+  | seq-read | 21.24 MiB/s | 21.19 | 21.26 | 0.1% | 10 exit-0 |
+  | rand-read | 930.25 IOPS | 909.04 | 939.94 | 0.9% | 10 exit-0 |
+  | rand-write | 276.73 IOPS | 275.58 | 277.21 | 0.2% | 10 exit-0 |
+
+**Against the predictions in [P4-DAY.md](P4-DAY.md)** (all written before this batch):
+
+- **T10 libwebp, the main result: confirmed on real hardware.** Debian's own
+  `libwebp7` 1.5.0-0.1, on its own Raspberry Pi OS Trixie, on a Raspberry Pi
+  Zero W, is killed by SIGILL (exit 132) decoding both a lossy and a lossless
+  WebP, 5 of 5 each. The same files decode on zero2w (P3), 5 of 5 each.
+- **T3 decode:** as predicted, all 60 `ok` (MD5 equal to the reference).
+- **T5 probes:** 17 of 18 as predicted. **Miss: `thumb2-addw` exits 0 on P4**
+  (predicted SIGILL; P2 gave SIGILL). The probe is `f100 0001` (`add.w r0, r0,
+  #1`). My explanation, not yet checked against the architecture manual: on a
+  CPU without Thumb-2, Thumb `BL` is two separate 16-bit instructions, so
+  `f100` runs as a BL prefix (sets LR only) and `0001` as `movs r1, r0`; the
+  probe then exits 0. If that holds, the instruction did not trap: it ran as
+  something else. The probe only checks that it was not killed, so "ok" here
+  does not mean the instruction worked. QEMU's arm1176 model traps it instead.
+- **Controls:** C2, C4, C5 as predicted. **Miss: C1 T2 and all of C3 (T1 and
+  the four T2 files) are killed by SIGSEGV (signal 11), not SIGILL**, 5 of 5
+  each, on P4; P2 gave SIGILL for all of them. These files hold Thumb-2 code
+  (T4 on P2). Same explanation as `thumb2-addw`: on the real CPU much Thumb-2
+  code runs as unrelated 16-bit instructions until it touches a bad address,
+  rather than trapping at once. Kernel log: 0 matching lines (the kernel
+  printed nothing about these faults), so the faulting address and
+  instruction are not in the records.
+- **Consequence for T11 (not yet run on P4):** its pre-registered 2x2 is P2
+  SIGILL against P4 SIGILL. On the real CPU, ARMv7 code can end in SIGSEGV
+  (or, as `thumb2-addw` shows, not at all), so an exact-signal comparison
+  would count these as disagreements about the CPU. T11 on P4 waits for a
+  protocol amendment (to be proposed, needs approval) that fixes how crash
+  signals are compared, written before any T11 run on P4. The predictions
+  above stay as they were; the misses stand as misses.
