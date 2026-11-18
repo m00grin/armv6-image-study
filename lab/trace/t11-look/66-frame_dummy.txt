@@ -1,0 +1,28 @@
+# 66 better_sqlite3.node sha256 ef4f0af40a568b321686472d5e5381228c8ce7fb2b23adb815d1ef5b9f633d8c
+# tools image armv6study-disasm:1.3
+
+Hex dump of section '.init_array':
+  0x0012d4ec 09a70000 39a60000                   ....9...
+
+
+Disassembly of section .text:
+
+0000a708 <frame_dummy>:
+    a708:	b508      	push	{r3, lr}
+    a70a:	4b07      	ldr	r3, [pc, #28]	@ (a728 <frame_dummy+0x20>)
+    a70c:	4a07      	ldr	r2, [pc, #28]	@ (a72c <frame_dummy+0x24>)
+    a70e:	447b      	add	r3, pc
+    a710:	589b      	ldr	r3, [r3, r2]
+    a712:	b12b      	cbz	r3, a720 <frame_dummy+0x18>
+    a714:	4906      	ldr	r1, [pc, #24]	@ (a730 <frame_dummy+0x28>)
+    a716:	4807      	ldr	r0, [pc, #28]	@ (a734 <frame_dummy+0x2c>)
+    a718:	4479      	add	r1, pc
+    a71a:	4478      	add	r0, pc
+    a71c:	f7ff ee3e 	blx	a39c <__register_frame_info@plt>
+    a720:	e8bd 4008 	ldmia.w	sp!, {r3, lr}
+    a724:	e7aa      	b.n	a67c <register_tm_clones>
+    a726:	bf00      	nop
+    a728:	0012457e 	.word	0x0012457e
+    a72c:	00000310 	.word	0x00000310
+    a730:	001269f8 	.word	0x001269f8
+    a734:	00111f22 	.word	0x00111f22

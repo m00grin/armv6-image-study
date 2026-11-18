@@ -1611,3 +1611,84 @@ held). Run records below, as written by `notebook-entry.py`:
 - Every run used the same image digests as P2 (`pulled_as` is the arm/v6
   manifest digest from the list).
 - Analysis: next entry.
+
+### T11 analysis, protocol 1.13 section 3
+
+- Tool [`lab/tools/t11-analyze.py`](tools/t11-analyze.py), result
+  [`lab/validation/t11-analysis.md`](validation/t11-analysis.md) (every image,
+  every exact outcome). Rules as written in its header. One rule the protocol
+  did not spell out, chosen by me and stated there: an image with `infra` on
+  one side stays in the comparison if the other side has a CPU fault (so
+  image 16 is counted as a disagreement, not dropped). No test of any image had
+  mixed outcomes over its 5 repeats on either platform, so "all 5" and "any"
+  give the same classes.
+- 58 of 66 images compared. Excluded (8): G5 (61, 62, 63, not testable on P2),
+  not pulled on P4 (52), `infra` on one or both sides with no fault (32, 54, 55,
+  56).
+- **Primary (1.13), CPU fault on P2 against CPU fault on P4:** 31 both, 1 P2
+  only, 2 P4 only, 24 neither. Agreement 55/58 = 94.8% (95% Wilson 85.9 to
+  98.2), Cohen's kappa 0.895.
+- **As pre-registered in 1.11, SIGILL against SIGILL:** 23, 9, 2, 24. Agreement
+  47/58 = 81.0% (69.1 to 89.1), kappa 0.626. The 8 extra disagreements are the
+  P4 SIGSEGVs (7 G1 images, and `p3terx/aria2-pro`'s T2).
+- **Predictive values:** G1, P4 CPU fault in 29 of 30 (96.7%, 83.3 to 99.4);
+  by SIGILL alone, 22 of 30 (73.3%). G3, no P4 CPU fault in 16 of 16 (100%,
+  80.6 to 100).
+- **Predictions:** 1.11's "P4 outcome equals the P2 outcome" is not met (68 of
+  90 tests equal). 1.13's "P4 CPU fault equals P2 CPU fault for every image"
+  is not met (31 of 34 images with a fault on either side). 1.13's weak one,
+  "P4 SIGSEGV or SIGTRAP only with a Thumb-2-marked flagged file", is met (8 of
+  8; no SIGTRAP or SIGBUS occurred). G5's "exec format error": 62's stderr says
+  so (tini, exit 1); 63 exited 2 (busybox `sh` read the x86 binary as a script:
+  "syntax error"); 61 did not pull (Docker: the arm/v6 entry points to a
+  `linux/amd64` image). The prediction's form misses for 61 and 63.
+- **Exploratory (labeled as such), P4 signal among the 31 with a fault on
+  both:** Thumb-2-marked flagged file: 9 SIGILL, 8 SIGSEGV; not marked: 14
+  SIGILL, 0 SIGSEGV. Every P4 SIGSEGV is in a Thumb-2-marked image. A pointer
+  that fits section 2 of the 1.13 proposal, not a test.
+
+**The three disagreements, one by one:**
+
+- **16 `ghcr.io/jokob-sk/netalertx-dev` (G1): P2 SIGILL, P4 no fault.** On P4
+  the flagged code is never reached: `python3` cannot be started. T1 stderr:
+  `env: can't execute 'python3': Operation not permitted`, then the image's
+  startup check exits 126; T2: `exec /opt/venv/bin/python3 failed: Operation
+  not permitted`. Reading the image's layers from the registry (pax headers):
+  `/usr/bin/python3.14` carries `security.capability`
+  `0100000200300000003000000000000000000000`, that is revision 2 with the
+  effective bit, permitted CAP_NET_ADMIN and CAP_NET_RAW (`/opt/venv/bin/python3`
+  is a symlink to it). Docker's default capability set has NET_RAW but not
+  NET_ADMIN, and Linux refuses to exec a file with the effective bit set when not
+  all of its permitted capabilities can be granted (capabilities(7),
+  "capability-dumb binaries"). On P2, the workstation's `qemu-arm` binfmt entry
+  has flags `POF`, without `C`, so the kernel uses the interpreter's credentials,
+  never applies the file's capabilities, and python runs to the SIGILL. **An
+  emulation difference that is not about the CPU.** The image is broken on the
+  Zero W either way, under Docker's default settings.
+- **64 `nriver/trilium-cn` and 66 `bonukai/mediatracker` (G4): P2 SIGSEGV, P4
+  SIGILL.** Both crash while loading the same kind of file,
+  `/app/node_modules/better-sqlite3/build/Release/better_sqlite3.node`
+  (different builds, SHA-256 `c1695733...` and `ef4f0af4...`; ARMv7, Thumb-2,
+  VFPv3-D16). Look on P2 (`lab/trace/t11-look/`, one run each with
+  `QEMU_STRACE=1`): the SIGSEGV comes right after the loader maps the file and
+  applies RELRO (`mprotect`), before any other system call, with
+  `si_addr=NULL` (66) and `si_addr=0x31c` (64): while constructors run. The
+  first `.init_array` entry of both files is `frame_dummy` (Thumb), whose sixth
+  instruction is `cbz r3` (`b12b`), at `0xa712` (66) and `0xa6d2` (64). CBZ is
+  from ARMv6T2. ARM DDI 0100I section A6.8, page A6-21, lists `1011 0001 xxxx
+  xxxx` as UNDEFINED in the ARMv6 Thumb instruction set, so a SIGILL there is
+  what the real ARM1176 should do, and does. **Not yet shown:** that P4's SIGILL
+  is at that address (no fault registers for these runs; 1.13 section 4b covers
+  P4 SIGSEGV and SIGTRAP only, and would need the `sysctl` again), and what QEMU
+  does instead (no PC from QEMU's syscall trace). My reading, to test: QEMU's
+  arm1176 model executes CBZ, and the fault follows from a later Thumb-2
+  instruction. If so, this is the reverse of the C1 and C3 case: there QEMU
+  traps and the CPU runs on; here the CPU traps and QEMU runs on.
+- Under 1.11 the G4 group was "P1 and P2 differ, no SIGILL". 2 of its 3 images
+  have a CPU fault on the real CPU that neither emulated CPU showed as SIGILL.
+
+**Also seen, not counted:** 55 `dperson/transmission` (G3) was `infra` on P2
+(the workstation's Docker said its manifest "does not provide the specified
+platform (linux/arm/v6)", as in T7) but pulled and ran on P4 (`running`, 5/5).
+52 `brimstone/blinktd` (G3) is an amd64 image under an arm/v6 entry (P4 pull
+refused it), which the scanner did not class as mislabeled.
