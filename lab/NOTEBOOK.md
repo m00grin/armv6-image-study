@@ -1941,3 +1941,5 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   Plan and per-image facts in `lab/outreach/disclosure-plan.md`: 34 images
   confirmed broken on the Zero W, 26 owners. Scope, channel, and waiting time
   are still to be decided; nothing has been sent.
+- Scope decided in chat ("All 34 confirmed"): every image confirmed broken on
+  the Zero W in T11 (option B). Channel and waiting time still open.

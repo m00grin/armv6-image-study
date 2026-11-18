@@ -6,7 +6,7 @@ suggested fix, before the report names any image. Every message below needs
 the study owner's explicit yes before it is sent, one by one or as a reviewed
 batch.
 
-## 1. Scope to decide
+## 1. Scope: decided, option B (in chat, "All 34 confirmed")
 
 | Option | Who is contacted | Count |
 |---|---|---|
