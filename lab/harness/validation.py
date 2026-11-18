@@ -36,6 +36,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.dirname(HERE)
 ROOT = os.path.dirname(LAB)
 SEED = 20261118
+EXT_SEED = 20261120  # protocol 1.17
 MAX_MIB = 300
 SIZES = {"G1": 30, "G2": 10, "G3": 20, "G5": 3}
 BIN_DIRS = ("/bin/", "/sbin/", "/usr/bin/", "/usr/sbin/", "/usr/local/bin/", "/usr/local/sbin/")
@@ -162,13 +163,73 @@ def select(a):
           f"G1 allocation {alloc}; skipped {len(skipped)}; T2 commands {sum(bool(r['t2']) for r in rows)}")
 
 
+def extend(a):
+    """Protocol 1.17: 30 flagged images with a T2 command (A) and 30 clean controls (B), none in T11."""
+    enr = {}
+    for p in glob.glob(os.path.join(ROOT, "results", "tier1-enriched", "*.json")):
+        d = json.load(open(p))
+        enr[d["ref"]] = d
+    by = collections.defaultdict(lambda: {"P1": [], "P2": []})
+    role = {}
+    for ln in open(os.path.join(LAB, "runs", "2026-11-17-sweep-1", "runs.jsonl")):
+        r = json.loads(ln)
+        by[r["ref"]][r["platform"]].append(r["outcome"])
+        role[r["ref"]] = r["role"]
+    used = {x["armv6_digest"] for x in json.load(open(os.path.join(LAB, "validation", "t11-list.json")))["images"]}
+    pools = {"A": [], "B": [], "flagged without T2": []}
+    seen = set()
+    for ref, v in sorted(by.items()):
+        if role[ref].startswith("calibration") or ref not in enr:
+            continue
+        d = enr[ref]
+        if d["armv6_digest"] in used or d["armv6_digest"] in seen:
+            continue
+        seen.add(d["armv6_digest"])
+        if d["wrong_arch_class"] == "mislabeled":
+            continue
+        if role[ref] == "clean-control":
+            pools["B"].append(ref)
+        elif t2_command(d):
+            pools["A"].append(ref)
+        else:
+            pools["flagged without T2"].append(ref)
+    rnd = random.Random(EXT_SEED)
+    rows, skipped = [], []
+    for g in ("A", "B"):
+        pool = sorted(pools[g])
+        rnd.shuffle(pool)
+        got = 0
+        for ref in pool:
+            if got == 30:
+                break
+            d, v = enr[ref], by[ref]
+            mib = (d.get("compressed_bytes") or 0) / 2**20
+            if mib > MAX_MIB:
+                skipped.append({"group": g, "ref": ref, "mib": round(mib, 1)})
+                continue
+            rows.append({"group": g, "stratum": None, "ref": ref, "registry": d["registry"],
+                         "repository": d["repository"], "armv6_digest": d["armv6_digest"],
+                         "status_v2": d["status_v2"], "compressed_mib": round(mib, 1),
+                         "t7_p1": v["P1"], "t7_p2": v["P2"],
+                         "expected_p4": collections.Counter(v["P2"]).most_common(1)[0][0],
+                         "t2": t2_command(d) if g == "A" else None})
+            got += 1
+    out = {"protocol_version": "1.17", "seed": EXT_SEED, "max_mib": MAX_MIB,
+           "pools": {k: len(v) for k, v in pools.items()}, "skipped_over_size": skipped, "images": rows}
+    json.dump(out, open(a.out, "w"), indent=1)
+    print(f"{len(rows)} images ({collections.Counter(r['group'] for r in rows)}), "
+          f"{sum(r['compressed_mib'] for r in rows):,.0f} MiB compressed; pools {out['pools']}; skipped {len(skipped)}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
+    e = sub.add_parser("extend")
+    e.add_argument("--out", required=True)
     s = sub.add_parser("select")
     s.add_argument("--out", required=True)
     a = ap.parse_args()
-    select(a)
+    extend(a) if a.cmd == "extend" else select(a)
 
 
 if __name__ == "__main__":

@@ -2031,3 +2031,7 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - [proposals/correction-1.17.md](proposals/correction-1.17.md) approved in chat
   ("Approve 1.17"), before the draw. Version strings set to 1.17. (The 1.16
   run already in progress records 1.16, set when it started.)
+- **1.17 list drawn** (`validation.py extend`, seed 20261120):
+  `lab/validation/t11-ext-list.json`, 60 images (A 30 flagged with a T2
+  command, B 30 clean), 2,714 MiB compressed, 1 skipped over 300 MiB. Pools as
+  in the proposal (126, 92, 268). Committed before any run.

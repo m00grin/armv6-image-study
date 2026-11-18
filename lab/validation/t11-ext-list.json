@@ -1,0 +1,1709 @@
+{
+ "protocol_version": "1.17",
+ "seed": 20261120,
+ "max_mib": 300,
+ "pools": {
+  "A": 126,
+  "B": 92,
+  "flagged without T2": 268
+ },
+ "skipped_over_size": [
+  {
+   "group": "A",
+   "ref": "violinist/update-check-runner:8.2@sha256:4d38b6e7cbe9dbcce4eac330265a09ac17cbc30e208f4de3ea7c44b5cb0da818",
+   "mib": 382.2
+  }
+ ],
+ "images": [
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "hashicorp/nomad-autoscaler:0.4.4@sha256:83177fdfc946885e442bef11562e32fac9355729e0711068201384cfef76616f",
+   "registry": "registry-1.docker.io",
+   "repository": "hashicorp/nomad-autoscaler",
+   "armv6_digest": "sha256:23d51fc43d5ed565fd5d8ae18e51ad82c546488d705915dc8100b5e8066d09e9",
+   "status_v2": "broken-on-use",
+   "compressed_mib": 25.1,
+   "t7_p1": [
+    "infra",
+    "infra",
+    "infra",
+    "infra",
+    "infra"
+   ],
+   "t7_p2": [
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill"
+   ],
+   "expected_p4": "crash-sigill",
+   "t2": {
+    "file": "/bin/nomad-autoscaler",
+    "argv": [
+     "/bin/nomad-autoscaler",
+     "--version"
+    ],
+    "kind": "version"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "ncabatoff/process-exporter:latest@sha256:bc2363ff7e05ada1b2a694f06c43dc824dc26cd6e487b5d36b66b1a40df4e842",
+   "registry": "registry-1.docker.io",
+   "repository": "ncabatoff/process-exporter",
+   "armv6_digest": "sha256:f66d34eca01968dfcc51bf29c549dd8e32c150fa8d5df2d141de1852a32f50a9",
+   "status_v2": "broken-at-start",
+   "compressed_mib": 7.8,
+   "t7_p1": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "t7_p2": [
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill"
+   ],
+   "expected_p4": "crash-sigill",
+   "t2": {
+    "file": "/bin/process-exporter",
+    "argv": [
+     "/bin/process-exporter",
+     "--version"
+    ],
+    "kind": "version"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "swarmpit/install:1.9@sha256:9f96cca213242c03bc1888dccd27ee397401eea1a909201290809dd34a6a8337",
+   "registry": "registry-1.docker.io",
+   "repository": "swarmpit/install",
+   "armv6_digest": "sha256:ac871392a8298df6fb5782199253e70e6c6d58461e60639ca6e20678c7f1707b",
+   "status_v2": "broken-on-use",
+   "compressed_mib": 72.1,
+   "t7_p1": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "t7_p2": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "expected_p4": "error",
+   "t2": {
+    "file": "/usr/local/bin/containerd",
+    "argv": [
+     "/usr/local/bin/containerd",
+     "--version"
+    ],
+    "kind": "version"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "certbot/dns-dnsimple:latest@sha256:1efd0834df71ee23328a123ad478963561ff59127f7b90509f6c43b3d5d44cb6",
+   "registry": "registry-1.docker.io",
+   "repository": "certbot/dns-dnsimple",
+   "armv6_digest": "sha256:b566008127ca9a663b521bc36df8a631f8af253dfeb7109de5deda4ab5886c3b",
+   "status_v2": "broken-on-use",
+   "compressed_mib": 70.2,
+   "t7_p1": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "t7_p2": [
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill"
+   ],
+   "expected_p4": "crash-sigill",
+   "t2": {
+    "file": "/usr/local/lib/python3.14/site-packages/charset_normalizer/cd.cpython-314-arm-linux-musleabihf.so",
+    "argv": [
+     "/usr/local/bin/python3",
+     "-c",
+     "import charset_normalizer.cd"
+    ],
+    "kind": "import"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "theohbrothers/docker-kubectl:latest@sha256:d3666c8c08b7d2912a344347ede76dce7dd9f6bc878f9ead2dfaa3e4ebe64b67",
+   "registry": "registry-1.docker.io",
+   "repository": "theohbrothers/docker-kubectl",
+   "armv6_digest": "sha256:78dc54a0c16726e90f657c30fb44669f7f233d8a050e906cc24f20034e33f824",
+   "status_v2": "broken-on-use",
+   "compressed_mib": 20.4,
+   "t7_p1": [
+    "exit-0",
+    "exit-0",
+    "exit-0",
+    "exit-0",
+    "exit-0"
+   ],
+   "t7_p2": [
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill"
+   ],
+   "expected_p4": "crash-sigill",
+   "t2": {
+    "file": "/usr/local/bin/kubectl",
+    "argv": [
+     "/usr/local/bin/kubectl",
+     "--version"
+    ],
+    "kind": "version"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "certbot/dns-ovh:latest@sha256:72776838f2b0bfe5d0d77866e7c0a47472d46b366ab47577d4e9d1803485b5fc",
+   "registry": "registry-1.docker.io",
+   "repository": "certbot/dns-ovh",
+   "armv6_digest": "sha256:163199c397a385226cde5b474e8b85b0f1ea29668492099b811a59bfbf88c963",
+   "status_v2": "broken-on-use",
+   "compressed_mib": 70.2,
+   "t7_p1": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "t7_p2": [
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill"
+   ],
+   "expected_p4": "crash-sigill",
+   "t2": {
+    "file": "/usr/local/lib/python3.14/site-packages/charset_normalizer/cd.cpython-314-arm-linux-musleabihf.so",
+    "argv": [
+     "/usr/local/bin/python3",
+     "-c",
+     "import charset_normalizer.cd"
+    ],
+    "kind": "import"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "garethgeorge/backrest:latest@sha256:b852979754281026230cc69fb11428e6d57c9a97784ab4a444ffc7934c53a215",
+   "registry": "registry-1.docker.io",
+   "repository": "garethgeorge/backrest",
+   "armv6_digest": "sha256:3882937371c8f3be1922af5b1c68eb8313f2efcbf11e0cd84a2c35dd90364f23",
+   "status_v2": "broken-on-use",
+   "compressed_mib": 75.7,
+   "t7_p1": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "t7_p2": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "expected_p4": "running",
+   "t2": {
+    "file": "/usr/bin/rclone",
+    "argv": [
+     "/usr/bin/rclone",
+     "--version"
+    ],
+    "kind": "version"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "mindflavor/prometheus-wireguard-exporter:3.6.6@sha256:3d46c76371f8272ee6d87c5bf9337f444527601e2812ebec7d3e0174cc7ceb6c",
+   "registry": "registry-1.docker.io",
+   "repository": "mindflavor/prometheus-wireguard-exporter",
+   "armv6_digest": "sha256:bf056f182b91dfa72fcceb51c8fc4421f5363ac78f14b91fb84cc897f33f87b0",
+   "status_v2": "broken-on-use",
+   "compressed_mib": 5.7,
+   "t7_p1": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "t7_p2": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "expected_p4": "error",
+   "t2": {
+    "file": "/usr/local/bin/prometheus_wireguard_exporter",
+    "argv": [
+     "/usr/local/bin/prometheus_wireguard_exporter",
+     "--version"
+    ],
+    "kind": "version"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "hashicorppreview/consul-enterprise:latest@sha256:2172be4263f4673dfa051c22390ca4f3e9b5472961ec52e0cdd35da01ed2baa0",
+   "registry": "registry-1.docker.io",
+   "repository": "hashicorppreview/consul-enterprise",
+   "armv6_digest": "sha256:c5d6299aea25f4a36dd44b84ffee8df7b92cf41f806e96ac5045b2fb1680f69c",
+   "status_v2": "broken-on-use",
+   "compressed_mib": 96.2,
+   "t7_p1": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "t7_p2": [
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill"
+   ],
+   "expected_p4": "crash-sigill",
+   "t2": {
+    "file": "/bin/consul",
+    "argv": [
+     "/bin/consul",
+     "--version"
+    ],
+    "kind": "version"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "jokobsk/pi.alert:latest@sha256:ff036c6bdd2f183140efb8feeac376dcd7c1c72bae0cfbaaa45735d1bea1d2e6",
+   "registry": "registry-1.docker.io",
+   "repository": "jokobsk/pi.alert",
+   "armv6_digest": "sha256:c142bc2489070de718291154bc47884951cc9efc3857d7d27c0be2cb71609e78",
+   "status_v2": "broken-on-use",
+   "compressed_mib": 70.9,
+   "t7_p1": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "t7_p2": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "expected_p4": "error",
+   "t2": {
+    "file": "/opt/venv/lib/python3.12/site-packages/aiohttp/_http_parser.cpython-312-arm-linux-musleabihf.so",
+    "argv": [
+     "/opt/venv/bin/python3",
+     "-c",
+     "import aiohttp._http_parser"
+    ],
+    "kind": "import"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "regclient/regsync:alpine@sha256:54f59b04543817ffdcb67e6628396f05a83a0781a72f2e4c106d04886f59e1d1",
+   "registry": "registry-1.docker.io",
+   "repository": "regclient/regsync",
+   "armv6_digest": "sha256:ad77f53c7373694b28cf378dfb645a7b081f524441cbfb8abed3fc32c7eda860",
+   "status_v2": "broken-at-start",
+   "compressed_mib": 18.8,
+   "t7_p1": [
+    "exit-0",
+    "exit-0",
+    "exit-0",
+    "exit-0",
+    "exit-0"
+   ],
+   "t7_p2": [
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill"
+   ],
+   "expected_p4": "crash-sigill",
+   "t2": {
+    "file": "/usr/local/bin/docker-credential-ecr-login",
+    "argv": [
+     "/usr/local/bin/docker-credential-ecr-login",
+     "--version"
+    ],
+    "kind": "version"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "niccokunzmann/open-web-calendar:latest@sha256:c01a3411c10d6f42edaf27d513a0691cc81b37759a28aa6cb82b1841a2beed1f",
+   "registry": "registry-1.docker.io",
+   "repository": "niccokunzmann/open-web-calendar",
+   "armv6_digest": "sha256:3612a9cfc84c015129e6ee9308b841782f4eb6aaebc9526a7f65e45eb2937d6a",
+   "status_v2": "broken-on-use",
+   "compressed_mib": 75.4,
+   "t7_p1": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "t7_p2": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "expected_p4": "running",
+   "t2": {
+    "file": "/usr/local/lib/python3.13/site-packages/lxml/_elementpath.cpython-313-arm-linux-musleabihf.so",
+    "argv": [
+     "/usr/local/bin/python3",
+     "-c",
+     "import lxml._elementpath"
+    ],
+    "kind": "import"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "mindflavor/prometheus-wireguard-exporter:latest@sha256:9d2e9a325f4ea3b2419534774d8b804f949876dc712cbf88a14f87e54bd6b8bb",
+   "registry": "registry-1.docker.io",
+   "repository": "mindflavor/prometheus-wireguard-exporter",
+   "armv6_digest": "sha256:a6f3964ba26a793aaa9f275db11c63703c3c95c943543b3c63409d03673796e8",
+   "status_v2": "broken-on-use",
+   "compressed_mib": 5.7,
+   "t7_p1": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "t7_p2": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "expected_p4": "error",
+   "t2": {
+    "file": "/usr/local/bin/prometheus_wireguard_exporter",
+    "argv": [
+     "/usr/local/bin/prometheus_wireguard_exporter",
+     "--version"
+    ],
+    "kind": "version"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "promhippie/prometheus-hcloud-sd:2.36.0@sha256:972055d2c78b7373b9f227bbab2bb570d724647cfd6d418bbf13f0914cdadccb",
+   "registry": "registry-1.docker.io",
+   "repository": "promhippie/prometheus-hcloud-sd",
+   "armv6_digest": "sha256:cc82b51e418e73be65c5929b49f697dd79218bd9656732ccd1ec0fd054bfbbe0",
+   "status_v2": "broken-at-start",
+   "compressed_mib": 9.3,
+   "t7_p1": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "t7_p2": [
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill"
+   ],
+   "expected_p4": "crash-sigill",
+   "t2": {
+    "file": "/usr/bin/prometheus-hcloud-sd",
+    "argv": [
+     "/usr/bin/prometheus-hcloud-sd",
+     "--version"
+    ],
+    "kind": "version"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "promhippie/hcloud-exporter:latest@sha256:fa9ca26190c080a649963e1f26cab2b0b9e5be4430f5b53aab8c1ff6214f6fc2",
+   "registry": "registry-1.docker.io",
+   "repository": "promhippie/hcloud-exporter",
+   "armv6_digest": "sha256:7dd41af71ae7b69e3e5d9e91b79d42bbbbacdd1c0ef44b459f52b40051f35576",
+   "status_v2": "broken-at-start",
+   "compressed_mib": 9.1,
+   "t7_p1": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "t7_p2": [
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill"
+   ],
+   "expected_p4": "crash-sigill",
+   "t2": {
+    "file": "/usr/bin/hcloud_exporter",
+    "argv": [
+     "/usr/bin/hcloud_exporter",
+     "--version"
+    ],
+    "kind": "version"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "mikenye/fr24feed:latest@sha256:82baf8957802018d3e1abea441269b46fa71e440f9b0b767f313fd04bc7593e0",
+   "registry": "registry-1.docker.io",
+   "repository": "mikenye/fr24feed",
+   "armv6_digest": "sha256:a0b2641a0e671d33905a65871b1209ecbddfd8aab61fd5400b3979b2d9f0adcf",
+   "status_v2": "broken-on-use",
+   "compressed_mib": 108.5,
+   "t7_p1": [
+    "crash-other",
+    "crash-other",
+    "crash-other",
+    "crash-other",
+    "crash-other"
+   ],
+   "t7_p2": [
+    "crash-other",
+    "crash-other",
+    "crash-other",
+    "crash-other",
+    "crash-other"
+   ],
+   "expected_p4": "crash-other",
+   "t2": {
+    "file": "/usr/local/bin/fr24feed",
+    "argv": [
+     "/usr/local/bin/fr24feed",
+     "--version"
+    ],
+    "kind": "version"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "ghcr.io/kiwix/kiwix-tools:latest@sha256:2914a200ff64e0861c82733010eb7583d17334dde4d7248b9d9aa7b2f7b5a36d",
+   "registry": "ghcr.io",
+   "repository": "kiwix/kiwix-tools",
+   "armv6_digest": "sha256:77643a397a77a8d058350ff12d402ea060bf20a4f147f189ff74fd8fec263dd1",
+   "status_v2": "broken-on-use",
+   "compressed_mib": 23.0,
+   "t7_p1": [
+    "exit-0"
+   ],
+   "t7_p2": [
+    "exit-0"
+   ],
+   "expected_p4": "exit-0",
+   "t2": {
+    "file": "/usr/local/bin/kiwix-serve",
+    "argv": [
+     "/usr/local/bin/kiwix-serve",
+     "--version"
+    ],
+    "kind": "version"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "ghcr.io/sentriz/wrtag:latest@sha256:69df2e15e13cb314a78c4c6b5c2246eab6f902c7d0515310c608aa3ba0820b72",
+   "registry": "ghcr.io",
+   "repository": "sentriz/wrtag",
+   "armv6_digest": "sha256:2bcea5a863569164b36a9df20aa26b3a62483d0d0f59167fce8fbe08f2a81e7f",
+   "status_v2": "broken-on-use",
+   "compressed_mib": 60.1,
+   "t7_p1": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "t7_p2": [
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill"
+   ],
+   "expected_p4": "crash-sigill",
+   "t2": {
+    "file": "/usr/local/bin/metadata",
+    "argv": [
+     "/usr/local/bin/metadata",
+     "--version"
+    ],
+    "kind": "version"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "cyrilix/argocd:1.2.3@sha256:b1cc50b6926c91daf465ce6bd5a8f1dd5f86d1ad81112cd94aa5f834298ed9c0",
+   "registry": "registry-1.docker.io",
+   "repository": "cyrilix/argocd",
+   "armv6_digest": "sha256:ef692c0bcdd0329d6838bfcbbce326798782aa5612267b446485e967c335373c",
+   "status_v2": "broken-at-start",
+   "compressed_mib": 256.5,
+   "t7_p1": [
+    "infra",
+    "infra",
+    "infra",
+    "infra",
+    "infra"
+   ],
+   "t7_p2": [
+    "infra",
+    "infra",
+    "infra",
+    "infra",
+    "infra"
+   ],
+   "expected_p4": "infra",
+   "t2": {
+    "file": "/bin/bash",
+    "argv": [
+     "/bin/bash",
+     "--version"
+    ],
+    "kind": "version"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "jaedle/cleanup-docker:latest@sha256:0cb4f3dba5c819e4e360a1d44d1f11fde6e40787546e804c46e7cabfb0909942",
+   "registry": "registry-1.docker.io",
+   "repository": "jaedle/cleanup-docker",
+   "armv6_digest": "sha256:f3a8b59b37eb07ac0c855604cc4f76a2531dc67706029bb5bcb5305ac196ffba",
+   "status_v2": "broken-on-use",
+   "compressed_mib": 61.5,
+   "t7_p1": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "t7_p2": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "expected_p4": "running",
+   "t2": {
+    "file": "/usr/local/bin/containerd",
+    "argv": [
+     "/usr/local/bin/containerd",
+     "--version"
+    ],
+    "kind": "version"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "zoeyvid/cloudflared:latest@sha256:1918cef814baf86adf13a65d69d7129e29c1217d898ccd6e0c09dead762ea5ad",
+   "registry": "registry-1.docker.io",
+   "repository": "zoeyvid/cloudflared",
+   "armv6_digest": "sha256:67dba46af54ab0f60f82c4bfd16a8e1c08fe14d343e12149c4991ccf23713b9e",
+   "status_v2": "broken-on-use",
+   "compressed_mib": 15.0,
+   "t7_p1": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "t7_p2": [
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill"
+   ],
+   "expected_p4": "crash-sigill",
+   "t2": {
+    "file": "/usr/local/bin/cloudflared",
+    "argv": [
+     "/usr/local/bin/cloudflared",
+     "--version"
+    ],
+    "kind": "version"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "faucet/faucet:latest@sha256:34c5d8c1ce207de37abc7e4d9b1b60e020d43524d85e80449c637a7867e5ea32",
+   "registry": "registry-1.docker.io",
+   "repository": "faucet/faucet",
+   "armv6_digest": "sha256:2c3aff4a91e1c3bff2c81c71036b57ca0e319ca86ed0a3ad67c0bdade1abfd98",
+   "status_v2": "broken-on-use",
+   "compressed_mib": 39.6,
+   "t7_p1": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "t7_p2": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "expected_p4": "running",
+   "t2": {
+    "file": "/usr/local/lib/python3.12/site-packages/charset_normalizer/md.cpython-312-arm-linux-musleabihf.so",
+    "argv": [
+     "/usr/local/bin/python3",
+     "-c",
+     "import charset_normalizer.md"
+    ],
+    "kind": "import"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "ghcr.io/iyear/tdl:latest@sha256:66fcaff85f696b63a2a45fbfbcb8079a12174b5cfd8b6ed165c5298fe57198ab",
+   "registry": "ghcr.io",
+   "repository": "iyear/tdl",
+   "armv6_digest": "sha256:b83a2b51962b3e35d595fa11b9a3a9ece902f2758057aad25f5db9780b01fb3b",
+   "status_v2": "broken-at-start",
+   "compressed_mib": 16.4,
+   "t7_p1": [
+    "exit-0",
+    "exit-0",
+    "exit-0",
+    "exit-0",
+    "exit-0"
+   ],
+   "t7_p2": [
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill"
+   ],
+   "expected_p4": "crash-sigill",
+   "t2": {
+    "file": "/usr/bin/tdl",
+    "argv": [
+     "/usr/bin/tdl",
+     "--version"
+    ],
+    "kind": "version"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "ghcr.io/leoklaus/equilibrium:latest@sha256:825ab115ab5e205b47b81251550300065b0c229ed1dfa8516f08f6dbb51e1d3b",
+   "registry": "ghcr.io",
+   "repository": "leoklaus/equilibrium",
+   "armv6_digest": "sha256:22543e307131be7a8765198fbc9db9ee899ff4faa0582f13f4fe02e76790e774",
+   "status_v2": "broken-on-use",
+   "compressed_mib": 106.5,
+   "t7_p1": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "t7_p2": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "expected_p4": "error",
+   "t2": {
+    "file": "/usr/local/lib/python3.14/site-packages/qh3/_hazmat.abi3.so",
+    "argv": [
+     "/usr/local/bin/python3",
+     "-c",
+     "import qh3._hazmat"
+    ],
+    "kind": "import"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "trollin/docker:18.09.6@sha256:bf929409251faa1d1fcf63af68d02bb942054cfbe14e6ad9dca0dc4a01cbffad",
+   "registry": "registry-1.docker.io",
+   "repository": "trollin/docker",
+   "armv6_digest": "sha256:652970ef6e7179d13bf0e80feaa454eb474fd2421b98fa8ff9f25822166d0919",
+   "status_v2": "broken-on-use",
+   "compressed_mib": 46.3,
+   "t7_p1": [
+    "infra",
+    "infra",
+    "infra",
+    "infra",
+    "infra"
+   ],
+   "t7_p2": [
+    "infra",
+    "infra",
+    "infra",
+    "infra",
+    "infra"
+   ],
+   "expected_p4": "infra",
+   "t2": {
+    "file": "/usr/local/bin/containerd",
+    "argv": [
+     "/usr/local/bin/containerd",
+     "--version"
+    ],
+    "kind": "version"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "snowdreamtech/unigo:0.5.0-alpine@sha256:580afb89c0b1d5bda638a2864139ecf0cac3993094df2faaad8ae882798322e0",
+   "registry": "registry-1.docker.io",
+   "repository": "snowdreamtech/unigo",
+   "armv6_digest": "sha256:e6ff7e8b1632ad31d31894319189d70674d58cf13fa165c0d9c8de00ceeef351",
+   "status_v2": "broken-on-use",
+   "compressed_mib": 46.9,
+   "t7_p1": [
+    "exit-0"
+   ],
+   "t7_p2": [
+    "exit-0"
+   ],
+   "expected_p4": "exit-0",
+   "t2": {
+    "file": "/usr/local/bin/unigo",
+    "argv": [
+     "/usr/local/bin/unigo",
+     "--version"
+    ],
+    "kind": "version"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "hashicorp/vault-csi-provider:1.7.4@sha256:6510bbc21b3e39e3f201b726b60bd25ed06fddfb7c6bc044ffff17c5e9958d3c",
+   "registry": "registry-1.docker.io",
+   "repository": "hashicorp/vault-csi-provider",
+   "armv6_digest": "sha256:9a33773b5e4a2f925d0ad3aeaaa061cbe4bb318beaf11e762b95541565a44385",
+   "status_v2": "broken-at-start",
+   "compressed_mib": 31.3,
+   "t7_p1": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "t7_p2": [
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill"
+   ],
+   "expected_p4": "crash-sigill",
+   "t2": {
+    "file": "/bin/vault-csi-provider",
+    "argv": [
+     "/bin/vault-csi-provider",
+     "--version"
+    ],
+    "kind": "version"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "faucet/gauge:latest@sha256:a44c15c8c2dc2a67affceddc63426e40e48674366cd0eb0689e4f0ed943b0b58",
+   "registry": "registry-1.docker.io",
+   "repository": "faucet/gauge",
+   "armv6_digest": "sha256:dd21af6967561705a514fe543d2e3da264e899349bd7a6fbebd05476ae619c9f",
+   "status_v2": "broken-on-use",
+   "compressed_mib": 39.6,
+   "t7_p1": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "t7_p2": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "expected_p4": "running",
+   "t2": {
+    "file": "/usr/local/lib/python3.12/site-packages/charset_normalizer/md.cpython-312-arm-linux-musleabihf.so",
+    "argv": [
+     "/usr/local/bin/python3",
+     "-c",
+     "import charset_normalizer.md"
+    ],
+    "kind": "import"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "d3fk/python_in_bottle:latest@sha256:10e9a78e24edf50355aaa7cb85f021c6f643161f5d22130a1598b636fa65eb89",
+   "registry": "registry-1.docker.io",
+   "repository": "d3fk/python_in_bottle",
+   "armv6_digest": "sha256:c6a4396942dd0229259bb00e839f6acc153241272c5529f8fd02b96714054a06",
+   "status_v2": "broken-on-use",
+   "compressed_mib": 24.2,
+   "t7_p1": [
+    "exit-0"
+   ],
+   "t7_p2": [
+    "exit-0"
+   ],
+   "expected_p4": "exit-0",
+   "t2": {
+    "file": "/usr/local/lib/python3.15/site-packages/charset_normalizer/cd.cpython-315-arm-linux-musleabihf.so",
+    "argv": [
+     "/usr/local/bin/python3",
+     "-c",
+     "import charset_normalizer.cd"
+    ],
+    "kind": "import"
+   }
+  },
+  {
+   "group": "A",
+   "stratum": null,
+   "ref": "billimek/prometheus-speedtest-exporter:latest@sha256:143d88cac32ecb4fbfc7a3af14ac740de487fe09a7d891826e1ffda662473113",
+   "registry": "registry-1.docker.io",
+   "repository": "billimek/prometheus-speedtest-exporter",
+   "armv6_digest": "sha256:8fcd30be3ddf682bd8bc5bab1ad86a3b0068c15fe8cce0f831f18f8ae0683d34",
+   "status_v2": "broken-at-start",
+   "compressed_mib": 13.5,
+   "t7_p1": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "t7_p2": [
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill"
+   ],
+   "expected_p4": "crash-sigill",
+   "t2": {
+    "file": "/usr/local/bin/script_exporter",
+    "argv": [
+     "/usr/local/bin/script_exporter",
+     "--version"
+    ],
+    "kind": "version"
+   }
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "woahbase/alpine-s6:latest@sha256:4ee373c48d55a9e104d677b4abac48a43d963a5a16db03f21ced098926c7265a",
+   "registry": "registry-1.docker.io",
+   "repository": "woahbase/alpine-s6",
+   "armv6_digest": "sha256:78969f6ae7710123223fa70dd10b509a1e38ddbd045e12fa37c4cc13413e0652",
+   "status_v2": "clean",
+   "compressed_mib": 9.4,
+   "t7_p1": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "t7_p2": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "expected_p4": "error",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "dnxsolutions/aws:1.22.48@sha256:e8ef4f6fe53b01e61e1e56fb8e1368e8d8e19c465f36d8bc6d1731167c552e85",
+   "registry": "registry-1.docker.io",
+   "repository": "dnxsolutions/aws",
+   "armv6_digest": "sha256:96cc2144b644348ffad33ca857dc337ceefd87d8f55c36c76c16dd7bab0222e5",
+   "status_v2": "clean",
+   "compressed_mib": 125.8,
+   "t7_p1": [
+    "exit-0"
+   ],
+   "t7_p2": [
+    "exit-0"
+   ],
+   "expected_p4": "exit-0",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "jaymoulin/google-musicmanager-dedup-api:latest@sha256:8ba2c7bfb930efb6e8761a8748673d4bca6b3f2acb2835573f4da0f82100d920",
+   "registry": "registry-1.docker.io",
+   "repository": "jaymoulin/google-musicmanager-dedup-api",
+   "armv6_digest": "sha256:4d789d9a3c154cdea06d1a665068c6ccf845200435d4a1b244a9f22db66dd4c9",
+   "status_v2": "clean",
+   "compressed_mib": 42.7,
+   "t7_p1": [
+    "infra",
+    "infra",
+    "infra",
+    "infra",
+    "infra"
+   ],
+   "t7_p2": [
+    "infra",
+    "infra",
+    "infra",
+    "infra",
+    "infra"
+   ],
+   "expected_p4": "infra",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "ghcr.io/acmesh-official/acme.sh:latest@sha256:475e6c0f1fb861ea8011d7ab9dd3d7490d98540970827ecc36290a3afa411673",
+   "registry": "ghcr.io",
+   "repository": "acmesh-official/acme.sh",
+   "armv6_digest": "sha256:242b989f6b39cbbfb93d2cfcb3290f2fccaeb501c4dea9135db577be3058201f",
+   "status_v2": "clean",
+   "compressed_mib": 22.6,
+   "t7_p1": [
+    "exit-0"
+   ],
+   "t7_p2": [
+    "exit-0"
+   ],
+   "expected_p4": "exit-0",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "ghcr.io/acmesh-official/acme.sh:3.1.6@sha256:fd072646a6acf330795e63ff231ec9fd65d80ca00ddaa83ca10617ab7fd48a9b",
+   "registry": "ghcr.io",
+   "repository": "acmesh-official/acme.sh",
+   "armv6_digest": "sha256:1fb6716794ed52b47c35bf8ee80f01948780ff83fdde598e55151dd91a15d3f0",
+   "status_v2": "clean",
+   "compressed_mib": 22.5,
+   "t7_p1": [
+    "exit-0"
+   ],
+   "t7_p2": [
+    "exit-0"
+   ],
+   "expected_p4": "exit-0",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "mannkind/litterrobot2mqtt:v0.2.19360.0428@sha256:b6f351eee921e37be652710cb1059274186667e670527b0896a5cb3c784815cc",
+   "registry": "registry-1.docker.io",
+   "repository": "mannkind/litterrobot2mqtt",
+   "armv6_digest": "sha256:5d1270cfd40a28a144475a3937b0976d713cbb7ac0f04ca07f145ce5af58237f",
+   "status_v2": "clean",
+   "compressed_mib": 7.0,
+   "t7_p1": [
+    "infra",
+    "infra",
+    "infra",
+    "infra",
+    "infra"
+   ],
+   "t7_p2": [
+    "infra",
+    "infra",
+    "infra",
+    "infra",
+    "infra"
+   ],
+   "expected_p4": "infra",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "hivesolutions/hello_appier:latest@sha256:3d3e0119d4854788c95fb0e28c5290ff976184894d7be96eb38220d4933b5592",
+   "registry": "registry-1.docker.io",
+   "repository": "hivesolutions/hello_appier",
+   "armv6_digest": "sha256:3a6ae50a792966320ea5c8b84ea727f4a36dc2c99ae1d307d1099e25f9f393f8",
+   "status_v2": "clean",
+   "compressed_mib": 119.4,
+   "t7_p1": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "t7_p2": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "expected_p4": "running",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "synclounge/synclounge:5.2.5@sha256:3040f041315fdbfd67071928ad6ef6b8fa6271cc288c7327f41de1573260abe7",
+   "registry": "registry-1.docker.io",
+   "repository": "synclounge/synclounge",
+   "armv6_digest": "sha256:2f811b2109aa22ec63d3873647a56d3f39cd4c082cb948b4904126231fa45e06",
+   "status_v2": "clean",
+   "compressed_mib": 44.1,
+   "t7_p1": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "t7_p2": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "expected_p4": "running",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "ghcr.io/shizunge/gantry-development:latest@sha256:5e9a3a3602974c3326b46ac6be5a6a65f977e345d5d42552127369ef70fbcc31",
+   "registry": "ghcr.io",
+   "repository": "shizunge/gantry-development",
+   "armv6_digest": "sha256:227c4f315601c5bdc033b5eea9c10432f37d21fe08ffd8aff2d731273bba1bc6",
+   "status_v2": "clean",
+   "compressed_mib": 39.6,
+   "t7_p1": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "t7_p2": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "expected_p4": "error",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "trollin/nginx:alpine@sha256:17bd1698318e9c0f9ba2c5ed49f53d690684dab7fe3e8019b855c352528d57be",
+   "registry": "registry-1.docker.io",
+   "repository": "trollin/nginx",
+   "armv6_digest": "sha256:406644458030d1cf4ba3e77278f06662b06f14888bc334f9151c118e11677cce",
+   "status_v2": "clean",
+   "compressed_mib": 7.6,
+   "t7_p1": [
+    "infra",
+    "infra",
+    "infra",
+    "infra",
+    "infra"
+   ],
+   "t7_p2": [
+    "infra",
+    "infra",
+    "infra",
+    "infra",
+    "infra"
+   ],
+   "expected_p4": "infra",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "dperson/nginx:latest@sha256:c94b65bc66a45076a56335b4856fac978a2ead1f5625447bdb22f5ac0e4cb87e",
+   "registry": "registry-1.docker.io",
+   "repository": "dperson/nginx",
+   "armv6_digest": "sha256:edf3225ef57d3ffb260f9c40d1bc1873ff93e378c0c6e141af9c5fa0cece8165",
+   "status_v2": "clean",
+   "compressed_mib": 12.9,
+   "t7_p1": [
+    "infra",
+    "infra",
+    "infra",
+    "infra",
+    "infra"
+   ],
+   "t7_p2": [
+    "infra",
+    "infra",
+    "infra",
+    "infra",
+    "infra"
+   ],
+   "expected_p4": "infra",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "intrepidde/rpi-lighttpd-wpad:latest@sha256:4d3cf00dfd03081c8a33be5658c7cfba11bc9ce7898f94599bbe61a98e581258",
+   "registry": "registry-1.docker.io",
+   "repository": "intrepidde/rpi-lighttpd-wpad",
+   "armv6_digest": "sha256:a7b0423a0d4ddb19d00b61e9a5834dc23863d5febc7ad72c33a88124f13bed85",
+   "status_v2": "clean",
+   "compressed_mib": 5.9,
+   "t7_p1": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "t7_p2": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "expected_p4": "error",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "serjs/go-socks5-proxy:v0.0.3@sha256:6c712ceaa289fdb14550735bcbee67c00d6831a1ab47df52d8d86aff3344dbc2",
+   "registry": "registry-1.docker.io",
+   "repository": "serjs/go-socks5-proxy",
+   "armv6_digest": "sha256:432fced1bb3bb7d1bf652a381c546c98f111c40fb73e8f898e92e02d9cd2f6ce",
+   "status_v2": "clean",
+   "compressed_mib": 1.2,
+   "t7_p1": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "t7_p2": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "expected_p4": "running",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "qmcgaw/private-internet-access:latest@sha256:cbafe0945d0fe5a3c55ca64d43a85c5db270458f4c645ee65797b527f6f57a64",
+   "registry": "registry-1.docker.io",
+   "repository": "qmcgaw/private-internet-access",
+   "armv6_digest": "sha256:751b547fc2c2e2edcfd8b14da09023cd03c078a7815df2cb62b20c03992aa9d7",
+   "status_v2": "clean",
+   "compressed_mib": 14.3,
+   "t7_p1": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "t7_p2": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "expected_p4": "error",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "ghcr.io/crowdsecurity/crowdsec:latest@sha256:65b74942f7e7ed5c60fde4ac15fc4ba715904c398c8b16dd451f4907d90347d4",
+   "registry": "ghcr.io",
+   "repository": "crowdsecurity/crowdsec",
+   "armv6_digest": "sha256:143168af2769c2516e2e1956645d6653bdbc80831e135cd51529f05b29c0a3c9",
+   "status_v2": "clean",
+   "compressed_mib": 156.1,
+   "t7_p1": [
+    "exit-0"
+   ],
+   "t7_p2": [
+    "exit-0"
+   ],
+   "expected_p4": "exit-0",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "robertslando/zwave2mqtt:latest@sha256:b28783eaa330aae1124573db3ea9c09cb34f64e3a5d97dd7cd204efb0743c96e",
+   "registry": "registry-1.docker.io",
+   "repository": "robertslando/zwave2mqtt",
+   "armv6_digest": "sha256:b83826921f9574c740896fd4ab8d7b02b8151092b8b464847753d8ed7867944f",
+   "status_v2": "clean",
+   "compressed_mib": 61.1,
+   "t7_p1": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "t7_p2": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "expected_p4": "running",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "jaedle/backup-raspberry-pis:latest@sha256:2b130700dbfc3ba1800048da35e2edb13031d69bfe079812822b17abb207c455",
+   "registry": "registry-1.docker.io",
+   "repository": "jaedle/backup-raspberry-pis",
+   "armv6_digest": "sha256:4bcb084d069d7dd09b7370746ba29757a1da0130894e47ec6193e5059f7127f3",
+   "status_v2": "clean",
+   "compressed_mib": 38.7,
+   "t7_p1": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "t7_p2": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "expected_p4": "error",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "jaymoulin/google-music-uploader:latest@sha256:448550f8cd833ed9934808ed8e293937d30d758b6500c28a15ffb82929711473",
+   "registry": "registry-1.docker.io",
+   "repository": "jaymoulin/google-music-uploader",
+   "armv6_digest": "sha256:7f1aafafda3fefc5c911af014af527e701eb85dd97c8a21c4a232ec81e38bea3",
+   "status_v2": "clean",
+   "compressed_mib": 105.8,
+   "t7_p1": [
+    "infra",
+    "infra",
+    "infra",
+    "infra",
+    "infra"
+   ],
+   "t7_p2": [
+    "infra",
+    "infra",
+    "infra",
+    "infra",
+    "infra"
+   ],
+   "expected_p4": "infra",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "zydou/v2ray:latest@sha256:98c9c48dc97d03d14ab12800a5539d07f366fce45b2f54bb7e6388df2267605d",
+   "registry": "registry-1.docker.io",
+   "repository": "zydou/v2ray",
+   "armv6_digest": "sha256:1a30191bf81d5694eb532301eddc122f064db6d87582c77fd8e02a0b4140d121",
+   "status_v2": "clean",
+   "compressed_mib": 8.8,
+   "t7_p1": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "t7_p2": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "expected_p4": "error",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "weejewel/pivpn-web:latest@sha256:c7670f75f061b28c98b78117135ff6275b6f6575b5f50a4c97b3a41f9e127fa0",
+   "registry": "registry-1.docker.io",
+   "repository": "weejewel/pivpn-web",
+   "armv6_digest": "sha256:8c930ee99667e481e71a2aba128270a3cb33c821b041fce44f25d57bddcc539c",
+   "status_v2": "clean",
+   "compressed_mib": 41.7,
+   "t7_p1": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "t7_p2": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "expected_p4": "running",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "ghcr.io/jfarseneau/antennas:latest@sha256:c9a34b12023840fd8de4b47ad1ad03a78ad98c5dba8806f03d829c74463f5af0",
+   "registry": "ghcr.io",
+   "repository": "jfarseneau/antennas",
+   "armv6_digest": "sha256:eda299af6cafc6fede5f1db627d26edbd5193d731567ec3d8b192e8c230d9665",
+   "status_v2": "clean",
+   "compressed_mib": 58.3,
+   "t7_p1": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "t7_p2": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "expected_p4": "running",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "thegeeklab/wait-for:latest@sha256:cbf9cee789ee6a874d430787c2839496efeb18412484f9cf36c5275a25297eaa",
+   "registry": "registry-1.docker.io",
+   "repository": "thegeeklab/wait-for",
+   "armv6_digest": "sha256:2152168ff5033398c99869292ae52e02a6a6b6055a4e6c8a0288c0308f19284e",
+   "status_v2": "clean",
+   "compressed_mib": 3.5,
+   "t7_p1": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "t7_p2": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "expected_p4": "error",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "woahbase/alpine-mysql:latest@sha256:3940d72f61b5c4e352383f62f4e538e502be750e18cc6c896246d5fb396abdb0",
+   "registry": "registry-1.docker.io",
+   "repository": "woahbase/alpine-mysql",
+   "armv6_digest": "sha256:27373ec4d564ab645cce20c9bd0bd7a7dbe5b133dbd4a3dd3ff138f66d81dbef",
+   "status_v2": "clean",
+   "compressed_mib": 100.7,
+   "t7_p1": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "t7_p2": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "expected_p4": "error",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "tarampampam/node:alpine@sha256:cc228b520ce6bcb8314029f41fc4b450a0c112cc8e517825a7e94a4b83f7f1a2",
+   "registry": "registry-1.docker.io",
+   "repository": "tarampampam/node",
+   "armv6_digest": "sha256:b6eda2805c080c28244873ab0be24f8e5ac98cdb5fbfbcc0e0838f66f067d7c5",
+   "status_v2": "clean",
+   "compressed_mib": 57.6,
+   "t7_p1": [
+    "exit-0"
+   ],
+   "t7_p2": [
+    "exit-0"
+   ],
+   "expected_p4": "exit-0",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "abali/janitor:latest@sha256:35d0cd6d2228446b79e5f2f74151eaacde20f8e30e5166d69779654889c714d0",
+   "registry": "registry-1.docker.io",
+   "repository": "abali/janitor",
+   "armv6_digest": "sha256:131e0bb3628ae7a38404431072c3f44faffed82d8181906ff8d770afd1ee7a8a",
+   "status_v2": "clean",
+   "compressed_mib": 14.7,
+   "t7_p1": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "t7_p2": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "expected_p4": "running",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "ghcr.io/jpillora/chisel:latest@sha256:e5538d0a8432f53788bf63089d918a4b9979e6df408a2f1aa36575917eacd314",
+   "registry": "ghcr.io",
+   "repository": "jpillora/chisel",
+   "armv6_digest": "sha256:ac257e058a95283608d5360a4e0a792c8546d39c833ef404aa41a616d405a532",
+   "status_v2": "clean",
+   "compressed_mib": 5.0,
+   "t7_p1": [
+    "exit-0"
+   ],
+   "t7_p2": [
+    "exit-0"
+   ],
+   "expected_p4": "exit-0",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "ghcr.io/deepch/rtsptoweb:latest@sha256:f55dcb4277ecfb8d24ac93d044d8a2afc168d3f3259c03825f785fe5d1e4f128",
+   "registry": "ghcr.io",
+   "repository": "deepch/rtsptoweb",
+   "armv6_digest": "sha256:819f00ea25416c764774369f696923e0bb4885c084885e83ba34c6fe51d44566",
+   "status_v2": "clean",
+   "compressed_mib": 17.9,
+   "t7_p1": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "t7_p2": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "expected_p4": "running",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "alpine/sqlite:latest@sha256:b3a9a92faf8653d957c65bfe28ffd5d9db8ecabcdd23b2682020c2120029d35a",
+   "registry": "registry-1.docker.io",
+   "repository": "alpine/sqlite",
+   "armv6_digest": "sha256:1d220427efddce9e7b392aac40579aaa2e44df08bc5a6d753c541dfdbe9ee927",
+   "status_v2": "clean",
+   "compressed_mib": 4.7,
+   "t7_p1": [
+    "exit-0"
+   ],
+   "t7_p2": [
+    "exit-0"
+   ],
+   "expected_p4": "exit-0",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "ngosang/restic-exporter:latest@sha256:d52129303925520186bf17ffa0389ba56a1651afbc1c4bc5ce12ed6543d33192",
+   "registry": "registry-1.docker.io",
+   "repository": "ngosang/restic-exporter",
+   "armv6_digest": "sha256:171823f06354557d5d66faf24f51670de757f2fef040078a88bb8d06e9d90f1f",
+   "status_v2": "clean",
+   "compressed_mib": 36.9,
+   "t7_p1": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "t7_p2": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "expected_p4": "error",
+   "t2": null
+  },
+  {
+   "group": "B",
+   "stratum": null,
+   "ref": "gaiaadm/pumba:0.8.0@sha256:91a6dd71e3184edc93339dfbc50c58b1120e819a33964b82893bf6ed622671d9",
+   "registry": "registry-1.docker.io",
+   "repository": "gaiaadm/pumba",
+   "armv6_digest": "sha256:3bdba4d8127cd2b8db857c3245bdd2bf79446066eafd1f7897c0d21a824300b7",
+   "status_v2": "clean",
+   "compressed_mib": 6.3,
+   "t7_p1": [
+    "exit-0"
+   ],
+   "t7_p2": [
+    "exit-0"
+   ],
+   "expected_p4": "exit-0",
+   "t2": null
+  }
+ ]
+}
