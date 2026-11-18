@@ -1596,7 +1596,7 @@ held). Run records below, as written by `notebook-entry.py`:
 
 - Board: every ready check read `throttled=0x0`; temperatures recorded at the
   checks 34.7 to 49.2 C. Between images the run waited for the ready state
-  (load below 1) 64 times.
+  (1-minute load below 0.5) 64 times.
 - Pulls (`pulls.jsonl`, 74 attempts): 8 images got `toomanyrequests` (a quota
   error) from `mirror.gcr.io` and were then pulled from Docker Hub by the same
   arm/v6 digest, as `t11.py` does. **2 entries could not be pulled at all:**
