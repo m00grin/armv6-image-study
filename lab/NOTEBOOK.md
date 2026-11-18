@@ -2006,13 +2006,12 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   the correct permissions to execute `CreateIssue`"): the repository turns
   blank issues off and takes new issues only through its forms. The send
   script stopped at that error as designed, then sent the rest with certbot
-  skipped. Paste-ready text for certbot's Bug Report form:
-  `lab/outreach/certbot-issue.md`, for the study owner to file by hand.
+  skipped.
 - certbot: issues are limited to collaborators (seen on the form page). Posted
   instead, after a yes in chat ("Yes, post it"), as a Discussion in certbot's
   "Bugs" category with the same reviewed text:
   https://github.com/certbot/certbot/discussions/10831 (in `sent.jsonl`). All
-  24 messages are now out. `certbot-issue.md` (form text) is unused.
+  24 messages are now out.
 
 ### Upstream causes: Docker's Go cross-compilation guide
 
