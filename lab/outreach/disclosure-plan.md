@@ -20,7 +20,11 @@ the release shows. Whatever is chosen, the README sentence should say exactly
 which images get contacted (for example: "images confirmed broken on a real
 Pi Zero W"), and that the full dataset lists every scanned tag.
 
-## 2. Channel to decide
+## 2. Channel: decided, public GitHub issues (in chat, "Public GitHub issues")
+
+The README's promise was changed from "contacted privately" to "contacted
+directly, with a GitHub issue", to match. Issues are opened from the study
+owner's account, each only after a yes in chat.
 
 The README says "privately". For a build bug (not a security hole), the usual
 place is a public GitHub issue. Private options, and their costs:

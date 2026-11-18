@@ -148,8 +148,10 @@ header) and a rerun picks up where it left off.
 
 ## Disclosure
 
-Results are reported in aggregate. Maintainers of affected images are contacted
-privately with a suggested fix before the report names any image.
+Results are reported in aggregate. The maintainers of every image confirmed
+broken on a real Pi Zero W are contacted directly, with a GitHub issue that
+gives the evidence and a suggested fix, before the report names the image. The
+dataset lists every scanned tag and its verdict.
 
 ## Citing
 

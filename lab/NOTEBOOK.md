@@ -1943,3 +1943,7 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   are still to be decided; nothing has been sent.
 - Scope decided in chat ("All 34 confirmed"): every image confirmed broken on
   the Zero W in T11 (option B). Channel and waiting time still open.
+- Channel decided in chat ("Public GitHub issues"). README's Disclosure
+  section changed to match: maintainers of every image confirmed broken on the
+  Zero W are "contacted directly, with a GitHub issue ... before the report
+  names the image". Nothing opened yet.
