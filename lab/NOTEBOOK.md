@@ -1909,3 +1909,17 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   and the 527 fetched texts; hashes in `lab/claims/coder-a-folder.sha256`.
   Instruction: `lab/claims/coder-a-instruction.md`. Neither coder sees the
   other's codes.
+
+### T12: coder A finished
+
+- Session ended its turn; `codes.csv`: 345 rows, every id once, in sheet order,
+  every value valid (checked here). SHA-256 `983f380dfeb6eb36456759c903a8e28596d4cfd0626e92fa0254945594d0014f`. Kept in coder A's folder,
+  outside the repository, and **not opened by me or shown to coder B** until
+  coder B is done (protocol 1.12 section 7). Only its hash is committed now.
+- Folder check: every input file still matches `lab/claims/coder-a-folder.sha256`.
+- Transcript audit (its JSONL, SHA-256 `d16b2a53d359c01c0684643bb2b2a315c1840354f87fd9767dd9fbad506c3b93`, kept): tool calls were 21 Bash,
+  3 Read, and its own task list; every path was inside its folder or its own
+  scratchpad; no web or other tool. How it worked: keyword searches over the
+  texts (Raspberry Pi, Pi models, ARM, arm/v6 forms, BCM, ARM11), then reading
+  the matched passages, not every text in full. Recorded as a method note for
+  the agreement analysis.
