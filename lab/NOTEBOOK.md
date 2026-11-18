@@ -1970,3 +1970,13 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   build machine's architecture, which QEMU's default CPU reports as `armv7l`.
   HashiCorp's 8 images merged into one message. 24 drafts; 4 points still to
   verify (`lab/outreach/fix-verification.md`). Nothing sent.
+- The "to verify" points, checked: storj's release path builds `arm` binaries
+  without `GOARM` (`scripts/build_linux.sh`, `build_components_linux.sh`);
+  netbox-ssot's image comes from its Dockerfile's cross-compile, not
+  goreleaser; NetAlertX's #1694 thread already found the capability cause, and
+  the maintainer asked on 2026-09-25 about ARMv6 without hardware to test, so
+  the comment answers that instead; HashiCorp's `actions-docker-build` labels
+  `arm` images `linux/arm/v6` by default (`arm_version: "6"`) while the products
+  build `GOARM=7`: one issue there. Boundary CE is archived with no fixes
+  planned: no message. GitLab issues for alertmanager_matrix are open to read;
+  the study owner opens that one by hand. 23 drafts; nothing sent.
