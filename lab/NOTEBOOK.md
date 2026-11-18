@@ -1899,3 +1899,13 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   only; T12 left as a placeholder. Analysis plan section 5's corrected estimate
   is **not computed**: its pre-registered floor is 30 on each side, and T11's
   clean side has 20 images.
+
+### T12: coder A started
+
+- Approved in chat ("Yes, start coder A"), after coder B's sheet reset and before
+  coder B recoded anything, which protocol 1.12 section 7 allows ("in either
+  order").
+- Folder outside the repository with only the rubric, the sheet without groups,
+  and the 527 fetched texts; hashes in `lab/claims/coder-a-folder.sha256`.
+  Instruction: `lab/claims/coder-a-instruction.md`. Neither coder sees the
+  other's codes.
