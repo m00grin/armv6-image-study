@@ -65,6 +65,30 @@ def sha(path):
     return h.hexdigest()
 
 
+def tar_ids(b):
+    """Every digest that names this image: index, manifests, and configs, read from the saved tar.
+    Docker reports different ones as the image ID (list digest with the containerd store on the
+    workstation, config digest on the boards), so a match on any of them is the same image."""
+    import tarfile
+    ids = set()
+    with tarfile.open(tar_path(b), "r:gz") as t:
+        def blob(d):
+            return json.load(t.extractfile(f"blobs/sha256/{d.split(':')[1]}"))
+        for m in json.load(t.extractfile("index.json"))["manifests"]:
+            ids.add(m["digest"])
+            todo = [blob(m["digest"])]
+            while todo:
+                doc = todo.pop()
+                for mm in doc.get("manifests", []):
+                    if mm.get("platform", {}).get("architecture") == "unknown":
+                        continue  # build attestation, shared by builds; not the image
+                    ids.add(mm["digest"])
+                    todo.append(blob(mm["digest"]))
+                if "config" in doc:
+                    ids.add(doc["config"]["digest"])
+    return sorted(ids)
+
+
 def build(a):
     b = a.build
     if (b == "B4") != bool(a.ssh):
@@ -113,6 +137,7 @@ def build(a):
             shutil.copyfileobj(p.stdout, gz)
         p.wait()
     rec["image_tar_sha256"] = sha(tar_path(b))
+    rec["image_ids"] = tar_ids(b)
     if b != "B4":
         json.dump({"target": "workstation", "preexisting": False, "built_utc": rec["finished_utc"]},
                   open(os.path.join(out, "loaded-workstation.json"), "w"), indent=1)
@@ -200,8 +225,9 @@ def t2(a):
     ensure_loaded(m, b, target)
     image_id = m.run(["docker", "image", "inspect", "--format", "{{.Id}}", tag(b)], timeout=60).stdout.strip()
     built = json.load(open(os.path.join(CTX, b, "build.json")))
-    if image_id != built["image_id"]:
-        sys.exit(f"image ID {image_id} is not the built one {built['image_id']}")
+    ids = built.get("image_ids") or tar_ids(b)
+    if image_id not in ids:
+        sys.exit(f"image ID {image_id} is not one of the built image's digests {ids}")
     day = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     n = 1
     while os.path.exists(os.path.join(LAB, "runs", f"{day}-t6-{b.lower()}-{a.platform}-{n}")):
