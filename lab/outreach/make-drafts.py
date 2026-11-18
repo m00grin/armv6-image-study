@@ -103,7 +103,7 @@ def cause(f):
 
 
 def main():
-    publish = sys.argv[sys.argv.index("--publish-date") + 1] if "--publish-date" in sys.argv else "<date>"
+    publish = sys.argv[sys.argv.index("--publish-date") + 1] if "--publish-date" in sys.argv else "[publish date]"
     rows = json.load(open(os.path.join(LAB, "validation", "t11-list.json")))["images"]
     p4 = runs([os.path.join(LAB, "runs", "2026-11-18-t11-P4-1", "runs.jsonl")])
     p2 = runs([os.path.join(LAB, "runs", f"2026-11-17-t11-P2-{i}", "runs.jsonl") for i in (1, 2, 3)])
