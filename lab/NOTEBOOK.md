@@ -1785,3 +1785,17 @@ refused it), which the scanner did not class as mislabeled.
   Side note, not a result: these Alpine and Python builds use ARMv6K
   instructions (the ARM1176 is ARMv6KZ), so they would not run on a plain
   ARMv6 CPU either.
+
+### 15:02 to 15:06: protocol 1.14 probes (section 3c) on P1 to P4
+
+| Probe | P1 | P2 | P3 | P4 |
+|---|---|---|---|---|
+| `thumb-cbz-r0` | exit-1 x5 | exit-1 x5 | exit-1 x5 | **crash-sigill x5** |
+| `thumb-it-r0` | exit-1 x5 | exit-1 x5 | exit-1 x5 | **crash-sigill x5** |
+
+Runs `2026-11-18-probes114-P1-1`, `-P2-1`, `-P3-1`, `-P4-1`. Every cell as
+expected (`lab/probes-1.14/EXPECTED.md`). The real ARM1176 traps on CBZ and IT
+(UNDEFINED in ARMv6 Thumb, ARM DDI 0100I A6.8); QEMU 8.2.2 with
+`QEMU_CPU=arm1176` runs both as ARMv6T2 instructions. With 1.13.1, this is the
+second way QEMU arm1176 and the real CPU differ: QEMU traps some Thumb-2 code the
+CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).

@@ -1,0 +1,29 @@
+{
+ "run_id": "2026-11-18-probes114-P3-1",
+ "protocol_version": "1.14",
+ "test": "T5",
+ "probe_set": "1.14",
+ "platform": "P3",
+ "platform_desc": "zero2w, Pi Zero 2 W",
+ "qemu_cpu": null,
+ "image": "armv6study-probe:1.14",
+ "expected_image_ids": [
+  "sha256:2beb485a8f7e80e7b87f2bd9b5d44941223a60ba80aa7ac6abbf7e0917c194b8",
+  "sha256:57ae66949aef8c8e0f68550651cd697a7b237bdf1afdd6575df67fc03eca467d",
+  "sha256:acd7db3663f96662492778aa6880b86d013ad3ec8997ac2474802734ea58e5b5"
+ ],
+ "probes": [
+  "thumb-cbz-r0",
+  "thumb-it-r0"
+ ],
+ "repeats": 5,
+ "limit_s": 30,
+ "started_utc": "2026-11-18T15:03:07.997880Z",
+ "image_transfer": {
+  "exit_code": 0,
+  "wall_s": 0.863
+ },
+ "image_id": "sha256:57ae66949aef8c8e0f68550651cd697a7b237bdf1afdd6575df67fc03eca467d",
+ "kernel_log": "available",
+ "finished_utc": "2026-11-18T15:04:04.036348Z"
+}
