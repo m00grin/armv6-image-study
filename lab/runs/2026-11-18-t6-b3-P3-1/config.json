@@ -1,0 +1,18 @@
+{
+ "run_id": "2026-11-18-t6-b3-P3-1",
+ "test": "T6/T2",
+ "protocol_version": "1.15",
+ "build": "B3",
+ "platform": "P3",
+ "image": "armv6study-t6:b3",
+ "image_id": "sha256:bfa2109d73fbd5ad1c3b1b0274472afa62f6b9a58ae9feeef1cbcb947a0fb05d",
+ "argv": [
+  "python3",
+  "-c",
+  "import markupsafe._speedups, markupsafe; print(markupsafe.escape('<a>'))"
+ ],
+ "limit_s": 120,
+ "repeats": 5,
+ "started_utc": "2026-11-18T17:07:35.499343Z",
+ "finished_utc": "2026-11-18T17:08:11.738505Z"
+}

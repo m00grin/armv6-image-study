@@ -1,0 +1,54 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 708B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.14-alpine@sha256:3e2746a947c69b870a5bda04c854e37d3f07308ec6a7b7132764b8fc677a217c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/python:3.14-alpine@sha256:3e2746a947c69b870a5bda04c854e37d3f07308ec6a7b7132764b8fc677a217c
+#4 resolve docker.io/library/python:3.14-alpine@sha256:3e2746a947c69b870a5bda04c854e37d3f07308ec6a7b7132764b8fc677a217c 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 38B done
+#5 DONE 0.0s
+
+#6 [2/4] COPY requirements.txt /t6/requirements.txt
+#6 CACHED
+
+#7 [3/4] RUN apk add --no-cache gcc musl-dev && apk info -v | sort > /t6/apk.txt
+#7 1.867 ( 1/12) Installing jansson (2.15.0-r0)
+#7 1.886 ( 2/12) Installing libstdc++ (15.2.0-r5)
+#7 1.954 ( 3/12) Installing binutils (2.45.1-r1)
+#7 2.192 ( 4/12) Installing libgcc-static (15.2.0-r5)
+#7 2.201 ( 5/12) Installing libgomp (15.2.0-r5)
+#7 2.219 ( 6/12) Installing libatomic (15.2.0-r5)
+#7 2.230 ( 7/12) Installing gmp (6.3.0-r4)
+#7 2.250 ( 8/12) Installing isl26 (0.26-r2)
+#7 2.305 ( 9/12) Installing mpfr4 (4.2.2-r0)
+#7 2.323 (10/12) Installing mpc1 (1.3.1-r1)
+#7 2.333 (11/12) Installing gcc (15.2.0-r5)
+#7 5.170 (12/12) Installing musl-dev (1.2.6-r3)
+#7 5.359 Executing busybox-1.37.0-r31.trigger
+#7 5.404 OK: 134.5 MiB in 43 packages
+#7 DONE 7.0s
+
+#8 [4/4] RUN if [ -n "$BUILD_QEMU_CPU" ]; then export QEMU_CPU="$BUILD_QEMU_CPU"; fi;     uname -m > /t6/uname.txt &&     pip install --no-cache-dir --require-hashes -r /t6/requirements.txt         --report /t6/pip-report.json -v > /t6/pip.log 2>&1
+#8 DONE 40.8s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 4.1s done
+#9 exporting manifest sha256:23fed53f15c1fd659fd2034dc0299b0c6219d605ae8e7751564eb2c4df98a4b6 0.0s done
+#9 exporting config sha256:bfa2109d73fbd5ad1c3b1b0274472afa62f6b9a58ae9feeef1cbcb947a0fb05d 0.0s done
+#9 exporting attestation manifest sha256:161ce878474b77252661417b220376093ca7bd96d88ecf4dba08ae895f998e22 0.0s done
+#9 exporting manifest list sha256:3e44cceb04493cd7aeb8337a07428d2c4eaeddc44b723dcd6c6982e406c5bae2
+#9 exporting manifest list sha256:3e44cceb04493cd7aeb8337a07428d2c4eaeddc44b723dcd6c6982e406c5bae2 0.0s done
+#9 naming to docker.io/library/armv6study-t6:b3 done
+#9 DONE 4.3s

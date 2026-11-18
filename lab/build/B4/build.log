@@ -1,0 +1,95 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 708B 0.1s done
+#1 DONE 0.6s
+
+#2 [internal] load metadata for docker.io/library/python:3.14-alpine@sha256:3e2746a947c69b870a5bda04c854e37d3f07308ec6a7b7132764b8fc677a217c
+#2 DONE 4.7s
+
+#3 [internal] load .dockerignore
+#3 transferring context:
+#3 transferring context: 2B 0.0s done
+#3 DONE 0.2s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/python:3.14-alpine@sha256:3e2746a947c69b870a5bda04c854e37d3f07308ec6a7b7132764b8fc677a217c
+#5 resolve docker.io/library/python:3.14-alpine@sha256:3e2746a947c69b870a5bda04c854e37d3f07308ec6a7b7132764b8fc677a217c
+#5 resolve docker.io/library/python:3.14-alpine@sha256:3e2746a947c69b870a5bda04c854e37d3f07308ec6a7b7132764b8fc677a217c 0.1s done
+#5 DONE 0.2s
+
+#5 [1/4] FROM docker.io/library/python:3.14-alpine@sha256:3e2746a947c69b870a5bda04c854e37d3f07308ec6a7b7132764b8fc677a217c
+#5 sha256:65b51fed207d6f001d95beb0f36f5d7ffe85454ba8f0d23dbac9a0a4b54c8679 4.87kB / 4.87kB done
+#5 sha256:3e2746a947c69b870a5bda04c854e37d3f07308ec6a7b7132764b8fc677a217c 1.74kB / 1.74kB done
+#5 ...
+
+#4 [internal] load build context
+#4 transferring context: 233B 0.1s done
+#4 DONE 0.4s
+
+#5 [1/4] FROM docker.io/library/python:3.14-alpine@sha256:3e2746a947c69b870a5bda04c854e37d3f07308ec6a7b7132764b8fc677a217c
+#5 sha256:9b4797a80ad95abc9eed567a585abf2e4a5b8f9b565b51ee2cb063aa70ddb275 0B / 413.71kB 0.3s
+#5 sha256:7334cf1156dab327cf79c4342b2e2d2218fdd07cf6356b5c161c6cc7a1466dd1 0B / 13.19MB 0.4s
+#5 sha256:1eee3dfdace6222cfd1bfdd03a390dd626ae834a1ba183bb8940e4e68a39dc1d 0B / 249B 0.6s
+#5 sha256:9b4797a80ad95abc9eed567a585abf2e4a5b8f9b565b51ee2cb063aa70ddb275 413.71kB / 413.71kB 1.1s
+#5 sha256:1eee3dfdace6222cfd1bfdd03a390dd626ae834a1ba183bb8940e4e68a39dc1d 249B / 249B 1.2s done
+#5 extracting sha256:9b4797a80ad95abc9eed567a585abf2e4a5b8f9b565b51ee2cb063aa70ddb275
+#5 sha256:9b4797a80ad95abc9eed567a585abf2e4a5b8f9b565b51ee2cb063aa70ddb275 413.71kB / 413.71kB 1.4s done
+#5 sha256:7334cf1156dab327cf79c4342b2e2d2218fdd07cf6356b5c161c6cc7a1466dd1 1.05MB / 13.19MB 3.7s
+#5 extracting sha256:9b4797a80ad95abc9eed567a585abf2e4a5b8f9b565b51ee2cb063aa70ddb275 5.2s
+#5 extracting sha256:9b4797a80ad95abc9eed567a585abf2e4a5b8f9b565b51ee2cb063aa70ddb275 5.5s done
+#5 sha256:7334cf1156dab327cf79c4342b2e2d2218fdd07cf6356b5c161c6cc7a1466dd1 2.10MB / 13.19MB 7.7s
+#5 sha256:7334cf1156dab327cf79c4342b2e2d2218fdd07cf6356b5c161c6cc7a1466dd1 3.15MB / 13.19MB 8.8s
+#5 sha256:7334cf1156dab327cf79c4342b2e2d2218fdd07cf6356b5c161c6cc7a1466dd1 4.19MB / 13.19MB 9.5s
+#5 sha256:7334cf1156dab327cf79c4342b2e2d2218fdd07cf6356b5c161c6cc7a1466dd1 5.24MB / 13.19MB 10.3s
+#5 sha256:7334cf1156dab327cf79c4342b2e2d2218fdd07cf6356b5c161c6cc7a1466dd1 6.29MB / 13.19MB 11.1s
+#5 sha256:7334cf1156dab327cf79c4342b2e2d2218fdd07cf6356b5c161c6cc7a1466dd1 7.34MB / 13.19MB 11.8s
+#5 sha256:7334cf1156dab327cf79c4342b2e2d2218fdd07cf6356b5c161c6cc7a1466dd1 8.39MB / 13.19MB 12.7s
+#5 sha256:7334cf1156dab327cf79c4342b2e2d2218fdd07cf6356b5c161c6cc7a1466dd1 9.44MB / 13.19MB 13.4s
+#5 sha256:7334cf1156dab327cf79c4342b2e2d2218fdd07cf6356b5c161c6cc7a1466dd1 10.49MB / 13.19MB 14.2s
+#5 sha256:7334cf1156dab327cf79c4342b2e2d2218fdd07cf6356b5c161c6cc7a1466dd1 11.53MB / 13.19MB 15.3s
+#5 sha256:7334cf1156dab327cf79c4342b2e2d2218fdd07cf6356b5c161c6cc7a1466dd1 12.58MB / 13.19MB 16.1s
+#5 sha256:7334cf1156dab327cf79c4342b2e2d2218fdd07cf6356b5c161c6cc7a1466dd1 13.19MB / 13.19MB 17.1s done
+#5 extracting sha256:7334cf1156dab327cf79c4342b2e2d2218fdd07cf6356b5c161c6cc7a1466dd1
+#5 extracting sha256:7334cf1156dab327cf79c4342b2e2d2218fdd07cf6356b5c161c6cc7a1466dd1 5.1s
+#5 extracting sha256:7334cf1156dab327cf79c4342b2e2d2218fdd07cf6356b5c161c6cc7a1466dd1 10.2s
+#5 extracting sha256:7334cf1156dab327cf79c4342b2e2d2218fdd07cf6356b5c161c6cc7a1466dd1 15.2s
+#5 extracting sha256:7334cf1156dab327cf79c4342b2e2d2218fdd07cf6356b5c161c6cc7a1466dd1 20.2s
+#5 extracting sha256:7334cf1156dab327cf79c4342b2e2d2218fdd07cf6356b5c161c6cc7a1466dd1 21.8s done
+#5 extracting sha256:1eee3dfdace6222cfd1bfdd03a390dd626ae834a1ba183bb8940e4e68a39dc1d
+#5 extracting sha256:1eee3dfdace6222cfd1bfdd03a390dd626ae834a1ba183bb8940e4e68a39dc1d 0.1s done
+#5 DONE 41.1s
+
+#6 [2/4] COPY requirements.txt /t6/requirements.txt
+#6 DONE 1.6s
+
+#7 [3/4] RUN apk add --no-cache gcc musl-dev && apk info -v | sort > /t6/apk.txt
+#7 11.37 ( 1/12) Installing jansson (2.15.0-r0)
+#7 11.44 ( 2/12) Installing libstdc++ (15.2.0-r5)
+#7 11.93 ( 3/12) Installing binutils (2.45.1-r1)
+#7 13.98 ( 4/12) Installing libgcc-static (15.2.0-r5)
+#7 14.04 ( 5/12) Installing libgomp (15.2.0-r5)
+#7 14.17 ( 6/12) Installing libatomic (15.2.0-r5)
+#7 14.20 ( 7/12) Installing gmp (6.3.0-r4)
+#7 14.34 ( 8/12) Installing isl26 (0.26-r2)
+#7 14.95 ( 9/12) Installing mpfr4 (4.2.2-r0)
+#7 15.30 (10/12) Installing mpc1 (1.3.1-r1)
+#7 15.35 (11/12) Installing gcc (15.2.0-r5)
+#7 44.18 (12/12) Installing musl-dev (1.2.6-r3)
+#7 45.84 Executing busybox-1.37.0-r31.trigger
+#7 45.97 OK: 134.5 MiB in 43 packages
+#7 DONE 54.0s
+
+#8 [4/4] RUN if [ -n "$BUILD_QEMU_CPU" ]; then export QEMU_CPU="$BUILD_QEMU_CPU"; fi;     uname -m > /t6/uname.txt &&     pip install --no-cache-dir --require-hashes -r /t6/requirements.txt         --report /t6/pip-report.json -v > /t6/pip.log 2>&1
+#8 DONE 178.8s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 35.3s done
+#9 writing image sha256:3db52f616f8deb756e0270274afd656b38043c98a861f23294f72f02eb04c9d8
+#9 writing image sha256:3db52f616f8deb756e0270274afd656b38043c98a861f23294f72f02eb04c9d8 0.0s done
+#9 naming to docker.io/library/armv6study-t6:b4 0.1s done
+#9 DONE 35.6s

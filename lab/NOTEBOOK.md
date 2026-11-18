@@ -1836,3 +1836,39 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   chat ("Approve 1.15"), before any build. Version strings set to 1.15.
   `lab/build/Dockerfile` and `requirements.txt` committed as written in section
   3, before any build.
+
+### T6, the build experiment (protocol 1.15)
+
+- Builds (`lab/harness/t6.py build`, records in `lab/build/B1` to `B4`, start
+  and finish times in each `build.json`): B1 to B3 on the workstation (36 to 53 s), B4
+  natively on the Zero W (328.6 s, ready check first, build context removed
+  after).
+- **Every cell as expected** ([`lab/build/t6-results-1.15.md`](build/t6-results-1.15.md)):
+  - B1 (QEMU default CPU): `uname -m` `armv7l`, pip installed the
+    `musllinux_1_2_armv7l` wheel; `_speedups` is that wheel's file
+    (`8c5ca523...`, v7, Thumb-2, VFPv3-D16). T2: ok on P1 and P3, SIGILL on P2,
+    **SIGSEGV on the Zero W**, 5/5 each.
+  - B2 (QEMU arm1176): `armv6l`, pip built the sdist; v6KZ, Thumb-1, VFPv2.
+  - B3 (QEMU default, `PIP_NO_BINARY=markupsafe`): `armv7l`, sdist; v6KZ.
+  - B4 (Zero W): `armv6l`, sdist; v6KZ.
+  - B2, B3, B4: ok on P1 to P4 (exit 0, output `&lt;a&gt;`), 5/5 each. Their
+    three modules have different bytes (`cc4c9e05...`, `f56cbd3f...`,
+    `b2ca9afe...`) and the same attributes.
+- **What it shows:** B1 against B2 changes only the CPU the build runs on, and
+  that alone decides whether the image ships ARMv7 code: pip reads
+  `uname -m`, which QEMU's default CPU reports as `armv7l`. B1 against B3: the
+  same builder with source builds forced gives ARMv6 code. B4: a native build
+  needs no settings. The mechanism inferred from T7 and C1 is now shown in a
+  controlled build.
+- **Tooling error, fixed before any counted run:** the first T2 pass refused
+  B1 to B3 on the boards and B4 on the workstation. `t6.py` compared the image ID
+  with the one recorded at build time, but Docker names a loaded image by
+  a different digest on each machine (list digest on the workstation, config
+  digest on the boards). Fixed (fcf0e63): any of the image's own digests from
+  the saved tar is accepted, not the shared attestation entry. No run was made
+  before the check, so no record is affected. The digests were added to each
+  `build.json` afterward (`image_ids`).
+- Cleanup: every `armv6study-t6` image removed from the workstation and both
+  boards (`loaded-*.json` per build); no containers left. B4's build cache on
+  the Zero W (143.5 MB, `docker system df`) and the base layers its build pulled
+  are left in place, as the proposal said.
