@@ -36,6 +36,7 @@ sys.path.insert(0, os.path.dirname(LAB))
 from armv6scan.registry import Registry  # noqa: E402
 
 LIST = os.path.join(LAB, "validation", "t11-list.json")
+EXT_LIST = os.path.join(LAB, "validation", "t11-ext-list.json")  # protocol 1.17
 T1_LIMIT, T2_LIMIT, REPEATS = 60, 120, 5
 
 
@@ -73,23 +74,25 @@ def main():
     ap.add_argument("--ssh")
     ap.add_argument("--limit", type=int, help="first N images only (tooling check)")
     ap.add_argument("--start", type=int, default=1, help="continue from image N of the list (after a stopped run)")
+    ap.add_argument("--ext", action="store_true", help="protocol 1.17: the extension list (t11-ext-list.json), runs t11ext-*")
     a = ap.parse_args()
     plat = PLATFORMS[a.platform]
     if plat["remote"] != bool(a.ssh):
         ap.error("--ssh is required for P4 and not allowed for P2")
     m = Machine(a.ssh)
-    rows = json.load(open(LIST))["images"]
+    rows = json.load(open(EXT_LIST if a.ext else LIST))["images"]
+    kind = "t11ext" if a.ext else "t11"
     if a.limit:
         rows = rows[: a.limit]
     first = a.start
     day = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     n = 1
-    while os.path.exists(os.path.join(LAB, "runs", f"{day}-t11-{a.platform}-{n}")):
+    while os.path.exists(os.path.join(LAB, "runs", f"{day}-{kind}-{a.platform}-{n}")):
         n += 1
-    rdir = os.path.join(LAB, "runs", f"{day}-t11-{a.platform}-{n}")
+    rdir = os.path.join(LAB, "runs", f"{day}-{kind}-{a.platform}-{n}")
     odir = os.path.join(rdir, "output")
     os.makedirs(odir)
-    cfg = {"run_id": os.path.basename(rdir), "test": "T11", "protocol_version": PROTOCOL_VERSION,
+    cfg = {"run_id": os.path.basename(rdir), "test": "T11", "list": ("t11-ext-list.json" if a.ext else "t11-list.json"), "protocol_version": PROTOCOL_VERSION,
            "protocol_1_11": True, "platform": a.platform, "images": len(rows), "t1_limit_s": T1_LIMIT,
            "t2_limit_s": T2_LIMIT, "repeats": REPEATS, "start_image": a.start, "started_utc": utc()}
     open(os.path.join(rdir, "snapshot-before.txt"), "w").write(snapshot(m, plat))
