@@ -6,10 +6,30 @@ Many multi-arch images publish a `linux/arm/v6` build for the Raspberry Pi Zero,
 Zero W, and Pi 1. Those images are usually built on x86 machines under QEMU,
 and QEMU tells the build it is running on an ARMv7 CPU. pip believes it and
 installs ARMv7 wheels. The image builds, CI passes, and the first time anyone runs
-it on real ARMv6 hardware, a compiled module crashes with "Illegal instruction".
+it on real ARMv6 hardware, a compiled module crashes with "Illegal instruction",
+crashes with a segmentation fault, or, in some cases, runs and computes the wrong
+result without any error.
 
 This repository holds a read-only scanner that finds such images without pulling
-or running them, the dataset it produces, and the write-up.
+or running them, the dataset it produces, the lab records of the tests on
+emulation and on a real Raspberry Pi Zero W, and the write-up.
+
+## Status (2026-11-18)
+
+Every test that runs images is done; the claim-coding step (T12) and the report
+are in progress. Nothing here is final until the release.
+
+- Static scan: 541 of 1,685 arm/v6 tags (32.1%) contain a runnable ARMv7 file
+  ([analysis](analysis/out/tier1-analysis.md)). That is an upper bound: many
+  are libraries that check the CPU at run time.
+- On a real Pi Zero W, 29 of 30 images that crash under QEMU's arm1176 model
+  also crash, and 16 of 16 clean images run
+  ([T11](lab/validation/t11-analysis.md)).
+- A controlled build shows the cause: the same Dockerfile gives an ARMv7 wheel
+  under QEMU's default CPU and an ARMv6 build under `QEMU_CPU=arm1176` or on
+  the Pi itself ([T6](lab/build/t6-results-1.15.md)).
+- QEMU's arm1176 model differs from the real CPU in both directions
+  ([report draft](docs/report-draft.md), section 3.4).
 
 ## Why this study exists
 
@@ -119,6 +139,12 @@ header) and a rerun picks up where it left off.
 - [Study plan](PLAN.md)
 - [Related work](docs/related-work.md)
 - [Pilot results](docs/pilot.md)
+- [Analysis plan](docs/analysis-plan.md), fixed before the scan finished
+- [Test protocol](lab/PROTOCOL.md) and its [amendments](lab/proposals/), each
+  committed before the runs it governs
+- [Lab notebook](lab/NOTEBOOK.md): every run, correction, and error
+- [Report draft](docs/report-draft.md) and its [checklist](docs/report-checklist.md)
+- [AI use](docs/ai-use.md)
 
 ## Disclosure
 
