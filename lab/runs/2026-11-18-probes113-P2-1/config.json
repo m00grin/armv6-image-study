@@ -1,0 +1,25 @@
+{
+ "run_id": "2026-11-18-probes113-P2-1",
+ "protocol_version": "1.13",
+ "test": "T5",
+ "probe_set": "1.13",
+ "platform": "P2",
+ "platform_desc": "workstation, QEMU_CPU=arm1176",
+ "qemu_cpu": "arm1176",
+ "image": "armv6study-probe:1.13",
+ "expected_image_ids": [
+  "sha256:1668f78982a8f8b1b116b6db6333a03cc757c568449e04f8b7274091f0f3ea24",
+  "sha256:416c62532db07e7d84aca5b3ee44a1b76ab879ea36285f5b4ab60987d299bfbe",
+  "sha256:6f11f360395307da564aea8a152f85b8d381bdba502c5e439f32e9fa59d6f34f"
+ ],
+ "probes": [
+  "ctl-thumb1-r0",
+  "thumb2-addw-r0"
+ ],
+ "repeats": 5,
+ "limit_s": 30,
+ "started_utc": "2026-11-18T02:18:58.212944Z",
+ "image_id": "sha256:416c62532db07e7d84aca5b3ee44a1b76ab879ea36285f5b4ab60987d299bfbe",
+ "kernel_log": "available",
+ "finished_utc": "2026-11-18T02:19:03.902551Z"
+}

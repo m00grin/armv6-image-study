@@ -1465,3 +1465,25 @@ held). Run records below, as written by `notebook-entry.py`:
 
 - **As predicted ([probes-1.13/EXPECTED.md](probes-1.13/EXPECTED.md)):** on the Zero W, `thumb2-addw-r0` exits 0 in 5 of 5 runs while the control `ctl-thumb1-r0` exits 1; on the Zero 2 W both exit 1. The ARM1176 ran `add.w r0, r0, #1` without trapping and without adding: it executed something else. This fits the reading of ARM DDI 0100I A7.1.17 in the proposal (an unpaired BL first half, then `movs r1, r0`), and rules out "the add happened".
 - `lab/harness/faultdiag.py` (section 4b) written; it checked `kernel.print-fatal-signals` on zerow (0) and refused to run, as designed. Nothing on the board was changed.
+
+### 02:15 to 02:19: protocol 1.13 probes on the workstation (P1, P2)
+
+`batch.py P1:probes113 P2:probes113` (log `logs/batch-probes113-ws.log`, exit 0).
+
+- **`2026-11-18-probes113-P1-1`**, platform P1, protocol 1.13, 02:15:24 to 02:15:28 UTC, 10 runs.
+  - Matching kernel log lines: 0.
+
+  | Test | Outcomes | Wall time, median (min to max) |
+  |---|---|---|
+  | T5 ctl-thumb1-r0 | 5 exit-1 | 0.28 s (0.28 to 0.36) |
+  | T5 thumb2-addw-r0 | 5 exit-1 | 0.29 s (0.29 to 0.33) |
+
+- **`2026-11-18-probes113-P2-1`**, platform P2, protocol 1.13, 02:18:58 to 02:19:03 UTC, 10 runs.
+  - Matching kernel log lines: 0.
+
+  | Test | Outcomes | Wall time, median (min to max) |
+  |---|---|---|
+  | T5 ctl-thumb1-r0 | 5 exit-1 | 0.32 s (0.31 to 0.34) |
+  | T5 thumb2-addw-r0 | 5 crash-sigill | 0.68 s (0.67 to 0.70) |
+
+- **All 8 cells of [probes-1.13/EXPECTED.md](probes-1.13/EXPECTED.md) as predicted:** the control exits 1 everywhere; `thumb2-addw-r0` exits 1 on P1 and P3, SIGILL on P2, and 0 on P4. QEMU arm1176 traps the instruction the real ARM1176 runs as something else.

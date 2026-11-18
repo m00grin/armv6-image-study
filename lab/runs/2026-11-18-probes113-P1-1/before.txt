@@ -1,0 +1,157 @@
+# Workstation baseline inventory
+taken_utc: 2026-11-18T02:15:24Z
+
+## OS
+NAME="Linux Mint"
+ID=linuxmint
+ID_LIKE="ubuntu debian"
+PRETTY_NAME="Linux Mint 22.3"
+VERSION_ID="22.3"
+VERSION_CODENAME=zena
+upstream:
+DISTRIB_ID=Ubuntu
+DISTRIB_RELEASE=24.04
+DISTRIB_CODENAME=noble
+DISTRIB_DESCRIPTION="Ubuntu Noble Numbat"
+Linux 7.0.0-43-generic #43~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Sat Oct 31 06:52:47 UTC 2 x86_64
+
+## CPU and memory
+Architecture:                            x86_64
+CPU(s):                                  16
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD Ryzen 7 5800X 8-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+CPU max MHz:                             4853.5850
+Virtualization:                          AMD-V
+MemTotal:       32744164 kB
+
+## QEMU user-mode emulation
+qemu-arm version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+CPU models available:
+ arm1026 arm1136 arm1136-r2 arm1176 arm11mpcore arm926 arm946 cortex-a15 cortex-a7 cortex-a8 cortex-a9 cortex-m0 cortex-m3 cortex-m33 cortex-m4 cortex-m55 cortex-m7 cortex-r5 cortex-r52 cortex-r5f max pxa250 pxa255 pxa260 pxa261 pxa262 pxa270-a0 pxa270-a1 pxa270 pxa270-b0 pxa270-b1 pxa270-c0 pxa270-c5 sa1100 sa1110 ti925t any 
+binfmt handlers: python3.12 qemu-aarch64 qemu-alpha qemu-arm qemu-armeb qemu-cris qemu-hexagon qemu-hppa qemu-loongarch64 qemu-m68k qemu-microblaze qemu-mips qemu-mips64 qemu-mips64el qemu-mipsel qemu-mipsn32 qemu-mipsn32el qemu-ppc qemu-ppc64 qemu-ppc64le qemu-riscv32 qemu-riscv64 qemu-s390x qemu-sh4 qemu-sh4eb qemu-sparc qemu-sparc32plus qemu-sparc64 qemu-xtensa qemu-xtensaeb 
+### qemu-arm
+enabled
+interpreter /usr/libexec/qemu-binfmt/arm-binfmt-P
+flags: POF
+offset 0
+magic 7f454c4601010100000000000000000002002800
+mask ffffffffffffff00fffffffffffffffffeffffff
+
+## Docker
+Client: Docker Engine - Community
+ Version:           29.10.0
+ API version:       1.57
+ Go version:        go1.27.4
+ Git commit:        fdd4b8e
+ Built:             Mon Nov 16 11:00:49 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.10.0
+  API version:      1.57 (minimum version 1.40)
+  Go version:       go1.27.4
+  Git commit:       06db173
+  Built:            Mon Nov 16 11:01:38 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+
+Client: Docker Engine - Community
+ Version:    29.10.0
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.39.0
+    Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+  compose: Docker Compose (Docker Inc.)
+    Version:  v5.8.0
+    Path:     /usr/libexec/docker/cli-plugins/docker-compose
+
+Server:
+ Server Version: 29.10.0
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1
+ Logging Driver: json-file
+ Cgroup Driver: systemd
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ CDI spec directories:
+  /etc/cdi
+  /var/run/cdi
+ Swarm: inactive
+ Runtimes: io.containerd.runc.v2 runc
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc version: v1.5.3-0-g46365c62
+ init version: de40ad0
+ Security Options:
+  apparmor
+   Profile: default
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 7.0.0-43-generic
+ Operating System: Linux Mint 22.3
+ OSType: linux
+ Architecture: x86_64
+ CPUs: 16
+ Total Memory: 31.23GiB
+ Debug Mode: false
+ Experimental: false
+ Insecure Registries:
+  127.0.0.0/8
+  ::1/128
+ Live Restore Enabled: false
+ Firewall Backend: iptables
+  EnableUserlandProxy: true
+  UserlandProxyPath: /usr/bin/docker-proxy
+
+
+## Test-relevant package versions
+docker-ce 5:29.10.0-1~ubuntu.24.04~noble
+docker-ce-cli 5:29.10.0-1~ubuntu.24.04~noble
+containerd.io 2.4.2-4~ubuntu.24.04~noble
+qemu-user-static 1:8.2.2+ds-0ubuntu1.18
+binfmt-support 2.2.2-7
+zstd 1.5.5+dfsg2-2build1.1
+
+## Python
+Python 3.12.3
+
+## cat /proc/loadavg
+1.71 2.56 3.04 3/2091 2345051
+
+## free -b
+               total        used        free      shared  buff/cache   available
+Mem:     33530023936 12567298048  1685327872   876273664 20574371840 20962725888
+Swap:     4095733760   725053440  3370680320
+
+## df -B1 /
+Filesystem         1B-blocks         Used     Available Use% Mounted on
+/dev/nvme3n1p3 1963323777024 716857069568 1146659835904  39% /
+
+## uptime
+ 18:15:24 up 1 day, 10:21,  1 user,  load average: 1.71, 2.56, 3.04
+
+## docker ps --filter name=armv6test --format {{.Names}} {{.Status}}
+
+## sh -c echo other running containers: $(docker ps -q | wc -l)
+other running containers: 0
