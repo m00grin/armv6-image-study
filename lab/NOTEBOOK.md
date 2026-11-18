@@ -1947,3 +1947,9 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   section changed to match: maintainers of every image confirmed broken on the
   Zero W are "contacted directly, with a GitHub issue ... before the report
   names the image". Nothing opened yet.
+- Disclosure checks: current-tag rescan of the 34 (31 still broken at their
+  latest tag; 3 dropped arm/v6), existing-issue search, filing targets
+  (`lab/outreach/disclosure-plan.md` section 6). Drafts generated from the
+  records in `lab/outreach/disclosure-drafts.md`; every fix still marked "to
+  verify"; nothing sent. A first rescan attempt did not run (my `python3 -I`
+  dropped the module path); rerun with `scan.py`.

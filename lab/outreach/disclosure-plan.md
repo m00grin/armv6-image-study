@@ -103,3 +103,23 @@ with the image's own `GOARM`.
 | 64 | `nriver/trilium-cn:0.63.7` | T1 SIGILL | prebuilt Node addon (better-sqlite3) for ARMv7 | build the addon from source on arm/v6 (npm --build-from-source) |
 | 65 | `ghcr.io/lpsm-dev/docker-crypto-miner:latest` | T1 exit 1; T2 SIGILL | compiled for ARMv7 (system) | compile for ARMv6 (-march=armv6 or the distro default) |
 | 66 | `bonukai/mediatracker:0.2.5` | T1 SIGILL | prebuilt Node addon (better-sqlite3) for ARMv7 | build the addon from source on arm/v6 (npm --build-from-source) |
+
+## 6. Checks done before drafting (2026-11-18)
+
+- **Still broken today?** The 34 images rescanned at their current tags
+  (read-only, `cache/disclosure/`, not committed): 32 have the same arm/v6
+  image as in T11, and 2 (`uozi/nginx-ui`, `kmb32123/youtube-dl-server`) have a
+  newer one that is still flagged. For the 7 tested at a pinned version, `:latest`
+  was scanned too: `portainer/pause`, `nriver/trilium-cn`, and
+  `bonukai/mediatracker` no longer publish `linux/arm/v6` at `:latest`
+  (MediaTracker removed it in its PR #670, 2025-01-16). The other four are
+  still broken at `:latest`.
+- **Existing reports:** NetAlertX has open issues #1694 and #1648 for the
+  exit-126 failure; a comment on #1694 replaces a new issue. No other repository
+  has an open issue about this (search: armv6, arm/v6, illegal instruction, pi
+  zero, armv6l).
+- **Where to file:** `silkeh/alertmanager_matrix` on GitHub is a mirror; its
+  home is GitLab (`gitlab.com/slxh/matrix/alertmanager_matrix`).
+  `hashicorp/boundary` is archived on GitHub, so its channel is still to find.
+- **Result:** 28 GitHub issues, 1 GitLab issue, 1 comment, and no message for
+  the 3 that dropped arm/v6. Drafts: `disclosure-drafts.md`.
