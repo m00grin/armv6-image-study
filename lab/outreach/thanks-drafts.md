@@ -1,4 +1,4 @@
-# DRAFT, not sent: thank-you replies
+# Thank-you replies (not used: the study owner replied on both issues personally, 2026-11-18)
 
 ## AlexxIT/go2rtc #2698
 
