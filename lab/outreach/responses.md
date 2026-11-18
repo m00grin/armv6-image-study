@@ -8,4 +8,6 @@ reply alone.
 |---|---|---|---|---|
 | AlexxIT/go2rtc #2698 | owner, 2026-11-18 20:28 ("Fixed in master version"); issue labeled `bug`, left open | Fixed as suggested | Commit 9c63677 (20:19): `ARG TARGETVARIANT` and `GOARM="${TARGETVARIANT#v}"` in `docker/Dockerfile`; also `linux/arm64/v8` to `linux/arm64` in the workflow | not yet |
 | msroest/sabnzbd_exporter #35 | owner, 2026-11-18 19:54; closed as completed | Dropped `linux/arm/v6` | PR #36 (merged 19:58): removes `linux/arm/v6` from the `docker buildx build` line. Owner: an earlier PR (#12) meant to remove v6 support but "missed removing the v6 tagging" | not yet |
-| storj/gateway-st #112 | storj-gerrit bot, 2026-11-18 22:49 (change linked to the issue); issue still open | Fix proposed, in review | Gerrit change 24087, "scripts: build the arm binary for ARMv6": adds `GOARM=6` to the `go build` line in `scripts/build_linux.sh`. Not merged when checked | not yet |
+| storj/gateway-st #112 | storjBuildBot closed it 2026-11-18 23:11 on merge | Fixed as suggested | Commit 2273465 (Gerrit 24087): `GOARM=6` on the `go build` line in `scripts/build_linux.sh` | not yet |
+| storj/edge #610 | storjBuildBot closed it 2026-11-18 23:31 on merge | Fixed as suggested | Commit fdadad8: `GOARM=6` on the `go build` line in `scripts/build_components_linux.sh` | not yet |
+| digitalis-io/vals-operator #129 | maintainer opened PR #130, 2026-11-18 20:34; not merged when checked | Drop `linux/arm/v6` (proposed) | PR #130: removes `linux/arm/v6` from `.github/workflows/release.yml` | not yet |
