@@ -38,7 +38,7 @@ from run import CONTROL_SET, LAB, utc  # noqa: E402
 sys.path.insert(0, os.path.dirname(LAB))
 from armv6scan.registry import Registry, parse_ref  # noqa: E402
 
-PROTOCOL_VERSION = "1.13"
+PROTOCOL_VERSION = "1.13.1"
 LIMIT = 60
 EXTRA = 4
 SEED = 20261117

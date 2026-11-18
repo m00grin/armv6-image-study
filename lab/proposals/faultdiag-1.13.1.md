@@ -1,6 +1,6 @@
 # Proposal for protocol 1.13.1: fault addresses for the two P4 SIGILL disagreements in T11
 
-**Status: proposed, not approved.** Written after the T11 analysis
+**Status: approved 2026-11-18 as protocol 1.13.1** (approval in chat: "Sounds good!"; draft 6bcc1bf). Written after the T11 analysis
 (`lab/validation/t11-analysis.md`, commit 359f92a). Nothing in this proposal
 has been run. It changes no result: T11's tables, kappa, and prediction scores
 stay as committed. It only adds a check of one explanation.

@@ -1692,3 +1692,10 @@ held). Run records below, as written by `notebook-entry.py`:
 platform (linux/arm/v6)", as in T7) but pulled and ran on P4 (`running`, 5/5).
 52 `brimstone/blinktd` (G3) is an amd64 image under an arm/v6 entry (P4 pull
 refused it), which the scanner did not class as mislabeled.
+
+### Protocol 1.13.1 approved
+
+- [proposals/faultdiag-1.13.1.md](proposals/faultdiag-1.13.1.md), draft 6bcc1bf,
+  approved in chat ("Sounds good!"). Version strings in the harness set to
+  1.13.1. Section 3a (the `sysctl` on zerow) still needs its own yes when it is
+  run.
