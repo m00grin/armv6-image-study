@@ -1763,3 +1763,9 @@ refused it), which the scanner did not class as mislabeled.
   disagreement comes from QEMU, and the real CPU is right. Images whose flagged
   code starts with a 16-bit ARMv6T2 instruction can therefore be classed by
   QEMU arm1176 as SIGSEGV, not SIGILL. T11's tables are unchanged.
+
+### Protocol 1.14 approved
+
+- [proposals/secondary-1.14.md](proposals/secondary-1.14.md), draft d1a0c97,
+  approved in chat ("Approve 1.14"), before any secondary CPU run. Version
+  strings in the harness set to 1.14.

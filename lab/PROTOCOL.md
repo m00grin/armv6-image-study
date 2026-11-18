@@ -1,6 +1,6 @@
 # Test protocol
 
-**Version 1.13.1, 2026-11-18.** 1.0 (approved) plus: 1.1 set the T2 time limit
+**Version 1.14, 2026-11-18.** 1.0 (approved) plus: 1.1 set the T2 time limit
 (section 5) and which ready-state checks apply to the workstation (section 4); 1.2
 runs every container with `--init` (section 5), both before any run; 1.3 adopts the
 disassembly and benchmark tools in
@@ -44,7 +44,12 @@ P4 batch and before any T11 run on P4. 1.13.1 extends that diagnostic to P4
 SIGILL images counted as T11 disagreements (images 64 and 66) and adds a T4
 trace of the same file on P2, from
 [proposals/faultdiag-1.13.1.md](proposals/faultdiag-1.13.1.md), approved after
-the T11 analysis; T11's results are unchanged.
+the T11 analysis; T11's results are unchanged. 1.14 adds the probes to the
+secondary CPUs' runs, two 16-bit Thumb probes (CBZ, IT) on every platform, and
+a static check of the controls for ARMv6K-only instructions, with expected
+outcomes from QEMU 8.2.2's source, from
+[proposals/secondary-1.14.md](proposals/secondary-1.14.md), approved before any
+secondary CPU run.
 
 This protocol checks the scanner's static verdicts by running the flagged code, on
 real ARMv6 and ARMv8 boards and under emulation, and measures each run. Every run

@@ -1,6 +1,6 @@
 # Proposal for protocol 1.14: the secondary QEMU CPUs, and two 16-bit Thumb probes
 
-**Status: proposed, not approved.** Nothing in this proposal has been run on
+**Status: approved 2026-11-18 as protocol 1.14** (approval in chat: "Approve 1.14"; draft d1a0c97). Nothing in this proposal has been run on
 any secondary CPU. The expected outcomes in section 4 come from QEMU's source
 and the results already recorded for P1 to P4, and are written before any run.
 
