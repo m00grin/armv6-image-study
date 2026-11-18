@@ -1980,3 +1980,9 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   build `GOARM=7`: one issue there. Boundary CE is archived with no fixes
   planned: no message. GitLab issues for alertmanager_matrix are open to read;
   the study owner opens that one by hand. 23 drafts; nothing sent.
+
+### Protocol 1.16 approved
+
+- [proposals/webp-bookworm-1.16.md](proposals/webp-bookworm-1.16.md), draft
+  fdc785a, approved in chat ("Approve 1.16"). Version strings set to 1.16. Runs
+  wait until the disclosure batch is sent.

@@ -1,6 +1,6 @@
 # Proposal for protocol 1.16: T10's Bookworm and Trixie environments on the real Zero W
 
-**Status: proposed, not approved.** Nothing in this proposal has been run. It
+**Status: approved 2026-11-18 as protocol 1.16** (approval in chat: "Approve 1.16"; draft fdc785a). Nothing in this proposal has been run. It
 adds runs to T10 (protocol 1.9) and changes none of its results.
 
 ## 1. Why
