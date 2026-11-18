@@ -1953,3 +1953,7 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   records in `lab/outreach/disclosure-drafts.md`; every fix still marked "to
   verify"; nothing sent. A first rescan attempt did not run (my `python3 -I`
   dropped the module path); rerun with `scan.py`.
+- Evidence inline (decision in chat, "Evidence inline"): drafts now come from
+  `lab/outreach/make-drafts.py` (committed), with board and OS versions, the
+  exact `docker run` command by digest, the build attribute to check, and a
+  QEMU `arm1176` reproducer, asserted against the P2 records per image.
