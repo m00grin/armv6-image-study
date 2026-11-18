@@ -1699,3 +1699,33 @@ refused it), which the scanner did not class as mislabeled.
   approved in chat ("Sounds good!"). Version strings in the harness set to
   1.13.1. Section 3a (the `sysctl` on zerow) still needs its own yes when it is
   run.
+
+### 13:50: protocol 1.13.1 section 3b, QEMU traces on P2
+
+- `faultdiag.py` gained T11 list cases (733f212); not used yet (that is 3a).
+- `trace.py` (unchanged) on P2 for images 64 and 66, T1 default command, with
+  each file's `disasm.py --all` listing (`lab/trace/t11-look/`).
+- **66 (mediatracker): no result.** `trace.py` runs containers as the
+  workstation user; this image's entrypoint needs root and exited 1 before node
+  started. T11 ran it as the image's user (root). Left as is: changing
+  `trace.py` is outside the approved plan.
+- **64 (trilium-cn), exit 139 as in T11.** QEMU translated two blocks in
+  `better_sqlite3.node` (loaded at `0x43824000`), both in `frame_dummy`:
+  1. `0xa6c8` to the end of `cbz r3` at `0xa6d2` (bytes `08b5 074b 074a 7b44
+     9b58 2bb1`). The block ends at the branch.
+  2. `0xa6e0`, the CBZ's target, 2 bytes (`bde8`): the first half of
+     `ldmia.w sp!, {r3, lr}` (`e8bd 4008`).
+  The next block is ARM code at `0x40862688`, then SIGSEGV at `0x31c`.
+- **Reading, checked against the records:**
+  - QEMU's arm1176 model executes CBZ (here taken, so r3 was 0, as
+    `__register_frame_info` is not linked). ARM DDI 0100I A6.8 makes that
+    encoding UNDEFINED on ARMv6, so the prediction in section 4 for P2 is met,
+    and this is a gap in QEMU's arm1176 model.
+  - QEMU then decodes `e8bd` alone as a 16-bit BLX suffix (top bits `11101`,
+    H == 01, A7.1.17). The loader called the constructor with an ARM `blx r3`
+    at `0x4086250c` (block at `0x40862508`: `ldr r3, [r6], #4`; `blx r3`), so
+    LR = `0x40862510`. The BLX-suffix rule gives (LR + (0x0bd << 1)) AND ~3 =
+    `0x40862688`, exactly the next block, in ARM state, inside the loader. Code
+    run from there faults.
+- So on P2 the fault is two instructions past where the real CPU should trap.
+  Section 3a (P4 registers) checks the other side.

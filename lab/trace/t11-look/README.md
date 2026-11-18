@@ -18,3 +18,16 @@ workstation before; both were removed after.
 
 Image 16 (`netalertx-dev`) needed no run: its look reads the image's layers
 (file capabilities, in the notebook) and the workstation's binfmt entry.
+
+## Protocol 1.13.1, section 3b (T4 traces, `lab/tools/trace.py` unchanged)
+
+- `P2-64-T1.json` and `.log.gz`: trilium-cn, its default command
+  (`docker-entrypoint.sh /bin/sh -c "node /app/src/www"`), started
+  2026-11-18T13:50:19Z, exit 139.
+- `P2-66-T1.json` and `.log.gz`: mediatracker (`sh /docker/entrypoint.sh`),
+  exit 1 before the addon is loaded: `trace.py` runs the container as the
+  workstation user, and this entrypoint needs root (`chown ... Operation not
+  permitted`, `su: must be suid to work properly`). No result for 66.
+- `disasm/<n>-better_sqlite3-all.json`: `disasm.py --all` of each file.
+- `--text-end`: the first LOAD segment's file size, 0x125c00 (64) and 0x11c644
+  (66), from `readelf -l`.

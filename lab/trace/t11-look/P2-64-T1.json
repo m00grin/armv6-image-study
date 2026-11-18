@@ -1,0 +1,72 @@
+{
+ "platform": "P2",
+ "qemu_cpu": "arm1176",
+ "tag": "64-T1",
+ "image": "nriver/trilium-cn@sha256:9a4234c46dcb2de1e4d1f2d5472db09ed23b0be1d6354c3da53bf3363794a522",
+ "lib": "/app/node_modules/better-sqlite3/build/Release/better_sqlite3.node",
+ "command": [
+  "docker",
+  "run",
+  "--rm",
+  "--init",
+  "--network",
+  "none",
+  "--dns",
+  "192.0.2.1",
+  "--dns-search",
+  ".",
+  "--platform",
+  "linux/arm/v6",
+  "--user",
+  "<uid>:<gid>",
+  "-v",
+  "<tmpdir>:/q",
+  "-e",
+  "QEMU_LOG=in_asm,nochain,strace",
+  "-e",
+  "QEMU_LOG_FILENAME=/q/qemu.log",
+  "-e",
+  "QEMU_CPU=arm1176",
+  "--entrypoint",
+  "docker-entrypoint.sh",
+  "nriver/trilium-cn@sha256:9a4234c46dcb2de1e4d1f2d5472db09ed23b0be1d6354c3da53bf3363794a522",
+  "/bin/sh",
+  "-c",
+  "node /app/src/www"
+ ],
+ "start_utc": "2026-11-18T13:50:19.931381Z",
+ "wall_s": 5.507,
+ "exit_code": 139,
+ "stdout": "Generated session secret\n",
+ "stderr": "",
+ "blocks_total": 162466,
+ "lib_base": "0x43824000",
+ "lib_blocks": 2,
+ "lib_bytes_covered": 14,
+ "text_bytes": 1203200,
+ "armv7_only_ran": {
+  "thumb2": {
+   "listed": 116034,
+   "ran": 1,
+   "ran_addresses": [
+    "0xa6e0"
+   ]
+  },
+  "movw_movt": {
+   "listed": 2403,
+   "ran": 0,
+   "ran_addresses": []
+  },
+  "bitfield": {
+   "listed": 461,
+   "ran": 0,
+   "ran_addresses": []
+  },
+  "barrier": {
+   "listed": 7,
+   "ran": 0,
+   "ran_addresses": []
+  }
+ },
+ "movw_movt_in_blocks_with_neon": 0
+}
