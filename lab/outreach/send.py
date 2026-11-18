@@ -49,6 +49,9 @@ def main():
     for i, s in enumerate(items):
         assert "[publish date]" not in s["body"] and "<date>" not in s["body"], f"no publish date in {s['target']}"
         assert s["kind"] == "comment" or s["title"], f"no title for {s['target']}"
+        if any(s["repo"] == x for x in sys.argv[sys.argv.index("--skip") + 1:]) if "--skip" in sys.argv else False:
+            print(f"skip (asked): {s['target']}", flush=True)
+            continue
         if s["target"] in done:
             print(f"skip (already sent): {s['target']}", flush=True)
             continue

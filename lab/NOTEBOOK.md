@@ -1995,3 +1995,16 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - Disclosure drafts reworded on request ("make the solution a little clearer"):
   every issue now has **What's wrong**, **Why**, and **How to fix** sections,
   with the change as a code block where there is one. Facts unchanged.
+
+### Disclosure sent (2026-11-18)
+
+- Approved in chat ("Yes, send all"). `lab/outreach/send.py` posted the
+  reviewed drafts from the study owner's account: 22 issues and 1 comment
+  (NetAlertX #1694), links in `lab/outreach/sent.jsonl`. Publish date given in
+  every message: 2026-12-18.
+- **Not sent: certbot/certbot.** GitHub refused the API call ("does not have
+  the correct permissions to execute `CreateIssue`"): the repository turns
+  blank issues off and takes new issues only through its forms. The send
+  script stopped at that error as designed, then sent the rest with certbot
+  skipped. Paste-ready text for certbot's Bug Report form:
+  `lab/outreach/certbot-issue.md`, for the study owner to file by hand.
