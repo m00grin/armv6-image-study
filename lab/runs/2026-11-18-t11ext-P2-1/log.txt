@@ -1,0 +1,122 @@
+2026-11-18T19:39:18Z   ready state OK: load 0.10, 24.1 GiB available
+2026-11-18T19:39:28Z 1/60 A hashicorp/nomad-autoscaler:0.4.4@sha256:83177fdfc946885e442b: T1 crash-sigill; T2 crash-sigill; free ['1145017131008']
+2026-11-18T19:39:28Z   ready state OK: load 1.23, 24.0 GiB available
+2026-11-18T19:39:38Z 2/60 A ncabatoff/process-exporter:latest@sha256:bc2363ff7e05ada1b2a: T1 crash-sigill; T2 crash-sigill; free ['1145011916800']
+2026-11-18T19:39:38Z   ready state OK: load 1.36, 23.9 GiB available
+2026-11-18T19:39:51Z 3/60 A swarmpit/install:1.9@sha256:9f96cca213242c03bc1888dccd27ee39: T1 error; T2 crash-sigill; free ['1145008394240']
+2026-11-18T19:39:51Z   ready state OK: load 1.45, 23.8 GiB available
+2026-11-18T19:40:25Z 4/60 A certbot/dns-dnsimple:latest@sha256:1efd0834df71ee23328a123ad: T1 crash-sigill; T2 crash-sigill; free ['1145007124480']
+2026-11-18T19:40:25Z   ready state OK: load 1.32, 24.0 GiB available
+2026-11-18T19:40:37Z 5/60 A theohbrothers/docker-kubectl:latest@sha256:d3666c8c08b7d2912: T1 crash-sigill; T2 crash-sigill; free ['1145018732544']
+2026-11-18T19:40:37Z   ready state OK: load 1.43, 24.0 GiB available
+2026-11-18T19:41:12Z 6/60 A certbot/dns-ovh:latest@sha256:72776838f2b0bfe5d0d77866e7c0a4: T1 crash-sigill; T2 crash-sigill; free ['1145008275456']
+2026-11-18T19:41:12Z   ready state OK: load 1.26, 24.1 GiB available
+2026-11-18T19:46:21Z 7/60 A garethgeorge/backrest:latest@sha256:b852979754281026230cc69f: T1 running; T2 crash-sigill; free ['1145008095232']
+2026-11-18T19:46:21Z   ready state OK: load 0.36, 24.2 GiB available
+2026-11-18T19:46:28Z 8/60 A mindflavor/prometheus-wireguard-exporter:3.6.6@sha256:3d46c7: T1 error; T2 exit-0; free ['1145008025600']
+2026-11-18T19:46:28Z   ready state OK: load 0.33, 24.1 GiB available
+2026-11-18T19:46:44Z 9/60 A hashicorppreview/consul-enterprise:latest@sha256:2172be4263f: T1 crash-sigill; T2 crash-sigill; free ['1145006297088']
+2026-11-18T19:46:44Z   ready state OK: load 0.67, 24.1 GiB available
+2026-11-18T19:46:58Z 10/60 A jokobsk/pi.alert:latest@sha256:ff036c6bdd2f183140efb8feeac37: T1 error; T2 crash-sigill; free ['1145002991616']
+2026-11-18T19:46:58Z   ready state OK: load 0.80, 24.1 GiB available
+2026-11-18T19:47:07Z 11/60 A regclient/regsync:alpine@sha256:54f59b04543817ffdcb67e662839: T1 crash-sigill; T2 crash-sigill; free ['1145012187136']
+2026-11-18T19:47:07Z   ready state OK: load 0.84, 23.9 GiB available
+2026-11-18T19:52:20Z 12/60 A niccokunzmann/open-web-calendar:latest@sha256:c01a3411c10d6f: T1 running; T2 crash-sigill; free ['1145010270208']
+2026-11-18T19:52:20Z   not ready (load 4.15, 24.0 GiB available); waiting, checking every 30 s
+2026-11-18T19:53:20Z   ready after waiting 60 s
+2026-11-18T19:53:20Z   ready state OK: load 1.60, 24.3 GiB available
+2026-11-18T19:53:26Z 13/60 A mindflavor/prometheus-wireguard-exporter:latest@sha256:9d2e9: T1 error; T2 exit-0; free ['1145010180096']
+2026-11-18T19:53:26Z   ready state OK: load 1.55, 24.2 GiB available
+2026-11-18T19:53:36Z 14/60 A promhippie/prometheus-hcloud-sd:2.36.0@sha256:972055d2c78b73: T1 crash-sigill; T2 crash-sigill; free ['1145016696832']
+2026-11-18T19:53:36Z   ready state OK: load 1.61, 24.2 GiB available
+2026-11-18T19:53:45Z 15/60 A promhippie/hcloud-exporter:latest@sha256:fa9ca26190c080a6499: T1 crash-sigill; T2 crash-sigill; free ['1145012498432']
+2026-11-18T19:53:45Z   ready state OK: load 1.60, 24.1 GiB available
+2026-11-18T19:54:05Z 16/60 A mikenye/fr24feed:latest@sha256:82baf8957802018d3e1abea441269: T1 crash-other; T2 exit-0; free ['1145012404224']
+2026-11-18T19:54:05Z   ready state OK: load 1.59, 24.1 GiB available
+2026-11-18T19:54:11Z 17/60 A ghcr.io/kiwix/kiwix-tools:latest@sha256:2914a200ff64e0861c82: T1 exit-0; T2 exit-0; free ['1145012330496']
+2026-11-18T19:54:11Z   ready state OK: load 1.54, 24.1 GiB available
+2026-11-18T19:54:21Z 18/60 A ghcr.io/sentriz/wrtag:latest@sha256:69df2e15e13cb314a78c4c6b: T1 crash-sigill; T2 crash-sigill; free ['1145016705024']
+2026-11-18T19:54:21Z   ready state OK: load 1.54, 24.2 GiB available
+2026-11-18T19:54:37Z 19/60 A cyrilix/argocd:1.2.3@sha256:b1cc50b6926c91daf465ce6bd5a8f1dd: T1 infra; T2 infra; free ['1145016627200']
+2026-11-18T19:54:37Z   ready state OK: load 1.27, 24.0 GiB available
+2026-11-18T19:59:44Z 20/60 A jaedle/cleanup-docker:latest@sha256:0cb4f3dba5c819e4e360a1d4: T1 running; T2 crash-sigill; free ['1145008521216']
+2026-11-18T19:59:44Z   ready state OK: load 0.34, 24.3 GiB available
+2026-11-18T19:59:52Z 21/60 A zoeyvid/cloudflared:latest@sha256:1918cef814baf86adf13a65d69: T1 crash-sigill; T2 crash-sigill; free ['1145014767616']
+2026-11-18T19:59:52Z   ready state OK: load 0.40, 24.2 GiB available
+2026-11-18T20:05:09Z 22/60 A faucet/faucet:latest@sha256:34c5d8c1ce207de37abc7e4d9b1b60e0: T1 running; T2 crash-sigill; free ['1145003892736']
+2026-11-18T20:05:09Z   ready state OK: load 0.46, 24.3 GiB available
+2026-11-18T20:05:18Z 23/60 A ghcr.io/iyear/tdl:latest@sha256:66fcaff85f696b63a2a45fbfbcb8: T1 crash-sigill; T2 crash-sigill; free ['1145001861120']
+2026-11-18T20:05:18Z   ready state OK: load 0.50, 24.2 GiB available
+2026-11-18T20:07:30Z 24/60 A ghcr.io/leoklaus/equilibrium:latest@sha256:825ab115ab5e205b4: T1 error; T2 exit-0; free ['1145001705472']
+2026-11-18T20:07:30Z   ready state OK: load 1.33, 24.2 GiB available
+2026-11-18T20:07:38Z 25/60 A trollin/docker:18.09.6@sha256:bf929409251faa1d1fcf63af68d02b: T1 infra; T2 infra; free ['1145001635840']
+2026-11-18T20:07:38Z   ready state OK: load 1.22, 24.1 GiB available
+2026-11-18T20:07:47Z 26/60 A snowdreamtech/unigo:0.5.0-alpine@sha256:580afb89c0b1d5bda638: T1 exit-0; T2 crash-sigill; free ['1145008762880']
+2026-11-18T20:07:47Z   ready state OK: load 1.11, 24.1 GiB available
+2026-11-18T20:07:58Z 27/60 A hashicorp/vault-csi-provider:1.7.4@sha256:6510bbc21b3e39e3f2: T1 crash-sigill; T2 crash-sigill; free ['1145006481408']
+2026-11-18T20:07:58Z   ready state OK: load 1.09, 24.0 GiB available
+2026-11-18T20:13:14Z 28/60 A faucet/gauge:latest@sha256:a44c15c8c2dc2a67affceddc63426e40e: T1 running; T2 crash-sigill; free ['1144995397632']
+2026-11-18T20:13:14Z   ready state OK: load 0.45, 24.2 GiB available
+2026-11-18T20:13:27Z 29/60 A d3fk/python_in_bottle:latest@sha256:10e9a78e24edf50355aaa7cb: T1 exit-0; T2 crash-sigill; free ['1145001500672']
+2026-11-18T20:13:27Z   ready state OK: load 0.66, 24.2 GiB available
+2026-11-18T20:13:38Z 30/60 A billimek/prometheus-speedtest-exporter:latest@sha256:143d88c: T1 crash-sigill; T2 crash-sigill; free ['1145007566848']
+2026-11-18T20:13:38Z   ready state OK: load 0.80, 24.1 GiB available
+2026-11-18T20:13:41Z 31/60 B woahbase/alpine-s6:latest@sha256:4ee373c48d55a9e104d677b4aba: T1 error; free ['1145007538176']
+2026-11-18T20:13:41Z   ready state OK: load 0.82, 24.1 GiB available
+2026-11-18T20:14:04Z 32/60 B dnxsolutions/aws:1.22.48@sha256:e8ef4f6fe53b01e61e1e56fb8e13: T1 exit-0; free ['1145007472640']
+2026-11-18T20:14:04Z   ready state OK: load 0.94, 24.1 GiB available
+2026-11-18T20:14:12Z 33/60 B jaymoulin/google-musicmanager-dedup-api:latest@sha256:8ba2c7: T1 infra; free ['1145007448064']
+2026-11-18T20:14:12Z   ready state OK: load 0.80, 24.1 GiB available
+2026-11-18T20:14:17Z 34/60 B ghcr.io/acmesh-official/acme.sh:latest@sha256:475e6c0f1fb861: T1 exit-0; free ['1145007357952']
+2026-11-18T20:14:17Z   ready state OK: load 0.81, 24.1 GiB available
+2026-11-18T20:14:23Z 35/60 B ghcr.io/acmesh-official/acme.sh:3.1.6@sha256:fd072646a6acf33: T1 exit-0; free ['1145007251456']
+2026-11-18T20:14:23Z   ready state OK: load 0.91, 24.1 GiB available
+2026-11-18T20:14:27Z 36/60 B mannkind/litterrobot2mqtt:v0.2.19360.0428@sha256:b6f351eee92: T1 infra; free ['1145007226880']
+2026-11-18T20:14:27Z   ready state OK: load 0.84, 24.1 GiB available
+2026-11-18T20:19:33Z 37/60 B hivesolutions/hello_appier:latest@sha256:3d3e0119d4854788c95: T1 running; free ['1144558919680']
+2026-11-18T20:19:33Z   ready state OK: load 0.20, 24.2 GiB available
+2026-11-18T20:24:40Z 38/60 B synclounge/synclounge:5.2.5@sha256:3040f041315fdbfd67071928a: T1 running; free ['1144558903296']
+2026-11-18T20:24:40Z   ready state OK: load 0.37, 24.2 GiB available
+2026-11-18T20:24:53Z 39/60 B ghcr.io/shizunge/gantry-development:latest@sha256:5e9a3a3602: T1 error; free ['1144558854144']
+2026-11-18T20:24:53Z   ready state OK: load 0.61, 24.1 GiB available
+2026-11-18T20:24:57Z 40/60 B trollin/nginx:alpine@sha256:17bd1698318e9c0f9ba2c5ed49f53d69: T1 infra; free ['1144558817280']
+2026-11-18T20:24:57Z   ready state OK: load 0.56, 24.2 GiB available
+2026-11-18T20:25:03Z 41/60 B dperson/nginx:latest@sha256:c94b65bc66a45076a56335b4856fac97: T1 infra; free ['1144558780416']
+2026-11-18T20:25:03Z   ready state OK: load 0.52, 24.2 GiB available
+2026-11-18T20:25:06Z 42/60 B intrepidde/rpi-lighttpd-wpad:latest@sha256:4d3cf00dfd03081c8: T1 error; free ['1144558747648']
+2026-11-18T20:25:06Z   ready state OK: load 0.56, 24.2 GiB available
+2026-11-18T20:30:09Z 43/60 B serjs/go-socks5-proxy:v0.0.3@sha256:6c712ceaa289fdb14550735b: T1 running; free ['1144558612480']
+2026-11-18T20:30:09Z   ready state OK: load 0.22, 24.2 GiB available
+2026-11-18T20:30:18Z 44/60 B qmcgaw/private-internet-access:latest@sha256:cbafe0945d0fe5a: T1 error; free ['1144558575616']
+2026-11-18T20:30:18Z   ready state OK: load 0.51, 24.2 GiB available
+2026-11-18T20:30:28Z 45/60 B ghcr.io/crowdsecurity/crowdsec:latest@sha256:65b74942f7e7ed5: T1 exit-0; free ['1144558526464']
+2026-11-18T20:30:28Z   ready state OK: load 0.51, 24.0 GiB available
+2026-11-18T20:35:35Z 46/60 B robertslando/zwave2mqtt:latest@sha256:b28783eaa330aae1124573: T1 running; free ['1144558759936']
+2026-11-18T20:35:35Z   ready state OK: load 0.29, 24.2 GiB available
+2026-11-18T20:35:39Z 47/60 B jaedle/backup-raspberry-pis:latest@sha256:2b130700dbfc3ba180: T1 error; free ['1144558723072']
+2026-11-18T20:35:39Z   ready state OK: load 0.50, 24.1 GiB available
+2026-11-18T20:35:48Z 48/60 B jaymoulin/google-music-uploader:latest@sha256:448550f8cd833e: T1 infra; free ['1144558690304']
+2026-11-18T20:35:48Z   ready state OK: load 0.46, 24.0 GiB available
+2026-11-18T20:35:55Z 49/60 B zydou/v2ray:latest@sha256:98c9c48dc97d03d14ab12800a5539d07f3: T1 error; free ['1144558637056']
+2026-11-18T20:35:55Z   ready state OK: load 0.62, 24.1 GiB available
+2026-11-18T20:40:59Z 50/60 B weejewel/pivpn-web:latest@sha256:c7670f75f061b28c98b78117135: T1 running; free ['1144558297088']
+2026-11-18T20:40:59Z   ready state OK: load 0.77, 24.2 GiB available
+2026-11-18T20:46:05Z 51/60 B ghcr.io/jfarseneau/antennas:latest@sha256:c9a34b12023840fd8d: T1 running; free ['1144557846528']
+2026-11-18T20:46:05Z   ready state OK: load 0.24, 24.2 GiB available
+2026-11-18T20:46:09Z 52/60 B thegeeklab/wait-for:latest@sha256:cbf9cee789ee6a874d430787c2: T1 error; free ['1144557809664']
+2026-11-18T20:46:09Z   ready state OK: load 0.24, 24.2 GiB available
+2026-11-18T20:46:14Z 53/60 B woahbase/alpine-mysql:latest@sha256:3940d72f61b5c4e352383f62: T1 error; free ['1144557776896']
+2026-11-18T20:46:14Z   ready state OK: load 0.38, 24.0 GiB available
+2026-11-18T20:46:23Z 54/60 B tarampampam/node:alpine@sha256:cc228b520ce6bcb8314029f41fc4b: T1 exit-0; free ['1144557752320']
+2026-11-18T20:46:23Z   ready state OK: load 0.41, 24.1 GiB available
+2026-11-18T20:51:26Z 55/60 B abali/janitor:latest@sha256:35d0cd6d2228446b79e5f2f74151eaac: T1 running; free ['1144557613056']
+2026-11-18T20:51:26Z   ready state OK: load 0.07, 24.2 GiB available
+2026-11-18T20:51:29Z 56/60 B ghcr.io/jpillora/chisel:latest@sha256:e5538d0a8432f53788bf63: T1 exit-0; free ['1144557576192']
+2026-11-18T20:51:29Z   ready state OK: load 0.07, 24.2 GiB available
+2026-11-18T20:56:42Z 57/60 B ghcr.io/deepch/rtsptoweb:latest@sha256:f55dcb4277ecfb8d24ac9: T1 running; free ['1144534634496']
+2026-11-18T20:56:42Z   ready state OK: load 0.53, 23.8 GiB available
+2026-11-18T20:56:46Z 58/60 B alpine/sqlite:latest@sha256:b3a9a92faf8653d957c65bfe28ffd5d9: T1 exit-0; free ['1144534597632']
+2026-11-18T20:56:46Z   ready state OK: load 0.57, 23.8 GiB available
+2026-11-18T20:56:57Z 59/60 B ngosang/restic-exporter:latest@sha256:d52129303925520186bf17: T1 error; free ['1144534523904']
+2026-11-18T20:56:57Z   ready state OK: load 0.79, 23.8 GiB available
+2026-11-18T20:57:02Z 60/60 B gaiaadm/pumba:0.8.0@sha256:91a6dd71e3184edc93339dfbc50c58b11: T1 exit-0; free ['1144534200320']

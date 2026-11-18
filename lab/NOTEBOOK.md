@@ -2053,3 +2053,10 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   as suggested (`GOARM="${TARGETVARIANT#v}"`, commit 9c63677) within about an
   hour; sabnzbd_exporter dropped `linux/arm/v6` (PR #36) and closed the issue.
   Neither is counted as fixed until the published image is rescanned.
+
+### 19:39 to 20:57: protocol 1.17, extension list on P2
+
+- **`2026-11-18-t11ext-P2-1`** (`batch.py P2:t11ext`), all 60 images, exit 0,
+  no stop. A (30 flagged): T2 SIGILL for 23 images (115 runs), exit 0 for 5,
+  infra for 2; T1 SIGILL for 14. B (30 clean): no SIGILL in any run. These P2
+  outcomes are the per-image predictions for the P4 run (1.17 section 5).

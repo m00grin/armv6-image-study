@@ -1,0 +1,85 @@
+2026-11-18 20:06:43,242 api.lifespan         - INFO     - Starting up...
+2026-11-18 20:06:43,641 api.lifespan         - INFO     - Database initialized
+2026-11-18 20:06:43,642 api.lifespan         - WARNING  - File "rf_addresses.json" was not found in config folder. Starting without RF addresses...
+2026-11-18 20:06:43,643 api.lifespan         - WARNING  - File "ha_credentials.json" was not found in config folder. Starting without HA integration...
+2026-11-18 20:06:43,644 rf_manager           - WARNING  - "config/remote_keymap.json" could not be opened. Listener will not respond to signals.
+2026-11-18 20:06:43,723 uvicorn.error        - ERROR    - Traceback (most recent call last):
+  File "/usr/local/lib/python3.14/site-packages/starlette/routing.py", line 661, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.14/contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/fastapi/routing.py", line 248, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.14/contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/fastapi/routing.py", line 248, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.14/contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/fastapi/routing.py", line 248, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.14/contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/fastapi/routing.py", line 248, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.14/contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/fastapi/routing.py", line 248, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.14/contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/fastapi/routing.py", line 248, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.14/contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/fastapi/routing.py", line 248, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.14/contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/api/lifespan.py", line 136, in lifespan
+    async with _lifespan(app, dev=False) as state:
+               ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/api/lifespan.py", line 90, in _lifespan
+    hub = await Hub.create(
+          ^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/app/hub/hub.py", line 212, in create
+    hub.register_executor(await BleKeyboard.create(auto_pair=ble_auto_pair))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ble_keyboard/ble_keyboard.py", line 257, in create
+    self.bus = await get_message_bus()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/bluez_peripheral/util.py", line 35, in get_message_bus
+    return await MessageBus(bus_type=BusType.SYSTEM).connect()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/dbus_fast/aio/message_bus.py", line 312, in connect
+    raise last_err
+  File "/usr/local/lib/python3.14/site-packages/dbus_fast/aio/message_bus.py", line 292, in connect
+    await self._loop.sock_connect(sock, address)
+  File "uvloop/loop.pyx", line 2636, in sock_connect
+  File "uvloop/loop.pyx", line 1066, in uvloop.loop.Loop._sock_connect
+    sock.connect(address)
+FileNotFoundError: [Errno 2] No such file or directory
+
+2026-11-18 20:06:43,725 uvicorn.error        - ERROR    - Application startup failed. Exiting.

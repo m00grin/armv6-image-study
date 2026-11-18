@@ -1,0 +1,7 @@
+Unable to find image 'trollin/nginx@sha256:406644458030d1cf4ba3e77278f06662b06f14888bc334f9151c118e11677cce' locally
+docker.io/trollin/nginx@sha256:406644458030d1cf4ba3e77278f06662b06f14888bc334f9151c118e11677cce: Pulling from trollin/nginx
+Digest: sha256:406644458030d1cf4ba3e77278f06662b06f14888bc334f9151c118e11677cce
+Status: Image is up to date for trollin/nginx@sha256:406644458030d1cf4ba3e77278f06662b06f14888bc334f9151c118e11677cce
+docker: Error response from daemon: image with reference trollin/nginx@sha256:406644458030d1cf4ba3e77278f06662b06f14888bc334f9151c118e11677cce was found but does not provide the specified platform (linux/arm/v6)
+
+Run 'docker run --help' for more information

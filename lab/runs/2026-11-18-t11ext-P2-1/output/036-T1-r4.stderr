@@ -1,0 +1,7 @@
+Unable to find image 'mirror.gcr.io/mannkind/litterrobot2mqtt@sha256:5d1270cfd40a28a144475a3937b0976d713cbb7ac0f04ca07f145ce5af58237f' locally
+mirror.gcr.io/mannkind/litterrobot2mqtt@sha256:5d1270cfd40a28a144475a3937b0976d713cbb7ac0f04ca07f145ce5af58237f: Pulling from mannkind/litterrobot2mqtt
+Digest: sha256:5d1270cfd40a28a144475a3937b0976d713cbb7ac0f04ca07f145ce5af58237f
+Status: Image is up to date for mirror.gcr.io/mannkind/litterrobot2mqtt@sha256:5d1270cfd40a28a144475a3937b0976d713cbb7ac0f04ca07f145ce5af58237f
+docker: Error response from daemon: image with reference mirror.gcr.io/mannkind/litterrobot2mqtt@sha256:5d1270cfd40a28a144475a3937b0976d713cbb7ac0f04ca07f145ce5af58237f was found but does not provide the specified platform (linux/arm/v6)
+
+Run 'docker run --help' for more information

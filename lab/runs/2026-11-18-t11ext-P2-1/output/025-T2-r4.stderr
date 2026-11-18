@@ -1,0 +1,7 @@
+Unable to find image 'trollin/docker@sha256:652970ef6e7179d13bf0e80feaa454eb474fd2421b98fa8ff9f25822166d0919' locally
+docker.io/trollin/docker@sha256:652970ef6e7179d13bf0e80feaa454eb474fd2421b98fa8ff9f25822166d0919: Pulling from trollin/docker
+Digest: sha256:652970ef6e7179d13bf0e80feaa454eb474fd2421b98fa8ff9f25822166d0919
+Status: Image is up to date for trollin/docker@sha256:652970ef6e7179d13bf0e80feaa454eb474fd2421b98fa8ff9f25822166d0919
+docker: Error response from daemon: image with reference trollin/docker@sha256:652970ef6e7179d13bf0e80feaa454eb474fd2421b98fa8ff9f25822166d0919 was found but does not provide the specified platform (linux/arm/v6)
+
+Run 'docker run --help' for more information

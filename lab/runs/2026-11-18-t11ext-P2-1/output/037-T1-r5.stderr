@@ -1,0 +1,68 @@
+2026-11-18 20:18:34,952 [INFO] Starting 'hello' with 'netius' ...
+2026-11-18 20:18:34,956 [INFO] Booting appier 1.45.4 (CPython 3.9.18.final linux) ...
+2026-11-18 20:18:34,957 [INFO] Using 'FileSession', 'MongoAdapter' and 'QueueManager'
+2026-11-18 20:18:34,975 [INFO] [1107963268] Running remote retrieval process ...
+2026-11-18 20:18:35,130 [INFO] Booting netius 1.57.0 (CPython 3.9.18.final linux) ...
+2026-11-18 20:18:35,137 [INFO] Serving 'WSGIServer' service on 0.0.0.0:8080 ...
+2026-11-18 20:18:35,138 [INFO] Starting HTTP server with 'gzip' encoding ...
+2026-11-18 20:18:35,139 [INFO] Starting HTTP2 server without safe mode ...
+2026-11-18 20:18:35,140 [INFO] No support for HTTP2 is available ...
+2026-11-18 20:18:35,141 [INFO] Starting WSGI server with 5242880 bytes limit on compression ...
+2026-11-18 20:18:40,394 [WARNING] [Errno -3] Try again
+2026-11-18 20:18:40,411 [INFO] Traceback (most recent call last):
+2026-11-18 20:18:40,411 [INFO]   File "/usr/lib/python3.9/site-packages/netius/base/common.py", line 4249, in _connect
+2026-11-18 20:18:40,412 [INFO]     _socket.connect(connection.address)
+2026-11-18 20:18:40,412 [INFO]   File "/usr/lib/python3.9/ssl.py", line 1376, in connect
+2026-11-18 20:18:40,412 [INFO]     self._real_connect(addr, False)
+2026-11-18 20:18:40,413 [INFO]   File "/usr/lib/python3.9/ssl.py", line 1363, in _real_connect
+2026-11-18 20:18:40,413 [INFO]     super().connect(addr)
+2026-11-18 20:18:40,414 [INFO] socket.gaierror: [Errno -3] Try again
+2026-11-18 20:18:40,415 [INFO] {
+2026-11-18 20:18:40,415 [INFO]     "_lid" : 1,
+2026-11-18 20:18:40,415 [INFO]     "connections" : 1,
+2026-11-18 20:18:40,416 [INFO]     "loaded" : true,
+2026-11-18 20:18:40,416 [INFO]     "name" : "AbstractBase",
+2026-11-18 20:18:40,417 [INFO]     "poll" : "epoll",
+2026-11-18 20:18:40,417 [INFO]     "state" : "tick"
+2026-11-18 20:18:40,417 [INFO] }
+2026-11-18 20:18:45,639 [WARNING] [Errno -3] Try again
+2026-11-18 20:18:45,641 [INFO] Traceback (most recent call last):
+2026-11-18 20:18:45,641 [INFO]   File "/usr/lib/python3.9/site-packages/netius/base/common.py", line 4249, in _connect
+2026-11-18 20:18:45,642 [INFO]     _socket.connect(connection.address)
+2026-11-18 20:18:45,642 [INFO]   File "/usr/lib/python3.9/ssl.py", line 1376, in connect
+2026-11-18 20:18:45,643 [INFO]     self._real_connect(addr, False)
+2026-11-18 20:18:45,643 [INFO]   File "/usr/lib/python3.9/ssl.py", line 1363, in _real_connect
+2026-11-18 20:18:45,643 [INFO]     super().connect(addr)
+2026-11-18 20:18:45,644 [INFO] socket.gaierror: [Errno -3] Try again
+2026-11-18 20:18:45,645 [INFO] {
+2026-11-18 20:18:45,645 [INFO]     "_lid" : 2,
+2026-11-18 20:18:45,646 [INFO]     "connections" : 1,
+2026-11-18 20:18:45,646 [INFO]     "loaded" : true,
+2026-11-18 20:18:45,646 [INFO]     "name" : "AbstractBase",
+2026-11-18 20:18:45,647 [INFO]     "poll" : "epoll",
+2026-11-18 20:18:45,647 [INFO]     "state" : "tick"
+2026-11-18 20:18:45,648 [INFO] }
+2026-11-18 20:18:45,649 [CRITICAL] [1107963268] Unhandled scheduler exception raised
+2026-11-18 20:18:45,650 [ERROR] [1107963268] Connection closed
+2026-11-18 20:18:45,657 [WARNING] [1107963268] Traceback (most recent call last):
+2026-11-18 20:18:45,658 [WARNING] [1107963268]   File "/usr/lib/python3.9/site-packages/appier/scheduler.py", line 81, in run
+2026-11-18 20:18:45,658 [WARNING] [1107963268]     self.tick()
+2026-11-18 20:18:45,659 [WARNING] [1107963268]   File "/src/hello_appier/scheduler.py", line 54, in tick
+2026-11-18 20:18:45,659 [WARNING] [1107963268]     result = appier.get(self.asset_url)
+2026-11-18 20:18:45,660 [WARNING] [1107963268]   File "/usr/lib/python3.9/site-packages/appier/http.py", line 119, in get
+2026-11-18 20:18:45,660 [WARNING] [1107963268]     return _method(
+2026-11-18 20:18:45,661 [WARNING] [1107963268]   File "/usr/lib/python3.9/site-packages/appier/http.py", line 275, in _method
+2026-11-18 20:18:45,661 [WARNING] [1107963268]     result = method(*args, **kwargs)
+2026-11-18 20:18:45,662 [WARNING] [1107963268]   File "/usr/lib/python3.9/site-packages/appier/http.py", line 304, in _get
+2026-11-18 20:18:45,662 [WARNING] [1107963268]     return _method_empty(
+2026-11-18 20:18:45,663 [WARNING] [1107963268]   File "/usr/lib/python3.9/site-packages/appier/http.py", line 477, in _method_empty
+2026-11-18 20:18:45,663 [WARNING] [1107963268]     file = _resolve(url, name, headers, None, silent, timeout, **kwargs)
+2026-11-18 20:18:45,664 [WARNING] [1107963268]   File "/usr/lib/python3.9/site-packages/appier/http.py", line 703, in _resolve
+2026-11-18 20:18:45,664 [WARNING] [1107963268]     result = resolver(*args, **kwargs)
+2026-11-18 20:18:45,665 [WARNING] [1107963268]   File "/usr/lib/python3.9/site-packages/appier/http.py", line 917, in _resolve_netius
+2026-11-18 20:18:45,665 [WARNING] [1107963268]     return _resolve_netius(url, method, headers, data, silent, timeout, **kwargs)
+2026-11-18 20:18:45,666 [WARNING] [1107963268]   File "/usr/lib/python3.9/site-packages/appier/http.py", line 923, in _resolve_netius
+2026-11-18 20:18:45,666 [WARNING] [1107963268]     response = netius.clients.HTTPClient.to_response(result)
+2026-11-18 20:18:45,667 [WARNING] [1107963268]   File "/usr/lib/python3.9/site-packages/netius/clients/http.py", line 1209, in to_response
+2026-11-18 20:18:45,668 [WARNING] [1107963268]     raise netius.NetiusError(message)
+2026-11-18 20:18:45,668 [WARNING] [1107963268] netius.base.errors.NetiusError: Connection closed

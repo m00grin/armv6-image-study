@@ -1,0 +1,7 @@
+Unable to find image 'jaymoulin/google-music-uploader@sha256:7f1aafafda3fefc5c911af014af527e701eb85dd97c8a21c4a232ec81e38bea3' locally
+docker.io/jaymoulin/google-music-uploader@sha256:7f1aafafda3fefc5c911af014af527e701eb85dd97c8a21c4a232ec81e38bea3: Pulling from jaymoulin/google-music-uploader
+Digest: sha256:7f1aafafda3fefc5c911af014af527e701eb85dd97c8a21c4a232ec81e38bea3
+Status: Image is up to date for jaymoulin/google-music-uploader@sha256:7f1aafafda3fefc5c911af014af527e701eb85dd97c8a21c4a232ec81e38bea3
+docker: Error response from daemon: image with reference jaymoulin/google-music-uploader@sha256:7f1aafafda3fefc5c911af014af527e701eb85dd97c8a21c4a232ec81e38bea3 was found but does not provide the specified platform (linux/arm/v6)
+
+Run 'docker run --help' for more information

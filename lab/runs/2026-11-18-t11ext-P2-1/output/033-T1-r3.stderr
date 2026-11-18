@@ -1,0 +1,7 @@
+Unable to find image 'mirror.gcr.io/jaymoulin/google-musicmanager-dedup-api@sha256:4d789d9a3c154cdea06d1a665068c6ccf845200435d4a1b244a9f22db66dd4c9' locally
+mirror.gcr.io/jaymoulin/google-musicmanager-dedup-api@sha256:4d789d9a3c154cdea06d1a665068c6ccf845200435d4a1b244a9f22db66dd4c9: Pulling from jaymoulin/google-musicmanager-dedup-api
+Digest: sha256:4d789d9a3c154cdea06d1a665068c6ccf845200435d4a1b244a9f22db66dd4c9
+Status: Image is up to date for mirror.gcr.io/jaymoulin/google-musicmanager-dedup-api@sha256:4d789d9a3c154cdea06d1a665068c6ccf845200435d4a1b244a9f22db66dd4c9
+docker: Error response from daemon: image with reference mirror.gcr.io/jaymoulin/google-musicmanager-dedup-api@sha256:4d789d9a3c154cdea06d1a665068c6ccf845200435d4a1b244a9f22db66dd4c9 was found but does not provide the specified platform (linux/arm/v6)
+
+Run 'docker run --help' for more information

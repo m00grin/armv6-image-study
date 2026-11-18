@@ -1,0 +1,15 @@
+{
+ "run_id": "2026-11-18-t11ext-P2-1",
+ "test": "T11",
+ "list": "t11-ext-list.json",
+ "protocol_version": "1.17",
+ "protocol_1_11": true,
+ "platform": "P2",
+ "images": 60,
+ "t1_limit_s": 60,
+ "t2_limit_s": 120,
+ "repeats": 5,
+ "start_image": 1,
+ "started_utc": "2026-11-18T19:39:18.529597Z",
+ "finished_utc": "2026-11-18T20:57:02.146009Z"
+}

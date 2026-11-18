@@ -1,0 +1,7 @@
+Unable to find image 'cyrilix/argocd@sha256:ef692c0bcdd0329d6838bfcbbce326798782aa5612267b446485e967c335373c' locally
+docker.io/cyrilix/argocd@sha256:ef692c0bcdd0329d6838bfcbbce326798782aa5612267b446485e967c335373c: Pulling from cyrilix/argocd
+Digest: sha256:ef692c0bcdd0329d6838bfcbbce326798782aa5612267b446485e967c335373c
+Status: Image is up to date for cyrilix/argocd@sha256:ef692c0bcdd0329d6838bfcbbce326798782aa5612267b446485e967c335373c
+docker: Error response from daemon: image with reference cyrilix/argocd@sha256:ef692c0bcdd0329d6838bfcbbce326798782aa5612267b446485e967c335373c was found but does not provide the specified platform (linux/arm/v6)
+
+Run 'docker run --help' for more information

@@ -1,0 +1,7 @@
+Unable to find image 'dperson/nginx@sha256:edf3225ef57d3ffb260f9c40d1bc1873ff93e378c0c6e141af9c5fa0cece8165' locally
+docker.io/dperson/nginx@sha256:edf3225ef57d3ffb260f9c40d1bc1873ff93e378c0c6e141af9c5fa0cece8165: Pulling from dperson/nginx
+Digest: sha256:edf3225ef57d3ffb260f9c40d1bc1873ff93e378c0c6e141af9c5fa0cece8165
+Status: Image is up to date for dperson/nginx@sha256:edf3225ef57d3ffb260f9c40d1bc1873ff93e378c0c6e141af9c5fa0cece8165
+docker: Error response from daemon: image with reference dperson/nginx@sha256:edf3225ef57d3ffb260f9c40d1bc1873ff93e378c0c6e141af9c5fa0cece8165 was found but does not provide the specified platform (linux/arm/v6)
+
+Run 'docker run --help' for more information
