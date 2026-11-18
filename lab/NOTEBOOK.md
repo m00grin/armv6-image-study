@@ -1531,3 +1531,13 @@ held). Run records below, as written by `notebook-entry.py`:
   of 02:01, 02:12, and 02:15. Their content survives line for line in the
   redirected logs the notebook cites (`logs/batch-probes113-*.log`) and in the
   per-step logs; the run records are untouched.
+
+### T12: wider source search for the 68 repositories without a source (amendment 1.12.2, rule 5)
+
+- Procedure written before running, in `lab/tools/claims-manual.py`: more
+  candidates (unverified code-search hits in a CI, build, or README file; the
+  namespace owner's repositories containing the image name; the top 5 of a
+  repository search by name), each verified exactly as in revision 2. Output
+  `lab/claims/manual.jsonl`. The sheet is not changed by the tool: every
+  proposed source is read by hand (its evidence line) and accepted or rejected
+  here, with a reason, before it reaches a coder.
