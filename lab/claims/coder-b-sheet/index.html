@@ -115,8 +115,8 @@ const isDone = (c) => !!c && ((c.level !== undefined && c.level !== null) || c.u
 function setState(text, err) { const s = $("state"); s.textContent = text; s.classList.toggle("err", !!err); }
 
 function local(op, val) {
-  try { if (op === "get") return JSON.parse(localStorage.getItem("t12-codes") || "{}");
-        localStorage.setItem("t12-codes", JSON.stringify(val)); } catch (e) { return op === "get" ? {} : undefined; }
+  try { if (op === "get") return JSON.parse(localStorage.getItem("t12-codes-reset-2026-11-18") || "{}");
+        localStorage.setItem("t12-codes-reset-2026-11-18", JSON.stringify(val)); } catch (e) { return op === "get" ? {} : undefined; }
 }
 
 function progress() {

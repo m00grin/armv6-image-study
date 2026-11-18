@@ -1872,3 +1872,16 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   boards (`loaded-*.json` per build); no containers left. B4's build cache on
   the Zero W (143.5 MB, `docker system df`) and the base layers its build pulled
   are left in place, as the proposal said.
+
+### Coder B's sheet reset (T12)
+
+- At coder B's request ("reset my sheet for me so i can just start from
+  scratch"), the 3 items coded so far (R004, R032, R071) were cleared from the
+  sheet's storage. They were saved first, unread, to
+  `lab/claims/coder-b-reset-backup/codes/` (export of the `codes` collection,
+  versions 1, 1, 3), and are not used in any analysis. Coder B recodes all 40
+  from the start, so R004's planned recode (it gained a source in 1.12.2) is
+  covered.
+- The sheet keeps a copy in the browser; its storage key was changed
+  (`t12-codes` to `t12-codes-reset-2026-11-18`) so the old browser copy is not
+  loaded again. No other change; republished at the same address (version 6).
