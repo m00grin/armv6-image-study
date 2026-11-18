@@ -80,6 +80,91 @@ FIXES['silkeh/alertmanager_matrix (GitHub mirror of gitlab.com/slxh/matrix/alert
 FIXES.update({"storj/edge": "the release path (`Jenkinsfile.private` runs `make images` and `make push-images`) builds the binaries with `scripts/build_components_linux.sh`, which loops `GOARCH=${ARCH}` over `arm arm64 amd64` with no `GOARM` (line 12). Cross-compiled, Go then defaults to `GOARM=7` (`go help environment`), and the `arm32v6` image gets that binary. `scripts/integration_tests_build_image.sh` already passes `GOARM=6`; doing the same for `arm` in `scripts/build_components_linux.sh` would fix the published images", "storj/gateway-st": "the release path (`Jenkinsfile.private` runs `make images` and `make push-images`) builds the binaries with `scripts/build_linux.sh`, which loops `GOARCH=${ARCH}` over `arm arm64 amd64` with no `GOARM` (line 11). Cross-compiled, Go then defaults to `GOARM=7` (`go help environment`), and the `arm32v6` image gets that binary. `scripts/build-image.sh` already passes `GOARM=6`; doing the same for `arm` in `scripts/build_linux.sh` would fix the published images", "bl4ko/netbox-ssot": "the Dockerfile cross-compiles from `$BUILDPLATFORM` with `GOARCH=$TARGETARCH` and no `GOARM` (the image does not use the goreleaser builds), and Go's cross-compiler then defaults to `GOARM=7` (`go help environment`). Adding `ARG TARGETVARIANT` and `GOARM=${TARGETVARIANT#v}` to the build step gives `GOARM=6` for `linux/arm/v6`"})  # verified 2026-11-18, second look
 
 
+# Clear layout (request in chat): What's wrong / Why / How to fix.
+GO_WHY = ("Your Dockerfile cross-compiles Go from `$BUILDPLATFORM` with `GOARCH=${TARGETARCH}` but no `GOARM`. "
+          "When Go cross-compiles for `arm` without `GOARM`, it defaults to `GOARM=7` (ARMv7; see `go help environment`), "
+          "so the `linux/arm/v6` image gets an ARMv7 binary.")
+GO_FIX = ["Pass `GOARM` from the target variant in the build stage:", "", "```dockerfile", "ARG TARGETVARIANT",
+          "RUN GOARM=${TARGETVARIANT#v} GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build ...", "```", "",
+          "For `linux/arm/v6`, `TARGETVARIANT` is `v6`, so this gives `GOARM=6`; `linux/arm/v7` gets `GOARM=7`. "
+          "Go reads `GOARM` only when `GOARCH=arm`, so the other platforms are unaffected."]
+def pip_fix(pkgs, extra=""):
+    return ["Have pip build these packages from source on arm/v6 only:", "", "```dockerfile", "ARG TARGETVARIANT",
+            f'RUN if [ "$TARGETVARIANT" = "v6" ]; then export PIP_NO_BINARY="{pkgs}"; fi; \\', "    pip install ...",
+            "```", "", "Building from source needs a compiler in that stage (for example `apk add gcc musl-dev`)." + extra]
+PIP_WHY = ("pip runs under QEMU during the arm/v6 build. QEMU's default CPU reports `armv7l`, so pip installs the "
+           "`armv7l` wheels, whose compiled modules need ARMv7.")
+DROP = "Or, if no one needs ARMv6, drop `linux/arm/v6` from the platform list."
+HOWTO = {
+ "olareg/olareg": (GO_WHY, GO_FIX), "regclient/regclient": (GO_WHY, GO_FIX), "kjanat/chatlogger-api-go": (GO_WHY, GO_FIX),
+ "sentriz/gonic": (GO_WHY, GO_FIX), "AlexxIT/go2rtc": (GO_WHY, GO_FIX), "digitalis-io/vals-operator": (GO_WHY, GO_FIX),
+ "bl4ko/netbox-ssot": (GO_WHY + " (The image is built by the Dockerfile, not from the goreleaser builds.)", GO_FIX),
+ "vgist/dockerfiles": (GO_WHY.replace("Your Dockerfile", "`frp/Dockerfile`"), GO_FIX),
+ "silkeh/alertmanager_matrix (GitHub mirror of gitlab.com/slxh/matrix/alertmanager_matrix)": (
+     GO_WHY + " (I'm filing this on the GitHub mirror; I see the project's home is on GitLab, so feel free to move it.)", GO_FIX),
+ "theohbrothers/docker-terraform": ("For `linux/arm/v6` the image downloads the upstream `linux_arm` release binary "
+     "(the `armhf` mapping in `generate/functions/Generate-DownloadBinary.ps1`). That binary is built with `GOARM=7`, so it "
+     "cannot run on ARMv6, and nothing in this repository can change that.",
+     ["Drop `linux/arm/v6` from the platform lists (`generate/definitions/VARIANTS.ps1`), unless upstream starts "
+      "publishing an ARMv6 build."]),
+ "theohbrothers/docker-kubectl": ("For `linux/arm/v6` the image downloads the upstream `linux_arm` release binary "
+     "(the `armhf` mapping in `generate/functions/Generate-DownloadBinary.ps1`). That binary is built with `GOARM=7`, so it "
+     "cannot run on ARMv6, and nothing in this repository can change that.",
+     ["Drop `linux/arm/v6` from the platform lists (`generate/definitions/VARIANTS.ps1`), unless upstream starts "
+      "publishing an ARMv6 build."]),
+ "0xJacky/nginx-ui": ("Your own `nginx-ui` binaries are fine: the workflow builds `GOARM` 7, 6, and 5 and copies the "
+     "matching one. The broken files are s6-overlay's (`execline` and the rest): the Dockerfile maps `arm/v6` to "
+     "`S6_ARCH=\"arm\"`, which is s6-overlay's ARMv7 build.",
+     ["Use s6-overlay's ARMv6 build for `arm/v6`. Its README lists `armhf` for `arm/v6` (\"Raspberry Pi 1\"):", "",
+      "```diff", '-    "arm/v6"*) S6_ARCH="arm" ;; \\', '+    "arm/v6"*) S6_ARCH="armhf" ;; \\', "```"]),
+ "storj/edge": ("The release path (`Jenkinsfile.private` runs `make images` and `make push-images`) builds the binaries "
+     "with `scripts/build_components_linux.sh`, which loops `GOARCH=${ARCH}` over `arm arm64 amd64` with no `GOARM` "
+     "(line 12). Cross-compiled, Go then defaults to `GOARM=7`, and the `arm32v6` image gets that binary.",
+     ["Add `GOARM=6` to that `go build` line, as `scripts/integration_tests_build_image.sh` already does:", "",
+      "```sh", "CGO_ENABLED=0 GOOS=linux GOARCH=${ARCH} GOARM=6 go build ...", "```", "",
+      "Go reads `GOARM` only for `GOARCH=arm`, so the arm64 and amd64 builds stay the same."]),
+ "storj/gateway-st": ("The release path (`Jenkinsfile.private` runs `make images` and `make push-images`) builds the "
+     "binaries with `scripts/build_linux.sh`, which loops `GOARCH=${ARCH}` over `arm arm64 amd64` with no `GOARM` "
+     "(line 11). Cross-compiled, Go then defaults to `GOARM=7`, and the `arm32v6` image gets that binary.",
+     ["Add `GOARM=6` to that `go build` line, as `scripts/build-image.sh` already does:", "",
+      "```sh", "CGO_ENABLED=0 GOOS=linux GOARCH=${ARCH} GOARM=6 go build ...", "```", "",
+      "Go reads `GOARM` only for `GOARCH=arm`, so the arm64 and amd64 builds stay the same."]),
+ "manbearwiz/youtube-dl-server": (PIP_WHY + " Here: `charset-normalizer`, `markupsafe`, and `websockets`.",
+     pip_fix("charset-normalizer,markupsafe,websockets", " Your Dockerfile already installs `gcc` and `libc-dev`.")),
+ "msroest/sabnzbd_exporter": (PIP_WHY + " Here: `charset-normalizer`.", pip_fix("charset-normalizer")),
+ "infinityofspace/certbot_dns_duckdns": (PIP_WHY + " Here: `charset-normalizer` (pip prefers the wheel even though the "
+     "build stage has `gcc`).", pip_fix("charset-normalizer", " Your build stage already has `gcc` and `musl-dev`.")),
+ "certbot/certbot": (PIP_WHY + " Here: `charset-normalizer`, and `uv`, whose wheel holds an ARMv7 binary.",
+     pip_fix("charset-normalizer") + ["", "`uv` has no ARMv6 build in its wheels, so on arm/v6 it needs building from "
+                                         "source or leaving out of the image."]),
+ "a1ex4/ownfoil": (PIP_WHY + " Here: `charset-normalizer` and `markupsafe`.",
+     pip_fix("charset-normalizer,markupsafe", " Your Dockerfile already special-cases `linux/arm/v6`, so it can go there.")),
+ "qd-today/qd": (PIP_WHY + " Here: `aiohttp`, `charset-normalizer`, `frozenlist`, `markupsafe`, `multidict`, `propcache`, "
+     "and `yarl`.", pip_fix("aiohttp,charset-normalizer,frozenlist,markupsafe,multidict,propcache,yarl",
+                            " This belongs in the lite line, which builds `linux/arm/v6`.")),
+ "P3TERX/Aria2-Pro-Docker": ("The image installs `aria2c` with `aria2-install.sh` from P3TERX/Aria2-Pro-Core, which maps "
+     "every `arm*` machine to the `armhf` static build. That build is cross-compiled with `arm-linux-gnueabihf` and comes "
+     "out ARMv7 (Thumb-2, VFPv3, NEON).",
+     ["Publish an ARMv6 `armhf` build in Aria2-Pro-Core (compiled for ARMv6, for example `-march=armv6 -mfpu=vfp "
+      "-mfloat-abi=hard` with a toolchain that supports it), and have the installer pick it for `armv6l`. Or drop "
+      "`linux/arm/v6` from this image's platforms."]),
+ "lpsm-dev/docker-crypto-miner": ("`xmrig` is compiled in the image while QEMU's default CPU reports `armv7l`. xmrig's "
+     "`cmake/cpu.cmake` then sets `ARM_TARGET=7`, and `cmake/flags.cmake` adds `-march=armv7-a -mfpu=neon`.",
+     ["Tell xmrig's CMake the real target on arm/v6:", "", "```sh",
+      'if [ "$TARGETVARIANT" = "v6" ]; then ARM="-DARM_TARGET=6"; fi', "cmake .. $ARM ...", "```", "",
+      "xmrig adds ARM flags only when `ARM_TARGET` is greater than 6, so the compiler's own ARMv6 default is used. "
+      "(The build stage needs `ARG TARGETVARIANT`.)"]),
+ "hashicorp/actions-docker-build (one issue for 6 HashiCorp images)": ("The product workflows (for example "
+     "`hashicorp/packer` and `hashicorp/envconsul`, `.github/workflows/build.yml`) build the `arm` binary with "
+     "`goarch: arm` and no `GOARM`, so it comes out `GOARM=7` (Go's cross-compile default). This action's "
+     "`arm_version` input defaults to `\"6\"`, so the image is published as `linux/arm/v6` with an ARMv7 binary inside.",
+     ["Either of these would fix it:", "", "- build the `arm` binaries with `GOARM=6` (in `hashicorp/consul`, "
+      "`.github/workflows/build-distros.yml` already builds one, but it is not the one in the image), or",
+      "- pass `arm_version: \"7\"`, so the image is labeled `linux/arm/v7`. Docker on an ARMv6 board then refuses "
+      "it instead of starting something that crashes."]),
+}
+
+
 def runs(paths):
     d = collections.defaultdict(lambda: collections.defaultdict(set))
     for p in paths:
@@ -127,7 +212,7 @@ def main():
             continue
         out += ["**Title:** `linux/arm/v6` image crashes on Raspberry Pi Zero W (ARMv6)", "",
                 "> Hi! I'm running a study of container images published for `linux/arm/v6` (Raspberry Pi Zero,",
-                "> Zero W, Pi 1), testing them on a real Pi Zero W.", ">"]
+                "> Zero W, Pi 1), testing them on a real Pi Zero W.", ">", "> **What's wrong**", ">"]
         fixes, how = [], []
         for n in ns:
             row = rows[n - 1]
@@ -155,18 +240,17 @@ def main():
                 res += f", and so is `{' '.join(t2['argv'])}`" if t2sig == t1sig else \
                     f"; `{' '.join(t2['argv'])}` is {SIG[t2sig]}"
             many = f", one of {len(bad)} such files" if len(bad) > 1 else ""
-            out += [f"> **`{name}`** (arm/v6 manifest `{row['armv6_digest']}`): `{f.get('path')}` is {what}{many}. "
-                    f"On a Raspberry Pi Zero W, {res}, in 5 of 5 runs.", ">"]
+            out += [f">   - **`{name}`** (arm/v6 manifest `{row['armv6_digest']}`): `{f.get('path')}` is {what}{many}. "
+                    f"On a Raspberry Pi Zero W, {res}, in 5 of 5 runs."]
             ent = "" if not cmd else f" --entrypoint {t2['argv'][0]}"
             args = "" if not cmd else " " + " ".join(f'"{a}"' if " " in a else a for a in t2["argv"][1:])
             how.append(f">   - `{name}`: `docker run --rm --init --network none --platform linux/arm/v6{ent} "
                        f"{image}{args}`; {check}.")
-        why = FIXES.get(t)
-        out += ["> Under QEMU's default CPU, which is ARMv7, the same image runs, which is likely why CI does not",
-                "> catch this.", ">",
-                (f"> What I found in your build files: {why}." if why else
-                 f"> A likely fix (**to verify** against your build): {fixes[0]}."), ">",
-                "> How I tested, so you can check it:", f">   - Board: {BOARD}; 5 runs each."]
+        why, fix = HOWTO[t]
+        q = lambda lines: [("> " + ln) if ln else ">" for ln in lines]
+        out += [">", "> **Why**", ">", f"> {why} Under QEMU's default CPU (ARMv7) the same image runs, which is likely "
+                "why CI doesn't catch it.", ">", "> **How to fix**", ">"] + q(fix) + [">", f"> {DROP}", ">",
+                "> **How I tested, so you can check it**", ">", f">   - Board: {BOARD}; 5 runs each."]
         out += how
         out += [">   - Without a Pi: on an x86 machine with QEMU binfmt, the same command with "
                 "`-e QEMU_CPU=arm1176` (QEMU's ARMv6 model) is killed by SIGILL; without it, it runs.", ">",

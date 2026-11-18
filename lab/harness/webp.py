@@ -3,6 +3,7 @@
 
     python3 -E -s lab/harness/webp.py --platform E           (workstation: E-bookworm, E-trixie on P1 and P2)
     python3 -E -s lab/harness/webp.py --platform P3 --ssh <target>   (native on a board; also P4)
+    python3 -E -s lab/harness/webp.py --platform P4 --ssh <target> --environments   (protocol 1.16)
 
 E: builds armv6study-webp-<release>:1.9 FROM the imported base images with
 decode.py and the two files, records the image IDs, then runs, in this order:
@@ -14,6 +15,14 @@ caps, 60 s limit, one at a time.
 Board: copies decode.py and the files to a new temporary directory on the board,
 records the SHA-256 and package version of the board's libwebp, runs each file 5
 times natively (`timeout 60 python3 -I`), then removes the directory.
+
+Environments on a board (protocol 1.16): for E-bookworm, then E-trixie, check
+the ready state, load armv6study-webp-<release>:1.9 from
+lab/tools/images/armv6study-webp-<release>-1.9.tar.gz (unless already there),
+check that its ID is one of the saved image's own digests, run the E matrix for
+that image (W1 and W2, 5 repeats; for E-trixie also --force-c once each) with
+T10's container settings minus the memory caps (the boards have no memory
+cgroup), then remove the image if this run loaded it.
 
 Outcomes as protocol section 6: ok (exit 0 and the reference MD5),
 ok-wrong-output, crash-sigill, crash-other, error, stopped-at-limit. Records in
@@ -197,18 +206,98 @@ def board(cfg, rec, platform, target):
         ssh(target, f"rm -rf -- {tmp}")
 
 
+def tar_ids(path):
+    """Index, manifest, and config digests of a saved image (not attestations), as t6.py."""
+    import tarfile
+    ids = set()
+    with tarfile.open(path, "r:gz") as t:
+        def blob(d):
+            return json.load(t.extractfile(f"blobs/sha256/{d.split(':')[1]}"))
+        for m in json.load(t.extractfile("index.json"))["manifests"]:
+            ids.add(m["digest"])
+            todo = [blob(m["digest"])]
+            while todo:
+                doc = todo.pop()
+                for mm in doc.get("manifests", []):
+                    if mm.get("platform", {}).get("architecture") == "unknown":
+                        continue
+                    ids.add(mm["digest"])
+                    todo.append(blob(mm["digest"]))
+                if "config" in doc:
+                    ids.add(doc["config"]["digest"])
+    return sorted(ids)
+
+
+def environments(cfg, rec, platform, target):
+    sys.path.insert(0, HERE)
+    import batch
+    ref = json.load(open(REF_FILE))["rgba_md5"]
+    cfg["environments"] = {}
+    for rel in ("bookworm", "trixie"):
+        tag = f"armv6study-webp-{rel}:1.9"
+        tar = os.path.join(LAB, "tools", "images", f"armv6study-webp-{rel}-1.9.tar.gz")
+        env = {"image": tag, "tar_sha256": None, "loaded": False}
+        cfg["environments"][rel] = env
+        if not batch.check_ready(platform, target, lambda m: print(m.replace(target, "<board>"), flush=True)):
+            cfg["stopped_early"] = f"ready state not met before E-{rel}"
+            return
+        ids = tar_ids(tar)
+        env["tar_ids"] = ids
+        if ssh(target, f"docker image inspect {tag}").returncode != 0:
+            t0 = time.monotonic()
+            with open(tar, "rb") as f:
+                r = subprocess.run(["ssh", "-o", "BatchMode=yes", target, "gunzip | docker load"], stdin=f,
+                                   capture_output=True, text=True, timeout=7200)
+            env.update({"loaded": r.returncode == 0, "load_s": round(time.monotonic() - t0, 1)})
+            if r.returncode:
+                cfg["stopped_early"] = f"load of {tag} failed: {r.stderr[-200:]}"
+                return
+        got = ssh(target, f"docker image inspect --format '{{{{.Id}}}}' {tag}").stdout.strip()
+        env["board_image_id"] = got
+        if got not in ids:
+            cfg["stopped_early"] = f"{tag} on the board is {got}, not one of {ids}"
+            return
+        try:
+            runs = [(clip, rep, False) for clip in FILES for rep in range(1, REPEATS + 1)]
+            if rel == "trixie":
+                runs += [(clip, 1, True) for clip in FILES]
+            for clip, rep, force_c in runs:
+                inner = (f"docker run --rm --init --network none --dns 192.0.2.1 --dns-search . --platform linux/arm/v6 "
+                         f"{tag} timeout {LIMIT} python3 -I /t10/decode.py /t10/{clip}" + (" --force-c" if force_c else ""))
+                start = utc()
+                rc, stopped, parsed, err, wall, _ = run_cmd(["ssh", "-n", "-o", "BatchMode=yes", target, inner])
+                if rc == 124:
+                    stopped = True
+                oc = classify(rc, stopped, parsed, ref[clip]) if rc != 255 else "infra"
+                rec.record({"test": "T10", "env": f"E-{rel}", "platform": platform, "clip": clip, "repeat": rep,
+                            "force_c": force_c, "outcome": oc, "exit_code": rc, "result": parsed,
+                            "start_utc": start, "wall_s": round(wall, 3)}, err)
+        finally:
+            if env["loaded"]:
+                env["removed"] = ssh(target, f"docker image rm {tag}", timeout=600).returncode == 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--platform", required=True, choices=["E", "P3", "P4"])
     ap.add_argument("--ssh")
+    ap.add_argument("--environments", action="store_true", help="protocol 1.16: T10's E images on a board")
     a = ap.parse_args()
+    if a.environments and a.platform == "E":
+        ap.error("--environments is for a board")
     if (a.platform == "E") == bool(a.ssh):
         ap.error("--ssh is required for P3 and P4, and not allowed for E")
     rec = Recorder(a.platform)
     cfg = {"run_id": os.path.basename(rec.dir), "test": "T10", "protocol_version": PROTOCOL_VERSION,
            "platform": a.platform, "limit_s": LIMIT, "repeats": REPEATS, "files": FILES, "started_utc": utc()}
     print(f"run {cfg['run_id']}", flush=True)
-    workstation(cfg, rec) if a.platform == "E" else board(cfg, rec, a.platform, a.ssh)
+    if a.platform == "E":
+        workstation(cfg, rec)
+    elif a.environments:
+        cfg["mode"] = "environments (protocol 1.16)"
+        environments(cfg, rec, a.platform, a.ssh)
+    else:
+        board(cfg, rec, a.platform, a.ssh)
     cfg["finished_utc"] = utc()
     json.dump(cfg, open(os.path.join(rec.dir, "config.json"), "w"), indent=1)
     print(f"done: {rec.n} runs", flush=True)

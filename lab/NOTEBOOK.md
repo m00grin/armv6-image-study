@@ -1986,3 +1986,12 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - [proposals/webp-bookworm-1.16.md](proposals/webp-bookworm-1.16.md), draft
   fdc785a, approved in chat ("Approve 1.16"). Version strings set to 1.16. Runs
   wait until the disclosure batch is sent.
+- Protocol 1.16 preparation: `webp.py --environments` (board mode for T10's E
+  images: ready check, load, ID check against the saved image's own digests, the
+  E matrix without memory caps, removal). Images saved:
+  `armv6study-webp-bookworm-1.9.tar.gz` (SHA-256 `ba2cb8c42f8c1cec...`) and
+  `armv6study-webp-trixie-1.9.tar.gz` (`fd8fefa5af5bbf74...`); each contains the image ID
+  recorded in `2026-11-17-webp-E-1`. Not run yet (after the disclosure batch).
+- Disclosure drafts reworded on request ("make the solution a little clearer"):
+  every issue now has **What's wrong**, **Why**, and **How to fix** sections,
+  with the change as a code block where there is one. Facts unchanged.
