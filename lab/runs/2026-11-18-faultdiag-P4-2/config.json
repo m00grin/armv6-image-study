@@ -1,0 +1,55 @@
+{
+ "run_id": "2026-11-18-faultdiag-P4-2",
+ "test": "T5/4b fault diagnostic (not a result)",
+ "protocol_version": "1.13.1",
+ "platform": "P4",
+ "harness_commit": "3539728",
+ "print_fatal_signals_before": "1",
+ "cases": [
+  [
+   "L64",
+   "T1",
+   null
+  ],
+  [
+   "L66",
+   "T1",
+   null
+  ]
+ ],
+ "started_utc": "2026-11-18T14:19:50.240807Z",
+ "pulls": [
+  {
+   "ref": "mirror.gcr.io/nriver/trilium-cn@sha256:9a4234c46dcb2de1e4d1f2d5472db09ed23b0be1d6354c3da53bf3363794a522",
+   "source": "mirror.gcr.io",
+   "preexisting": false,
+   "exit_code": 1,
+   "stderr": "ad requests to external upstream hosts per organization per host in the US multi-region' and limit 'Read requests to external upstream hosts per organization per host in the US multi-region per minute per host' of service 'artifactregistry.googleapis.com' for consumer 'project_number:342927644502'.\n"
+  },
+  {
+   "ref": "nriver/trilium-cn@sha256:9a4234c46dcb2de1e4d1f2d5472db09ed23b0be1d6354c3da53bf3363794a522",
+   "source": "registry-1.docker.io",
+   "preexisting": false,
+   "exit_code": 0,
+   "stderr": "",
+   "removed": true
+  },
+  {
+   "ref": "mirror.gcr.io/bonukai/mediatracker@sha256:9263e05c6a1cb3c5e50f73c569cfaea4416614e588c5ee9b94b4c19eeb118c3f",
+   "source": "mirror.gcr.io",
+   "preexisting": false,
+   "exit_code": 1,
+   "stderr": "ad requests to external upstream hosts per organization per host in the US multi-region' and limit 'Read requests to external upstream hosts per organization per host in the US multi-region per minute per host' of service 'artifactregistry.googleapis.com' for consumer 'project_number:342927644502'.\n"
+  },
+  {
+   "ref": "bonukai/mediatracker@sha256:9263e05c6a1cb3c5e50f73c569cfaea4416614e588c5ee9b94b4c19eeb118c3f",
+   "source": "registry-1.docker.io",
+   "preexisting": false,
+   "exit_code": 0,
+   "stderr": "",
+   "removed": true
+  }
+ ],
+ "print_fatal_signals_after": "1",
+ "finished_utc": "2026-11-18T14:38:26.480883Z"
+}

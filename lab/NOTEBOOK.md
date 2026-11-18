@@ -1729,3 +1729,37 @@ refused it), which the scanner did not class as mislabeled.
     run from there faults.
 - So on P2 the fault is two instructions past where the real CPU should trap.
   Section 3a (P4 registers) checks the other side.
+
+### 14:19 to 14:45: protocol 1.13.1 section 3a, fault registers on the Zero W
+
+- `kernel.print-fatal-signals` set to 1 by the user (`sudo`), read back as 1;
+  afterward set to 0 by the user and read back as 0 at 14:47:34Z, no
+  containers left on the board. Images pulled from Docker Hub
+  (`mirror.gcr.io` refused again) and removed after.
+- **`2026-11-18-faultdiag-P4-2`** (14:19:50 to 14:38:26): image 64 T1, SIGILL;
+  image 66 T1 **stopped at 30 s, no signal. My error:** `faultdiag.py`'s list
+  cases took the controls' 30 s T1 limit from `run.py`, not T11's 60 s, which
+  section 3 of the proposal states. In T11, 66 crashed at 30.2 to 34.5 s, so
+  the run ended just before. Fixed (57f3b8f) while the setting was still 1, and
+  66 was run again. Run 2's 66 record is kept and is not a result.
+- **`2026-11-18-faultdiag-P4-3`** (14:39:02 to 14:44:59): image 66 T1, 60 s
+  limit, SIGILL.
+- **Both predictions (section 4) met:**
+
+  | Image | Signal | ISA | PC | Expected low bits | r2 | r3 |
+  |---|---|---|---|---|---|---|
+  | 64 trilium-cn | 4 | Thumb | `b3ecd6d2` | `6d2` | `0000031c` | `00000000` |
+  | 66 mediatracker | 4 | Thumb | `b132c712` | `712` | `00000310` | `00000000` |
+
+  The PC is the `cbz r3` in `frame_dummy` of `better_sqlite3.node`. The
+  registers show the five instructions before it ran: r2 holds exactly the
+  literal loaded by `ldr r2, [pc, #28]` in each file (`0x31c` at `0xa6ec` in
+  64's, `0x310` at `0xa72c` in 66's), and r3 is the loaded GOT entry, 0, that
+  `cbz` tests. In 64, `0x31c` is also QEMU's SIGSEGV address on P2 (3b), which
+  fits QEMU running on with r2 unchanged.
+- **Conclusion for 64 and 66:** the real ARM1176 traps on CBZ, as ARM DDI 0100I
+  A6.8 says it must. QEMU's arm1176 model executes CBZ, then decodes the next
+  Thumb-2 halfword as a lone BLX suffix and crashes in the loader. The T11
+  disagreement comes from QEMU, and the real CPU is right. Images whose flagged
+  code starts with a 16-bit ARMv6T2 instruction can therefore be classed by
+  QEMU arm1176 as SIGSEGV, not SIGILL. T11's tables are unchanged.

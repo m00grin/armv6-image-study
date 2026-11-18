@@ -1,0 +1,15 @@
+### L66-T1-default (2026-11-18T14:43:33.810443Z)
+[54762.029600] Call trace: 
+[55239.954256] node: node: potentially unexpected fatal signal 4.
+[55239.954316] CPU: 0 UID: 1000 PID: 2407 Comm: node Tainted: G         C          6.18.60+rpt-rpi-v6 #1 VOLUNTARY  Raspbian 1:6.18.60-1+rpt1 
+[55239.954347] Tainted: [C]=CRAP
+[55239.954356] Hardware name: BCM2835
+[55239.954365] PC is at 0xb132c712
+[55239.954387] LR is at 0xb6f88238
+[55239.954399] pc : [<b132c712>]    lr : [<b6f88238>]    psr: 80000030
+[55239.954412] sp : bee2a798  ip : b6f7d9c0  fp : b6fbda10
+[55239.954424] r10: b6fcf494  r9 : b6fcf4f0  r8 : 0470ced0
+[55239.954435] r7 : b144f4f4  r6 : b144f4f0  r5 : b44c5cdc  r4 : b43eb9f0
+[55239.954449] r3 : 00000000  r2 : 00000310  r1 : bee2a7a4  r0 : 00000000
+[55239.954461] Flags: Nzcv  IRQs on  FIQs on  Mode USER_32  ISA Thumb  Segment user
+[55239.954477] Control: 00c5387d  Table: 06754008  DAC: 00000055
