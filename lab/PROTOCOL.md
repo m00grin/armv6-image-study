@@ -1,6 +1,6 @@
 # Test protocol
 
-**Version 1.12.2, 2026-11-17.** 1.0 (approved) plus: 1.1 set the T2 time limit
+**Version 1.13, 2026-11-18.** 1.0 (approved) plus: 1.1 set the T2 time limit
 (section 5) and which ready-state checks apply to the workstation (section 4); 1.2
 runs every container with `--init` (section 5), both before any run; 1.3 adopts the
 disassembly and benchmark tools in
@@ -34,7 +34,13 @@ explicitly each repository claims ARMv6 support, from
 repository was read for it. Amendment 1.12.1 (same file) completes the sources
 for GHCR images from GitHub's package-to-repository link, before any coding. Amendment
 1.12.2 finds the source repository of Docker Hub images by fixed rules with
-evidence, before coder A and with 3 of coder B's 40 coded.
+evidence, before coder A and with 3 of coder B's 40 coded. 1.13 fixes how T11
+compares crash signals on real ARMv6 (a CPU fault is SIGILL, SIGTRAP, SIGBUS, or
+SIGSEGV not seen on P1; the 1.11 SIGILL-only comparison is still reported), and
+adds two checks before T11 on P4: the exit-status probes in `lab/probes-1.13/`
+and a one-time fault-address diagnostic on P4, from
+[proposals/signals-1.13.md](proposals/signals-1.13.md), approved after the first
+P4 batch and before any T11 run on P4.
 
 This protocol checks the scanner's static verdicts by running the flagged code, on
 real ARMv6 and ARMv8 boards and under emulation, and measures each run. Every run

@@ -1,6 +1,7 @@
 # Proposal for protocol 1.13: how crash signals are compared on real ARMv6 (T11, T5)
 
-**Status: draft, not approved.** Written after the first P4 batch
+**Status: approved 2026-11-18 as protocol 1.13** (approval in chat: "Approve
+1.13"). Written (7cdb7f9) after the first P4 batch
 (`2026-11-17-P4-1`, `2026-11-18-probes-P4-1`) and before any T11 run on P4.
 No T11 image has been run on P4. The P4 control and probe results are known and
 are the reason for this proposal.

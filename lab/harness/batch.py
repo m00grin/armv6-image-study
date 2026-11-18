@@ -35,7 +35,8 @@ ROOT = os.path.dirname(LAB)
 BOARDS_FILE = os.path.expanduser("~/.config/armv6-image-study/boards.env")
 BOARD_OF = {"P3": "zero2w", "P4": "zerow"}
 TESTS = {"controls": ("run.py", ""), "decode": ("decode.py", "decode-"), "probes": ("probes.py", "probes-"),
-         "bench": ("bench.py", "bench-"), "webp": ("webp.py", "webp-"), "t11": ("t11.py", "t11-")}
+         "bench": ("bench.py", "bench-"), "webp": ("webp.py", "webp-"), "t11": ("t11.py", "t11-"),
+         "probes113": ("probes.py --set 1.13", "probes113-")}
 LOAD_WAIT_S, LOAD_POLL_S = 600, 30
 
 
@@ -148,10 +149,11 @@ def main():
     log(f"batch: {' '.join(a.steps)}")
     for platform, test, target in plan:
         script, prefix = TESTS[test]
-        cmd = [sys.executable, "-E", "-s", os.path.join(HERE, script), "--platform", platform]
+        script, *extra = script.split()
+        cmd = [sys.executable, "-E", "-s", os.path.join(HERE, script), *extra, "--platform", platform]
         if target:
             cmd += ["--ssh", target]
-        shown = f"{script} --platform {platform}" + (f" --ssh <{BOARD_OF[platform]}>" if target else "")
+        shown = " ".join([script, *extra]) + f" --platform {platform}" + (f" --ssh <{BOARD_OF[platform]}>" if target else "")
         log(f"step {platform}:{test}: {shown}")
         if a.dry_run:
             continue

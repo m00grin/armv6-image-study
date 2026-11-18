@@ -1419,3 +1419,26 @@ held). Run records below, as written by `notebook-entry.py`:
   protocol amendment (to be proposed, needs approval) that fixes how crash
   signals are compared, written before any T11 run on P4. The predictions
   above stay as they were; the misses stand as misses.
+
+### Protocol 1.13 approved
+
+- **Protocol 1.13 approved** ("Approve 1.13"), from
+  [proposals/signals-1.13.md](proposals/signals-1.13.md) (draft 7cdb7f9), after
+  the first P4 batch and before any T11 run on P4. Harness version strings are
+  now 1.13 (`run.py`, `probes.py`, `decode.py`, `webp.py`, `sweep.py`,
+  `bench.py`); nothing else in those tests changed.
+- **Section 2's source, checked:** ARM DDI 0100I, A7.1.17 "BL, BLX (1)": before
+  Thumb-2, BL and BLX are two 16-bit instructions (H == 10 sets LR; H == 11 or
+  01 branches), and an unpaired half is UNPREDICTABLE. Read from a copy whose
+  SHA-256 is `c441eb7f981f3beb5ad901716808cd54d86e9b41aa68b42a2ce9701831b0b7ea`.
+- **zerow, read-only:** `kernel.print-fatal-signals` is 0; `dmesg` readable.
+- **Section 4a probes built:** `lab/probes-1.13/make-probes.py` (same pinned
+  assembler, linker, and flags as `lab/probes/`), two Thumb probes that exit
+  with r0. Disassembly: `thumb2-addw-r0` holds `f100 0001` like `thumb2-addw`.
+  Image `armv6study-probe:1.13` (`FROM scratch`, same Dockerfile as 1.5),
+  index `sha256:416c6253...`, saved as `lab/tools/images/armv6study-probe-1.13.tar.gz`
+  (SHA-256 `da26bc9c62c15b53cf7a5875484c40eddce254dc98547d3b198ed300d5b89811`).
+  The 1.5 probes and image are unchanged (`sha256sum -c` passes).
+  `probes.py --set 1.13` runs them (outcome `exit-<n>`); batch step
+  `probes113`. Expected outcomes: [probes-1.13/EXPECTED.md](probes-1.13/EXPECTED.md),
+  committed before any run.
