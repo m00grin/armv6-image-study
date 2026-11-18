@@ -1,0 +1,135 @@
+[1;31m
+ _   _      _    ___  _           _  __   __
+| \ | |    | |  / _ \| |         | | \ \ / /
+|  \| | ___| |_/ /_\ \ | ___ _ __| |_ \ V /
+| .   |/ _ \ __|  _  | |/ _ \  __| __|/   \
+| |\  |  __/ |_| | | | |  __/ |  | |_/ /^\ \
+\_| \_/\___|\__\_| |_/_|\___|_|   \__\/   \/
+[0m   Network intruder and presence detector.
+   https://netalertx.com
+
+
+Startup pre-checks
+--> data migration.sh 
+--> capabilities audit.sh 
+--> mounts.py 
+mounts.py: FAILED with 126
+Failure detected in: /entrypoint.d/15-mounts.py
+--> first run config.sh 
+--> first run db.sh 
+--> mandatory folders.sh 
+--> apply conf override.sh 
+--> override individual settings.sh 
+--> host optimization.sh 
+--> writable config.sh 
+--> nginx config.sh 
+--> expected user id match.sh 
+--> host mode network.sh 
+--> excessive capabilities.sh 
+══════════════════════════════════════════════════════════════════════════════
+⚠️  Warning: Excessive capabilities detected (bounding caps: 0x00000000a80425fb).
+
+    Only CHOWN, SETGID, SETUID, NET_ADMIN, NET_BIND_SERVICE, and NET_RAW are
+    required in this container. Please remove unnecessary capabilities.
+
+    https://docs.netalertx.com/docker-troubleshooting/excessive-capabilities
+══════════════════════════════════════════════════════════════════════════════
+--> appliance integrity.sh 
+══════════════════════════════════════════════════════════════════════════════
+⚠️  Warning: Container is running as read-write, not in read-only mode.
+
+    Please mount the root filesystem as --read-only or use read_only: true
+    https://docs.netalertx.com/docker-troubleshooting/read-only-filesystem
+══════════════════════════════════════════════════════════════════════════════
+--> ports available.sh 
+Container startup checks failed with exit code 126.
+[1;31m
+ _   _      _    ___  _           _  __   __
+| \ | |    | |  / _ \| |         | | \ \ / /
+|  \| | ___| |_/ /_\ \ | ___ _ __| |_ \ V /
+| .   |/ _ \ __|  _  | |/ _ \  __| __|/   \
+| |\  |  __/ |_| | | | |  __/ |  | |_/ /^\ \
+\_| \_/\___|\__\_| |_/_|\___|_|   \__\/   \/
+[0m   Network intruder and presence detector.
+   https://netalertx.com
+
+
+Startup pre-checks
+--> data migration.sh 
+--> capabilities audit.sh 
+--> mounts.py 
+mounts.py: FAILED with 126
+Failure detected in: /entrypoint.d/15-mounts.py
+--> first run config.sh 
+--> first run db.sh 
+--> mandatory folders.sh 
+--> apply conf override.sh 
+--> override individual settings.sh 
+--> host optimization.sh 
+--> writable config.sh 
+--> nginx config.sh 
+--> expected user id match.sh 
+--> host mode network.sh 
+--> excessive capabilities.sh 
+══════════════════════════════════════════════════════════════════════════════
+⚠️  Warning: Excessive capabilities detected (bounding caps: 0x00000000a80425fb).
+
+    Only CHOWN, SETGID, SETUID, NET_ADMIN, NET_BIND_SERVICE, and NET_RAW are
+    required in this container. Please remove unnecessary capabilities.
+
+    https://docs.netalertx.com/docker-troubleshooting/excessive-capabilities
+══════════════════════════════════════════════════════════════════════════════
+--> appliance integrity.sh 
+══════════════════════════════════════════════════════════════════════════════
+⚠️  Warning: Container is running as read-write, not in read-only mode.
+
+    Please mount the root filesystem as --read-only or use read_only: true
+    https://docs.netalertx.com/docker-troubleshooting/read-only-filesystem
+══════════════════════════════════════════════════════════════════════════════
+--> ports available.sh 
+Container startup checks failed with exit code 126.
+[1;31m
+ _   _      _    ___  _           _  __   __
+| \ | |    | |  / _ \| |         | | \ \ / /
+|  \| | ___| |_/ /_\ \ | ___ _ __| |_ \ V /
+| .   |/ _ \ __|  _  | |/ _ \  __| __|/   \
+| |\  |  __/ |_| | | | |  __/ |  | |_/ /^\ \
+\_| \_/\___|\__\_| |_/_|\___|_|   \__\/   \/
+[0m   Network intruder and presence detector.
+   https://netalertx.com
+
+
+Startup pre-checks
+--> data migration.sh 
+--> capabilities audit.sh 
+--> mounts.py 
+mounts.py: FAILED with 126
+Failure detected in: /entrypoint.d/15-mounts.py
+--> first run config.sh 
+--> first run db.sh 
+--> mandatory folders.sh 
+--> apply conf override.sh 
+--> override individual settings.sh 
+--> host optimization.sh 
+--> writable config.sh 
+--> nginx config.sh 
+--> expected user id match.sh 
+--> host mode network.sh 
+--> excessive capabilities.sh 
+══════════════════════════════════════════════════════════════════════════════
+⚠️  Warning: Excessive capabilities detected (bounding caps: 0x00000000a80425fb).
+
+    Only CHOWN, SETGID, SETUID, NET_ADMIN, NET_BIND_SERVICE, and NET_RAW are
+    required in this container. Please remove unnecessary capabilities.
+
+    https://docs.netalertx.com/docker-troubleshooting/excessive-capabilities
+══════════════════════════════════════════════════════════════════════════════
+--> appliance integrity.sh 
+══════════════════════════════════════════════════════════════════════════════
+⚠️  Warning: Container is running as read-write, not in read-only mode.
+
+    Please mount the root filesystem as --read-only or use read_only: true
+    https://docs.netalertx.com/docker-troubleshooting/read-only-filesystem
+══════════════════════════════════════════════════════════════════════════════
+--> ports available.sh 
+Container startup checks failed with exit code 126.

@@ -1,0 +1,40 @@
+[s6-init] making user provided files available at /var/run/s6/etc...exited 0.
+[s6-init] ensuring user provided files have correct perms...exited 0.
+[fix-attrs.d] applying ownership & permissions fixes...
+[fix-attrs.d] done.
+[cont-init.d] executing container initialization scripts...
+[cont-init.d] 00-copyright: executing... 
+
+------------------------------------
+ ____ __________ _____ ____  __  __
+|  _ \___ /_   _| ____|  _ \ \ \/ /
+| |_) ||_ \ | | |  _| | |_) | \  /
+|  __/___) || | | |___|  _ <  /  \
+|_|  |____/ |_| |_____|_| \_\/_/\_\
+
+GitHub: https://github.com/P3TERX
+Blog: https://p3terx.com
+------------------------------------
+
+[cont-init.d] 00-copyright: exited 0.
+[cont-init.d] 01-set-id: executing... 
+-------------------------------------
+User UID: 65534
+User GID: 65534
+-------------------------------------
+[cont-init.d] 01-set-id: exited 0.
+[cont-init.d] 02-set-timezone: executing... 
+[cont-init.d] 02-set-timezone: exited 0.
+[cont-init.d] 08-config: executing... 
+
+[[32mINFO[0m] Downloading 'aria2.conf' ...
+
+[[31mERROR[0m] 'aria2.conf' download error, retry ...
+
+[[32mINFO[0m] Downloading 'aria2.conf' ...
+
+[[31mERROR[0m] 'aria2.conf' download error, retry ...
+
+[[32mINFO[0m] Downloading 'aria2.conf' ...
+
+[[31mERROR[0m] 'aria2.conf' download error, retry ...

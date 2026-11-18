@@ -1,0 +1,11 @@
+2026/11/18 08:14:37 [info] 10#10 discovery started
+2026/11/18 08:14:37 [notice] 10#10 module: php 8.5.10 "/usr/lib/unit/modules/php85.unit.so"
+2026/11/18 08:14:37 [info] 9#9 controller started
+2026/11/18 08:14:37 [notice] 9#9 process 10 exited with code 0
+2026/11/18 08:14:37 [info] 12#12 router started
+2026/11/18 08:14:37 [info] 12#12 OpenSSL 3.5.9 29 Sep 2026, 30500090
+2026/11/18 08:14:38 [info] 13#13 "privatebin" prototype started
+2026/11/18 08:14:38 [info] 14#14 "privatebin" application started
+2026/11/18 08:14:38 [info] 15#15 "privatebin" application started
+2026/11/18 08:15:08 [info] 23#23 "privatebin" application started
+::1 - - [18/Nov/2026:08:15:08 +0000] "GET / HTTP/1.1" 200 22835 "-" "Wget" "-"

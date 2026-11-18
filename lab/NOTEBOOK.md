@@ -1582,3 +1582,32 @@ held). Run records below, as written by `notebook-entry.py`:
   `certbot/README.rst`; the stored text is the target's, and the coder link now
   points at the target path at the same commit (the old link would have shown
   GitHub's symlink page).
+
+### 02:56 to 11:44: T11 on the Zero W (P4)
+
+- **`2026-11-18-t11-P4-1`**, `batch.py P4:t11`, protocol 1.13 (1.11's runs
+  unchanged), 02:56:37 to 11:44:29 UTC. 66 of 66 list entries handled, no stop
+  rule hit, batch exit 0. 450 runs (T1 330, T2 120).
+
+  | Test | Outcomes | Wall time, median (min to max) |
+  |---|---|---|
+  | T1 | 35 crash-other, 120 crash-sigill, 45 error, 30 exit-0, 20 infra, 70 running | 6.84 s (1.23 to 60.06) |
+  | T2 | 35 crash-other, 85 crash-sigill, 5 error, 5 exit-0 | 6.01 s (5.40 to 19.80) |
+
+- Board: every ready check read `throttled=0x0`; temperatures recorded at the
+  checks 34.7 to 49.2 C. Between images the run waited for the ready state
+  (load below 1) 64 times.
+- Pulls (`pulls.jsonl`, 74 attempts): 8 images got `toomanyrequests` (a quota
+  error) from `mirror.gcr.io` and were then pulled from Docker Hub by the same
+  arm/v6 digest, as `t11.py` does. **2 entries could not be pulled at all:**
+  image 52 (`brimstone/blinktd`, G3) and image 61 (`plugins/jira`, G5). For
+  both, Docker on the board refused the arm/v6 manifest because the image it
+  points to is `linux/amd64` ("does not match the specified platform"). On P2
+  both were `infra`, as in T7. For `plugins/jira`, the prediction was "exec
+  format error"; Docker refused it one step earlier, at the pull, which I score
+  as a miss of the form of the prediction (the image does not run either way).
+  `blinktd` is a G3 clean control that is in fact an amd64 image under an arm/v6
+  label; the scanner did not class it as mislabeled. Noted for the analysis.
+- Every run used the same image digests as P2 (`pulled_as` is the arm/v6
+  manifest digest from the list).
+- Analysis: next entry.

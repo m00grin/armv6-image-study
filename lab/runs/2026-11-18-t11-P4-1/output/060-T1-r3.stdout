@@ -1,0 +1,4 @@
+[1;34m2026-11-18 10:46:34.709 [I] [frps/root.go:115] frps uses config file: /etc/frps.toml
+[0m[1;34m2026-11-18 10:46:47.136 [I] [server/service.go:260] frps tcp listen on 0.0.0.0:7000
+[0m[1;34m2026-11-18 10:46:47.140 [I] [frps/root.go:124] frps started successfully
+[0m

@@ -1,0 +1,45 @@
+time="2026-11-18T09:34:19Z" level=info msg="rtt units: 2" func=main.main file="/go/ping_exporter/main.go:88"
+ping_exporter: error: could not load config.path: cannot load config file: open /config/config.yml: no such file or directory
+usage: ping_exporter [<flags>] [<targets>...]
+
+Flags:
+  --help                         Show context-sensitive help (also try
+                                 --help-long and --help-man).
+  --version                      Print version information
+  --web.listen-address=":9427"   Address on which to expose metrics and web
+                                 interface
+  --web.telemetry-path="/metrics"  
+                                 Path under which to expose metrics
+  --web.tls.enabled              Enable TLS for web server, default is false
+  --web.tls.cert-file=""         The certificate file for the web server
+  --web.tls.key-file=""          The key file for the web server
+  --web.tls.mutual-auth-enabled  Enable TLS client mutual authentication,
+                                 default is false
+  --web.tls.ca-file=""           The certificate authority file for client's
+                                 certificate verification
+  --config.path=""               Path to config file
+  --ping.interval=5s             Interval for ICMP echo requests
+  --ping.timeout=4s              Timeout for ICMP echo request
+  --ping.size=56                 Payload size for ICMP echo requests
+  --ping.history-size=10         Number of results to remember per target
+  --dns.refresh=1m               Interval for refreshing DNS records and
+                                 updating targets accordingly (0 if disabled)
+  --dns.nameserver=""            DNS server used to resolve hostname of targets
+  --options.disable-ipv6         Disable DNS from resolving IPv6 AAAA records
+  --options.disable-ipv4         Disable DNS from resolving IPv4 A records
+  --log.level="info"             Only log messages with the given severity or
+                                 above. Valid levels: [debug, info, warn, error,
+                                 fatal]
+  --ts.tailnet=TS.TAILNET        tailnet name
+  --metrics.deprecated="disable"  
+                                 Enable or disable deprecated metrics
+                                 (`ping_rtt_ms{type=best|worst|mean|std_dev}`).
+                                 Valid choices: [enable, disable]
+  --metrics.rttunit="s"          Export ping results as either seconds
+                                 (default), or milliseconds (deprecated),
+                                 or both (for migrations). Valid choices: [s,
+                                 ms, both]
+
+Args:
+  [<targets>]  A list of targets to ping
+

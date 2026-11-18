@@ -1,0 +1,5 @@
+2026-11-18 08:21:29,236 INFO supervisord started with pid 8
+2026-11-18 08:21:30,269 INFO spawned: 'nginx' with pid 9
+2026-11-18 08:21:30,320 INFO spawned: 'php-fpm' with pid 10
+2026-11-18 08:21:32,016 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-18 08:21:32,018 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)

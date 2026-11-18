@@ -1,0 +1,14 @@
+{
+ "run_id": "2026-11-18-t11-P4-1",
+ "test": "T11",
+ "protocol_version": "1.13",
+ "protocol_1_11": true,
+ "platform": "P4",
+ "images": 66,
+ "t1_limit_s": 60,
+ "t2_limit_s": 120,
+ "repeats": 5,
+ "start_image": 1,
+ "started_utc": "2026-11-18T02:56:37.396330Z",
+ "finished_utc": "2026-11-18T11:44:29.427290Z"
+}
