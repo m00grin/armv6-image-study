@@ -1923,3 +1923,14 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   texts (Raspberry Pi, Pi models, ARM, arm/v6 forms, BCM, ARM11), then reading
   the matched passages, not every text in full. Recorded as a method note for
   the agreement analysis.
+
+### T12 analysis script, before any code is opened
+
+- [`lab/tools/claims-analyze.py`](tools/claims-analyze.py) implements protocol
+  1.12 section 6 as written; the rules it applies are spelled out in its
+  header (unreadable items left out of kappa and of shares; linear weights
+  1 - |i - j| / 3; Newcombe method 10). Checks the key against
+  `config.json`'s hash before use. Tests in `tests/test_claims_analyze.py`
+  (synthetic data, Newcombe's published example (a), a textbook 2x2 kappa,
+  and hand-computed weighted kappa); all 40 tests in `tests/` pass. Committed
+  before either coder's codes or the key were opened.
