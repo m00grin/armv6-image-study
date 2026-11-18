@@ -121,5 +121,5 @@ with the image's own `GOARM`.
 - **Where to file:** `silkeh/alertmanager_matrix` on GitHub is a mirror; its
   home is GitLab (`gitlab.com/slxh/matrix/alertmanager_matrix`).
   `hashicorp/boundary` is archived on GitHub, so its channel is still to find.
-- **Result:** 28 GitHub issues, 1 GitLab issue, 1 comment, and no message for
+- **Result:** 27 GitHub issues, 1 for Boundary (channel to find), 1 GitLab issue, 1 comment, and no message for
   the 3 that dropped arm/v6. Drafts: `disclosure-drafts.md`.
