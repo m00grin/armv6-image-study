@@ -35,6 +35,10 @@ SETS = {
              "ids": {"sha256:416c62532db07e7d84aca5b3ee44a1b76ab879ea36285f5b4ab60987d299bfbe",   # list
                      "sha256:6f11f360395307da564aea8a152f85b8d381bdba502c5e439f32e9fa59d6f34f",   # manifest
                      "sha256:1668f78982a8f8b1b116b6db6333a03cc757c568449e04f8b7274091f0f3ea24"}},  # config
+    "1.14": {"image": "armv6study-probe:1.14", "dir": "probes-1.14", "exit_status": True,
+             "ids": {"sha256:acd7db3663f96662492778aa6880b86d013ad3ec8997ac2474802734ea58e5b5",   # list
+                     "sha256:2beb485a8f7e80e7b87f2bd9b5d44941223a60ba80aa7ac6abbf7e0917c194b8",   # manifest
+                     "sha256:57ae66949aef8c8e0f68550651cd697a7b237bdf1afdd6575df67fc03eca467d"}},  # config
 }
 REPEATS = 5
 LIMIT = 30
@@ -70,7 +74,7 @@ def main():
     m = Machine(a.ssh)
     day = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     n = 1
-    kind = "probes" if a.set == "1.5" else "probes113"
+    kind = {"1.5": "probes", "1.13": "probes113", "1.14": "probes114"}[a.set]
     while os.path.exists(os.path.join(LAB, "runs", f"{day}-{kind}-{a.platform}-{n}")):
         n += 1
     run_id = f"{day}-{kind}-{a.platform}-{n}"

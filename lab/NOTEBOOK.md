@@ -1769,3 +1769,11 @@ refused it), which the scanner did not class as mislabeled.
 - [proposals/secondary-1.14.md](proposals/secondary-1.14.md), draft d1a0c97,
   approved in chat ("Approve 1.14"), before any secondary CPU run. Version
   strings in the harness set to 1.14.
+- **1.14 probes built** (`lab/probes-1.14/`, `make-probes.py`, same tools and
+  flags as 1.13): `thumb-cbz-r0` (`b101`, SHA-256 `2d9508ea...`) and
+  `thumb-it-r0` (`bf08`, `538b4103...`); both encodings match ARM DDI 0100I
+  A6.8's UNDEFINED rows. Image `armv6study-probe:1.14`: list
+  `sha256:acd7db36...`, arm/v6 manifest `sha256:2beb485a...`, config
+  `sha256:57ae6694...`; saved as `lab/tools/images/armv6study-probe-1.14.tar.gz`
+  (not committed; SHA-256 `e41427bb...`). Expected outcomes in
+  `lab/probes-1.14/EXPECTED.md`, committed before any run.

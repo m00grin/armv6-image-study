@@ -36,7 +36,8 @@ BOARDS_FILE = os.path.expanduser("~/.config/armv6-image-study/boards.env")
 BOARD_OF = {"P3": "zero2w", "P4": "zerow"}
 TESTS = {"controls": ("run.py", ""), "decode": ("decode.py", "decode-"), "probes": ("probes.py", "probes-"),
          "bench": ("bench.py", "bench-"), "webp": ("webp.py", "webp-"), "t11": ("t11.py", "t11-"),
-         "probes113": ("probes.py --set 1.13", "probes113-")}
+         "probes113": ("probes.py --set 1.13", "probes113-"),
+         "probes114": ("probes.py --set 1.14", "probes114-")}
 LOAD_WAIT_S, LOAD_POLL_S = 600, 30
 
 
