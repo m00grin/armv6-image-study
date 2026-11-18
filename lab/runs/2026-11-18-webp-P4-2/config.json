@@ -1,0 +1,43 @@
+{
+ "run_id": "2026-11-18-webp-P4-2",
+ "test": "T10",
+ "protocol_version": "1.16",
+ "platform": "P4",
+ "limit_s": 60,
+ "repeats": 5,
+ "files": [
+  "w1-lossy.webp",
+  "w2-lossless.webp"
+ ],
+ "started_utc": "2026-11-18T19:18:07Z",
+ "mode": "environments (protocol 1.16)",
+ "environments": {
+  "bookworm": {
+   "image": "armv6study-webp-bookworm:1.9",
+   "tar_sha256": null,
+   "loaded": true,
+   "tar_ids": [
+    "sha256:04c17edd50f9cf17189d585a2341ef6fac4d9300862dd5554a8dfdd89912eac5",
+    "sha256:5e3689ce683d4492d367af99e35020cb5bc1dd24944370b922a646d10fe9f6a0",
+    "sha256:a70830880c2eb0fab217087524105cba69103a15464201c7675d10b7b243eef5"
+   ],
+   "load_s": 1112.4,
+   "board_image_id": "sha256:5e3689ce683d4492d367af99e35020cb5bc1dd24944370b922a646d10fe9f6a0",
+   "removed": true
+  },
+  "trixie": {
+   "image": "armv6study-webp-trixie:1.9",
+   "tar_sha256": null,
+   "loaded": true,
+   "tar_ids": [
+    "sha256:2e50abd8887e58fa8e3c1535263401f46f5c4672bf28558a11299994e6060eaa",
+    "sha256:53dff6cc54a0570bcb2510255dbeaafd682ff0bd02a37883ca0252d83d31be43",
+    "sha256:b245accfd133ed3c3fec6acc51a06eeb5986e9d4d6809afc874fe1b4e3d3877e"
+   ],
+   "load_s": 1299.3,
+   "board_image_id": "sha256:2e50abd8887e58fa8e3c1535263401f46f5c4672bf28558a11299994e6060eaa",
+   "removed": true
+  }
+ },
+ "finished_utc": "2026-11-18T20:07:41Z"
+}

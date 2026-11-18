@@ -2035,3 +2035,17 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   `lab/validation/t11-ext-list.json`, 60 images (A 30 flagged with a T2
   command, B 30 clean), 2,714 MiB compressed, 1 skipped over 300 MiB. Pools as
   in the proposal (126, 92, 268). Committed before any run.
+
+### 19:18 to 20:08: protocol 1.16, T10's environments on the Zero W
+
+- **`2026-11-18-webp-P4-2`** (`webp.py --environments`), 22 runs, exit 0. Both
+  images loaded over SSH (1,112 s and 1,299 s), each board image ID one of the
+  saved image's own digests, both removed after.
+- **Every prediction met.** E-bookworm: `ok` 5/5 for W1 and W2 (reference
+  MD5). E-trixie: `crash-sigill` 5/5 for both, the same as the native Trixie
+  run (`2026-11-18-webp-P4-1`), so the container method matches the native
+  system. E-trixie with `--force-c`: `ok` for both.
+- **T10 is now shown on real hardware on both sides:** Bookworm's libwebp
+  1.2.4 decodes on the ARM1176, and Trixie's 1.5.0 is killed by SIGILL.
+- Note: `config.json`'s `tar_sha256` was left empty by the tool; the archives'
+  SHA-256 are in the 1.16 preparation entry above.
