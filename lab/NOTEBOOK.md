@@ -1885,3 +1885,17 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - The sheet keeps a copy in the browser; its storage key was changed
   (`t12-codes` to `t12-codes-reset-2026-11-18`) so the old browser copy is not
   loaded again. No other change; republished at the same address (version 6).
+
+### While coder B codes: outreach status and a first report draft
+
+- **QEMU:** before drafting a report, I checked upstream: CBZ/CBNZ and IT were
+  fixed on QEMU `master` (commits dated 2026-09-01, marked for stable) and are
+  in v11.0.5 and v11.1.2 (2026-09-28). Not in any v10.2.x, not in
+  `tonistiigi/binfmt:latest` (= `qemu-v10.2.3`), not in Ubuntu 24.04's 8.2.2.
+  No report needed; recorded in `lab/outreach/qemu-cbz-it-status.md`.
+- **libwebp:** report draft in `lab/outreach/libwebp-report-draft.md`, not sent;
+  recipients still to be confirmed.
+- **Report:** first full draft, `docs/report-draft.md`, from committed records
+  only; T12 left as a placeholder. Analysis plan section 5's corrected estimate
+  is **not computed**: its pre-registered floor is 30 on each side, and T11's
+  clean side has 20 images.
