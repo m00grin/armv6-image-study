@@ -10,7 +10,7 @@ ONCE, with the same container settings as run.py (docker_run). A case is a
 control (`C1:T2`, every T2 file of that control) or, from 1.13.1, a T11 list
 entry (`L64:T1`, `L64:T2`), pulled by the list's arm/v6 manifest digest the way
 t11.py pulls it (mirror.gcr.io first when it has the digest, then the image's
-own registry). The full new
+own registry), with T11's time limits (T1 60 s, T2 120 s). The full new
 kernel log lines (not only the KERNEL_LOG_RE matches) are saved, because the
 register dump (pc, lr, psr) is what this check is for.
 
@@ -56,9 +56,9 @@ def main():
             refs = t11.pull_ref(row)
             sources[refs[0][1]] = refs
             if test == "T1":
-                plan.append((cid, "T1", None, refs[0][1], None, T1_LIMIT))
+                plan.append((cid, "T1", None, refs[0][1], None, t11.T1_LIMIT))
             elif test == "T2" and row.get("t2"):
-                plan.append((cid, "T2", row["t2"]["file"], refs[0][1], row["t2"]["argv"], T2_LIMIT))
+                plan.append((cid, "T2", row["t2"]["file"], refs[0][1], row["t2"]["argv"], t11.T2_LIMIT))
             else:
                 ap.error(f"{case}: no such test for that list entry")
             continue
