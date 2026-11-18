@@ -1488,7 +1488,7 @@ held). Run records below, as written by `notebook-entry.py`:
 
 - **All 8 cells of [probes-1.13/EXPECTED.md](probes-1.13/EXPECTED.md) as predicted:** the control exits 1 everywhere; `thumb2-addw-r0` exits 1 on P1 and P3, SIGILL on P2, and 0 on P4. QEMU arm1176 traps the instruction the real ARM1176 runs as something else.
 
-### 02:48 to 03:05: section 4b, fault addresses on the Zero W
+### 02:44 to 02:51: section 4b, fault addresses on the Zero W
 
 - **Board change, with approval ("go"):** the user ran
   `sudo sysctl kernel.print-fatal-signals=1` on zerow (run time only). Then
