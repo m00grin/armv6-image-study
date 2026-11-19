@@ -2218,3 +2218,12 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   (10:23 UTC), bodies identical to the drafts. Re-checked first: BuildKit
   `master` moved 4 commits (b6c1c1a4c767), none in `solver/llbsolver/ops/`;
   binfmt unchanged; no new duplicates.
+
+### 15:50 (2026-11-19): outreach check
+
+- No new activity on any report: all 27 GitHub issues, certbot's discussion,
+  the vals PR (#130, open), Debian #1154426 (only the two messages sent), and
+  libwebp 587464232 (Assigned, P2, S2, no comments; no NEON fix on main at
+  67b8deeacb09). BuildKit #7447 and binfmt #372: no comments or labels yet.
+- No rebuilds: Docker Hub `:latest` for go2rtc, sabnzbd_exporter, and the four
+  Storj images is unchanged from before their fixes, still with arm/v6.
