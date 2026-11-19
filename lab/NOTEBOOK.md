@@ -2071,8 +2071,8 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 ### Upstream reports sent (2026-11-19)
 
 - libwebp: raspberrypi/trixie-feedback#122 and a Debian bug (`libwebp7`,
-  email to the BTS: #1154426). Upstream: issues.webmproject.org 587464232 (filed by hand). Was: to be
-  filed by hand from the same text. Docker docs: docker/docs#26674 (Go example
+  email to the BTS: #1154426). Upstream:
+  issues.webmproject.org 587464232, filed by hand from the same text. Docker docs: docker/docs#26674 (Go example
   without `GOARM`). Texts: `lab/outreach/libwebp-report-draft.md`,
   `docker-docs-draft.md`. Before sending, one error was found and fixed: Debian
   switched libwebp to CMake in 1.3.2 (#1040972), not 1.5.0.
