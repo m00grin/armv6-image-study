@@ -2127,4 +2127,5 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   refused them ("does not provide the specified platform (linux/arm/v6)",
   exit 125). That is the workstation's Docker, not QEMU disagreeing. Among
   images that ran on both, P2 and P4 agree on every one.
-- 7 board faults are SIGSEGV, not SIGILL, where P2 gave SIGILL, as in T11.
+- 9 of the 23 images that fault on both get SIGSEGV on the board where P2
+  gave SIGILL, as in T11.
