@@ -54,8 +54,8 @@ on 2026-12-18; happy to share them sooner.
 
 ## 1. Raspberry Pi: `raspberrypi/trixie-feedback` (posted with `gh`)
 
-**Title:** libwebp7 crashes with SIGILL on Pi Zero / Zero W / Pi 1 (no run-time
-NEON check in the CMake build)
+**Title:** libwebp7 crashes with SIGILL on Pi Zero W (ARMv6, no NEON): no
+run-time NEON check in the CMake build
 
 Body: the common body.
 
