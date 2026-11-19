@@ -11,7 +11,7 @@ reply alone.
 | storj/gateway-st #112 | storjBuildBot closed it 2026-11-18 23:11 on merge | Fixed as suggested | Commit 2273465 (Gerrit 24087): `GOARM=6` on the `go build` line in `scripts/build_linux.sh` | not yet |
 | storj/edge #610 | storjBuildBot closed it 2026-11-18 23:31 on merge | Fixed as suggested | Commit fdadad8: `GOARM=6` on the `go build` line in `scripts/build_components_linux.sh` | not yet |
 | digitalis-io/vals-operator #129 | maintainer opened PR #130, 2026-11-18 20:34; not merged when checked | Drop `linux/arm/v6` (proposed) | PR #130: removes `linux/arm/v6` from `.github/workflows/release.yml` | not yet |
-| 0xJacky/nginx-ui #2130 | owner, 2026-11-19 01:55 (reproduced it under QEMU arm1176; asked for a board run of the new image; the study owner replied that it will be run after the release); issue open | Fix proposed, as suggested | PR #2131 (open): `arm/v6` maps to s6-overlay `armhf` instead of `arm` in `Dockerfile`. `arm/v5` still maps to `arm` (not in our report) | not yet |
+| 0xJacky/nginx-ui #2130 | owner, 2026-11-19 01:55 (reproduced it under QEMU arm1176; asked for a board run); PR merged and issue closed 03:23; v3.0.6 released 04:33, owner asked again at 05:08 | Fixed as suggested | PR #2131: `arm/v6` maps to s6-overlay `armhf` instead of `arm`. `arm/v5` still maps to `arm` (not in our report) | Static, 2026-11-19 05:20: v3.0.6 = `latest` (arm/v6 `sha256:2827a4000fa3`), the 127 s6-overlay files no longer flagged; 3 Debian system libraries still flagged, as before. Board, 2026-11-19 05:53 (`2026-11-19-fixcheck-P4-2`): no CPU fault; normal start (no `--init`) running at 60 s |
 
 ## Upstream reports (sent 2026-11-19)
 

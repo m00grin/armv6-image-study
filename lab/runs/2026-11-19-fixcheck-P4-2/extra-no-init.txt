@@ -1,0 +1,30 @@
+check: docker run -d --rm --network none --platform linux/arm/v6 (no --init), 60 s; start 2026-11-19T05:47:34+00:00
+10s running exit=0
+20s running exit=0
+30s running exit=0
+40s running exit=0
+50s running exit=0
+60s running exit=0
+--- log, last 5 lines, colour codes stripped
+2026-11-19 05:52:45.257	DEBUG	github.com/0xJacky/Nginx-UI/internal/sitecheck/checker.go:141	Found 0 indexed sites
+2026-11-19 05:52:45.258	DEBUG	github.com/0xJacky/Nginx-UI/internal/sitecheck/checker.go:193	Collected 0 enabled sites for checking
+2026-11-19 05:52:45.258	DEBUG	github.com/0xJacky/Nginx-UI/internal/sitecheck/service.go:120	Fallback site collection check: found 0 sites (total waited 10.252121757s)
+2026-11-19 05:52:45.281	DEBUG	github.com/0xJacky/Nginx-UI/internal/sitecheck/service.go:130	Site collection fallback timeout after 10.252411748s - proceeding with empty site list
+2026-11-19 05:52:45.282	DEBUG	github.com/0xJacky/Nginx-UI/internal/sitecheck/service.go:191	Sitecheck initial collection goroutine completed	{"correlation_id": "cdb2b027-3d08-4a5b-95ed-3b620211c7a0", "log_type": "session"}
+stopped
+
+2f9: Pull complete
+dc9fa5bfbbf7: Pull complete
+b3bdc7b30c24: Pull complete
+cbd2f6a5d6bc: Pull complete
+48846b26e98f: Pull complete
+162a7de54eda: Pull complete
+7d34ea0df911: Pull complete
+855793592761: Pull complete
+8f273ad5556e: Pull complete
+6d7056cf69cb: Pull complete
+79b3b6471efa: Pull complete
+Digest: sha256:7453ecde10267db2b03c24cdc2bbef386212c118046298278ae21d017942a514
+Status: Downloaded newer image for uozi/nginx-ui@sha256:7453ecde10267db2b03c24cdc2bbef386212c118046298278ae21d017942a514
+
+ssh exit 0

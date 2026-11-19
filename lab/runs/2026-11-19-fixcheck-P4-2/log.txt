@@ -1,0 +1,8 @@
+2026-11-19T05:27:41Z   not ready (running, 0 containers, throttled=0x0, load 1.17, temp=34.7'C); waiting, checking every 30 s
+2026-11-19T05:28:53Z   ready after waiting 60 s
+2026-11-19T05:28:53Z   ready state OK: running, 0 containers, throttled=0x0, load 0.49, temp=33.6'C
+2026-11-19T05:37:02Z 1/2 fix alexxit/go2rtc:master@sha256:65cccfe1894ca341b0aeb98d326d051: T1 running; T2 exit-0; free ['26126790656']
+2026-11-19T05:37:04Z   not ready (running, 0 containers, throttled=0x0, load 1.55, temp=35.8'C); waiting, checking every 30 s
+2026-11-19T05:41:15Z   ready after waiting 210 s
+2026-11-19T05:41:15Z   ready state OK: running, 0 containers, throttled=0x0, load 0.48, temp=33.1'C
+2026-11-19T05:46:33Z 2/2 fix uozi/nginx-ui:v3.0.6@sha256:7453ecde10267db2b03c24cdc2bbef38: T1 error; T2 exit-0; free ['26126602240']

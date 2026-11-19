@@ -2148,3 +2148,14 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   `execline exit 0` exit-0; no CPU fault), from runs under QEMU arm1176 on the
   workstation. Extra, once: the image's own start without `--init`, 60 s,
   expected running. go2rtc runs again as image 1 (a second replication).
+
+### 05:34 to 05:53 (2026-11-19): fix checks on the Zero W
+
+- **`2026-11-19-fixcheck-P4-2`** (`batch.py P4:fixcheck`), exit 0. **Every
+  prediction met.** go2rtc `:master` again: T1 running 5/5, T2 exit 0 5/5.
+  nginx-ui v3.0.6: T1 exit 100 5/5 (`s6-overlay-suexec: fatal: can only run as
+  pid 1`), T2 `execline exit 0` exit 0 5/5, no CPU fault (before the fix: T1
+  SIGILL 5/5).
+- Extra, once (`extra-no-init.txt`): the image's own start without `--init`,
+  still running at each 10 s check up to 60 s, nginx-ui logging normally.
+  nginx-ui v3.0.6 is fixed on real hardware.
