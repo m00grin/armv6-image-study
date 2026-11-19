@@ -2227,3 +2227,12 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   67b8deeacb09). BuildKit #7447 and binfmt #372: no comments or labels yet.
 - No rebuilds: Docker Hub `:latest` for go2rtc, sabnzbd_exporter, and the four
   Storj images is unchanged from before their fixes, still with arm/v6.
+
+### 18:15 (2026-11-19): outreach check
+
+- vals-operator PR #130 (drops `linux/arm/v6`): approved by two maintainers
+  (16:09 and 16:29 UTC), not merged yet.
+- Nothing else new: the other GitHub issues, certbot's discussion, Debian
+  #1154426, libwebp 587464232 (no fix on main at 67b8deeacb09), BuildKit #7447,
+  and binfmt #372. Docker Hub `:latest` for go2rtc, sabnzbd_exporter, and the
+  four Storj images: not rebuilt, still with arm/v6.
