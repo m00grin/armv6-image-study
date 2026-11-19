@@ -2,8 +2,8 @@
 
 **Status:** second draft, 2026-11-19. Every number comes from a committed
 record, named next to it. Structure follows the three model studies in
-`docs/reporting-guides.md` section 2 (reading notes there). Not yet checked
-item by item against `docs/report-checklist.md`; links not yet rechecked.
+`docs/reporting-guides.md` section 2 (reading notes there). Checked against
+`docs/report-checklist.md`; links checked 2026-11-19.
 
 ## Abstract
 
@@ -47,13 +47,20 @@ can run on the CPU its platform label names. This study asks:
 
 The study combines repository mining (a static scan of published images),
 controlled experiments on emulators and real boards, and a content analysis
-of project documentation. Every test was written as a protocol amendment with
+of project documentation. Mining fits RQ1 because the question is what the
+published images contain, which the images themselves answer without relying
+on what maintainers believe they ship. Every test was written as a protocol amendment with
 its expected outcomes and committed before it ran (`lab/proposals/`; protocol
 1.17, `lab/PROTOCOL.md`). Misses are kept and described, not rerun. The lab
 notebook (`lab/NOTEBOOK.md`) records every run, correction, and error. Times
 are UTC.
 
 ### 2.1 Data collection
+
+Docker Hub is the default registry; GHCR and Quay are the two other public
+registries that host many multi-platform images. Docker Hub and Quay were
+searched; GHCR has no search, so its images were found through the GitHub
+workflows that push them. Other registries were left out.
 
 | Step | When (2026) | Result | Record |
 |---|---|---|---|
@@ -68,6 +75,10 @@ and for 3 tags by fetching through `mirror.gcr.io` with every object checked
 against its digest. Python's stream reader silently returned too few files from
 gzip layers with several members, so all 7,170 unique layers were audited and
 the affected images rescanned (scanner 0.3.0).
+
+Before the tier 1 scan, the scanner was checked against a known answer: it
+flags ph-intercept 1.5.4's MarkupSafe module and finds 1.5.5 clean
+(`docs/pilot.md`).
 
 ### 2.2 The analyzed tags
 
@@ -88,12 +99,18 @@ The scanner (`armv6scan/`, 40 tests in `tests/`) reads the build attributes
 and the instructions of every ELF file and gives each a verdict:
 `incompatible` (ARMv7, Thumb-2, NEON, or VFPv3 or later), `mixed`, `unknown`,
 or `compatible`. Only runnable files count (executables and shared objects,
-not firmware). A tag is **statically broken** if a runnable file is
-incompatible or the image is mislabeled (an arm/v6 entry for another
-architecture); **broken at start** if the entrypoint, its interpreter, or the
+not firmware). Files for another architecture are handled apart
+(`docs/analysis-plan.md` section 4): 26 tags are mislabeled (entrypoint for another architecture, or
+such files outnumber 32-bit ARM ones), and 105 have
+bundled foreign files, reported but not counted. A tag is **statically broken** if a runnable file is
+incompatible or the image is mislabeled; **broken at start** if the entrypoint, its interpreter, or the
 loader is incompatible. The rules and units were fixed in
 `docs/analysis-plan.md` before the scan finished. The measure's validity is
 tested in RQ2.
+
+Units: RQ1 reports tags, with repositories as a check; RQ2 and RQ3 use images
+(one arm/v6 manifest digest, tested once however many tags share it); RQ4 uses
+repositories.
 
 ### 2.4 Platforms
 
@@ -305,6 +322,12 @@ go2rtc and nginx-ui images were run on the Zero W and no longer fail
 Raspberry Pi OS, and Debian (#1154426), and the Go pattern to Docker's
 documentation.
 
+The images are public, but a list of broken ones is new information, so no
+image is named in public before its maintainers were told and given 30 days.
+No maintainer was contacted without my explicit approval of the text. For
+RQ4, other people's README and Docker Hub texts are not republished; the data
+set holds only their URLs, SHA-256 hashes, and the codes (protocol 1.12 section 3).
+
 ## 5. Implications
 
 - **Image maintainers:** QEMU's default CPU is ARMv7, so CI under it says
@@ -355,17 +378,45 @@ as described in section 2.6.
 
 ## References
 
-[1] to [7]: as in `docs/related-work.md` ([1] to [3] ph-intercept; [4] Shu et
-al.; [5] Zhao et al.; [6] Lin et al.; [7] Gkikopoulos et al.).
+[1] M. Ugrin, "ph-intercept," GitHub repository. [Online]. Available:
+https://github.com/m00grin/ph-intercept (accessed Nov. 17, 2026).
 
-[8] Arm Ltd., *ARM Architecture Reference Manual*, ARM DDI 0100I, 2005,
-sections A6.8 and A7.1.17.
+[2] M. Ugrin, "ph-intercept changelog: 1.5.5," GitHub. [Online]. Available:
+https://github.com/m00grin/ph-intercept/blob/main/CHANGELOG.md (accessed Nov. 17,
+2026).
 
-[9] P. Maydell, "target/arm: Make CBZ/CBNZ UNDEF before v6T2" and "target/arm:
-Make IT insn undef when not present," QEMU commits c05e01a88581 and
-50d6757147db, 2026; in releases v11.0.5 and v11.1.2.
+[3] M. Ugrin, "Install markupsafe from source on linux/arm/v6," commit aec7f44,
+GitHub. [Online]. Available: https://github.com/m00grin/ph-intercept/commit/aec7f44
+(accessed Nov. 17, 2026).
 
-[10] The Go Authors, `go help environment`, section on `GOARM`.
+[4] R. Shu, X. Gu, and W. Enck, "A study of security vulnerabilities on Docker
+Hub," in *Proc. 7th ACM Conf. Data and Application Security and Privacy
+(CODASPY)*, 2017, pp. 269-280, doi: 10.1145/3029806.3029832.
 
-To do before publishing: full IEEE form and access dates for [8] to [10],
-one merged list, every link rechecked.
+[5] N. Zhao, V. Tarasov, H. Albahar, A. Anwar, L. Rupprecht, D. Skourtis, A.
+Warke, M. Mohamed, and A. Butt, "Large-scale analysis of the Docker Hub dataset,"
+in *Proc. 2019 IEEE Int. Conf. Cluster Computing (CLUSTER)*, 2019, pp. 1-10, doi:
+10.1109/CLUSTER.2019.8891000.
+
+[6] C. Lin, S. Nadi, and H. Khazaei, "A large-scale data set and an empirical study
+of Docker images hosted on Docker Hub," in *Proc. 2020 IEEE Int. Conf. Software
+Maintenance and Evolution (ICSME)*, 2020, pp. 371-381, doi:
+10.1109/ICSME46990.2020.00043.
+
+[7] P. Gkikopoulos, V. Schiavoni, and J. Spillner, "Analysis and improvement of
+heterogeneous hardware support in Docker images," in *Distributed Applications and
+Interoperable Systems (DAIS 2021)*, Lecture Notes in Computer Science, Springer,
+2021, pp. 125-142, doi: 10.1007/978-3-030-78198-9_9. Preprint: arXiv:2105.02606.
+
+[8] ARM Ltd., *ARM Architecture Reference Manual*, ARM DDI 0100I, Jul. 2005,
+secs. A6.8 and A7.1.17.
+
+[9] P. Maydell, "target/arm: Make CBZ/CBNZ UNDEF before v6T2" and
+"target/arm: Make IT insn undef when not present," QEMU commits c05e01a88581
+and 50d6757147db, Aug. 2026; released in QEMU v11.0.5 and v11.1.2. [Online].
+Available: https://github.com/qemu/qemu/commit/c05e01a885811f85c291ffa8513cb1d159b8c8b8
+and https://github.com/qemu/qemu/commit/50d6757147dbc74b1b904535afaf986f72e942ae
+(accessed Nov. 19, 2026).
+
+[10] The Go Authors, "Command go: Environment variables," GOARM. [Online].
+Available: https://pkg.go.dev/cmd/go (accessed Nov. 19, 2026).
