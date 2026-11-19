@@ -1,0 +1,12 @@
+# Protocol 1.18, E3 (proposals/emulation-1.18.md, section 3): upstream QEMU
+# v11.1.2, no patches, arm-linux-user only.
+FROM docker.io/library/debian:13@sha256:9c6e381421d0f48d1b8133e573f33c185ee16cbf505eda9c4a8a4791b25ea8a6
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        ca-certificates git build-essential ninja-build pkg-config libglib2.0-dev \
+        python3 python3-venv flex bison \
+    && rm -rf /var/lib/apt/lists/*
+RUN git clone --depth 1 --branch v11.1.2 https://gitlab.com/qemu-project/qemu.git /src \
+    && test "$(git -C /src rev-parse HEAD)" = 4fc49f46dc95d4a27de2509e7fceb2931e91faeb
+RUN cd /src && ./configure --prefix=/usr/local --target-list=arm-linux-user \
+        --disable-system --disable-tools --disable-docs \
+    && make -j"$(nproc)" && make install && /usr/local/bin/qemu-arm --version

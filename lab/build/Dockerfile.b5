@@ -1,0 +1,12 @@
+# Protocol 1.18, B5 (proposals/emulation-1.18.md, section 4): the T6 Dockerfile with
+# QEMU_CPU=arm1176 set for every RUN from its start.
+FROM docker.io/library/python:3.14-alpine@sha256:3e2746a947c69b870a5bda04c854e37d3f07308ec6a7b7132764b8fc677a217c
+ENV QEMU_CPU=arm1176
+ARG BUILD_QEMU_CPU
+ARG PIP_NO_BINARY
+COPY requirements.txt /t6/requirements.txt
+RUN apk add --no-cache gcc musl-dev && apk info -v | sort > /t6/apk.txt
+RUN if [ -n "$BUILD_QEMU_CPU" ]; then export QEMU_CPU="$BUILD_QEMU_CPU"; fi; \
+    uname -m > /t6/uname.txt && \
+    pip install --no-cache-dir --require-hashes -r /t6/requirements.txt \
+        --report /t6/pip-report.json -v > /t6/pip.log 2>&1
