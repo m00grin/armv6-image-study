@@ -4,7 +4,8 @@
 
 Before filing the two issues drafted in `lab/outreach/buildkit-qemu-cpu-draft.md`
 (not sent), I test the claims they rest on that the study has not tested yet.
-No board is used. Everything runs on the workstation in containers, and nothing
+The Zero W is used only in one conditional step (section 4). Everything else
+runs on the workstation in containers, and nothing
 on the host changes (no binfmt registration, no packages).
 
 ## 1. Claims to test
@@ -61,8 +62,14 @@ arm/v6 root, read through `-L`), with no `QEMU_CPU` and with
 `lab/build/Dockerfile.b5`: the T6 Dockerfile with `ENV QEMU_CPU=arm1176` right
 after `FROM`, so every `RUN` starts with it, no build args. Built like B2
 (`t6.py build --build B5`, workstation, default builder, host QEMU 8.2.2).
-Recorded as B1 to B4 were. No T2 runs: the `ENV` stays in the image, so P1
-would not be the default CPU.
+Recorded as B1 to B4 were. No T2 on P1 or P2: the `ENV` stays in the image,
+so P1 would not be the default CPU.
+
+**Zero W, only if needed.** If B5's `_speedups` SHA-256 differs from B2's, T2
+runs on P4 as for B1 to B4 (`t6.py t2 --build B5 --platform P4`, 5 runs, 120 s
+limit; `QEMU_CPU` has no effect without QEMU). The image is loaded onto the
+board for this and removed after (`t6.py cleanup`). If the bytes are equal, B2's
+P4 runs already cover that file, and the board is not used.
 
 ## 5. Expected (written before any run)
 
@@ -78,7 +85,7 @@ would not be the default CPU.
 - **B5:** `uname -m` `armv6l`; pip installs the sdist and builds it;
   `_speedups` v6KZ (or v6K), Thumb-1, VFPv2, as B2. If `apk.txt` matches B2's,
   the module's SHA-256 equals B2's (`cc4c9e05...`); if not, no prediction on
-  the bytes. Wall time against B2's 52.7 s is recorded as a description, not a
+  the bytes, and T2 on P4 is ok 5 of 5 (exit 0 and `&lt;a&gt;`). Wall time against B2's 52.7 s is recorded as a description, not a
   benchmark.
 
 **What the result would show:** E1 and E2 under `arm1176` test C-a and the
@@ -98,5 +105,5 @@ the issue texts before they are sent.
 ## 7. Order
 
 Commit this proposal, `Dockerfile.qemu`, `Dockerfile.b5`, and the harness
-changes; get approval; then E1, E2, E3 build, E3, B5; analysis; then revise
-the issue drafts.
+changes; get approval; then E1, E2, E3 build, E3, B5, and B5 on P4 only if
+its bytes differ from B2's; analysis; then revise the issue drafts.

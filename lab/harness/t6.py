@@ -301,7 +301,7 @@ def main():
     s.add_argument("--build", required=True, choices=sorted(ARGS))
     s.add_argument("--ssh")
     s = sub.add_parser("t2")
-    s.add_argument("--build", required=True, choices=sorted(b for b in ARGS if b != "B5"))
+    s.add_argument("--build", required=True, choices=sorted(ARGS))
     s.add_argument("--platform", required=True, choices=["P1", "P2", "P3", "P4"])
     s.add_argument("--ssh")
     s = sub.add_parser("cleanup")
@@ -309,6 +309,8 @@ def main():
     s.add_argument("--platform", choices=["P3", "P4"])
     s.add_argument("--ssh")
     a = ap.parse_args()
+    if a.cmd == "t2" and a.build == "B5" and a.platform != "P4":
+        sys.exit("B5 has QEMU_CPU in its image: T2 on P4 only (protocol 1.18 section 4)")
     {"build": build, "t2": t2, "cleanup": cleanup}[a.cmd](a)
 
 
