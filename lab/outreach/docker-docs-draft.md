@@ -43,5 +43,7 @@ b34e6596056f. Sending needs the study owner's yes.
 - Link the 9 Go issues (olareg, regclient, chatlogger-api-go, gonic, go2rtc,
   vals-operator, netbox-ssot, vgist/dockerfiles, alertmanager_matrix), so the
   claim can be checked.
-- Check first that docker/docs takes issues from outside (it is a public docs
-  repository with an issue tracker; confirm on the day).
+- Route (checked 2026-11-19): docker/docs has blank issues off but a "Docs
+  issue" form (`.github/ISSUE_TEMPLATE/doc_issue.yml`): type "Information is
+  incorrect", Location the multi-platform page, Description and Suggestion as
+  above. Can be posted with `gh` in that form's layout.
