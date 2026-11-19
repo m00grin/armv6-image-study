@@ -38,7 +38,8 @@ TESTS = {"controls": ("run.py", ""), "decode": ("decode.py", "decode-"), "probes
          "bench": ("bench.py", "bench-"), "webp": ("webp.py", "webp-"), "t11": ("t11.py", "t11-"),
          "probes113": ("probes.py --set 1.13", "probes113-"),
          "probes114": ("probes.py --set 1.14", "probes114-"),
-         "t11ext": ("t11.py --ext", "t11ext-")}
+         "t11ext": ("t11.py --ext", "t11ext-"),
+         "fixcheck": ("t11.py --fixcheck", "fixcheck-")}
 LOAD_WAIT_S, LOAD_POLL_S = 600, 30
 
 

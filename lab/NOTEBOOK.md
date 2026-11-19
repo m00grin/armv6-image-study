@@ -2059,3 +2059,11 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   no stop. A (30 flagged): T2 SIGILL for 23 images (115 runs), exit 0 for 5,
   infra for 2; T1 SIGILL for 14. B (30 clean): no SIGILL in any run. These P2
   outcomes are the per-image predictions for the P4 run (1.17 section 5).
+
+### 01:40 (2026-11-19): go2rtc fix, board check written before running
+
+- go2rtc's rebuilt `:master` (arm/v6 `sha256:ba88994470d8`) has a `GOARM=6`
+  binary from the fix commit (static check, `responses.md`). Board check
+  planned on P4 after the 1.17 run: same T1 and T2 as T11, list
+  `lab/outreach/fixcheck-list.json` (`batch.py P4:fixcheck`). Expected: T1
+  running, T2 exit 0, no CPU fault (before the fix: SIGILL in both).

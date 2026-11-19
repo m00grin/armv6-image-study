@@ -1,0 +1,31 @@
+{
+ "purpose": "Board check of images republished after a disclosure fix (lab/outreach/responses.md). Same tests as T11: T1 the image's own command, 60 s, 5 runs; T2 the formerly flagged file, 120 s, 5 runs. Written before any run.",
+ "written_utc": "2026-11-19T01:40:00Z",
+ "images": [
+  {
+   "group": "fix",
+   "stratum": null,
+   "ref": "alexxit/go2rtc:master@sha256:65cccfe1894ca341b0aeb98d326d051b4b6c288a19270a12405d23ebfb501c0e",
+   "registry": "registry-1.docker.io",
+   "repository": "alexxit/go2rtc",
+   "armv6_digest": "sha256:ba88994470d88e04a4c0ad714f601f1a015b2943ca80f8c4349901adb9e95354",
+   "t7_p2": [
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill"
+   ],
+   "expected_p4": "running",
+   "expected_note": "Before the fix, T11 on P4: T1 and T2 SIGILL. Expected now: T1 running (the server stays up to the 60 s limit, as the old image did on P1), T2 exit-0 (prints its version). Any CPU fault is a miss.",
+   "t2": {
+    "file": "/usr/local/bin/go2rtc",
+    "argv": [
+     "/usr/local/bin/go2rtc",
+     "--version"
+    ],
+    "kind": "version"
+   }
+  }
+ ]
+}
