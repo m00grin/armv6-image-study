@@ -42,7 +42,8 @@ Builders and their volumes are removed at the end (`docker buildx rm`).
 | R7 | B7, T2 on the Zero W (P4), 5 runs, 120 s (`t6.py t2`), image removed after | (not run) | ok 5 of 5 (exit 0, `&lt;a&gt;`) |
 
 R1 to R4: `docker buildx build --builder <b> --no-cache --progress plain`,
-`alpine:3.22` by digest, the line read from the build log. No mixed results
+`alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f`,
+the line read from the build log. No mixed results
 expected; each runs once (a build log is deterministic for these; R5 and R7
 are the main evidence). B6 is not run on the board: B1, built the same way, is
 already recorded there (SIGSEGV 5 of 5).
