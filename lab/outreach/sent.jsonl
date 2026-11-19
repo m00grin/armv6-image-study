@@ -25,3 +25,4 @@
 {"target": "raspberrypi/trixie-feedback (libwebp)", "repo": "raspberrypi/trixie-feedback", "kind": "issue", "exit": 0, "url": "https://github.com/raspberrypi/trixie-feedback/issues/122", "stderr": "", "sent_utc": "2026-11-19T01:55:18Z"}
 {"target": "docker/docs", "repo": "docker/docs", "kind": "issue", "exit": 0, "url": "https://github.com/docker/docs/issues/26674", "stderr": "", "sent_utc": "2026-11-19T01:55:18Z"}
 {"target": "Debian BTS (libwebp7)", "repo": null, "kind": "email", "exit": 0, "url": "https://bugs.debian.org/1154426", "stderr": "", "sent_utc": "2026-11-19T01:55:48Z"}
+{"target": "libwebp upstream (WebM > WebP)", "repo": null, "kind": "issue", "exit": 0, "url": "https://issues.webmproject.org/issues/587464232", "stderr": "", "sent_utc": "2026-11-19T02:05:30Z", "note": "filed by hand by the study owner"}
