@@ -15,10 +15,11 @@ hold, and the decisions that are the study owner's to make first.
    trixie-feedback#122, Debian #1154426).
 4. **Data license:** the README already says CC BY 4.0 for `data/` and
    `docs/`; extend it to `results/` and `lab/` records, or not.
-5. **One Zenodo record or two:** software (scanner, harness) and dataset
-   (results, raw API responses, run records) together, or as two linked
-   records.
-6. **GitHub repository:** public at release, or the Zenodo archive only.
+5. **One Zenodo record or two:** decided 2026-11-19: one record for the
+   whole study (code, data, report), uploaded by hand, with the GitHub
+   repository as a related identifier. Zenodo's automatic GitHub release
+   hook is not used, since it would make a second, software-only record.
+6. **GitHub repository:** decided 2026-11-19: public at release.
 
 ## 2. What goes where
 
