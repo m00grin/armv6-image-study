@@ -2195,3 +2195,8 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   module's bytes differ from B2's (pip's random build path is in the file;
   B2 to B4 differ from each other too). So T2 ran on P4 as pre-registered:
   ok 5/5.
+- Outreach prep (not part of 1.18): minimal BuildKit reproducer on v0.35.0
+  (`RUN uname -m` gives `armv7l`, with `QEMU_CPU=arm1176` `armv6l`), and
+  binfmt's own Dockerfile built with QEMU v11.0.5: patches apply, and its
+  `qemu-arm` traps CBZ and IT under `arm1176` (5/5). Details in
+  `lab/outreach/buildkit-qemu-cpu-draft.md`, background section.
