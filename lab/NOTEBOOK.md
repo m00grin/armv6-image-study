@@ -2173,3 +2173,14 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   from one trailing newline). No number changed.
 - libwebp upstream issue triaged (Assigned, P2, S2); no image rebuilt yet for
   go2rtc `:latest`, Storj, or sabnzbd.
+
+### Build tools as an upstream lever (2026-11-19)
+
+- Read BuildKit (3b8d1adceb5a) and tonistiigi/binfmt (e41434fefad6). BuildKit
+  picks the emulator by architecture only, and binfmt's default `cpu-max-arm`
+  patch makes 32-bit ARM emulation run as QEMU `max`, so every arm/v6 `RUN`
+  sees `armv7l`. Raised before and closed as expected (docker/buildx#304,
+  #329); no issue proposes that BuildKit set `QEMU_CPU` from the target
+  variant. binfmt's release is QEMU 10.2.3 and `master` 11.0.2, both without
+  the CBZ/IT fix.
+- Two issue texts drafted, not sent: `lab/outreach/buildkit-qemu-cpu-draft.md`.
