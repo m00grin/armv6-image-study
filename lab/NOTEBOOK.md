@@ -2084,3 +2084,15 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - **Coder B sheet, R118:** at coder B's request (a mis-click), the level field
   was deleted from that one document; the "no linked source" flag was kept. No
   other document was read.
+
+### T12: coder B finished, agreement before discussion
+
+- Coder B's 40 exported from the sheet's storage to `lab/claims/coder-b-export/`
+  (40 ids, the drawn ones, all valid). Coder A's `codes.csv` copied to
+  `lab/claims/coder-a-codes.csv`; SHA-256 matches the one recorded at its end,
+  and coder A's input files match `coder-a-folder.sha256`.
+- `lab/claims/t12-agreement.md` (section 1 of claims-analyze.py, committed
+  before any discussion and before the group results were looked at): unreadable
+  40 of 40, level exact 37 of 39, kappa 0.914 unweighted and 0.946
+  linear-weighted, disclaims 39 of 40. Disagreements: R118 (both unreadable; A
+  also gave a level), R143 and R314 (A 1, B 2), R197 (disclaims flag).

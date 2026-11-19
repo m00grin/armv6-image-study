@@ -1,0 +1,346 @@
+id,level,disclaims,unreadable,where,reason
+R001,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R002,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R003,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R004,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R005,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R006,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R007,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R008,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R009,0,no,yes,none,no Hub description and no linked README
+R010,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R011,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R012,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R013,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R014,2,no,no,readme,lists ARMv6 among available archs
+R015,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R016,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R017,2,no,no,both,arm32v6 and linux/arm/v6 in arch lists
+R018,2,no,no,both,arm32v6 and linux/arm/v6 in arch lists
+R019,0,no,yes,none,no Hub description and no linked README
+R020,2,no,no,hub,supported platforms list includes linux/arm/v6
+R021,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R022,2,no,no,hub,per-architecture arm32v6 repository
+R023,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R024,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R025,2,no,no,readme,platform list includes linux/arm/v6
+R026,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R027,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R028,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R029,3,no,no,readme,armv6 binary listed for old Raspberry 1 and Zero
+R030,2,no,no,both,arch table lists arm/v6
+R031,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R032,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R033,0,no,yes,none,no Hub description and no linked README
+R034,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R035,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R036,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R037,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R038,2,no,no,readme,platform list includes arm/v6 (Raspberry Pi)
+R039,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R040,1,no,no,hub,"Raspberry Pi mentioned in troubleshooting, no model"
+R041,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R042,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R043,2,no,no,both,arm/v6 build available (lite content only)
+R044,0,no,yes,none,no Hub description and no linked README
+R045,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R046,2,no,no,readme,images compatible with armv6
+R047,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R048,2,no,no,both,arch table lists arm/v6
+R049,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R050,1,no,no,readme,"Raspberry Pi mentioned, no model"
+R051,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R052,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R053,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R054,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R055,0,no,no,none,only arm64 (64-bit) listed
+R056,1,no,no,readme,only arm/v7 32-bit ARM listed
+R057,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R058,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R059,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R060,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R061,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R062,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R063,2,yes,no,both,multi-arch platforms include linux/arm/v6; only amd64 supported/tested
+R064,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R065,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R066,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R067,2,no,no,hub,platform badge includes arm/v6
+R068,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R069,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R070,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R071,1,no,no,both,"Raspberry Pi binaries/images, no model; arm/v7"
+R072,1,no,no,both,armhf image badge only
+R073,2,no,no,both,platform list includes linux/arm/v6
+R074,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R075,2,no,no,hub,arch list includes arm32v6
+R076,1,no,no,both,"Raspberry Pi clients mentioned, no model"
+R077,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R078,0,no,yes,none,no Hub description and no linked README
+R079,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R080,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R081,2,no,no,hub,arch list includes arm32v6
+R082,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R083,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R084,2,no,no,both,arm32v6 and linux/arm/v6 in arch lists
+R085,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R086,0,no,no,none,only arm64 (64-bit) builds named
+R087,0,no,yes,none,no Hub description and no linked README
+R088,2,no,no,readme,platform table lists armv6 as supported
+R089,1,no,no,readme,"""arm6"" nonstandard token; read as unclear, coded lower"
+R090,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R091,0,no,yes,none,no Hub description and no linked README
+R092,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R093,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R094,0,no,no,none,"Pi-hole name only, no Raspberry Pi or ARM claim"
+R095,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R096,2,no,no,hub,arm32v6 variant listed
+R097,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R098,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R099,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R100,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R101,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R102,2,no,no,both,images compatible with armv6
+R103,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R104,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R105,2,no,no,readme,platform table lists armv6 as supported
+R106,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R107,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R108,2,no,no,readme,build example with TARGETPLATFORM=linux/arm/v6
+R109,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R110,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R111,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R112,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R113,1,no,no,both,"suitable for a raspberry pi, no model"
+R114,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R115,2,no,no,readme,images support linux/arm/v6
+R116,2,no,no,readme,supported platforms include linux/arm/v6
+R117,0,no,no,none,only arm64 (64-bit) named
+R118,0,no,yes,none,no Hub description and no linked README
+R119,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R120,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R121,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R122,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R123,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R124,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R125,2,no,no,hub,stable images built for armv6
+R126,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R127,3,no,no,readme,tested working on Pi Zero W; arm/v6 image built
+R128,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R129,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R130,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R131,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R132,0,no,no,none,only arm64 (64-bit) in examples
+R133,1,no,no,hub,Raspberry Pi mentioned; arm32v7 listed
+R134,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R135,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R136,1,no,no,hub,"ARM (Raspberry PI) install link, no model"
+R137,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R138,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R139,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R140,3,no,no,both,tested hardware Raspberry Pi Model B arm/v6
+R141,2,no,no,hub,supported archs include arm32v6
+R142,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R143,1,no,no,both,armhf image badge only
+R144,2,no,no,readme,images built for arm32v6 (Alpine)
+R145,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R146,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R147,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R148,3,no,no,both,note for RPi Zero to use arm32v6 image
+R149,2,no,no,hub,per-architecture arm32v6 repository
+R150,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R151,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R152,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R153,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R154,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R155,2,no,no,both,platforms badge includes arm/v6
+R156,0,no,yes,none,no Hub description and no linked README
+R157,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R158,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R159,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R160,1,no,no,both,only linux/arm/v7 32-bit ARM listed
+R161,1,no,no,both,armhf/arm32v7 only
+R162,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R163,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R164,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R165,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R166,1,no,no,readme,"Raspberry Pi binaries, no model"
+R167,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R168,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R169,2,no,no,both,arch lists include arm/v6
+R170,1,no,no,readme,"suitable for a raspberry pi, no model"
+R171,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R172,2,no,no,both,platforms badge includes arm/v6
+R173,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R174,2,no,no,both,platform list and badge include arm/v6
+R175,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R176,2,no,no,both,multi-arch list includes linux/arm/v6
+R177,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R178,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R179,1,no,no,readme,arm32v7 only
+R180,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R181,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R182,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R183,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R184,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R185,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R186,2,no,no,both,platform table lists linux/arm/v6 yes
+R187,2,no,no,both,arch table lists arm/v6
+R188,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R189,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R190,2,no,no,both,platform list includes linux/arm/v6
+R191,0,no,yes,none,no Hub description and no linked README
+R192,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R193,1,no,no,readme,"Raspberry Pi OS kernel note, no model"
+R194,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R195,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R196,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R197,2,yes,no,readme,ARM32v6 containers built but stated untested
+R198,2,no,no,both,compatible archs include arm/v6
+R199,2,yes,no,hub,multi-arch build includes linux/arm/v6; only amd64 supported/tested
+R200,2,no,no,readme,supported archs include arm/v6
+R201,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R202,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R203,2,no,no,readme,Linux builds include armv6
+R204,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R205,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R206,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R207,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R208,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R209,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R210,1,no,no,both,"Raspberry Pi version, no model"
+R211,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R212,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R213,1,no,no,hub,"ARM (Raspberry PI) install link, no model"
+R214,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R215,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R216,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R217,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R218,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R219,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R220,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R221,2,no,no,hub,arch list includes arm/v6
+R222,2,no,no,both,platforms badge includes arm/v6
+R223,2,yes,no,both,ARM32v6 containers built but stated untested
+R224,0,no,yes,none,no Hub description and no linked README
+R225,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R226,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R227,2,no,no,both,arm32v6 and linux/arm/v6 in arch lists
+R228,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R229,1,no,no,readme,"Raspberry Pi mentioned, no model; aarch64 only listed"
+R230,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R231,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R232,2,no,no,readme,supported platforms include linux/arm/v6
+R233,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R234,2,no,no,both,arm32v6 variant and build badge
+R235,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R236,2,no,no,hub,per-architecture arm32v6 repository
+R237,3,no,no,readme,says tested on Raspberry Pi Zero W
+R238,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R239,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R240,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R241,2,no,no,both,arm32v6 and linux/arm/v6 in arch lists
+R242,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R243,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R244,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R245,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R246,2,no,no,both,arch table lists arm/v6
+R247,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R248,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R249,2,no,no,hub,platform table includes linux/arm/v6
+R250,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R251,1,no,no,readme,"""arm6"" nonstandard token; read as unclear, coded lower"
+R252,3,no,no,readme,armv6 binary listed for old Raspberry 1 and Zero
+R253,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R254,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R255,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R256,0,no,no,none,"Raspberry Pi Foundation listed as adopter, not a platform claim"
+R257,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R258,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R259,2,no,no,readme,compatible with ARM 32 bit v6
+R260,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R261,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R262,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R263,2,no,no,both,multi-arch list includes linux/arm/v6
+R264,2,no,no,readme,supported platforms include linux/arm/v6
+R265,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R266,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R267,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R268,3,no,no,readme,arm32v6 image for RPi A/B/B+ and later
+R269,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R270,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R271,2,no,no,both,arch table lists arm/v6
+R272,2,no,no,both,arch table lists arm/v6
+R273,2,no,no,both,arm/v6 build available (lite content only)
+R274,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R275,2,no,no,both,platform list includes linux/arm/v6
+R276,1,no,no,readme,raspberry pi backup; arm32v7 tag
+R277,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R278,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R279,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R280,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R281,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R282,2,no,no,both,platform list includes linux/arm/v6
+R283,2,no,no,both,arm32v6 and arm/v6 in arch lists
+R284,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R285,2,no,no,both,linux/arm/v6 listed for debian builds
+R286,1,no,no,both,armhf image badge only
+R287,0,no,yes,none,no Hub description and no linked README
+R288,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R289,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R290,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R291,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R292,0,no,yes,none,no Hub description and no linked README
+R293,2,no,no,hub,images available for arm/v6
+R294,2,no,no,readme,supported archs include arm/v6
+R295,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R296,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R297,0,no,yes,none,no Hub description and no linked README
+R298,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R299,0,no,no,none,only arm64 (64-bit) packages listed
+R300,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R301,2,no,no,hub,multi-arch images published for armv6
+R302,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R303,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R304,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R305,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R306,2,no,no,readme,images built for arm32v6 (Alpine)
+R307,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R308,2,no,no,hub,supported archs include arm32v6
+R309,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R310,1,no,no,both,"ARM (Raspberry PI) install link, no model"
+R311,2,no,no,hub,platform badge includes arm/v6
+R312,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R313,0,no,yes,none,no Hub description and no linked README
+R314,1,no,no,readme,generic ARM processor support
+R315,2,no,no,both,arch lists include arm/v6
+R316,2,no,no,readme,packages and image for arm v6 and v7
+R317,1,no,no,both,armhf/arm32v7 only
+R318,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R319,2,no,no,readme,arm/v6 build available (lite content only)
+R320,2,no,no,readme,platform list includes linux/arm/v6
+R321,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R322,2,no,no,both,platform list includes linux/arm/v6
+R323,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R324,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R325,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R326,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R327,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R328,2,no,no,hub,includes ARM32 v6 images
+R329,2,no,no,hub,platform badge includes arm/v6
+R330,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R331,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R332,2,no,no,readme,buildx example includes linux/arm/v6
+R333,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R334,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R335,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R336,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R337,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R338,0,no,yes,none,no Hub description and no linked README
+R339,2,yes,no,both,arm32v6 in built arch table but not validated
+R340,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R341,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R342,2,no,no,both,supported platforms include arm/v6
+R343,1,no,no,readme,generic ARM architecture support
+R344,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
+R345,0,no,no,none,no Raspberry Pi or ARM 32-bit mention in sources
