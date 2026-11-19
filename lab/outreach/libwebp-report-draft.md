@@ -15,7 +15,8 @@ https://issues.webmproject.org/issues/new?component=1618983&template=2023995
 libwebp built with CMake has no run-time NEON check on 32-bit ARM (checked in
 v1.5.0, v1.6.0, and `main` as of 2026-11-18): `VP8GetCPUInfo(kNEON)` always returns 1. On a CPU without NEON, the first
 decode is killed by SIGILL. Raspberry Pi OS Trixie ships this build for ARMv6,
-so decoding any WebP image crashes on a Raspberry Pi Zero, Zero W, or Pi 1.
+so decoding WebP images (both lossy and lossless files tested) crashes on a
+Raspberry Pi Zero W, and should do the same on a Zero or Pi 1 (same CPU).
 
 On a Raspberry Pi Zero W (ARM1176JZF-S, no NEON), `WebPDecodeRGBA` on a lossy
 and a lossless WebP file, 5 runs each:
