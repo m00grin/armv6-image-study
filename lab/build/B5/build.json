@@ -1,0 +1,35 @@
+{
+ "build": "B5",
+ "protocol_version": "1.18",
+ "image": "armv6study-t6:b5",
+ "build_args": [
+  "-f",
+  "lab/build/Dockerfile.b5"
+ ],
+ "dockerfile_sha256": "8df05b9e1573518ba91549553e5148b9afd32bc283c430d5e90d767cad1bfce8",
+ "requirements_sha256": "34890d7d01c2c36ee52f80c76ad405e665972d28845ff171bf2277fdfaa253dc",
+ "harness_commit": "cf70232",
+ "docker_version": "29.10.0",
+ "buildx_version": "github.com/docker/buildx v0.39.0 360040a78d6113dc84e5d4dcdf0f438e1be7a41f",
+ "preexisting": false,
+ "started_utc": "2026-11-19T09:40:19.354871Z",
+ "wall_s": 54.0,
+ "exit_code": 0,
+ "finished_utc": "2026-11-19T09:41:13.382816Z",
+ "image_id": "sha256:f37bfba9e58afb13970c1326545c663fe18452d09ee2c898976ffaa12cc27914",
+ "image_tar_sha256": "ec5d848e53171c2f9c7e45ffb073ac3775b357d95c1e38d9726d7bc1b8408b12",
+ "image_ids": [
+  "sha256:179547fe7b019b31317b71cc025f0bcf0840f8e1478817bf8d4c0bbcb8c1111b",
+  "sha256:1a94ad847cbf760fd6ef8c7c0f0d6303f2d347e320bd63eb2db091208bccf7c3",
+  "sha256:f37bfba9e58afb13970c1326545c663fe18452d09ee2c898976ffaa12cc27914"
+ ],
+ "uname": "armv6l",
+ "pip_installed": "markupsafe-3.0.4.tar.gz",
+ "pip_installed_hash": "sha256=2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6",
+ "pip_is_wheel": false,
+ "so_sha256": "4ac20e33fdfc440f6dd3256f3fa603c8381f65552ff2b2fed2665bbb445e2936",
+ "so_size": 31956,
+ "so_cpu_arch": "v6KZ",
+ "so_thumb": "Thumb-1",
+ "so_fp": "VFPv2"
+}

@@ -1,0 +1,11 @@
+
+/in/_speedups.cpython-314-arm-linux-musleabihf.so:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+0000051c <frame_dummy>:
+ 51c:	e59f3040 	ldr	r3, [pc, #64]	@ 564 <frame_dummy+0x48>
+ 520:	e59f2040 	ldr	r2, [pc, #64]	@ 568 <frame_dummy+0x4c>
+ 524:	e08f3003 	add	r3, pc, r3
+ 528:	e7933002 	ldr	r3, [r3, r2]

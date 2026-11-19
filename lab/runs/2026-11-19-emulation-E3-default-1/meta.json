@@ -1,0 +1,13 @@
+{
+ "protocol_version": "1.18",
+ "qemu": "E3",
+ "image": "armv6study-qemu:11.1.2",
+ "qemu_path": "/usr/local/bin/qemu-arm",
+ "cpu": "default",
+ "image_id": "sha256:65c9ed0e4bb8ee2c3336e7a1f31fa32caa2e770e12b373a179eb154c7f4b0bff",
+ "version": [
+  "qemu-arm version 11.1.2 (v11.1.2)"
+ ],
+ "started_utc": "2026-11-19T09:39:48.713188Z",
+ "finished_utc": "2026-11-19T09:39:56.277812Z"
+}

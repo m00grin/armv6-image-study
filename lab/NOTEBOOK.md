@@ -2184,3 +2184,14 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   variant. binfmt's release is QEMU 10.2.3 and `master` 11.0.2, both without
   the CBZ/IT fix.
 - Two issue texts drafted, not sent: `lab/outreach/buildkit-qemu-cpu-draft.md`.
+
+### 09:00 to 09:50 (2026-11-19): protocol 1.18, emulation checks
+
+- Approved as 1.18 (cf70232). Results: `lab/emulation/results-1.18.md`.
+  **All emulation cells as expected:** binfmt's QEMU 10.2.3 and 11.0.2 honor
+  `QEMU_CPU=arm1176` despite `cpu-max-arm` (`armv6l`, Thumb-2 SIGILL) but run
+  CBZ and IT; upstream 11.1.2 traps them, as the Zero W does.
+- B5 (`ENV QEMU_CPU`) builds like B2, but **missed one prediction**: its
+  module's bytes differ from B2's (pip's random build path is in the file;
+  B2 to B4 differ from each other too). So T2 ran on P4 as pre-registered:
+  ok 5/5.

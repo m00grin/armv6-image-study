@@ -57,6 +57,8 @@ def qemu_path(image):
         p.wait()
     finally:
         sh(["docker", "rm", cid])
+    if "usr/local/bin/qemu-arm" in names:  # E3: the installed copy, not the one in the build tree
+        names = ["usr/local/bin/qemu-arm"]
     if len(names) != 1:
         sys.exit(f"qemu-arm in {image}: {names}")
     return "/" + names[0]

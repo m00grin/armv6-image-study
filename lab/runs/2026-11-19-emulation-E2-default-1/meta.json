@@ -1,0 +1,13 @@
+{
+ "protocol_version": "1.18",
+ "qemu": "E2",
+ "image": "docker.io/tonistiigi/binfmt@sha256:de293ee92375004d4b785bf906f563ea0e122354f7c2366aebfee55766093d69",
+ "qemu_path": "/usr/bin/qemu-arm",
+ "cpu": "default",
+ "image_id": "sha256:de293ee92375004d4b785bf906f563ea0e122354f7c2366aebfee55766093d69",
+ "version": [
+  "qemu-arm version 11.0.2 (v11.0.2)"
+ ],
+ "started_utc": "2026-11-19T09:38:00.605637Z",
+ "finished_utc": "2026-11-19T09:38:10.907922Z"
+}

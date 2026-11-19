@@ -1,0 +1,25 @@
+{"case": "ctl-thumb1-r0", "run": 1, "exit_code": 1, "outcome": "exit-1", "stdout": "", "stderr": "", "utc": "2026-11-19T09:40:01.254629Z"}
+{"case": "ctl-thumb1-r0", "run": 2, "exit_code": 1, "outcome": "exit-1", "stdout": "", "stderr": "", "utc": "2026-11-19T09:40:01.530989Z"}
+{"case": "ctl-thumb1-r0", "run": 3, "exit_code": 1, "outcome": "exit-1", "stdout": "", "stderr": "", "utc": "2026-11-19T09:40:01.814251Z"}
+{"case": "ctl-thumb1-r0", "run": 4, "exit_code": 1, "outcome": "exit-1", "stdout": "", "stderr": "", "utc": "2026-11-19T09:40:02.089743Z"}
+{"case": "ctl-thumb1-r0", "run": 5, "exit_code": 1, "outcome": "exit-1", "stdout": "", "stderr": "", "utc": "2026-11-19T09:40:02.375273Z"}
+{"case": "thumb2-addw-r0", "run": 1, "exit_code": 132, "outcome": "sigill", "stdout": "", "stderr": "qemu: uncaught target signal 4 (Illegal instruction) - core dumped\n", "utc": "2026-11-19T09:40:02.974986Z"}
+{"case": "thumb2-addw-r0", "run": 2, "exit_code": 132, "outcome": "sigill", "stdout": "", "stderr": "qemu: uncaught target signal 4 (Illegal instruction) - core dumped\n", "utc": "2026-11-19T09:40:03.576682Z"}
+{"case": "thumb2-addw-r0", "run": 3, "exit_code": 132, "outcome": "sigill", "stdout": "", "stderr": "qemu: uncaught target signal 4 (Illegal instruction) - core dumped\n", "utc": "2026-11-19T09:40:04.166391Z"}
+{"case": "thumb2-addw-r0", "run": 4, "exit_code": 132, "outcome": "sigill", "stdout": "", "stderr": "qemu: uncaught target signal 4 (Illegal instruction) - core dumped\n", "utc": "2026-11-19T09:40:04.764016Z"}
+{"case": "thumb2-addw-r0", "run": 5, "exit_code": 132, "outcome": "sigill", "stdout": "", "stderr": "qemu: uncaught target signal 4 (Illegal instruction) - core dumped\n", "utc": "2026-11-19T09:40:05.358097Z"}
+{"case": "thumb-cbz-r0", "run": 1, "exit_code": 132, "outcome": "sigill", "stdout": "", "stderr": "qemu: uncaught target signal 4 (Illegal instruction) - core dumped\n", "utc": "2026-11-19T09:40:05.944744Z"}
+{"case": "thumb-cbz-r0", "run": 2, "exit_code": 132, "outcome": "sigill", "stdout": "", "stderr": "qemu: uncaught target signal 4 (Illegal instruction) - core dumped\n", "utc": "2026-11-19T09:40:06.551347Z"}
+{"case": "thumb-cbz-r0", "run": 3, "exit_code": 132, "outcome": "sigill", "stdout": "", "stderr": "qemu: uncaught target signal 4 (Illegal instruction) - core dumped\n", "utc": "2026-11-19T09:40:07.148766Z"}
+{"case": "thumb-cbz-r0", "run": 4, "exit_code": 132, "outcome": "sigill", "stdout": "", "stderr": "qemu: uncaught target signal 4 (Illegal instruction) - core dumped\n", "utc": "2026-11-19T09:40:07.778811Z"}
+{"case": "thumb-cbz-r0", "run": 5, "exit_code": 132, "outcome": "sigill", "stdout": "", "stderr": "qemu: uncaught target signal 4 (Illegal instruction) - core dumped\n", "utc": "2026-11-19T09:40:08.377764Z"}
+{"case": "thumb-it-r0", "run": 1, "exit_code": 132, "outcome": "sigill", "stdout": "", "stderr": "qemu: uncaught target signal 4 (Illegal instruction) - core dumped\n", "utc": "2026-11-19T09:40:09.012775Z"}
+{"case": "thumb-it-r0", "run": 2, "exit_code": 132, "outcome": "sigill", "stdout": "", "stderr": "qemu: uncaught target signal 4 (Illegal instruction) - core dumped\n", "utc": "2026-11-19T09:40:09.648373Z"}
+{"case": "thumb-it-r0", "run": 3, "exit_code": 132, "outcome": "sigill", "stdout": "", "stderr": "qemu: uncaught target signal 4 (Illegal instruction) - core dumped\n", "utc": "2026-11-19T09:40:10.306024Z"}
+{"case": "thumb-it-r0", "run": 4, "exit_code": 132, "outcome": "sigill", "stdout": "", "stderr": "qemu: uncaught target signal 4 (Illegal instruction) - core dumped\n", "utc": "2026-11-19T09:40:10.969918Z"}
+{"case": "thumb-it-r0", "run": 5, "exit_code": 132, "outcome": "sigill", "stdout": "", "stderr": "qemu: uncaught target signal 4 (Illegal instruction) - core dumped\n", "utc": "2026-11-19T09:40:11.626921Z"}
+{"case": "uname-m", "run": 1, "exit_code": 0, "outcome": "armv6l", "stdout": "armv6l\n", "stderr": "", "utc": "2026-11-19T09:40:11.959671Z"}
+{"case": "uname-m", "run": 2, "exit_code": 0, "outcome": "armv6l", "stdout": "armv6l\n", "stderr": "", "utc": "2026-11-19T09:40:12.284984Z"}
+{"case": "uname-m", "run": 3, "exit_code": 0, "outcome": "armv6l", "stdout": "armv6l\n", "stderr": "", "utc": "2026-11-19T09:40:12.610359Z"}
+{"case": "uname-m", "run": 4, "exit_code": 0, "outcome": "armv6l", "stdout": "armv6l\n", "stderr": "", "utc": "2026-11-19T09:40:12.944594Z"}
+{"case": "uname-m", "run": 5, "exit_code": 0, "outcome": "armv6l", "stdout": "armv6l\n", "stderr": "", "utc": "2026-11-19T09:40:13.282070Z"}
