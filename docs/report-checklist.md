@@ -52,8 +52,8 @@ read first (notes in `reporting-guides.md` section 2).
 
 ## 6. Before publishing
 
-- Regenerate every generated table (`analysis/out`, `lab/validation/`,
-  `lab/sweep/secondary-1.14.md`, `lab/build/t6-results-1.15.md`,
+- Done 2026-11-19 (notebook); repeat on the release commit. Regenerate every generated table (`analysis/out`, `lab/validation/`,
+  `lab/sweep/secondary-1.14.md`, `lab/build/t6-results-1.15.md` (`t6-analyze.py`),
   `lab/intent/t8-analysis.md`, `lab/claims/t12-analysis.md`) from a clean
   checkout and diff them against the committed ones.
 - Update section 4 with responses up to the release date.

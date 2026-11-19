@@ -2159,3 +2159,17 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - Extra, once (`extra-no-init.txt`): the image's own start without `--init`,
   still running at each 10 s check up to 60 s, nginx-ui logging normally.
   nginx-ui v3.0.6 is fixed on real hardware.
+
+### Report second draft and reproducibility check (2026-11-19)
+
+- `docs/report-draft.md` second draft, after reading the model studies
+  (`docs/reporting-guides.md` section 2); checklist pass and merged
+  references (`docs/report-checklist.md`).
+- **Every generated table regenerated from a clean checkout** (scan results
+  linked in, as they are not in git). Two were not reproducible from code:
+  T8's exploratory section had been appended by hand, and T6's table had no
+  committed script. Both are now produced by `intent-analyze.py` and the new
+  `t6-analyze.py`, and both give the committed files byte for byte (T8 apart
+  from one trailing newline). No number changed.
+- libwebp upstream issue triaged (Assigned, P2, S2); no image rebuilt yet for
+  go2rtc `:latest`, Storj, or sabnzbd.

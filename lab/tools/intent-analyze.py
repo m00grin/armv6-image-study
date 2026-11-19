@@ -115,6 +115,32 @@ def main():
     top = sorted(lists.items(), key=lambda kv: -len(kv[1]))[:5]
     out += ["", "## Most shared explicit platform lists (owners)", ""] + \
            [f"- {len(o)} owners: `{','.join(sorted(l))}`" for l, o in top] + [""]
+    # Exploratory, labeled as such in the output (written after the rule's result was seen).
+    docs = lambda x: x["i2"] == "v6 named"
+    build = lambda x: ("list shared by 5+ owners" if x["i3"] == "explicit" and x["shared_list_owners"] >= 5 else
+                       "own explicit list" if x["i3"] == "explicit" else
+                       x["i3"] if x["i3"] == "indirect" else "no source / not found")
+    only_v7 = sum(1 for x in cr if x["class"] == "intended" and x["i2"] != "v6 named")
+    n_int = sum(1 for x in cr if x["class"] == "intended")
+    out += ["## Exploratory (written after seeing the result above; not part of the protocol 1.7 rule)", "",
+            "The pre-registered rule treats any arm/v7 build as evidence of intent. But the",
+            "widely shared platform lists above all include arm/v7, so a copied list counts as",
+            "\"intended\" by itself, and \"incidental\" (which requires no arm/v7 build) cannot",
+            f"occur for those repositories. {only_v7} of the {n_int} \"intended\" repositories qualify only",
+            f"through that arm/v7 sibling. Dropping that criterion, the {len(cr)} crashing",
+            "repositories split as follows (documentation from I2, build files from I3):", "",
+            "| Docs name ARMv6 hardware (I2) | Build files (I3) | Repositories |", "|---|---|---|"]
+    cells = collections.Counter((docs(x), build(x)) for x in cr)
+    for d in (True, False):
+        for b in ("list shared by 5+ owners", "own explicit list", "indirect", "no source / not found"):
+            if cells[(d, b)]:
+                out.append(f"| {'yes' if d else 'no'} | {b} | {cells[(d, b)]} |")
+    nd = sum(1 for x in cr if docs(x))
+    src = [x for x in cr if x["has_source"]]
+    sh = sum(1 for x in src if build(x) == "list shared by 5+ owners")
+    out += ["", f"So {nd} of {len(cr)} crashing repositories ({100 * nd / len(cr):.0f}%) name ARMv6 hardware or the arm/v6",
+            f"platform in their documentation; {len(cr) - nd} do not. Of the {len(src)} with a GitHub source, {sh}",
+            "build from a platform list that at least 5 unrelated owners also use.", ""]
     print("\n".join(out))
 
 

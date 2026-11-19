@@ -63,3 +63,4 @@ repositories split as follows (documentation from I2, build files from I3):
 So 18 of 117 crashing repositories (15%) name ARMv6 hardware or the arm/v6
 platform in their documentation; 99 do not. Of the 73 with a GitHub source, 39
 build from a platform list that at least 5 unrelated owners also use.
+
