@@ -44,6 +44,21 @@ Each will be read for how it reports its sample, its tooling, and its threats to
 validity before the report is drafted; the related work already checks their
 claims.
 
+Read 2026-11-19 for the second draft (Zhao et al. and Lin et al. in full from
+author copies; Shu et al. only through its abstract and a secondary summary,
+since the full text is paywalled, so nothing below rests on it):
+
+- Data collection is given step by step, with the date of each step, the count
+  after it, and what failed and why (Zhao: images not downloaded, 13% needed
+  authentication, 87% had no `latest` tag). The report's section 2.1 does the
+  same.
+- A short dataset-characterization section comes before the findings (Zhao
+  section IV; Lin section IV). Report section 2.2.
+- Results are organized by research question (Lin section V). Report section 3.
+- Threats are split into construct, internal, and external validity (Lin
+  section VII); implications are addressed to each audience (Lin section VI).
+  Report sections 5 and 6.
+
 ## 3. AI use
 
 See [ai-use.md](ai-use.md): COPE (methods section), ACM (methods section, in

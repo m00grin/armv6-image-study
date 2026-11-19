@@ -6,6 +6,10 @@ For `docs/report-draft.md` as of commit 18bb64d. **Met**: the draft does it.
 
 ## 0. A step skipped
 
+- **Done 2026-11-19:** the three studies read (notes in `reporting-guides.md`
+  section 2) and the second draft restructured from them. The tables below
+  still describe the first draft; recheck them against the second.
+
 - **Missing, and out of order:** `reporting-guides.md` section 2 says the three
   model studies (Shu et al. 2017, Zhao et al. 2019, Lin et al. 2020) are read
   for how they report sample, tooling, and threats "before the report is
