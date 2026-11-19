@@ -2076,3 +2076,8 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   without `GOARM`). Texts: `lab/outreach/libwebp-report-draft.md`,
   `docker-docs-draft.md`. Before sending, one error was found and fixed: Debian
   switched libwebp to CMake in 1.3.2 (#1040972), not 1.5.0.
+- **Error, Debian #1154426:** the Gmail connector rewrote `configure.ac` and
+  `config.h.in` (and, in a test to the study owner's own inbox, ordinary URLs)
+  into Google redirect links in both the text and HTML parts before sending.
+  The GitHub and upstream copies are clean. The correction goes by hand from
+  Gmail's own compose window, not through the connector.
