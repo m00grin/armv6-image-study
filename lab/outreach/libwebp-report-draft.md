@@ -1,88 +1,91 @@
 # DRAFT, not sent: libwebp report
 
-**Status:** draft for review. Nothing here has been sent or posted. Sending needs
-the study owner's explicit OK, and the recipients below are to be confirmed
-first (section 4).
+Final text for review (2026-11-19). Nothing sent. Evidence: protocol 1.9 and
+1.16, runs `2026-11-18-webp-P4-2` (Zero W, Bookworm and Trixie) and
+`2026-11-18-webp-P3-1` (Zero 2 W), `lab/webp/upstream-status.md`. Rechecked
+2026-11-19: no existing report in raspberrypi/trixie-feedback, the Debian BTS,
+or GitHub.
 
-Evidence: `lab/webp/upstream-status.md`, protocol 1.9 (T9, T10), runs
-`2026-11-18-webp-P4-1` and `2026-11-18-webp-P3-1`, and the notebook.
+## Common body
 
----
+**What's wrong**
 
-## 1. Proposed text (one report, adapted per recipient)
+libwebp 1.5.0 and later, built with CMake, has no run-time NEON check on 32-bit
+ARM: `VP8GetCPUInfo(kNEON)` always returns 1. On a CPU without NEON, the first
+decode is killed by SIGILL. Raspberry Pi OS Trixie ships this build for ARMv6,
+so decoding any WebP image crashes on a Raspberry Pi Zero, Zero W, or Pi 1.
 
-**Title:** libwebp built with CMake has no runtime NEON check on 32-bit ARM, so
-it crashes with SIGILL on CPUs without NEON (Raspberry Pi Zero, Zero W, Pi 1)
+On a Raspberry Pi Zero W (ARM1176JZF-S, no NEON), `WebPDecodeRGBA` on a lossy
+and a lossless WebP file, 5 runs each:
 
-**Summary.** Since Debian's libwebp moved from autotools to CMake (1.5.0-0.1,
-after #1040972), `libwebp7` on armhf always reports NEON as available.
-`VP8GetCPUInfo(kNEON)` returns 1 without reading `/proc/cpuinfo`. On a CPU
-without NEON, the first NEON code path is killed by SIGILL. Raspberry Pi OS
-(Raspbian) Trixie ships this build for ARMv6, so decoding any WebP image crashes
-on a Raspberry Pi Zero, Zero W, or Pi 1. Bookworm's 1.2.4 (autotools) is not
-affected.
+| libwebp7 | Result |
+|---|---|
+| 1.2.4-0.2+deb12u1 (Bookworm) | decodes, 10 of 10 |
+| 1.5.0-0.1 (Trixie) | SIGILL, 10 of 10 |
+| 1.5.0-0.1, `VP8GetCPUInfo` set to NULL (plain C) | decodes, 2 of 2 |
 
-**Observed.** On a Raspberry Pi Zero W (ARM1176JZF-S, no NEON), Raspberry Pi OS
-Lite Trixie 2026-10-06 with its own `libwebp7` 1.5.0-0.1, `WebPDecodeRGBA` on a
-lossy and on a lossless WebP file: killed by SIGILL, 5 of 5 runs each. The same
-files decode correctly on a Raspberry Pi Zero 2 W (Cortex-A53, NEON), 5 of 5.
-Setting the exported `VP8GetCPUInfo` pointer to NULL before decoding (libwebp's
-documented switch to the plain C code) makes the decode succeed under QEMU's
-arm1176 model.
+The same Trixie build decodes correctly on a Zero 2 W (Cortex-A53, has NEON),
+10 of 10.
 
-**Cause, from reading the sources.**
-- autotools (`configure.ac`): when NEON code needs the extra flag `-mfpu=neon`,
-  it defines `WEBP_HAVE_NEON_RTCD`, which makes `armCPUInfo` in
-  `src/dsp/cpu.c` check `/proc/cpuinfo` at run time.
-- CMake (`cmake/cpu.cmake`, v1.5.0 and v1.6.0): compiles the `_neon.c` files
-  with `-mfpu=neon` and sets `WEBP_HAVE_NEON`, but nothing sets
-  `WEBP_HAVE_NEON_RTCD` (`cmake/config.h.in` has a `#cmakedefine` for it).
-  So `armCPUInfo` returns 1 for NEON on every 32-bit ARM CPU.
-- The armhf binaries agree. In Bookworm's 1.2.4, `armCPUInfo` reads
-  `/proc/cpuinfo`. In Trixie's 1.5.0-0.1 and in 1.6.0-0.1 (Debian
-  testing/unstable, Raspbian), it is `return feature == kNEON`: no `fopen`,
-  no `/proc/cpuinfo`.
+**Why**
 
-**Who is affected.** Raspberry Pi OS / Raspbian Trixie and later on ARMv6
-boards. Probably also Debian armhf on ARMv7 CPUs without NEON, since Debian's
-armhf baseline does not require NEON (not tested).
+- autotools: when the NEON code needs `-mfpu=neon`, `configure.ac` defines
+  `WEBP_HAVE_NEON_RTCD`, so `armCPUInfo` in `src/dsp/cpu.c` reads
+  `/proc/cpuinfo` at run time.
+- CMake (`cmake/cpu.cmake`, v1.5.0 and v1.6.0) builds the `_neon.c` files with
+  `-mfpu=neon` and sets `WEBP_HAVE_NEON`, but never sets `WEBP_HAVE_NEON_RTCD`
+  (`cmake/config.h.in` has a `#cmakedefine` for it). So `armCPUInfo` reports
+  NEON on every 32-bit ARM CPU.
+- The armhf binaries agree: in 1.2.4 `armCPUInfo` reads `/proc/cpuinfo`; in
+  1.5.0-0.1 and 1.6.0-0.1 it is `return feature == kNEON`.
 
-**Suggested fix (untested).** In `cmake/cpu.cmake`, when the NEON sources need
-`-mfpu=neon` (that is, the compiler's baseline has no NEON), also define
-`WEBP_HAVE_NEON_RTCD`, as `configure.ac` does. Until then, distributions could
-pass the define in their build flags.
+**How to fix**
 
-**Files to reproduce.** Two test images (SHA-256 `aebfbaf7...` lossy,
-`ac0e6ba3...` lossless) and a 40-line Python ctypes decoder are in the study's
-repository (link once public).
+In `cmake/cpu.cmake`, when the NEON sources need `-mfpu=neon` (the compiler's
+baseline has no NEON), also define `WEBP_HAVE_NEON_RTCD`, as `configure.ac`
+does. Until then, a distribution can add `-DWEBP_HAVE_NEON_RTCD` to its armhf
+CFLAGS. (I have not built either change.)
 
----
+The test files and a short ctypes decoder are in my study's repository, public
+on 2026-12-18; happy to share them sooner.
 
-## 2. Where to send it (checked 2026-11-18)
+## 1. Raspberry Pi: `raspberrypi/trixie-feedback` (posted with `gh`)
 
-1. **Raspberry Pi OS:** GitHub `raspberrypi/trixie-feedback` (issues open; no
-   issue mentions webp). Can be posted with `gh` from the study owner's account.
-   Title: "libwebp7 crashes with SIGILL on Pi Zero / Zero W / Pi 1 (no runtime
-   NEON check in the CMake build)".
-2. **Upstream libwebp:** the WebP component of `issues.webmproject.org` (the
-   README's "Bugs" section links it). Needs a Google sign-in: the study owner
-   files it by hand from a paste-ready copy.
-3. **Debian BTS (`libwebp`):** reports go by email, which publishes the
-   sender's address. Optional, and only if the study owner wants to.
+**Title:** libwebp7 crashes with SIGILL on Pi Zero / Zero W / Pi 1 (no run-time
+NEON check in the CMake build)
 
-The text in section 1 is used as is, laid out as **What's wrong**, **Why**,
-and **How to fix**, like the image issues.
+Body: the common body.
 
-## 3. Before sending
+## 2. Upstream: issues.webmproject.org, WebP component (filed by hand)
 
-- Re-check that no report has appeared since 2026-11-17 (Debian BTS, Launchpad,
-  upstream tracker, web).
-- Decide whether to link the repository (it is not public yet) or attach the
-  files.
-- The report must not include anything about the study owner's network or
-  setup beyond the board model and OS image.
+**Title:** CMake build has no run-time NEON check on 32-bit ARM
+(`WEBP_HAVE_NEON_RTCD` is never set)
 
-## 4. Not claimed
+Body: the common body, with the first paragraph's last sentence kept (it is the
+real-world impact).
 
-- That Debian armhf on non-NEON ARMv7 crashes (not tested).
+## 3. Debian BTS: email to `submit@bugs.debian.org` (from the study owner)
+
+**Subject:** libwebp: CMake build has no run-time NEON check on armhf, SIGILL
+on CPUs without NEON
+
+First lines of the body (BTS pseudo-header):
+
+```
+Package: libwebp7
+Version: 1.5.0-0.1
+Severity: normal
+```
+
+Then the common body, plus:
+
+> Since the move to CMake (1.5.0-0.1, after #1040972), this affects Debian's own
+> armhf packages too: the armhf baseline does not require NEON, so ARMv7 CPUs
+> without it should crash the same way (I have not tested one). The armhf
+> 1.6.0-0.1 in forky/sid has the same code; bookworm-backports carries
+> 1.5.0-0.1~bpo12+1 (I have not checked that binary).
+
+## Not claimed
+
+- That Debian armhf on a non-NEON ARMv7 CPU crashes (not tested).
 - That the suggested CMake change works (not built).
