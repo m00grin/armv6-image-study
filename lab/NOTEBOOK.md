@@ -2214,3 +2214,7 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   offers 11.0.5 or the three upstream commits as a patch on 10.2.x. Both
   built from their Dockerfile and probed (CBZ and IT SIGILL under `arm1176`,
   5/5; default unchanged; Alpine Python runs under both).
+- Posted on the user's "Post both": tonistiigi/binfmt#372 and moby/buildkit#7447
+  (10:23 UTC), bodies identical to the drafts. Re-checked first: BuildKit
+  `master` moved 4 commits (b6c1c1a4c767), none in `solver/llbsolver/ops/`;
+  binfmt unchanged; no new duplicates.

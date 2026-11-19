@@ -26,3 +26,5 @@
 {"target": "docker/docs", "repo": "docker/docs", "kind": "issue", "exit": 0, "url": "https://github.com/docker/docs/issues/26674", "stderr": "", "sent_utc": "2026-11-19T01:55:18Z"}
 {"target": "Debian BTS (libwebp7)", "repo": null, "kind": "email", "exit": 0, "url": "https://bugs.debian.org/1154426", "stderr": "", "sent_utc": "2026-11-19T01:55:48Z"}
 {"target": "libwebp upstream (WebM > WebP)", "repo": null, "kind": "issue", "exit": 0, "url": "https://issues.webmproject.org/issues/587464232", "stderr": "", "sent_utc": "2026-11-19T02:05:30Z", "note": "filed by hand by the study owner"}
+{"target": "tonistiigi/binfmt (QEMU CBZ/IT fix)", "repo": "tonistiigi/binfmt", "kind": "issue", "exit": 0, "url": "https://github.com/tonistiigi/binfmt/issues/372", "stderr": "", "sent_utc": "2026-11-19T10:23:34Z"}
+{"target": "moby/buildkit (QEMU_CPU for linux/arm/v6)", "repo": "moby/buildkit", "kind": "issue", "exit": 0, "url": "https://github.com/moby/buildkit/issues/7447", "stderr": "", "sent_utc": "2026-11-19T10:23:59Z"}

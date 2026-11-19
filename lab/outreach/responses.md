@@ -21,3 +21,5 @@ reply alone.
 | Raspberry Pi OS | raspberrypi/trixie-feedback#122 | none yet |
 | Debian | #1154426 (follow-up with the file names Gmail had turned into links, sent by hand) | auto-acknowledged |
 | Docker docs | docker/docs#26674 | none yet |
+| BuildKit | moby/buildkit#7447 (sent 2026-11-19 10:23; tested patch, protocol 1.19) | none yet |
+| binfmt | tonistiigi/binfmt#372 (sent 2026-11-19 10:23; QEMU CBZ/IT fix, two routes) | none yet |

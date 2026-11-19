@@ -1,4 +1,8 @@
-# DRAFT, not sent: emulating an ARMv6 CPU for linux/arm/v6 builds
+# Sent 2026-11-19: emulating an ARMv6 CPU for linux/arm/v6 builds
+
+Posted as tonistiigi/binfmt#372 (10:23 UTC) and moby/buildkit#7447 (10:23 UTC,
+with `(link)` replaced by `tonistiigi/binfmt#372` and the form heading
+`### Description`), on the user's "Post both". Bodies checked against this file.
 
 Two issues, sixth version (2026-11-19), after protocols 1.18 and 1.19
 (`lab/emulation/results-1.18.md`, `results-1.19.md`). Checked against moby/buildkit `master` at
