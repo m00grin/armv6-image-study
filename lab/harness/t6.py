@@ -44,7 +44,9 @@ TOOLS = "armv6study-disasm:1.3"
 ARGS = {"B1": [], "B2": ["--build-arg", "BUILD_QEMU_CPU=arm1176"],
         "B3": ["--build-arg", "PIP_NO_BINARY=markupsafe"], "B4": [],
         # Protocol 1.18 (proposals/emulation-1.18.md, section 4): QEMU_CPU set by ENV for every RUN. Build only.
-        "B5": ["-f", os.path.join(CTX, "Dockerfile.b5")]}
+        "B5": ["-f", os.path.join(CTX, "Dockerfile.b5")],
+        # Protocol 1.19 (proposals/buildkit-1.19.md): T6 Dockerfile, no args, on BuildKit without and with the change.
+        "B6": ["--builder", "armv6study-bk-stock"], "B7": ["--builder", "armv6study-bk-patched"]}
 DOCKERFILE = {"B5": "Dockerfile.b5"}
 T2_ARGV = ["python3", "-c", "import markupsafe._speedups, markupsafe; print(markupsafe.escape('<a>'))"]
 EXPECTED_OUT = "&lt;a&gt;"
@@ -101,7 +103,7 @@ def build(a):
         sys.exit(f"{out} exists: a build is recorded once")
     os.makedirs(out)
     m = Machine(a.ssh)
-    rec = {"build": b, "protocol_version": "1.18" if b == "B5" else PROTOCOL_VERSION, "image": tag(b),
+    rec = {"build": b, "protocol_version": {"B5": "1.18", "B6": "1.19", "B7": "1.19"}.get(b, PROTOCOL_VERSION), "image": tag(b),
            "build_args": [x.replace(ROOT + "/", "") for x in ARGS[b]],
            "dockerfile_sha256": sha(os.path.join(CTX, DOCKERFILE.get(b, "Dockerfile"))),
            "requirements_sha256": sha(os.path.join(CTX, "requirements.txt")),
@@ -311,6 +313,8 @@ def main():
     a = ap.parse_args()
     if a.cmd == "t2" and a.build == "B5" and a.platform != "P4":
         sys.exit("B5 has QEMU_CPU in its image: T2 on P4 only (protocol 1.18 section 4)")
+    if a.cmd == "t2" and a.build in ("B6", "B7") and (a.build, a.platform) != ("B7", "P4"):
+        sys.exit("protocol 1.19 runs T2 for B7 on P4 only")
     {"build": build, "t2": t2, "cleanup": cleanup}[a.cmd](a)
 
 

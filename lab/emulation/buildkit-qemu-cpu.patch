@@ -1,0 +1,59 @@
+diff --git a/solver/llbsolver/ops/exec.go b/solver/llbsolver/ops/exec.go
+index e245ec8..411352b 100644
+--- a/solver/llbsolver/ops/exec.go
++++ b/solver/llbsolver/ops/exec.go
+@@ -372,6 +372,17 @@ func addDefaultEnvvar(env []string, k, v string) []string {
+ 	return append(env, k+"="+v)
+ }
+ 
++// addDefaultQEMUCPU asks QEMU for an ARMv6 core on linux/arm/v6. That
++// platform runs on the same qemu-arm as linux/arm/v7, whose default CPU is
++// ARMv7 or newer, so the build would see armv7l. A QEMU_CPU set by the build
++// is kept. Without QEMU the variable has no effect.
++func addDefaultQEMUCPU(env []string, p *pb.Platform) []string {
++	if p != nil && p.OS == "linux" && p.Architecture == "arm" && p.Variant == "v6" {
++		return addDefaultEnvvar(env, "QEMU_CPU", "arm1176")
++	}
++	return env
++}
++
+ func (e *ExecOp) Exec(ctx context.Context, jobCtx solver.JobContext, inputs []solver.Result) (results []solver.Result, err error) {
+ 	trace.SpanFromContext(ctx).AddEvent("ExecOp started")
+ 
+@@ -490,6 +501,7 @@ func (e *ExecOp) Exec(ctx context.Context, jobCtx solver.JobContext, inputs []so
+ 	if currentOS != "windows" {
+ 		meta.Env = addDefaultEnvvar(meta.Env, "PATH", utilsystem.DefaultPathEnv(currentOS))
+ 	}
++	meta.Env = addDefaultQEMUCPU(meta.Env, e.platform)
+ 
+ 	secretEnv, err := e.loadSecretEnv(ctx, g)
+ 	if err != nil {
+diff --git a/solver/llbsolver/ops/exec_test.go b/solver/llbsolver/ops/exec_test.go
+index 02d68ac..b2622d1 100644
+--- a/solver/llbsolver/ops/exec_test.go
++++ b/solver/llbsolver/ops/exec_test.go
+@@ -373,3 +373,24 @@ func (j *jobCtx) ResolverCache() solver.ResolverCache {
+ func (j *jobCtx) CompatibilityVersion() (int, error) {
+ 	return 0, nil
+ }
++
++func TestAddDefaultQEMUCPU(t *testing.T) {
++	path := "PATH=/usr/bin"
++	for _, tc := range []struct {
++		name string
++		p    *pb.Platform
++		env  []string
++		want []string
++	}{
++		{"arm/v6", &pb.Platform{OS: "linux", Architecture: "arm", Variant: "v6"}, []string{path}, []string{path, "QEMU_CPU=arm1176"}},
++		{"arm/v6 with QEMU_CPU set", &pb.Platform{OS: "linux", Architecture: "arm", Variant: "v6"}, []string{"QEMU_CPU=max"}, []string{"QEMU_CPU=max"}},
++		{"arm/v7", &pb.Platform{OS: "linux", Architecture: "arm", Variant: "v7"}, []string{path}, []string{path}},
++		{"arm64", &pb.Platform{OS: "linux", Architecture: "arm64"}, []string{path}, []string{path}},
++		{"amd64", &pb.Platform{OS: "linux", Architecture: "amd64"}, []string{path}, []string{path}},
++		{"no platform", nil, []string{path}, []string{path}},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			require.Equal(t, tc.want, addDefaultQEMUCPU(tc.env, tc.p))
++		})
++	}
++}
