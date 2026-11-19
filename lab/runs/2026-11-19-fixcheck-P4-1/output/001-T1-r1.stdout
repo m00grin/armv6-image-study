@@ -1,0 +1,5 @@
+04:54:25.403 INF go2rtc platform=linux/arm revision=9c63677 version=1.9.15+dev.9c63677
+04:54:25.413 INF config path=/config/go2rtc.yaml
+04:54:25.571 INF [rtsp] listen addr=:8554
+04:54:25.579 INF [webrtc] listen tcp addr=[::]:8555
+04:54:25.601 INF [api] listen addr=:1984

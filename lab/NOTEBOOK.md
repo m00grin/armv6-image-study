@@ -2129,3 +2129,11 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   images that ran on both, P2 and P4 agree on every one.
 - 9 of the 23 images that fault on both get SIGSEGV on the board where P2
   gave SIGILL, as in T11.
+
+### 04:49 to 05:00 (2026-11-19): go2rtc fix, board check
+
+- **`2026-11-19-fixcheck-P4-1`** (`batch.py P4:fixcheck`), exit 0. T1 running
+  (60 s limit) 5 of 5; T2 `go2rtc --version` exit 0 5 of 5 (prints
+  `1.9.15+dev.9c63677`, the fix commit); no CPU fault. **Prediction met.**
+  Before the fix both tests ended in SIGILL. go2rtc `:master` is fixed on real
+  hardware; `:latest` is not rebuilt yet.
