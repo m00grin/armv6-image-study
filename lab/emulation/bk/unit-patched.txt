@@ -1,0 +1,14 @@
+go version go1.27.4 linux/amd64
+gofmt -l:
+ok  	github.com/moby/buildkit/solver/llbsolver/ops	0.011s
+--- new test:
+=== RUN   TestAddDefaultQEMUCPU
+=== RUN   TestAddDefaultQEMUCPU/arm/v6
+=== RUN   TestAddDefaultQEMUCPU/arm/v6_with_QEMU_CPU_set
+=== RUN   TestAddDefaultQEMUCPU/arm/v7
+=== RUN   TestAddDefaultQEMUCPU/arm64
+=== RUN   TestAddDefaultQEMUCPU/amd64
+=== RUN   TestAddDefaultQEMUCPU/no_platform
+--- PASS: TestAddDefaultQEMUCPU (0.00s)
+PASS
+ok  	github.com/moby/buildkit/solver/llbsolver/ops	0.006s

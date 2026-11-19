@@ -1,0 +1,34 @@
+{
+ "build": "B6",
+ "protocol_version": "1.19",
+ "image": "armv6study-t6:b6",
+ "build_args": [
+  "--builder",
+  "armv6study-bk-stock"
+ ],
+ "dockerfile_sha256": "ccf74ae94df6c6755f4a84636c768ae51418c9b0cb4af590269321bebd793a53",
+ "requirements_sha256": "34890d7d01c2c36ee52f80c76ad405e665972d28845ff171bf2277fdfaa253dc",
+ "harness_commit": "de4fd6a",
+ "docker_version": "29.10.0",
+ "buildx_version": "github.com/docker/buildx v0.39.0 360040a78d6113dc84e5d4dcdf0f438e1be7a41f",
+ "preexisting": false,
+ "started_utc": "2026-11-19T10:02:55.545744Z",
+ "wall_s": 35.7,
+ "exit_code": 0,
+ "finished_utc": "2026-11-19T10:03:31.203728Z",
+ "image_id": "sha256:c4db31724ff1d1e7a7982ed230af88b11d57798e196cdd94c796ae4bff63c4d2",
+ "image_tar_sha256": "b96bfa32d690d7fe94e20e367ba3bf6211bba1c06c7fc27ccd4bfc3e747817ce",
+ "image_ids": [
+  "sha256:0eab69eb9f85a4fac755d7f6fea5ced8416efe7bfa8339b38dd93893f7da7066",
+  "sha256:c4db31724ff1d1e7a7982ed230af88b11d57798e196cdd94c796ae4bff63c4d2"
+ ],
+ "uname": "armv7l",
+ "pip_installed": "markupsafe-3.0.4-cp314-cp314-musllinux_1_2_armv7l.whl",
+ "pip_installed_hash": "sha256=340cbb1957ba99929cbf19a75626d36ba1ae21d1730b287d1cf7f824a20c4fc7",
+ "pip_is_wheel": true,
+ "so_sha256": "8c5ca5233f4f19b8e3800e2c0b279325957adc0528d729e8cc6f201310a829ac",
+ "so_size": 28760,
+ "so_cpu_arch": "v7",
+ "so_thumb": "Thumb-2",
+ "so_fp": "VFPv3-D16"
+}

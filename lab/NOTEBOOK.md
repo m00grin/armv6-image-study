@@ -2200,3 +2200,12 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   binfmt's own Dockerfile built with QEMU v11.0.5: patches apply, and its
   `qemu-arm` traps CBZ and IT under `arm1176` (5/5). Details in
   `lab/outreach/buildkit-qemu-cpu-draft.md`, background section.
+
+### 09:58 to 10:15 (2026-11-19): protocol 1.19, the BuildKit change
+
+- Approved as 1.19 (de4fd6a). Results: `lab/emulation/results-1.19.md`.
+  **Every prediction met.** With the patch, BuildKit gives arm/v6 steps
+  `armv6l` (stock `armv7l`), leaves arm/v7 and amd64 alone, keeps a
+  Dockerfile's own `QEMU_CPU`, and keeps it out of the image; the plain T6
+  Dockerfile then builds markupsafe from source and runs on the Zero W 5/5,
+  where stock BuildKit installs the ARMv7 wheel (B1's file). Unit test passes.

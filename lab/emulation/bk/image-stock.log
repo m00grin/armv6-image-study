@@ -1,0 +1,463 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 19.82kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile-upstream:master
+#2 DONE 1.3s
+
+#3 docker-image://docker.io/docker/dockerfile-upstream:master@sha256:3708808ae104544a1d7c53b50d3d475316eb1e1a5391b4f1c522601c257d746f
+#3 resolve docker.io/docker/dockerfile-upstream:master@sha256:3708808ae104544a1d7c53b50d3d475316eb1e1a5391b4f1c522601c257d746f 0.0s done
+#3 sha256:a9f231a972ebb6440b90b0bbadb000c12dfd43939babf68fa03e86db5b56e466 12.58MB / 15.19MB 0.2s
+#3 sha256:a9f231a972ebb6440b90b0bbadb000c12dfd43939babf68fa03e86db5b56e466 15.19MB / 15.19MB 0.2s done
+#3 extracting sha256:a9f231a972ebb6440b90b0bbadb000c12dfd43939babf68fa03e86db5b56e466 0.1s done
+#3 DONE 0.4s
+
+#4 [internal] load metadata for docker.io/library/alpine:3.24
+#4 DONE 0.7s
+
+#5 [internal] load metadata for docker.io/tonistiigi/xx:1.10.0
+#5 ...
+
+#6 [internal] load metadata for docker.io/library/golang:1.27-alpine3.24
+#6 DONE 1.1s
+
+#7 [internal] load metadata for docker.io/tonistiigi/binfmt:buildkit-v10.2.3-66@sha256:6014c1e52b8e51a67fbf76f691ffbe20ac0204c31c2f086df3e8ef3ce134b488
+#7 ...
+
+#5 [internal] load metadata for docker.io/tonistiigi/xx:1.10.0
+#5 DONE 1.4s
+
+#7 [internal] load metadata for docker.io/tonistiigi/binfmt:buildkit-v10.2.3-66@sha256:6014c1e52b8e51a67fbf76f691ffbe20ac0204c31c2f086df3e8ef3ce134b488
+#7 DONE 1.5s
+
+#8 [internal] load .dockerignore
+#8 transferring context: 56B done
+#8 DONE 0.0s
+
+#9 [cni-plugins 1/7] FROM docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+#9 resolve docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+#9 resolve docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf 0.1s done
+#9 CACHED
+
+#10 [xx 1/1] FROM docker.io/tonistiigi/xx:1.10.0@sha256:40fe21f44bb8cddf1eb1226db190d0a984118f62ee02a91b77d99448d28264a6
+#10 resolve docker.io/tonistiigi/xx:1.10.0@sha256:40fe21f44bb8cddf1eb1226db190d0a984118f62ee02a91b77d99448d28264a6 0.1s done
+#10 ...
+
+#11 FROM docker.io/tonistiigi/binfmt:buildkit-v10.2.3-66@sha256:6014c1e52b8e51a67fbf76f691ffbe20ac0204c31c2f086df3e8ef3ce134b488
+#11 resolve docker.io/tonistiigi/binfmt:buildkit-v10.2.3-66@sha256:6014c1e52b8e51a67fbf76f691ffbe20ac0204c31c2f086df3e8ef3ce134b488 0.1s done
+#11 DONE 0.3s
+
+#10 [xx 1/1] FROM docker.io/tonistiigi/xx:1.10.0@sha256:40fe21f44bb8cddf1eb1226db190d0a984118f62ee02a91b77d99448d28264a6
+#10 sha256:2850935e4794f381b58d27a1e5bde3eaa0d9eb442b9b1824ce943ca1e85c05e3 18.39kB / 18.39kB 0.2s done
+#10 extracting sha256:2850935e4794f381b58d27a1e5bde3eaa0d9eb442b9b1824ce943ca1e85c05e3 0.1s done
+#10 DONE 0.5s
+
+#12 [internal] load build context
+#12 transferring context: 75.90MB 0.8s done
+#12 DONE 0.9s
+
+#13 [golatest 1/1] FROM docker.io/library/golang:1.27-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280
+#13 resolve docker.io/library/golang:1.27-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 0.1s done
+#13 sha256:c050182f513fb753ca709ec66cab639c3c37a5356e5d597ca81bcddcf2aaee91 126B / 126B 0.2s done
+#13 sha256:83d129a974dd319fef9f5f496bf3a04194c14ba0fbf95635c2d5577185dd0b2f 0B / 71.22MB 0.2s
+#13 sha256:1d88fd0fb393f123f061aada1719163fe157015d4f15ab0a77954f6b499de6de 0B / 244.47kB 0.2s
+#13 sha256:1d88fd0fb393f123f061aada1719163fe157015d4f15ab0a77954f6b499de6de 244.47kB / 244.47kB 0.3s done
+#13 extracting sha256:1d88fd0fb393f123f061aada1719163fe157015d4f15ab0a77954f6b499de6de
+#13 sha256:83d129a974dd319fef9f5f496bf3a04194c14ba0fbf95635c2d5577185dd0b2f 26.21MB / 71.22MB 0.5s
+#13 extracting sha256:1d88fd0fb393f123f061aada1719163fe157015d4f15ab0a77954f6b499de6de 0.1s done
+#13 sha256:83d129a974dd319fef9f5f496bf3a04194c14ba0fbf95635c2d5577185dd0b2f 59.77MB / 71.22MB 0.6s
+#13 ...
+
+#14 [cni-plugins 2/7] RUN apk add --no-cache curl
+#14 0.979 (1/9) Installing brotli-libs (1.2.1-r0)
+#14 0.990 (2/9) Installing c-ares (1.34.9-r0)
+#14 0.998 (3/9) Installing libunistring (1.4.2-r0)
+#14 1.021 (4/9) Installing libidn2 (2.3.8-r0)
+#14 1.030 (5/9) Installing nghttp2-libs (1.70.0-r0)
+#14 1.036 (6/9) Installing libpsl (0.21.5-r3)
+#14 1.041 (7/9) Installing zstd-libs (1.5.7-r2)
+#14 1.052 (8/9) Installing libcurl (8.23.0-r0)
+#14 1.073 (9/9) Installing curl (8.23.0-r0)
+#14 1.092 Executing busybox-1.37.0-r31.trigger
+#14 1.101 OK: 13.1 MiB in 25 packages
+#14 DONE 1.3s
+
+#11 FROM docker.io/tonistiigi/binfmt:buildkit-v10.2.3-66@sha256:6014c1e52b8e51a67fbf76f691ffbe20ac0204c31c2f086df3e8ef3ce134b488
+#11 sha256:5e8083ed1756b300f6b1bb766ba050218de23842a0d61cb5928894f4edf27a42 30.21MB / 30.21MB 0.6s done
+#11 extracting sha256:5e8083ed1756b300f6b1bb766ba050218de23842a0d61cb5928894f4edf27a42 0.4s done
+#11 DONE 1.4s
+
+#13 [golatest 1/1] FROM docker.io/library/golang:1.27-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280
+#13 sha256:83d129a974dd319fef9f5f496bf3a04194c14ba0fbf95635c2d5577185dd0b2f 71.22MB / 71.22MB 0.7s done
+#13 extracting sha256:83d129a974dd319fef9f5f496bf3a04194c14ba0fbf95635c2d5577185dd0b2f
+#13 ...
+
+#15 [dnsname 2/3] ADD --keep-git-dir=true https://github.com/containers/dnsname.git#v1.3.1 .
+#15 0.234 512aea91bf1095fbcad0abceec38798df5c40c14	refs/tags/v1.3.1
+#15 0.234 18822f9a4fb35d1349eb256f4cd2bfd372474d84	refs/tags/v1.3.1^{}
+#15 0.290 Initialized empty Git repository in /var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/27008/fs/
+#15 1.039 From https://github.com/containers/dnsname
+#15 1.039  * [new tag]         v1.3.1     -> v1.3.1
+#15 1.042 512aea91bf1095fbcad0abceec38798df5c40c14
+#15 1.096 Initialized empty Git repository in /var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/27018/fs/.git/
+#15 1.101 tag
+#15 1.231 From file:///var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/27008/fs
+#15 1.231  * [new tag]         v1.3.1     -> v1.3.1
+#15 1.292 HEAD is now at 18822f9 Bump to v1.3.1
+#15 DONE 1.6s
+
+#16 [cni-plugins 3/7] COPY --from=xx / /
+#16 DONE 0.2s
+
+#17 [buildkit-export-alpine 2/3] RUN apk add --no-cache fuse3 git openssh openssl pigz xz iptables ip6tables util-linux-misc   && ln -s fusermount3 /usr/bin/fusermount
+#17 0.976 ( 1/45) Upgrading libcrypto3 (3.5.9-r0 -> 3.5.9-r1)
+#17 1.012 ( 2/45) Upgrading libssl3 (3.5.9-r0 -> 3.5.9-r1)
+#17 1.040 ( 3/45) Installing fuse-common (3.18.3-r0)
+#17 1.045 ( 4/45) Installing fuse3-libs (3.18.3-r0)
+#17 1.075 ( 5/45) Installing fuse3 (3.18.3-r0)
+#17 1.083 ( 6/45) Installing brotli-libs (1.2.1-r0)
+#17 1.112 ( 7/45) Installing c-ares (1.34.9-r0)
+#17 1.125 ( 8/45) Installing libunistring (1.4.2-r0)
+#17 1.166 ( 9/45) Installing libidn2 (2.3.8-r0)
+#17 1.177 (10/45) Installing nghttp2-libs (1.70.0-r0)
+#17 1.186 (11/45) Installing libpsl (0.21.5-r3)
+#17 1.196 (12/45) Installing zstd-libs (1.5.7-r2)
+#17 1.228 (13/45) Installing libcurl (8.23.0-r0)
+#17 1.261 (14/45) Installing libexpat (2.10.0-r0)
+#17 1.270 (15/45) Installing pcre2 (10.49-r0)
+#17 1.288 (16/45) Installing git (2.54.1-r0)
+#17 1.419 (17/45) Installing git-init-template (2.54.1-r0)
+#17 1.423 (18/45) Installing libmnl (1.0.5-r2)
+#17 1.431 (19/45) Installing libnftnl (1.3.1-r0)
+#17 1.436 (20/45) Installing libxtables (1.8.13-r0)
+#17 1.440 (21/45) Installing iptables (1.8.13-r0)
+#17 1.478 (22/45) Installing openssh-keygen (10.3_p1-r2)
+#17 1.489 (23/45) Installing ncurses-terminfo-base (6.6_p20260516-r0)
+#17 1.496 (24/45) Installing libncursesw (6.6_p20260516-r0)
+#17 1.504 (25/45) Installing libedit (20260508.3.1-r1)
+#17 1.511 (26/45) Installing openssh-client-common (10.3_p1-r2)
+#17 1.537 (27/45) Installing openssh-client-default (10.3_p1-r2)
+#17 1.552 (28/45) Installing openssh-sftp-server (10.3_p1-r2)
+#17 1.557 (29/45) Installing openssh-server-common (10.3_p1-r2)
+#17 1.561 (30/45) Installing openssh-server (10.3_p1-r2)
+#17 1.586 (31/45) Installing openssh (10.3_p1-r2)
+#17 1.593 (32/45) Installing openssl (3.5.9-r1)
+#17 1.604 (33/45) Installing pigz (2.8-r1)
+#17 ...
+
+#18 [binfmt-filter 2/4] COPY --link --from=tonistiigi/binfmt:buildkit-v10.2.3-66@sha256:6014c1e52b8e51a67fbf76f691ffbe20ac0204c31c2f086df3e8ef3ce134b488 / /out/
+#18 DONE 0.2s
+
+#17 [buildkit-export-alpine 2/3] RUN apk add --no-cache fuse3 git openssh openssl pigz xz iptables ip6tables util-linux-misc   && ln -s fusermount3 /usr/bin/fusermount
+#17 1.612 (34/45) Installing setarch (2.42.3-r1)
+#17 1.615 (35/45) Installing libeconf (0.8.3-r0)
+#17 1.620 (36/45) Installing libblkid (2.42.3-r1)
+#17 1.625 (37/45) Installing libuuid (2.42.3-r1)
+#17 1.629 (38/45) Installing libfdisk (2.42.3-r1)
+#17 1.635 (39/45) Installing libmount (2.42.3-r1)
+#17 1.644 (40/45) Installing libsmartcols (2.42.3-r1)
+#17 1.648 (41/45) Installing skalibs-libs (2.15.0.0-r0)
+#17 1.654 (42/45) Installing utmps-libs (0.1.3.3-r0)
+#17 1.659 (43/45) Installing util-linux-misc (2.42.3-r1)
+#17 1.691 (44/45) Installing xz-libs (5.8.4-r0)
+#17 1.700 (45/45) Installing xz (5.8.4-r0)
+#17 1.707 Executing busybox-1.37.0-r31.trigger
+#17 1.715 OK: 33.6 MiB in 59 packages
+#17 DONE 1.8s
+
+#19 [cni-plugins 4/7] WORKDIR /opt/cni/bin
+#19 DONE 0.2s
+
+#18 [binfmt-filter 2/4] COPY --link --from=tonistiigi/binfmt:buildkit-v10.2.3-66@sha256:6014c1e52b8e51a67fbf76f691ffbe20ac0204c31c2f086df3e8ef3ce134b488 / /out/
+#18 merging
+#18 merging 0.1s done
+#18 DONE 0.3s
+
+#20 [runc 2/4] ADD --keep-git-dir=true https://github.com/opencontainers/runc.git#v1.5.3 .
+#20 0.280 788b837fc172b7ea9344e967219e504caefacb9c	refs/tags/v1.5.3
+#20 0.280 46365c62967c76a765a5e347f48f0c7b3b571fe9	refs/tags/v1.5.3^{}
+#20 0.348 Initialized empty Git repository in /var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/27010/fs/
+#20 1.336 From https://github.com/opencontainers/runc
+#20 1.336  * [new tag]         v1.5.3     -> v1.5.3
+#20 1.339 788b837fc172b7ea9344e967219e504caefacb9c
+#20 1.421 Initialized empty Git repository in /var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/27023/fs/.git/
+#20 1.426 tag
+#20 1.592 From file:///var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/27010/fs
+#20 1.592  * [new tag]         v1.5.3     -> v1.5.3
+#20 1.691 HEAD is now at 46365c6 VERSION: release v1.5.3
+#20 DONE 2.1s
+
+#21 [binfmt-filter 3/4] WORKDIR /out/
+#21 DONE 0.1s
+
+#22 [buildkit-export-alpine 3/3] COPY --link examples/buildctl-daemonless/buildctl-daemonless.sh /usr/bin/
+#22 merging 0.1s done
+#22 DONE 0.3s
+
+#23 [binfmt-filter 4/4] RUN rm -f buildkit-qemu-loongarch64 buildkit-qemu-mips64 buildkit-qemu-mips64el
+#23 DONE 0.3s
+
+#24 [buildkit-export 1/1] RUN mkdir -p /etc/cdi /var/run/cdi /etc/buildkit/cdi
+#24 DONE 0.3s
+
+#25 [cni-plugins 5/7] RUN curl -fsSL https://github.com/containernetworking/plugins/releases/download/v1.9.1/cni-plugins-linux-amd64-v1.9.1.tgz | tar xzv
+#25 0.497 ./
+#25 1.323 ./sbr
+#25 1.323 ./tap
+#25 1.323 ./dhcp
+#25 1.323 ./dummy
+#25 1.323 ./bridge
+#25 1.323 ./host-device
+#25 1.323 ./README.md
+#25 1.323 ./LICENSE
+#25 1.323 ./static
+#25 1.323 ./portmap
+#25 1.323 ./host-local
+#25 1.323 ./firewall
+#25 1.323 ./tuning
+#25 1.323 ./vlan
+#25 1.323 ./ptp
+#25 1.323 ./macvlan
+#25 1.323 ./loopback
+#25 1.323 ./ipvlan
+#25 1.323 ./vrf
+#25 1.323 ./bandwidth
+#25 DONE 1.4s
+
+#13 [golatest 1/1] FROM docker.io/library/golang:1.27-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280
+#13 ...
+
+#26 [cni-plugins 6/7] RUN xx-verify --static bridge loopback host-local
+#26 DONE 0.7s
+
+#13 [golatest 1/1] FROM docker.io/library/golang:1.27-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280
+#13 extracting sha256:83d129a974dd319fef9f5f496bf3a04194c14ba0fbf95635c2d5577185dd0b2f 2.6s done
+#13 extracting sha256:c050182f513fb753ca709ec66cab639c3c37a5356e5d597ca81bcddcf2aaee91 0.0s done
+#13 DONE 4.0s
+
+#13 [golatest 1/1] FROM docker.io/library/golang:1.27-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280
+#13 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 0.0s done
+#13 DONE 4.0s
+
+#27 [gobuild-base 1/2] RUN apk add --no-cache file bash clang lld musl-dev pkgconfig git make
+#27 0.457 ( 1/37) Installing ncurses-terminfo-base (6.6_p20260516-r0)
+#27 0.465 ( 2/37) Installing libncursesw (6.6_p20260516-r0)
+#27 0.472 ( 3/37) Installing readline (8.3.3-r1)
+#27 0.480 ( 4/37) Installing bash (5.3.9-r1)
+#27 0.494   Executing bash-5.3.9-r1.post-install
+#27 0.498 ( 5/37) Installing clang22-headers (22.1.3-r2)
+#27 0.556 ( 6/37) Installing libffi (3.5.2-r1)
+#27 0.561 ( 7/37) Installing libgcc (15.2.0-r5)
+#27 0.566 ( 8/37) Installing libstdc++ (15.2.0-r5)
+#27 0.580 ( 9/37) Installing xz-libs (5.8.4-r0)
+#27 0.587 (10/37) Installing libxml2 (2.13.9-r2)
+#27 0.597 (11/37) Installing zstd-libs (1.5.7-r2)
+#27 0.606 (12/37) Installing llvm22-libs (22.1.3-r1)
+#27 1.375 (13/37) Installing clang22-libs (22.1.3-r2)
+#27 1.795 (14/37) Installing fortify-headers (3.0.1-r2)
+#27 1.800 (15/37) Installing libgcc-static (15.2.0-r5)
+#27 1.815 (16/37) Installing libstdc++-dev (15.2.0-r5)
+#27 1.948 (17/37) Installing llvm22-linker-tools (22.1.3-r1)
+#27 1.954 (18/37) Installing musl-dev (1.2.6-r3)
+#27 2.006 (19/37) Installing clang22 (22.1.3-r2)
+#27 2.023 (20/37) Installing libmagic (5.47-r2)
+#27 2.044 (21/37) Installing file (5.47-r2)
+#27 2.048 (22/37) Installing brotli-libs (1.2.1-r0)
+#27 2.057 (23/37) Installing c-ares (1.34.9-r0)
+#27 2.062 (24/37) Installing libunistring (1.4.2-r0)
+#27 2.074 (25/37) Installing libidn2 (2.3.8-r0)
+#27 2.080 (26/37) Installing nghttp2-libs (1.70.0-r0)
+#27 2.083 (27/37) Installing libpsl (0.21.5-r3)
+#27 2.088 (28/37) Installing libcurl (8.23.0-r0)
+#27 2.097 (29/37) Installing libexpat (2.10.0-r0)
+#27 2.102 (30/37) Installing pcre2 (10.49-r0)
+#27 2.109 (31/37) Installing git (2.54.1-r0)
+#27 2.165 (32/37) Installing git-init-template (2.54.1-r0)
+#27 2.170 (33/37) Installing lld22-libs (22.1.3-r0)
+#27 2.210 (34/37) Installing scudo-malloc (22.1.3-r0)
+#27 2.216 (35/37) Installing lld22 (22.1.3-r0)
+#27 2.220 (36/37) Installing make (4.4.1-r4)
+#27 2.227 (37/37) Installing pkgconf (2.5.1-r0)
+#27 2.232 Executing busybox-1.37.0-r31.trigger
+#27 2.240 OK: 369.5 MiB in 54 packages
+#27 DONE 2.4s
+
+#28 [gobuild-base 2/2] COPY --link --from=xx / /
+#28 merging 0.0s done
+#28 DONE 0.2s
+
+#29 [buildkit-base 1/1] WORKDIR /src
+#29 DONE 0.1s
+
+#30 [runc 1/4] WORKDIR /go/src/github.com/opencontainers/runc
+#30 DONE 0.1s
+
+#31 [dnsname 1/3] WORKDIR /go/src/github.com/containers/dnsname
+#31 DONE 0.1s
+
+#32 [dnsname 2/3] ADD --keep-git-dir=true https://github.com/containers/dnsname.git#v1.3.1 .
+#32 DONE 0.3s
+
+#33 [buildkit-version 1/1] RUN --mount=target=. <<'EOT' (# if git is worktree (file starting with gitdir:) then skip version check...)
+#33 ...
+
+#34 [runc 2/4] ADD --keep-git-dir=true https://github.com/opencontainers/runc.git#v1.5.3 .
+#34 DONE 0.3s
+
+#33 [buildkit-version 1/1] RUN --mount=target=. <<'EOT' (# if git is worktree (file starting with gitdir:) then skip version check...)
+#33 0.279 3b8d1adceb5a09fe883480997cf630725b43ec92
+#33 0.279 + git describe --match 'v[0-9]*' '--dirty=.m' --always --tags
+#33 0.625 + git rev-parse HEAD
+#33 0.626 + git diff --no-ext-diff --quiet --exit-code
+#33 1.249 + git show -s '--format=%cI' HEAD
+#33 1.273 + export 'PKG=github.com/moby/buildkit' 'VERSION=3b8d1ad' 'REVISION=3b8d1adceb5a09fe883480997cf630725b43ec92' 'COMMIT_DATE=2026-11-19T09:42:08+01:00'
+#33 1.273 + echo '-X github.com/moby/buildkit/version.Version=3b8d1ad -X github.com/moby/buildkit/version.Revision=3b8d1adceb5a09fe883480997cf630725b43ec92 -X github.com/moby/buildkit/version.Package=github.com/moby/buildkit'
+#33 1.273 + echo -n 3b8d1ad
+#33 1.273 + echo -n 2026-11-19T09:42:08+01:00
+#33 DONE 1.3s
+
+#35 [runc 3/4] RUN set -e; xx-apk add musl-dev gcc libseccomp-dev libseccomp-static;   [ "$(xx-info arch)" != "ppc64le" ] || XX_CC_PREFER_LINKER=ld xx-clang --setup-target-triple
+#35 0.239 + apk  --root / add musl-dev gcc libseccomp-dev libseccomp-static
+#35 0.598 ( 1/13) Installing jansson (2.15.0-r0)
+#35 0.603 ( 2/13) Installing binutils (2.45.1-r1)
+#35 0.666 ( 3/13) Installing libgomp (15.2.0-r5)
+#35 0.674 ( 4/13) Installing libatomic (15.2.0-r5)
+#35 0.678 ( 5/13) Installing gmp (6.3.0-r4)
+#35 0.688 ( 6/13) Installing isl26 (0.26-r2)
+#35 0.706 ( 7/13) Installing mpfr4 (4.2.2-r0)
+#35 0.714 ( 8/13) Installing mpc1 (1.3.1-r1)
+#35 0.720 ( 9/13) Installing gcc (15.2.0-r5)
+#35 1.552 (10/13) Installing linux-headers (7.0.0-r1)
+#35 1.677 (11/13) Installing libseccomp (2.6.1-r0)
+#35 1.683 (12/13) Installing libseccomp-dev (2.6.1-r0)
+#35 1.689 (13/13) Installing libseccomp-static (2.6.1-r0)
+#35 1.694 Executing busybox-1.37.0-r31.trigger
+#35 1.703 OK: 550.7 MiB in 67 packages
+#35 DONE 1.8s
+
+#36 [buildctl 1/1] RUN --mount=target=. --mount=target=/root/.cache,type=cache   --mount=target=/go/pkg/mod,type=cache   --mount=source=/tmp/.ldflags,target=/tmp/.ldflags,from=buildkit-version <<EOT (set -ex...)
+#36 0.251 + cat /tmp/.ldflags
+#36 0.252 + xx-go build -tags grpcnotrace -ldflags '-X github.com/moby/buildkit/version.Version=3b8d1ad -X github.com/moby/buildkit/version.Revision=3b8d1adceb5a09fe883480997cf630725b43ec92 -X github.com/moby/buildkit/version.Package=github.com/moby/buildkit' -o /usr/bin/buildctl ./cmd/buildctl
+#36 ...
+
+#37 [dnsname 3/3] RUN --mount=target=/root/.cache,type=cache     CGO_ENABLED=0 xx-go build -o /usr/bin/dnsname ./plugins/meta/dnsname &&     xx-verify --static /usr/bin/dnsname
+#37 0.472 go: downloading github.com/containernetworking/plugins v0.8.2
+#37 0.472 go: downloading github.com/coreos/go-iptables v0.4.5
+#37 0.472 go: downloading github.com/pkg/errors v0.8.1
+#37 0.472 go: downloading github.com/sirupsen/logrus v1.4.2
+#37 0.472 go: downloading github.com/containernetworking/cni v0.7.1
+#37 0.472 go: downloading golang.org/x/sys v0.0.0-20190916202348-b4ddaad3f8a3
+#37 0.540 go: downloading github.com/alexflint/go-filemutex v0.0.0-20171022225611-72bdc8eae2ae
+#37 DONE 9.1s
+
+#38 [buildkitd 1/1] RUN --mount=target=. --mount=target=/root/.cache,type=cache   --mount=target=/go/pkg/mod,type=cache   --mount=source=/tmp/.ldflags,target=/tmp/.ldflags,from=buildkit-version <<EOT (set -ex...)
+#38 0.258 + cat /tmp/.ldflags
+#38 0.258 + xx-go build '-gcflags=' -ldflags '-X github.com/moby/buildkit/version.Version=3b8d1ad -X github.com/moby/buildkit/version.Revision=3b8d1adceb5a09fe883480997cf630725b43ec92 -X github.com/moby/buildkit/version.Package=github.com/moby/buildkit -extldflags '"'"'-static'"'" -tags 'osusergo netgo static_build seccomp grpcnotrace ' -o /usr/bin/buildkitd ./cmd/buildkitd
+#38 ...
+
+#39 [cni-plugins 7/7] COPY --link --from=dnsname /usr/bin/dnsname /opt/cni/bin/
+#39 DONE 0.1s
+
+#40 [runc 4/4] RUN --mount=target=/root/.cache,type=cache <<EOT (set -ex...)
+#40 0.262 + CGO_ENABLED=1 xx-go build '-mod=vendor' -ldflags '-extldflags -static' -tags 'apparmor seccomp netgo cgo static_build osusergo' -o /usr/bin/runc ./
+#40 ...
+
+#39 [cni-plugins 7/7] COPY --link --from=dnsname /usr/bin/dnsname /opt/cni/bin/
+#39 merging 0.0s done
+#39 DONE 0.2s
+
+#40 [runc 4/4] RUN --mount=target=/root/.cache,type=cache <<EOT (set -ex...)
+#40 ...
+
+#41 [cni-plugins-export 2/4] COPY --link --from=cni-plugins /opt/cni/bin/loopback /buildkit-cni-loopback
+#41 DONE 0.2s
+
+#42 [cni-plugins-export 3/4] COPY --link --from=cni-plugins /opt/cni/bin/host-local /buildkit-cni-host-local
+#42 DONE 0.1s
+
+#43 [cni-plugins-export 4/4] COPY --link --from=cni-plugins /opt/cni/bin/firewall /buildkit-cni-firewall
+#43 merging 0.1s done
+#43 DONE 0.3s
+
+#38 [buildkitd 1/1] RUN --mount=target=. --mount=target=/root/.cache,type=cache   --mount=target=/go/pkg/mod,type=cache   --mount=source=/tmp/.ldflags,target=/tmp/.ldflags,from=buildkit-version <<EOT (set -ex...)
+#38 ...
+
+#44 [cni-plugins-export-squashed 1/1] COPY --from=cni-plugins-export / /
+#44 DONE 0.1s
+
+#36 [buildctl 1/1] RUN --mount=target=. --mount=target=/root/.cache,type=cache   --mount=target=/go/pkg/mod,type=cache   --mount=source=/tmp/.ldflags,target=/tmp/.ldflags,from=buildkit-version <<EOT (set -ex...)
+#36 ...
+
+#40 [runc 4/4] RUN --mount=target=/root/.cache,type=cache <<EOT (set -ex...)
+#40 16.93 + xx-verify --static /usr/bin/runc
+#40 16.99 + xx-info os
+#40 17.00 + '[' linux '=' linux ]
+#40 17.00 + xx-info is-cross
+#40 17.02 + /usr/bin/runc --version
+#40 17.03 runc version 1.5.3
+#40 17.03 spec: 1.3.0
+#40 17.03 go: go1.27.4
+#40 17.03 libseccomp: 2.6.1
+#40 DONE 17.1s
+
+#38 [buildkitd 1/1] RUN --mount=target=. --mount=target=/root/.cache,type=cache   --mount=target=/go/pkg/mod,type=cache   --mount=source=/tmp/.ldflags,target=/tmp/.ldflags,from=buildkit-version <<EOT (set -ex...)
+#38 ...
+
+#45 [binaries-linux 2/5] COPY --link --from=binfmt-filter /out/ /
+#45 DONE 0.1s
+
+#46 [binaries-linux 3/5] COPY --link --from=cni-plugins-export-squashed / /
+#46 DONE 0.0s
+
+#38 [buildkitd 1/1] RUN --mount=target=. --mount=target=/root/.cache,type=cache   --mount=target=/go/pkg/mod,type=cache   --mount=source=/tmp/.ldflags,target=/tmp/.ldflags,from=buildkit-version <<EOT (set -ex...)
+#38 ...
+
+#36 [buildctl 1/1] RUN --mount=target=. --mount=target=/root/.cache,type=cache   --mount=target=/go/pkg/mod,type=cache   --mount=source=/tmp/.ldflags,target=/tmp/.ldflags,from=buildkit-version <<EOT (set -ex...)
+#36 31.82 + xx-verify --static /usr/bin/buildctl
+#36 31.87 + xx-info os
+#36 31.89 + '[' linux '=' linux ]
+#36 31.89 + xx-info is-cross
+#36 31.90 + /usr/bin/buildctl --version
+#36 31.92 buildctl github.com/moby/buildkit 3b8d1ad 3b8d1adceb5a09fe883480997cf630725b43ec92
+#36 DONE 31.9s
+
+#38 [buildkitd 1/1] RUN --mount=target=. --mount=target=/root/.cache,type=cache   --mount=target=/go/pkg/mod,type=cache   --mount=source=/tmp/.ldflags,target=/tmp/.ldflags,from=buildkit-version <<EOT (set -ex...)
+#38 ...
+
+#47 [binaries-linux 4/5] COPY --link --from=buildctl /usr/bin/buildctl /
+#47 DONE 0.2s
+
+#38 [buildkitd 1/1] RUN --mount=target=. --mount=target=/root/.cache,type=cache   --mount=target=/go/pkg/mod,type=cache   --mount=source=/tmp/.ldflags,target=/tmp/.ldflags,from=buildkit-version <<EOT (set -ex...)
+#38 44.27 + xx-verify --static /usr/bin/buildkitd
+#38 44.29 + set +ex
+#38 44.37 buildkitd github.com/moby/buildkit 3b8d1ad 3b8d1adceb5a09fe883480997cf630725b43ec92
+#38 DONE 44.7s
+
+#48 [binaries-linux 5/5] COPY --link --from=buildkitd /usr/bin/buildkitd /
+#48 merging 0.1s done
+#48 DONE 0.2s
+
+#49 [buildkit-linux 1/3] COPY --link --from=binaries / /usr/bin/
+#49 DONE 0.2s
+
+#50 [buildkit-linux 2/3] COPY --link hack/buildkitd-entrypoint /usr/bin/buildkitd-entrypoint
+#50 DONE 0.2s
+
+#51 [buildkit-linux 3/3] COPY --link hack/with-cgroupfs-remount /usr/bin/with-cgroupfs-remount
+#51 DONE 0.1s
+
+#52 exporting to image
+#52 exporting layers
+#52 exporting layers 8.3s done
+#52 exporting manifest sha256:dfede29a5a051f0931c058e286663b8de0013ff772a986cb14f2237e6c43192b
+#52 exporting manifest sha256:dfede29a5a051f0931c058e286663b8de0013ff772a986cb14f2237e6c43192b 0.0s done
+#52 exporting config sha256:fba0e78e0bb527607395021ea2683e576a1ad2eb1bd2c610590d3b1ab2dbdd7e 0.0s done
+#52 exporting attestation manifest sha256:968b08278946e8219c7428a1ada5e0ab902fddc0bbaee4e0467479c197de755a 0.0s done
+#52 exporting manifest list sha256:4a18b2dfe083e9eda80fc27de284597645dcc5400e4e632452987c779058adc0
+#52 exporting manifest list sha256:4a18b2dfe083e9eda80fc27de284597645dcc5400e4e632452987c779058adc0 0.0s done
+#52 naming to docker.io/library/armv6study-buildkit:stock done
+#52 unpacking to docker.io/library/armv6study-buildkit:stock
+#52 unpacking to docker.io/library/armv6study-buildkit:stock 1.8s done
+#52 DONE 10.3s

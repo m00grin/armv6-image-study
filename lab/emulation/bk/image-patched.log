@@ -1,0 +1,219 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 19.82kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile-upstream:master
+#2 DONE 0.3s
+
+#3 docker-image://docker.io/docker/dockerfile-upstream:master@sha256:3708808ae104544a1d7c53b50d3d475316eb1e1a5391b4f1c522601c257d746f
+#3 resolve docker.io/docker/dockerfile-upstream:master@sha256:3708808ae104544a1d7c53b50d3d475316eb1e1a5391b4f1c522601c257d746f 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/alpine:3.24
+#4 ...
+
+#5 [internal] load metadata for docker.io/tonistiigi/binfmt:buildkit-v10.2.3-66@sha256:6014c1e52b8e51a67fbf76f691ffbe20ac0204c31c2f086df3e8ef3ce134b488
+#5 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/tonistiigi/xx:1.10.0
+#6 DONE 0.3s
+
+#7 [internal] load metadata for docker.io/library/golang:1.27-alpine3.24
+#7 DONE 0.3s
+
+#4 [internal] load metadata for docker.io/library/alpine:3.24
+#4 DONE 0.4s
+
+#8 [internal] load .dockerignore
+#8 transferring context:
+#8 transferring context: 56B done
+#8 DONE 0.3s
+
+#9 [internal] load build context
+#9 ...
+
+#10 [cni-plugins 1/7] FROM docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+#10 resolve docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf 0.1s done
+#10 DONE 0.1s
+
+#11 [golatest 1/1] FROM docker.io/library/golang:1.27-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280
+#11 resolve docker.io/library/golang:1.27-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 0.1s done
+#11 DONE 0.1s
+
+#12 [xx 1/1] FROM docker.io/tonistiigi/xx:1.10.0@sha256:40fe21f44bb8cddf1eb1226db190d0a984118f62ee02a91b77d99448d28264a6
+#12 resolve docker.io/tonistiigi/xx:1.10.0@sha256:40fe21f44bb8cddf1eb1226db190d0a984118f62ee02a91b77d99448d28264a6 0.1s done
+#12 DONE 0.1s
+
+#13 FROM docker.io/tonistiigi/binfmt:buildkit-v10.2.3-66@sha256:6014c1e52b8e51a67fbf76f691ffbe20ac0204c31c2f086df3e8ef3ce134b488
+#13 resolve docker.io/tonistiigi/binfmt:buildkit-v10.2.3-66@sha256:6014c1e52b8e51a67fbf76f691ffbe20ac0204c31c2f086df3e8ef3ce134b488 0.1s done
+#13 DONE 0.1s
+
+#9 [internal] load build context
+#9 ...
+
+#14 [dnsname 2/3] ADD --keep-git-dir=true https://github.com/containers/dnsname.git#v1.3.1 .
+#14 0.244 512aea91bf1095fbcad0abceec38798df5c40c14	refs/tags/v1.3.1
+#14 0.244 18822f9a4fb35d1349eb256f4cd2bfd372474d84	refs/tags/v1.3.1^{}
+#14 DONE 0.2s
+
+#9 [internal] load build context
+#9 ...
+
+#15 [runc 2/4] ADD --keep-git-dir=true https://github.com/opencontainers/runc.git#v1.5.3 .
+#15 0.360 788b837fc172b7ea9344e967219e504caefacb9c	refs/tags/v1.5.3
+#15 0.360 46365c62967c76a765a5e347f48f0c7b3b571fe9	refs/tags/v1.5.3^{}
+#15 DONE 0.4s
+
+#9 [internal] load build context
+#9 transferring context: 75.90MB 1.0s done
+#9 DONE 1.2s
+
+#16 [gobuild-base 1/2] RUN apk add --no-cache file bash clang lld musl-dev pkgconfig git make
+#16 CACHED
+
+#17 [gobuild-base 2/2] COPY --link --from=xx / /
+#17 CACHED
+
+#18 [buildkit-base 1/1] WORKDIR /src
+#18 CACHED
+
+#19 [buildkit-version 1/1] RUN --mount=target=. <<'EOT' (# if git is worktree (file starting with gitdir:) then skip version check...)
+#19 0.238 3b8d1adceb5a09fe883480997cf630725b43ec92
+#19 0.238 + git describe --match 'v[0-9]*' '--dirty=.m' --always --tags
+#19 0.705 + git rev-parse HEAD
+#19 0.706 + git diff --no-ext-diff --quiet --exit-code
+#19 0.816 + echo .m
+#19 0.817 + git show -s '--format=%cI' HEAD
+#19 0.845 + export 'PKG=github.com/moby/buildkit' 'VERSION=3b8d1ad.m' 'REVISION=3b8d1adceb5a09fe883480997cf630725b43ec92.m' 'COMMIT_DATE=2026-11-19T09:42:08+01:00'
+#19 0.845 + echo '-X github.com/moby/buildkit/version.Version=3b8d1ad.m -X github.com/moby/buildkit/version.Revision=3b8d1adceb5a09fe883480997cf630725b43ec92.m -X github.com/moby/buildkit/version.Package=github.com/moby/buildkit'
+#19 0.845 + echo -n 3b8d1ad.m
+#19 0.845 + echo -n 2026-11-19T09:42:08+01:00
+#19 DONE 1.2s
+
+#20 [buildkitd 1/1] RUN --mount=target=. --mount=target=/root/.cache,type=cache   --mount=target=/go/pkg/mod,type=cache   --mount=source=/tmp/.ldflags,target=/tmp/.ldflags,from=buildkit-version <<EOT (set -ex...)
+#20 0.320 + cat /tmp/.ldflags
+#20 0.321 + xx-go build '-gcflags=' -ldflags '-X github.com/moby/buildkit/version.Version=3b8d1ad.m -X github.com/moby/buildkit/version.Revision=3b8d1adceb5a09fe883480997cf630725b43ec92.m -X github.com/moby/buildkit/version.Package=github.com/moby/buildkit -extldflags '"'"'-static'"'" -tags 'osusergo netgo static_build seccomp grpcnotrace ' -o /usr/bin/buildkitd ./cmd/buildkitd
+#20 ...
+
+#21 [buildctl 1/1] RUN --mount=target=. --mount=target=/root/.cache,type=cache   --mount=target=/go/pkg/mod,type=cache   --mount=source=/tmp/.ldflags,target=/tmp/.ldflags,from=buildkit-version <<EOT (set -ex...)
+#21 0.285 + cat /tmp/.ldflags
+#21 0.285 + xx-go build -tags grpcnotrace -ldflags '-X github.com/moby/buildkit/version.Version=3b8d1ad.m -X github.com/moby/buildkit/version.Revision=3b8d1adceb5a09fe883480997cf630725b43ec92.m -X github.com/moby/buildkit/version.Package=github.com/moby/buildkit' -o /usr/bin/buildctl ./cmd/buildctl
+#21 2.552 + xx-verify --static /usr/bin/buildctl
+#21 2.584 + xx-info os
+#21 2.592 + '[' linux '=' linux ]
+#21 2.592 + xx-info is-cross
+#21 2.599 + /usr/bin/buildctl --version
+#21 2.606 buildctl github.com/moby/buildkit 3b8d1ad.m 3b8d1adceb5a09fe883480997cf630725b43ec92.m
+#21 DONE 2.6s
+
+#22 [cni-plugins 5/7] RUN curl -fsSL https://github.com/containernetworking/plugins/releases/download/v1.9.1/cni-plugins-linux-amd64-v1.9.1.tgz | tar xzv
+#22 CACHED
+
+#23 [runc 4/4] RUN --mount=target=/root/.cache,type=cache <<EOT (set -ex...)
+#23 CACHED
+
+#24 [binfmt-filter 2/4] COPY --link --from=tonistiigi/binfmt:buildkit-v10.2.3-66@sha256:6014c1e52b8e51a67fbf76f691ffbe20ac0204c31c2f086df3e8ef3ce134b488 / /out/
+#24 CACHED
+
+#25 [runc 2/4] ADD --keep-git-dir=true https://github.com/opencontainers/runc.git#v1.5.3 .
+#25 CACHED
+
+#26 [binfmt-filter 4/4] RUN rm -f buildkit-qemu-loongarch64 buildkit-qemu-mips64 buildkit-qemu-mips64el
+#26 CACHED
+
+#27 [cni-plugins-export 3/4] COPY --link --from=cni-plugins /opt/cni/bin/host-local /buildkit-cni-host-local
+#27 CACHED
+
+#28 [runc 1/4] WORKDIR /go/src/github.com/opencontainers/runc
+#28 CACHED
+
+#29 [cni-plugins-export-squashed 1/1] COPY --from=cni-plugins-export / /
+#29 CACHED
+
+#30 [cni-plugins 2/7] RUN apk add --no-cache curl
+#30 CACHED
+
+#31 [binaries-linux 2/5] COPY --link --from=binfmt-filter /out/ /
+#31 CACHED
+
+#32 [dnsname 2/3] ADD --keep-git-dir=true https://github.com/containers/dnsname.git#v1.3.1 .
+#32 CACHED
+
+#33 [cni-plugins 4/7] WORKDIR /opt/cni/bin
+#33 CACHED
+
+#34 [runc 3/4] RUN set -e; xx-apk add musl-dev gcc libseccomp-dev libseccomp-static;   [ "$(xx-info arch)" != "ppc64le" ] || XX_CC_PREFER_LINKER=ld xx-clang --setup-target-triple
+#34 CACHED
+
+#35 [cni-plugins 7/7] COPY --link --from=dnsname /usr/bin/dnsname /opt/cni/bin/
+#35 CACHED
+
+#36 [dnsname 1/3] WORKDIR /go/src/github.com/containers/dnsname
+#36 CACHED
+
+#37 [cni-plugins-export 4/4] COPY --link --from=cni-plugins /opt/cni/bin/firewall /buildkit-cni-firewall
+#37 CACHED
+
+#38 [dnsname 3/3] RUN --mount=target=/root/.cache,type=cache     CGO_ENABLED=0 xx-go build -o /usr/bin/dnsname ./plugins/meta/dnsname &&     xx-verify --static /usr/bin/dnsname
+#38 CACHED
+
+#39 [cni-plugins 6/7] RUN xx-verify --static bridge loopback host-local
+#39 CACHED
+
+#40 [cni-plugins-export 2/4] COPY --link --from=cni-plugins /opt/cni/bin/loopback /buildkit-cni-loopback
+#40 CACHED
+
+#41 [cni-plugins 3/7] COPY --from=xx / /
+#41 CACHED
+
+#42 [binfmt-filter 3/4] WORKDIR /out/
+#42 CACHED
+
+#43 [binaries-linux 3/5] COPY --link --from=cni-plugins-export-squashed / /
+#43 CACHED
+
+#44 [binaries-linux 4/5] COPY --link --from=buildctl /usr/bin/buildctl /
+#44 DONE 0.1s
+
+#20 [buildkitd 1/1] RUN --mount=target=. --mount=target=/root/.cache,type=cache   --mount=target=/go/pkg/mod,type=cache   --mount=source=/tmp/.ldflags,target=/tmp/.ldflags,from=buildkit-version <<EOT (set -ex...)
+#20 5.543 + xx-verify --static /usr/bin/buildkitd
+#20 5.562 + set +ex
+#20 5.605 buildkitd github.com/moby/buildkit 3b8d1ad.m 3b8d1adceb5a09fe883480997cf630725b43ec92.m
+#20 DONE 5.7s
+
+#45 [binaries-linux 5/5] COPY --link --from=buildkitd /usr/bin/buildkitd /
+#45 merging 0.1s done
+#45 DONE 0.2s
+
+#46 [buildkit-export-alpine 2/3] RUN apk add --no-cache fuse3 git openssh openssl pigz xz iptables ip6tables util-linux-misc   && ln -s fusermount3 /usr/bin/fusermount
+#46 CACHED
+
+#47 [buildkit-export-alpine 3/3] COPY --link examples/buildctl-daemonless/buildctl-daemonless.sh /usr/bin/
+#47 CACHED
+
+#48 [buildkit-export 1/1] RUN mkdir -p /etc/cdi /var/run/cdi /etc/buildkit/cdi
+#48 CACHED
+
+#49 [buildkit-linux 1/3] COPY --link --from=binaries / /usr/bin/
+#49 DONE 0.2s
+
+#50 [buildkit-linux 2/3] COPY --link hack/buildkitd-entrypoint /usr/bin/buildkitd-entrypoint
+#50 DONE 0.0s
+
+#51 [buildkit-linux 3/3] COPY --link hack/with-cgroupfs-remount /usr/bin/with-cgroupfs-remount
+#51 DONE 0.0s
+
+#52 exporting to image
+#52 exporting layers
+#52 exporting layers 6.3s done
+#52 exporting manifest sha256:7f95393e4e00424eafd181ee4904749ff743d04fcbd388bb6763da71928010c1 0.0s done
+#52 exporting config sha256:491c0700d117171d7f973fcf1e47806ada6e57fcc58481967087ca2a5a535be0 0.0s done
+#52 exporting attestation manifest sha256:cfe14efaddf5616688ecd628349f4ce77fb0d2e1471059cf9353f47c16e1a763
+#52 exporting attestation manifest sha256:cfe14efaddf5616688ecd628349f4ce77fb0d2e1471059cf9353f47c16e1a763 0.0s done
+#52 exporting manifest list sha256:22d01e2ea3847f3e9983e62dcb37b554c4b072e460d957ca4ea09ea4e57c8571 0.0s done
+#52 naming to docker.io/library/armv6study-buildkit:patched done
+#52 unpacking to docker.io/library/armv6study-buildkit:patched
+#52 unpacking to docker.io/library/armv6study-buildkit:patched 0.6s done
+#52 DONE 7.1s
