@@ -31,3 +31,8 @@ Not part of the protocol: E3's first harness call stopped before any run
 because its image holds two `qemu-arm` files (build tree and install); the
 harness now takes the installed one, and the two empty run folders were
 removed.
+
+Later note (2026-11-19): E1 and E2's `qemu-arm` carry binfmt's
+`preserve-argv0` patch, so in the `uname-m` case busybox got argv0 `uname`
+and ran that applet, while E3 got `busybox uname -m`. Both run `uname -m`, so
+the outcomes stand; the probes take no arguments.

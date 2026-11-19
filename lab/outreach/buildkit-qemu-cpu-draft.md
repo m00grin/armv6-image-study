@@ -1,6 +1,6 @@
 # DRAFT, not sent: emulating an ARMv6 CPU for linux/arm/v6 builds
 
-Two issues, fifth version (2026-11-19), after protocols 1.18 and 1.19
+Two issues, sixth version (2026-11-19), after protocols 1.18 and 1.19
 (`lab/emulation/results-1.18.md`, `results-1.19.md`). Checked against moby/buildkit `master` at
 3b8d1adceb5a (latest release v0.35.0) and tonistiigi/binfmt `master` at
 e41434fefad6.
@@ -28,6 +28,24 @@ e41434fefad6.
   failed at configure: "Unknown target name"; my error). All 9 patches
   applied; probes under the result, 5 runs each: default ctl, addw, cbz, it
   all exit 1; `arm1176` ctl exit 1, addw, cbz, it status 132 (SIGILL).
+- **binfmt releases and 32-bit hosts** (read 2026-11-19): releases are a
+  manual `release.yml` run with a `qemu_version` input (no release from the
+  bake default alone). `docker-bake.hcl` says 11.x dropped 32-bit hosts, and
+  `:master` has no 386 or arm images while `:qemu-v10.2.3` does, so a plain
+  11.x release would drop those; hence option 2. setup-qemu-action's default
+  `image` is `docker.io/tonistiigi/binfmt:latest` (its `action.yml`). Only
+  related issues: #125 (binfmt image for armv6 hosts, 2023), #314 (aports for
+  11.0, closed). QEMU now also has v11.1.3 and v11.2.0-rc1; 11.0.5 is the
+  newest 11.0.
+- **Backport check**, 2026-11-19: their Dockerfile with `QEMU_VERSION=v10.2.3`
+  and `QEMU_PATCHES=cpu-max-arm,armv6-thumb-undef`, the patch set being QEMU's
+  11.1 backports 2a9d29d76a12, 1c6befcc91d6, e9fd4f6b8e5f as fetched from
+  GitHub (not committed here: QEMU's code, GPL). All applied (offset -46
+  lines); probes, 5 runs each: default all exit 1; `arm1176` ctl exit 1, addw,
+  cbz, it status 132. Smoke test on both this and the 11.0.5 build: Alpine
+  arm/v6 Python 3.14 imports hashlib, sqlite3, zlib, ssl and runs, `armv7l`
+  by default and `armv6l` under `arm1176`. Note: binfmt's `preserve-argv0`
+  patch makes the first argument after the program its argv0.
 - **Image names.** None: the report is not public until 2026-12-18. Numbers
   only.
 
@@ -122,60 +140,55 @@ e41434fefad6.
 
 ## Issue 2: tonistiigi/binfmt
 
-**Title:** Update QEMU to v11.0.5: CBZ, CBNZ, and IT run on ARMv6 CPU models
+**Title:** ARMv6 CPU models run CBZ, CBNZ, and IT (fixed in QEMU 11.0.5)
 
 **Body**
 
-> Hi! I test `linux/arm/v6` images with `QEMU_CPU=arm1176` and on a real
-> Raspberry Pi Zero W (ARM1176). With the current binfmt images, the two
-> disagree on some code that real ARMv6 chips can't run.
+> Hi! I test `linux/arm/v6` images under `QEMU_CPU=arm1176` and on a real
+> Raspberry Pi Zero W (ARM1176), and with the current binfmt images the two
+> disagree on code that ARMv6 chips can't run.
 >
 > **What happens**
 >
-> QEMU before v11.0.5 and v11.1.2 runs the 16-bit Thumb instructions CBZ,
-> CBNZ, and IT on its ARMv6 CPU models (`arm1176`, `arm1136`, `arm11mpcore`).
-> ARMv6 doesn't have them, and the real chip traps. So code that passes under
-> emulation is killed by SIGILL on the Pi. I saw this in two real images,
-> where the CBZ is the first instruction of a library constructor.
+> QEMU's ARMv6 models (`arm1176`, `arm1136`, `arm11mpcore`) run the 16-bit
+> Thumb instructions CBZ, CBNZ, and IT, which ARMv6 doesn't have; the real chip
+> traps. So code that passes under emulation dies with SIGILL on the Pi. I hit
+> this in two real images, at a CBZ at the start of a library constructor.
 >
-> Fixed upstream by c05e01a88581 ("Make CBZ/CBNZ UNDEF before v6T2") and
-> 50d6757147db ("Make IT insn undef when not present"), both marked for
-> stable and released in v11.0.5 and v11.1.2. The latest release here,
-> `qemu-v10.2.3` (also `latest`, the default of `docker/setup-qemu-action`),
-> and `master` (v11.0.2) don't have them.
+> QEMU fixed it in three commits marked for stable (`master` c05e01a88581 and
+> 50d6757147db, plus "Make Thumb T1 hint space UNDEF before v6T2"), released
+> in v11.0.5 and v11.1.2. `latest` (`qemu-v10.2.3`, the default of
+> `docker/setup-qemu-action`) and `master` (11.0.2) don't have them.
 >
-> One-instruction probes (static ARM binaries), `QEMU_CPU=arm1176`, 5 runs
-> each:
+> One-instruction probes, `QEMU_CPU=arm1176`, 5 runs each:
 >
 > | `qemu-arm` | CBZ | IT |
 > |---|---|---|
 > | `tonistiigi/binfmt:qemu-v10.2.3` | runs | runs |
 > | `tonistiigi/binfmt:master` (11.0.2) | runs | runs |
-> | QEMU v11.1.2, built from the tag | SIGILL | SIGILL |
+> | your `Dockerfile` with QEMU v11.0.5 | SIGILL | SIGILL |
+> | your `Dockerfile` with v10.2.3 plus the 3 commits | SIGILL | SIGILL |
 > | real ARM1176 (Pi Zero W) | SIGILL | SIGILL |
 >
 > **How to fix**
 >
-> Bump the default in `docker-bake.hcl`:
+> I see 11.x no longer builds for 32-bit hosts, so here are two ways, both
+> built from your `master` (e41434fefad6) with `QEMU_TARGETS=arm-linux-user`
+> and tested as above:
 >
-> ```diff
->  variable "QEMU_VERSION" {
-> -  default = "v11.0.2"
-> +  default = "v11.0.5"
->  }
-> ```
+> 1. **Move to 11.0.5.** Set `QEMU_VERSION` to `v11.0.5` in `docker-bake.hcl`
+>    (from `v11.0.2`) and release with `qemu_version` `v11.0.5`. Nothing else
+>    changes: `aports.config` matches on major.minor, and every patch applied.
+> 2. **Stay on 10.2.x for now**, with the three commits as a patch set, for
+>    example `patches/armv6-thumb-undef/` from their 11.1 backports
+>    (2a9d29d76a12, 1c6befcc91d6, e9fd4f6b8e5f), added to `QEMU_PATCHES`. They
+>    applied cleanly to v10.2.3 alongside your patches.
 >
-> `aports.config` matches on major.minor, so 11.0.5 uses the same Alpine
-> patches as 11.0.2. I built your `Dockerfile` (`master` e41434fefad6) with
-> only that change (`--build-arg QEMU_VERSION=v11.0.5 --build-arg
-> QEMU_TARGETS=arm-linux-user --build-arg QEMU_PRESERVE_ARGV0=1 --target
-> binaries`): every patch applied (`cpu-max-arm`, `meson`, `preserve-argv0`,
-> and the Alpine ones), and the `qemu-arm` it produced (`v11.0.5`) gives
-> SIGILL on CBZ and IT under `QEMU_CPU=arm1176`, 5 of 5, and still runs them
-> by default. I didn't build the `buildkit` target, so
-> `buildkit-direct-execve-v11.0` on 11.0.5 is untested.
->
-> Then a release, so `latest` picks it up. Thanks for maintaining this!
+> In both builds the default CPU still runs CBZ and IT, so nothing changes
+> unless `QEMU_CPU` names an ARMv6 model, and Alpine's arm/v6 Python (with
+> hashlib, sqlite3, zlib, and ssl) runs the same under both CPUs. I only built
+> the `qemu-arm` binary, not the `buildkit` or `desktop` targets. Happy to open
+> a PR for either. Thanks for maintaining this!
 
 ## Before sending
 

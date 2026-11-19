@@ -2209,3 +2209,8 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   Dockerfile's own `QEMU_CPU`, and keeps it out of the image; the plain T6
   Dockerfile then builds markupsafe from source and runs on the Zero W 5/5,
   where stock BuildKit installs the ARMv7 wheel (B1's file). Unit test passes.
+- binfmt issue re-checked against their repo: releases are manual with a
+  `qemu_version` input, and 11.x dropped 32-bit hosts, so the draft now
+  offers 11.0.5 or the three upstream commits as a patch on 10.2.x. Both
+  built from their Dockerfile and probed (CBZ and IT SIGILL under `arm1176`,
+  5/5; default unchanged; Alpine Python runs under both).
