@@ -166,8 +166,12 @@ archived on Zenodo.
 
 ## License
 
-Code: MIT ([LICENSE](LICENSE)). Data and documents in `data/` and `docs/`:
-CC BY 4.0.
+Code (`armv6scan/`, `scan.py`, `tests/`, `analysis/`, `lab/harness/`,
+`lab/tools/`, `tools/`, and the Dockerfiles): MIT ([LICENSE](LICENSE)).
+Everything else, including `data/`, `docs/`, `results/`, and the records in
+`lab/`: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Other
+people's README and Docker Hub texts are not included (only their URLs and
+hashes).
 
 [phi]: https://github.com/m00grin/ph-intercept
 [phi-changelog]: https://github.com/m00grin/ph-intercept/blob/main/CHANGELOG.md

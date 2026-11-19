@@ -13,8 +13,9 @@ hold, and the decisions that are the study owner's to make first.
    validation set, not every flagged file).
 3. **libwebp report:** sent 2026-11-19 (upstream 587464232, Raspberry Pi
    trixie-feedback#122, Debian #1154426).
-4. **Data license:** the README already says CC BY 4.0 for `data/` and
-   `docs/`; extend it to `results/` and `lab/` records, or not.
+4. **Data license:** decided 2026-11-19: code MIT; everything else
+   (`data/`, `docs/`, `results/`, `lab/` records) CC BY 4.0. Set in the
+   README and `CITATION.cff`; the Zenodo record lists both.
 5. **One Zenodo record or two:** decided 2026-11-19: one record for the
    whole study (code, data, report), uploaded by hand, with the GitHub
    repository as a related identifier. Zenodo's automatic GitHub release

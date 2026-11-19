@@ -7,7 +7,9 @@ authors:
     family-names: Ugrin
     orcid: "https://orcid.org/0009-0006-3909-9644"
 version: 0.1.0
-license: MIT
+license:
+  - MIT
+  - CC-BY-4.0
 repository-code: "https://github.com/m00grin/armv6-image-study"
 abstract: >-
   A read-only scanner and dataset measuring how many container images that
