@@ -12,3 +12,12 @@ reply alone.
 | storj/edge #610 | storjBuildBot closed it 2026-11-18 23:31 on merge | Fixed as suggested | Commit fdadad8: `GOARM=6` on the `go build` line in `scripts/build_components_linux.sh` | not yet |
 | digitalis-io/vals-operator #129 | maintainer opened PR #130, 2026-11-18 20:34; not merged when checked | Drop `linux/arm/v6` (proposed) | PR #130: removes `linux/arm/v6` from `.github/workflows/release.yml` | not yet |
 | 0xJacky/nginx-ui #2130 | owner, 2026-11-19 01:55 (reproduced it under QEMU arm1176; asked for a board run of the new image); issue open | Fix proposed, as suggested | PR #2131 (open): `arm/v6` maps to s6-overlay `armhf` instead of `arm` in `Dockerfile`. `arm/v5` still maps to `arm` (not in our report) | not yet |
+
+## Upstream reports (sent 2026-11-19)
+
+| Where | Report | Response |
+|---|---|---|
+| libwebp upstream | issues.webmproject.org 587464232 | none yet |
+| Raspberry Pi OS | raspberrypi/trixie-feedback#122 | none yet |
+| Debian | #1154426 (follow-up with the file names Gmail had turned into links, sent by hand) | auto-acknowledged |
+| Docker docs | docker/docs#26674 | none yet |

@@ -1,25 +1,18 @@
-# Release plan (draft, 2026-11-18)
+# Release plan (draft, updated 2026-11-19)
 
 Nothing has been pushed or uploaded. This lists what the first release would
 hold, and the decisions that are the study owner's to make first.
 
 ## 1. Decisions needed
 
-1. **Disclosure before naming images.** The README promises: "Maintainers of
-   affected images are contacted privately with a suggested fix before the
-   report names any image." The report draft names images (netalertx-dev,
-   trilium-cn, mediatracker, certbot, and the C1 to C5 controls). The options:
-   (a) contact those maintainers first and wait a fixed time, (b) publish
-   aggregate results and refer to images by anonymous ID, with the mapping held
-   back until disclosure, or (c) change the README's promise before
-   publishing. The dataset itself (scan results per tag) names every image
-   either way. That is public data, but it is a public list.
-2. **The "confirmed on a real Pi Zero W" line** in the README's Limits says
-   flagged files are confirmed "before any result is published". T11 confirmed
-   a validation set of 66 images, not every flagged file. That sentence should
-   say so.
-3. **libwebp report:** send it (draft in `lab/outreach/`), and when relative to
-   the release.
+1. **Disclosure before naming images:** decided and done. All 34 images
+   confirmed broken on the Zero W were reported to their maintainers on
+   2026-11-18 (24 contacts, `lab/outreach/sent.jsonl`); the report may name
+   them from 2026-12-18.
+2. **README Limits line on hardware confirmation:** corrected 2026-11-19 (a
+   validation set, not every flagged file).
+3. **libwebp report:** sent 2026-11-19 (upstream 587464232, Raspberry Pi
+   trixie-feedback#122, Debian #1154426).
 4. **Data license:** the README already says CC BY 4.0 for `data/` and
    `docs/`; extend it to `results/` and `lab/` records, or not.
 5. **One Zenodo record or two:** software (scanner, harness) and dataset

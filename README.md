@@ -14,10 +14,11 @@ This repository holds a read-only scanner that finds such images without pulling
 or running them, the dataset it produces, the lab records of the tests on
 emulation and on a real Raspberry Pi Zero W, and the write-up.
 
-## Status (2026-11-18)
+## Status (2026-11-19)
 
-Every test that runs images is done; the claim-coding step (T12) and the report
-are in progress. Nothing here is final until the release.
+The image tests are done except the validation extension (protocol 1.17), which
+is running on the Pi Zero W; the claim-coding step (T12) and the report are in
+progress. Nothing here is final until the release.
 
 - Static scan: 541 of 1,685 arm/v6 tags (32.1%) contain a runnable ARMv7 file
   ([analysis](analysis/out/tier1-analysis.md)). That is an upper bound: many
@@ -30,6 +31,10 @@ are in progress. Nothing here is final until the release.
   the Pi itself ([T6](lab/build/t6-results-1.15.md)).
 - QEMU's arm1176 model differs from the real CPU in both directions
   ([report draft](docs/report-draft.md), section 3.4).
+- Disclosure: 24 maintainers contacted on 2026-11-18. Within a day, 4 projects
+  fixed or are fixing their build and 2 are dropping `linux/arm/v6`
+  ([responses](lab/outreach/responses.md)). Upstream reports went to libwebp,
+  Raspberry Pi OS, Debian (#1154426), and Docker's docs.
 
 ## Why this study exists
 
@@ -128,8 +133,9 @@ header) and a rerun picks up where it left off.
 
 - Build attributes record what the compiler was told to target, not every
   instruction in the file. Files with hand-written assembly can be marked v7 while
-  only using it behind a CPU check. Flagged files are confirmed by disassembly and
-  on a real Pi Zero W before any result is published.
+  only using it behind a CPU check. A validation set of flagged and clean images
+  was run on a real Pi Zero W (T11 and its extension); not every flagged file is
+  confirmed on hardware.
 - Go binaries built before Go 1.18 have no readable build settings and are reported
   as unknown.
 - Only the default tag of each image is scanned unless a list says otherwise.
