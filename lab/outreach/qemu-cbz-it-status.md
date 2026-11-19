@@ -1,7 +1,7 @@
 # QEMU: CBZ, CBNZ, and IT on ARMv6 CPU models (status, checked 2026-11-18)
 
-**No report to send: this is fixed upstream.** Recorded here because the fix is
-newer than the QEMU most CI uses.
+**Fixed upstream; reported to binfmt** (tonistiigi/binfmt#372, 2026-11-19),
+whose `latest` image, the QEMU most CI uses, is older than the fix.
 
 ## What this study found (protocol 1.13.1 and 1.14)
 
@@ -38,8 +38,10 @@ as Thumb-1 BL pieces, C1, C3, `thumb2-addw`) is the architecture's UNPREDICTABLE
 case (A7.1.17). Trapping is an allowed choice, so it is not a QEMU bug. QEMU and
 the real CPU still differ there after the fix.
 
-## Possible follow-up (not done)
+## Follow-up (done 2026-11-19, protocol 1.18)
 
-Re-run the 1.14 probes under QEMU v11.1.2 or later to confirm the fix. On this
-workstation that means another QEMU build next to the system one (a host change;
-needs an OK), or a throwaway VM.
+Run without a host change, by running each `qemu-arm` directly in a container
+(`lab/emulation/results-1.18.md`): under `arm1176`, binfmt's 10.2.3 and 11.0.2
+run CBZ and IT, and upstream 11.1.2 traps them, as the Zero W does. binfmt's
+own Dockerfile with 11.0.5, or with 10.2.3 plus the three commits, traps them
+too (`lab/outreach/buildkit-qemu-cpu-draft.md`, background).

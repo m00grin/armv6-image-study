@@ -16,9 +16,10 @@ emulation and on a real Raspberry Pi Zero W, and the write-up.
 
 ## Status (2026-11-19)
 
-The image tests are done except the validation extension (protocol 1.17), which
-is running on the Pi Zero W; the claim-coding step (T12) and the report are in
-progress. Nothing here is final until the release.
+All tests are done, including the validation extension (protocol 1.17), the
+claim coding (T12), and checks of a build-tool fix (protocols 1.18 and 1.19).
+The report is in its second draft. Nothing here is final until the release on
+2026-12-18.
 
 - Static scan: 541 of 1,685 arm/v6 tags (32.1%) contain a runnable ARMv7 file
   ([analysis](analysis/out/tier1-analysis.md)). That is an upper bound: many
@@ -30,11 +31,13 @@ progress. Nothing here is final until the release.
   under QEMU's default CPU and an ARMv6 build under `QEMU_CPU=arm1176` or on
   the Pi itself ([T6](lab/build/t6-results-1.15.md)).
 - QEMU's arm1176 model differs from the real CPU in both directions
-  ([report draft](docs/report-draft.md), section 3.4).
+  ([report draft](docs/report-draft.md), section 3.2.4).
 - Disclosure: 24 maintainers contacted on 2026-11-18. Within a day, 4 projects
   fixed or are fixing their build and 2 are dropping `linux/arm/v6`
   ([responses](lab/outreach/responses.md)). Upstream reports went to libwebp,
-  Raspberry Pi OS, Debian (#1154426), and Docker's docs.
+  Raspberry Pi OS, Debian (#1154426), Docker's docs, and the build tools:
+  BuildKit (moby/buildkit#7447, with a patch tested on the Zero W) and binfmt
+  (tonistiigi/binfmt#372, QEMU's CBZ and IT fix).
 
 ## Why this study exists
 

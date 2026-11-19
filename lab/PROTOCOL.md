@@ -1,6 +1,6 @@
 # Test protocol
 
-**Version 1.17, 2026-11-18.** 1.0 (approved) plus: 1.1 set the T2 time limit
+**Version 1.19, 2026-11-19.** 1.0 (approved) plus: 1.1 set the T2 time limit
 (section 5) and which ready-state checks apply to the workstation (section 4); 1.2
 runs every container with `--init` (section 5), both before any run; 1.3 adopts the
 disassembly and benchmark tools in
@@ -58,7 +58,12 @@ the Zero W as containers, from
 before any such run. 1.17 extends T11's validation set with 30 flagged and 30
 clean images drawn at random, so analysis plan section 5's corrected estimate
 can be computed, from [proposals/correction-1.17.md](proposals/correction-1.17.md),
-approved before the draw.
+approved before the draw. 1.18 tests the QEMU claims behind the build-tool
+reports (binfmt's QEMU and `QEMU_CPU`, the CBZ and IT fix, build B5), from
+[proposals/emulation-1.18.md](proposals/emulation-1.18.md), and 1.19 builds
+BuildKit with and without the proposed change and compares them (builds B6
+and B7), from [proposals/buildkit-1.19.md](proposals/buildkit-1.19.md), each
+approved before any run.
 
 This protocol checks the scanner's static verdicts by running the flagged code, on
 real ARMv6 and ARMv8 boards and under emulation, and measures each run. Every run

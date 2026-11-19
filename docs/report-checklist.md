@@ -56,4 +56,8 @@ read first (notes in `reporting-guides.md` section 2).
   `lab/sweep/secondary-1.14.md`, `lab/build/t6-results-1.15.md` (`t6-analyze.py`),
   `lab/intent/t8-analysis.md`, `lab/claims/t12-analysis.md`) from a clean
   checkout and diff them against the committed ones.
-- Update section 4 with responses up to the release date.
+- `lab/emulation/results-1.18.md` and `results-1.19.md` are written by hand
+  from their run records (small tables, no script); check each cell against
+  the records on the release commit.
+- Update section 4 with responses up to the release date (now including
+  moby/buildkit#7447 and tonistiigi/binfmt#372).

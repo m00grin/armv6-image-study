@@ -14,7 +14,8 @@ a validation set puts the share that actually fails at an estimated 8.9% to
 26.8%; many flagged files are libraries that check the CPU first. The main
 cause is building under QEMU's default CPU, which is ARMv7: in a controlled
 build, the same Dockerfile gives a broken image under the default CPU and a
-working one under QEMU's ARMv6 model. Go cross-compilation without `GOARM`
+working one under QEMU's ARMv6 model, and BuildKit changed to request that
+model for arm/v6 builds produces an image that runs on the board. Go cross-compilation without `GOARM`
 and a CMake build of libwebp that lost its NEON check are two more. QEMU's
 ARMv6 model, the usual way to test, misses two classes of fault, and the real
 CPU can silently compute the wrong result. Images that crash are not more
@@ -51,7 +52,7 @@ of project documentation. Mining fits RQ1 because the question is what the
 published images contain, which the images themselves answer without relying
 on what maintainers believe they ship. Every test was written as a protocol amendment with
 its expected outcomes and committed before it ran (`lab/proposals/`; protocol
-1.17, `lab/PROTOCOL.md`). Misses are kept and described, not rerun. The lab
+1.19, `lab/PROTOCOL.md`). Misses are kept and described, not rerun. The lab
 notebook (`lab/NOTEBOOK.md`) records every run, correction, and error. Times
 are UTC.
 
@@ -238,7 +239,9 @@ reach.
    - Fixed upstream in QEMU 11.0.5 and 11.1.2 [9], but not in 10.2.x, in
      `tonistiigi/binfmt:latest` (10.2.3, the default of
      `docker/setup-qemu-action`), or in Ubuntu 24.04's 8.2.2
-     (`lab/outreach/qemu-cbz-it-status.md`).
+     (`lab/outreach/qemu-cbz-it-status.md`). Run directly under `arm1176`,
+     binfmt's 10.2.3 and 11.0.2 run both, and upstream 11.1.2 traps both,
+     as P4 does (protocol 1.18, `lab/emulation/results-1.18.md`).
 3. **Other QEMU ARMv6 models do not help.** arm1136 and arm11mpcore match
    arm1176 on every control and probe; arm1136-r2 cannot start these images at
    all (`lab/sweep/secondary-1.14.md`).
@@ -262,6 +265,14 @@ B1 and B2 differ only in the CPU the build runs on: QEMU's default reports
 `armv7l`, pip believes it, and the ARMv7 wheel goes into the arm/v6 image. All
 16 cells (4 builds on 4 platforms) matched the outcomes written before the
 build.
+
+The fix can live in the build tool. Setting `QEMU_CPU=arm1176` for every step
+from its start (B5, protocol 1.18) gives B2's result. BuildKit changed to set it
+for `linux/arm/v6` steps (B7, protocol 1.19) builds the unchanged Dockerfile
+from source, and the image runs on the Zero W 5 of 5, where the same BuildKit
+without the change (B6) installs B1's wheel. Its arm/v7 and amd64 builds are
+unchanged, and a Dockerfile's own `QEMU_CPU` still wins
+(`lab/emulation/results-1.19.md`).
 
 #### 3.3.2 Go cross-compiled without `GOARM`
 
@@ -320,7 +331,9 @@ Storj projects, nginx-ui) and 2 dropped or proposed dropping arm/v6. The fixed
 go2rtc and nginx-ui images were run on the Zero W and no longer fail
 (`lab/runs/2026-11-19-fixcheck-P4-*`). The libwebp finding went to upstream,
 Raspberry Pi OS, and Debian (#1154426), and the Go pattern to Docker's
-documentation.
+documentation. The build-tool cause went to BuildKit with the tested change
+(moby/buildkit#7447) and the QEMU gap to binfmt (tonistiigi/binfmt#372), both
+on 2026-11-19.
 
 The images are public, but a list of broken ones is new information, so no
 image is named in public before its maintainers were told and given 30 days.
@@ -335,9 +348,11 @@ set holds only their URLs, SHA-256 hashes, and the codes (protocol 1.12 section 
   (3.2.4); pass `GOARM=${TARGETVARIANT#v}` to Go; build Python packages from
   source for arm/v6 (B3) or on the device; or drop `linux/arm/v6` if no one
   tests it.
-- **CI and tool providers:** binfmt images and setup actions ship QEMU without
-  the CBZ and IT fix; examples of multi-platform builds should set the
-  variant.
+- **CI and tool providers:** one change in BuildKit, asking QEMU for an ARMv6
+  CPU on arm/v6 steps, would fix the wheel case for every project that rebuilds
+  with it (3.3.1); binfmt images ship QEMU without the CBZ and IT fix; examples
+  of multi-platform builds should set the variant. None of this repairs images
+  already published.
 - **Distributions:** a runtime CPU check is part of the build, and a build
   system change can remove it silently (libwebp).
 
