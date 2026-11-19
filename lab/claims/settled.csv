@@ -1,0 +1,5 @@
+id,level,disclaims,unreadable,note
+R118,,no,yes,"Both coders: no linked source. Coder A's extra level dropped (ignored for unreadable items)."
+R143,1,no,no,"Badges list armhf only; rubric: armhf alone is 1. Coder B read armhf as a platform callout (2); settled by the rubric's wording, coder B deferring."
+R197,2,yes,no,"README: ARM32v6 containers built but untested. Level 2 (names ARM32v6 as built); rubric's Disclaims rule names untested. Coder B read untested as not a statement it fails; settled by the rubric's wording, coder B deferring."
+R314,1,no,no,"README: all popular processor types (ARM, AMD64, i386); Raspberry Pi logo is in the adopters list. Rubric: generic ARM is 1. Coder B read ARM as all ARM (2); settled by the rubric's wording, coder B deferring."

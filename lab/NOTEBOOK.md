@@ -2096,3 +2096,15 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   40 of 40, level exact 37 of 39, kappa 0.914 unweighted and 0.946
   linear-weighted, disclaims 39 of 40. Disagreements: R118 (both unreadable; A
   also gave a level), R143 and R314 (A 1, B 2), R197 (disclaims flag).
+- **Settled** (`lab/claims/settled.csv`): coder B deferred; all four settled by
+  the rubric's wording (R143 1, R314 1, R197 2 with disclaims, R118
+  unreadable), with coder B's readings recorded. Group results were opened only
+  after this file was written.
+- **Result** (`lab/claims/t12-analysis.md`): explicit arm/v6 claim (level 2 or
+  3) in 18.1% of crashing repositories (21/116) against 29.6% of the rest
+  (63/213); difference -11.5 points (95% CI -20.2 to -1.6). Against flagged-no-
+  crash -14.0 (-24.9 to -2.8); against clean controls -8.6 (-19.7 to +2.4).
+  With coder B's readings instead (R143 and R314 at 2, R197 without disclaims):
+  -12.4 (-21.2 to -2.5), so the result does not depend on the settling.
+- Reading: images that crash are not more likely to advertise ARMv6 support;
+  if anything less. Most crashing images (77.6%) make no claim at all.
