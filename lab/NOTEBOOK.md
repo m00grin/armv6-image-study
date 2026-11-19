@@ -2067,3 +2067,12 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   planned on P4 after the 1.17 run: same T1 and T2 as T11, list
   `lab/outreach/fixcheck-list.json` (`batch.py P4:fixcheck`). Expected: T1
   running, T2 exit 0, no CPU fault (before the fix: SIGILL in both).
+
+### Upstream reports sent (2026-11-19)
+
+- libwebp: raspberrypi/trixie-feedback#122 and a Debian bug (`libwebp7`,
+  email to the BTS; number to add). Upstream (issues.webmproject.org) to be
+  filed by hand from the same text. Docker docs: docker/docs#26674 (Go example
+  without `GOARM`). Texts: `lab/outreach/libwebp-report-draft.md`,
+  `docker-docs-draft.md`. Before sending, one error was found and fixed: Debian
+  switched libwebp to CMake in 1.3.2 (#1040972), not 1.5.0.

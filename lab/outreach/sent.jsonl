@@ -22,3 +22,6 @@
 {"target": "P3TERX/Aria2-Pro-Docker", "repo": "P3TERX/Aria2-Pro-Docker", "kind": "issue", "exit": 0, "url": "https://github.com/P3TERX/Aria2-Pro-Docker/issues/183", "stderr": "", "sent_utc": "2026-11-18T19:17:15Z"}
 {"target": "lpsm-dev/docker-crypto-miner", "repo": "lpsm-dev/docker-crypto-miner", "kind": "issue", "exit": 0, "url": "https://github.com/lpsm-dev/docker-crypto-miner/issues/242", "stderr": "", "sent_utc": "2026-11-18T19:17:41Z"}
 {"target": "certbot/certbot", "repo": "certbot/certbot", "kind": "discussion (Bugs)", "exit": 0, "url": "https://github.com/certbot/certbot/discussions/10831", "stderr": "", "sent_utc": "2026-11-18T19:20:18Z"}
+{"target": "raspberrypi/trixie-feedback (libwebp)", "repo": "raspberrypi/trixie-feedback", "kind": "issue", "exit": 0, "url": "https://github.com/raspberrypi/trixie-feedback/issues/122", "stderr": "", "sent_utc": "2026-11-19T01:55:18Z"}
+{"target": "docker/docs", "repo": "docker/docs", "kind": "issue", "exit": 0, "url": "https://github.com/docker/docs/issues/26674", "stderr": "", "sent_utc": "2026-11-19T01:55:18Z"}
+{"target": "Debian BTS (libwebp7)", "repo": null, "kind": "email", "exit": 0, "url": "submit@bugs.debian.org (bug number to add)", "stderr": "", "sent_utc": "2026-11-19T01:55:48Z"}
