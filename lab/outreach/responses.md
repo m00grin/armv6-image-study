@@ -17,7 +17,7 @@ reply alone.
 
 | Where | Report | Response |
 |---|---|---|
-| libwebp upstream | issues.webmproject.org 587464232 | none yet |
+| libwebp upstream | issues.webmproject.org 587464232 | triaged 2026-11-19 03:21 by a Google maintainer: status Assigned (to a libwebp developer), Bug, P2, S2; no code change yet (checked 2026-11-19, `webmproject/libwebp` main at eceabea8c5f7) |
 | Raspberry Pi OS | raspberrypi/trixie-feedback#122 | none yet |
 | Debian | #1154426 (follow-up with the file names Gmail had turned into links, sent by hand) | auto-acknowledged |
 | Docker docs | docker/docs#26674 | none yet |
