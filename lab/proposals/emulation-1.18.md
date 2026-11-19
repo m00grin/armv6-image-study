@@ -1,6 +1,6 @@
 # Proposal for protocol 1.18: checks behind the BuildKit and binfmt issues
 
-**Status: draft, not approved. Nothing in it has been built or run.**
+**Status: approved 2026-11-19 as protocol 1.18** (approval in chat: "Approve 1.18"; draft 5bb8f06).
 
 Before filing the two issues drafted in `lab/outreach/buildkit-qemu-cpu-draft.md`
 (not sent), I test the claims they rest on that the study has not tested yet.
