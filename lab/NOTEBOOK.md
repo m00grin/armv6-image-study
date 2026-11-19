@@ -2137,3 +2137,14 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   `1.9.15+dev.9c63677`, the fix commit); no CPU fault. **Prediction met.**
   Before the fix both tests ended in SIGILL. go2rtc `:master` is fixed on real
   hardware; `:latest` is not rebuilt yet.
+
+### 05:30 (2026-11-19): nginx-ui fix, board check written before running
+
+- nginx-ui v3.0.6 (`uozi/nginx-ui:v3.0.6` = `latest`, arm/v6
+  `sha256:2827a4000fa3`): static scan, the 127 s6-overlay files are no longer
+  flagged; the same 3 Debian system libraries as before still are (not part of
+  the report). Added to `lab/outreach/fixcheck-list.json` with its prediction
+  (T1 error, exit 100 from s6-overlay's PID 1 check under `--init`; T2
+  `execline exit 0` exit-0; no CPU fault), from runs under QEMU arm1176 on the
+  workstation. Extra, once: the image's own start without `--init`, 60 s,
+  expected running. go2rtc runs again as image 1 (a second replication).

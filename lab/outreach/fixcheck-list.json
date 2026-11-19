@@ -26,6 +26,32 @@
     ],
     "kind": "version"
    }
+  },
+  {
+   "group": "fix",
+   "stratum": null,
+   "ref": "uozi/nginx-ui:v3.0.6@sha256:7453ecde10267db2b03c24cdc2bbef386212c118046298278ae21d017942a514",
+   "registry": "registry-1.docker.io",
+   "repository": "uozi/nginx-ui",
+   "armv6_digest": "sha256:2827a4000fa31c9d0c3a876e44477ffbc286c4e7151663504a7204192183b946",
+   "t7_p2": [
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill",
+    "crash-sigill"
+   ],
+   "expected_p4": "error",
+   "expected_note": "Added 2026-11-19T05:30Z, before any board run. Before the fix, T11 on P4: T1 SIGILL. Expected now: T1 error (exit 100, s6-overlay's 'can only run as pid 1' under --init, as the old image gave on P1 and the new one gives on the workstation under QEMU arm1176); T2 exit-0 (s6-overlay's multicall execline binary, formerly ARMv7, runs `exit 0`). Any CPU fault is a miss. Extra check after the run, once: the image's own start without --init (s6 as PID 1), 60 s; expected still running, with nginx-ui log lines. Static scan: the 127 s6-overlay files are no longer flagged; 3 Debian system libraries (libatomic, libdav1d, libde265) still are, as before, not part of the report.",
+   "t2": {
+    "file": "/package/admin/execline-2.9.7.0/command/execline",
+    "argv": [
+     "/package/admin/execline-2.9.7.0/command/execline",
+     "exit",
+     "0"
+    ],
+    "kind": "exit"
+   }
   }
  ]
 }
