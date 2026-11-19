@@ -2240,3 +2240,11 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   and the issue closed as completed. Release v0.13.0 (18:25); `:latest` is
   now v0.13.0 (index `sha256:cf1f8f2d6e17`), linux/amd64 and linux/arm64 only.
   Nothing to run on the board: the image no longer has an arm/v6 variant.
+
+### 22:16 (2026-11-19): outreach check
+
+- Nothing new since 18:40: no comments, labels, or events on any GitHub issue
+  (the vals-operator close at 18:14 is the last), certbot's discussion, Debian
+  #1154426, or libwebp 587464232 (no fix on main at 67b8deeacb09). Docker Hub
+  `:latest` for go2rtc, sabnzbd_exporter, and the four Storj images: not
+  rebuilt, still with arm/v6.
