@@ -327,7 +327,8 @@ the Zero W to its maintainers (24 contacts, 2026-11-18;
 `lab/outreach/sent.jsonl`), with the cause and a suggested fix, and said this
 report would be published on 2026-12-18. Within about a day 6 had acted
 (`lab/outreach/responses.md`): 4 fixed the build as suggested (go2rtc, two
-Storj projects, nginx-ui) and 2 dropped or proposed dropping arm/v6. The fixed
+Storj projects, nginx-ui) and 2 dropped arm/v6 (vals-operator's release
+v0.13.0 no longer has it). The fixed
 go2rtc and nginx-ui images were run on the Zero W and no longer fail
 (`lab/runs/2026-11-19-fixcheck-P4-*`). The libwebp finding went to upstream,
 Raspberry Pi OS, and Debian (#1154426), and the Go pattern to Docker's
