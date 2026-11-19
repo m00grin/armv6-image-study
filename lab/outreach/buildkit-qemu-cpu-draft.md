@@ -1,7 +1,7 @@
 # DRAFT, not sent: emulating an ARMv6 CPU for linux/arm/v6 builds
 
-Two issues, third version (2026-11-19), after protocol 1.18
-(`lab/emulation/results-1.18.md`). Checked against moby/buildkit `master` at
+Two issues, fourth version (2026-11-19), after protocols 1.18 and 1.19
+(`lab/emulation/results-1.18.md`, `results-1.19.md`). Checked against moby/buildkit `master` at
 3b8d1adceb5a (latest release v0.35.0) and tonistiigi/binfmt `master` at
 e41434fefad6.
 
@@ -82,51 +82,79 @@ e41434fefad6.
 >   images (Cohen's kappa 0.926), so `arm1176` is a good stand in for the real
 >   chip.
 >
-> **How it could be fixed**
+> **How to fix**
 >
 > binfmt can't tell v6 from v7, but BuildKit can: the exec op knows its target
 > platform, and QEMU's user mode reads `QEMU_CPU` from the environment, also
-> when it is started through binfmt_misc. A sketch for `ExecOp.Exec` in
-> `solver/llbsolver/ops/exec.go`, next to the default `PATH` (not tested as a
-> patch):
+> when it is started through binfmt_misc. So BuildKit can ask for an ARMv6 core
+> on `linux/arm/v6`. This is the change I built and tested (on `master`
+> 3b8d1adceb5a), in `solver/llbsolver/ops/exec.go`:
 >
 > ```go
-> // linux/arm/v6 runs on the same qemu-arm as v7, whose default CPU is ARMv7 or
-> // newer. Ask for an ARMv6 core, unless the build set QEMU_CPU itself.
-> if p := e.platform; p != nil && p.OS == "linux" && p.Architecture == "arm" && p.Variant == "v6" {
->     meta.Env = addDefaultEnvvar(meta.Env, "QEMU_CPU", "arm1176")
+> // addDefaultQEMUCPU asks QEMU for an ARMv6 core on linux/arm/v6. That
+> // platform runs on the same qemu-arm as linux/arm/v7, whose default CPU is
+> // ARMv7 or newer, so the build would see armv7l. A QEMU_CPU set by the build
+> // is kept. Without QEMU the variable has no effect.
+> func addDefaultQEMUCPU(env []string, p *pb.Platform) []string {
+> 	if p != nil && p.OS == "linux" && p.Architecture == "arm" && p.Variant == "v6" {
+> 		return addDefaultEnvvar(env, "QEMU_CPU", "arm1176")
+> 	}
+> 	return env
 > }
 > ```
 >
-> - It goes into the process environment only, not the image config.
-> - `addDefaultEnvvar` keeps a value the Dockerfile sets, so `ENV QEMU_CPU=max`
->   (or any other CPU) turns it off for one build.
-> - Without QEMU (native ARM hosts) the variable does nothing.
+> called in `ExecOp.Exec` right after the default `PATH`:
+>
+> ```go
+> 	meta.Env = addDefaultQEMUCPU(meta.Env, e.platform)
+> ```
+>
+> plus a table test, `TestAddDefaultQEMUCPU` in `exec_test.go` (arm/v6, arm/v6
+> with `QEMU_CPU` already set, arm/v7, arm64, amd64, no platform). Happy to
+> open it as a PR if you want this.
+>
+> **What I tested**
+>
+> Stock and patched BuildKit from that commit, each as a `docker-container`
+> builder, on an x86-64 host with QEMU binfmt (Ubuntu's 8.2.2):
+>
+> | | Stock | Patched |
+> |---|---|---|
+> | `gofmt`, `go test ./solver/llbsolver/ops/` | ok | ok, new test 6 of 6 |
+> | `linux/arm/v6`, `RUN uname -m` | `armv7l` | `armv6l` |
+> | `linux/arm/v6` with `ENV QEMU_CPU=max` | `armv7l` | `armv7l` |
+> | `linux/arm/v7`, `RUN uname -m` | `armv7l` | `armv7l` |
+> | `linux/amd64`, is `QEMU_CPU` set | no | no |
+> | the pip Dockerfile above, unchanged | ARMv7 wheel installed | built from source (ARMv6) |
+> | that image on a Pi Zero W, 5 runs | (SIGSEGV 5 of 5, same build earlier) | runs 5 of 5 |
+> | `QEMU_CPU` in the image config | | no |
+>
+> And separately: the `qemu-arm` in `tonistiigi/binfmt` (`qemu-v10.2.3`, and
+> `master` with 11.0.2) honors `QEMU_CPU=arm1176` despite `cpu-max-arm`
+> (`uname -m` `armv6l`, a Thumb-2 instruction gives SIGILL, 5 of 5). I didn't
+> run the patched builder with that QEMU registered as the host's handler, or
+> test `linux/arm/v5`.
+>
+> **Trade offs**
+>
 > - Builds that download and run ARMv7 binaries in a `RUN` would now fail
 >   under emulation. For an arm/v6 target I think that's the point, but it's
 >   your call whether this is the default or opt in.
->
-> **What I checked**
->
-> - The `qemu-arm` in `tonistiigi/binfmt` (`qemu-v10.2.3`, and `master` with
->   11.0.2) honors `QEMU_CPU=arm1176` despite `cpu-max-arm`: `uname -m` is
->   `armv6l` and a Thumb-2 instruction gives SIGILL, 5 of 5. Without it,
->   `armv7l`.
-> - `ENV QEMU_CPU=arm1176` at the top of the pip Dockerfile above, so every
->   `RUN` starts with it, as the sketch would set it: `armv6l`, pip builds from
->   source, the image runs on the Zero W 5 of 5, and the build took 54.0 s
->   against 52.7 s.
-> - Not tested: the sketch as a patch, the binfmt QEMU registered as the
->   host's handler (I ran it directly), and `linux/arm/v5`.
+> - Code that used to take an ARMv7 shortcut now does the ARMv6 thing: in the
+>   pip build above, building from source took 56.4 s against 35.7 s for the
+>   wheel. Emulating the ARMv6 CPU itself costs about nothing: the same source
+>   build took 52.7 s under `arm1176` and 52.5 s under the default CPU (one
+>   build each, not a benchmark).
+> - The variable is visible to the build's processes (`env` shows it).
 >
 > **Until then**, a workaround for anyone building arm/v6: set `QEMU_CPU` in
 > the arm/v6 build steps, for example `RUN QEMU_CPU=arm1176 pip install ...`.
-> On old binfmt releases, QEMU's ARMv6 models still run CBZ and IT, which real
-> ARMv6 chips trap; I've asked binfmt for a release with the fix: (link).
+> On current binfmt releases, QEMU's ARMv6 models still run CBZ and IT, which
+> real ARMv6 chips trap; I've asked binfmt for a release with the fix: (link).
 >
 > Earlier discussion: docker/buildx#304 and docker/buildx#329 (closed, "one
 > qemu-arm for all variants"), docker/buildx#667. I'll publish the study on
-> 2026-12-18 and am happy to test a patch on the board.
+> 2026-12-18 and am happy to test any change on the board.
 
 ## Issue 2: tonistiigi/binfmt
 
