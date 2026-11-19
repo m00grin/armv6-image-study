@@ -20,7 +20,8 @@ cross-compiles for `arm` without `GOARM`, it defaults to `GOARM=7`
 (`go help environment`: "When the Go tools are not built on an arm system
 (that is, when building a cross-compiler), the default value is 7."). So anyone
 who follows the example and adds `linux/arm/v6` publishes an ARMv7 binary
-under the arm/v6 label, and it crashes on a Raspberry Pi Zero, Zero W, or Pi 1.
+under the arm/v6 label, and it crashes on ARMv6 boards such as the Raspberry
+Pi Zero W.
 
 This happens in practice. In a study of `linux/arm/v6` images tested on a real
 Pi Zero W, 9 unrelated projects had this Dockerfile pattern, and their arm/v6
