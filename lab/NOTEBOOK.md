@@ -2071,7 +2071,7 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 ### Upstream reports sent (2026-11-19)
 
 - libwebp: raspberrypi/trixie-feedback#122 and a Debian bug (`libwebp7`,
-  email to the BTS; number to add). Upstream (issues.webmproject.org) to be
+  email to the BTS: #1154426). Upstream (issues.webmproject.org) to be
   filed by hand from the same text. Docker docs: docker/docs#26674 (Go example
   without `GOARM`). Texts: `lab/outreach/libwebp-report-draft.md`,
   `docker-docs-draft.md`. Before sending, one error was found and fixed: Debian
