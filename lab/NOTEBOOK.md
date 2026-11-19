@@ -2081,3 +2081,6 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   into Google redirect links in both the text and HTML parts before sending.
   The GitHub and upstream copies are clean. The correction goes by hand from
   Gmail's own compose window, not through the connector.
+- **Coder B sheet, R118:** at coder B's request (a mis-click), the level field
+  was deleted from that one document; the "no linked source" flag was kept. No
+  other document was read.
