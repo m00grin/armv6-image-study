@@ -1,6 +1,7 @@
 # DRAFT, not sent: emulating an ARMv6 CPU for linux/arm/v6 builds
 
-Two issues, written 2026-11-19. Checked against moby/buildkit `master` at
+Two issues, written 2026-11-19, revised after protocol 1.18
+(`lab/emulation/results-1.18.md`). Checked against moby/buildkit `master` at
 3b8d1adceb5a and tonistiigi/binfmt `master` at e41434fefad6.
 
 ## What I checked first
@@ -59,8 +60,19 @@ were run). So one possible change: when a `RUN` executes under emulation for
 `linux/arm/v6`, BuildKit adds `QEMU_CPU=arm1176` to the process environment
 (not to the image config), with a way to turn it off.
 
-What I have not tested: this as a BuildKit patch, its effect on build speed,
-and `linux/arm/v5`. Builds that download and run ARMv7 binaries in `RUN` would
+What I checked for this:
+
+- The `qemu-arm` in `tonistiigi/binfmt` (`qemu-v10.2.3` and `master`, 11.0.2,
+  both with `cpu-max-arm`) honors `QEMU_CPU=arm1176`: `uname -m` is `armv6l`
+  and a Thumb-2 instruction gives SIGILL, 5 of 5; without it, `armv7l`.
+- The same Dockerfile with `ENV QEMU_CPU=arm1176`, so every `RUN` starts with
+  it (as BuildKit would set it): `armv6l`, pip builds from source, and the
+  image runs on the Zero W, 5 of 5. Build time 54.0 s against 52.7 s with the
+  variable exported inside the `RUN`.
+
+What I have not tested: this as a BuildKit patch, the tonistiigi QEMU
+registered as the host's binfmt handler (I ran it directly), and
+`linux/arm/v5`. Builds that download and run ARMv7 binaries in `RUN` would
 start failing under this change; for an arm/v6 target I'd argue that is the
 point, but it is your call whether it is a default or opt in. On arm64 hosts
 that run arm/v6 natively in AArch32 there is no QEMU, so this would not help
@@ -85,6 +97,16 @@ anyone testing arm/v6 images with `QEMU_CPU=arm1176` gets code that runs under
 emulation and dies with SIGILL on a Raspberry Pi Zero W. I saw this in two real
 images, where QEMU ran the CBZ at the start of a library constructor and the
 board trapped on it.
+
+I ran one-instruction probes (`cbz` and `it`, 16-bit Thumb, static) with
+`QEMU_CPU=arm1176`, 5 times each:
+
+| `qemu-arm` | CBZ | IT |
+|---|---|---|
+| `tonistiigi/binfmt:qemu-v10.2.3` | runs | runs |
+| `tonistiigi/binfmt:master` (11.0.2) | runs | runs |
+| upstream v11.1.2, built from the tag | SIGILL | SIGILL |
+| real ARM1176 (Pi Zero W) | SIGILL | SIGILL |
 
 Could the next release use v11.0.5 or v11.1.2 or later?
 
