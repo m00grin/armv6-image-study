@@ -1,0 +1,24 @@
+2026-11-18T21:09:19.298Z	[34mINFO[0m	backrest starting	{"version": "1.14.1", "commit": "875c9cb51e626a75276a64da42c6a9ec0695010a", "log_dir": "/data/processlogs"}
+2026-11-18T21:09:19.472Z	[34mINFO[0m	restic binary "/bin/restic" in $PATH matches required version 0.19.1, it will be used for backrest commands
+2026-11-18T21:09:19.786Z	[34mINFO[0m	applying oplog sqlite schema migration from storage schema 0 to 6
+2026-11-18T21:09:19.881Z	[34mINFO[0m	oplog applying data migration	{"migration_no": 0}
+2026-11-18T21:09:19.892Z	[34mINFO[0m	oplog applying data migration	{"migration_no": 1}
+2026-11-18T21:09:19.904Z	[34mINFO[0m	oplog applying data migration	{"migration_no": 2}
+2026-11-18T21:09:19.910Z	[34mINFO[0m	oplog applying data migration	{"migration_no": 3}
+2026-11-18T21:09:19.922Z	[34mINFO[0m	oplog applying data migration	{"migration_no": 4}
+2026-11-18T21:09:19.934Z	[34mINFO[0m	oplog applying data migration	{"migration_no": 5}
+2026-11-18T21:09:20.085Z	[34mINFO[0m	scrubbing operation log for incomplete operations
+2026-11-18T21:09:20.093Z	[34mINFO[0m	scrubbed operation log for incomplete operations	{"duration": "8.343929ms", "incomplete_ops": 0, "incomplete_repos": 0, "deleted_ops": 0}
+2026-11-18T21:09:20.105Z	[34mINFO[0m	scheduling default tasks, waiting for task queue reset.
+2026-11-18T21:09:20.108Z	[34mINFO[0m	reset task queue, scheduling new task set	{"timezone": "UTC"}
+2026-11-18T21:09:20.113Z	[34mINFO[0m	scheduled task	{"task": "collect garbage", "runAt": "2026-11-18T21:09:21Z"}
+2026-11-18T21:09:20.113Z	[34mINFO[0m	orchestrator created
+2026-11-18T21:09:20.204Z	[34mINFO[0m	generating new auth secret
+2026-11-18T21:09:20.227Z	[34mINFO[0m	starting orchestrator loop
+2026-11-18T21:09:20.246Z	[34mINFO[0m	syncmanager applying new config, starting sync goroutines
+2026-11-18T21:09:20.250Z	[34mINFO[0m	syncmanager no known host peers declared, sync client exiting early
+2026-11-18T21:09:20.259Z	[34mINFO[0m	starting web server	{"addr": "0.0.0.0:9898"}
+2026-11-18T21:09:21.113Z	[34mINFO[0m	running task	{"task": "collect garbage", "runAt": "2026-11-18T21:09:21Z"}
+2026-11-18T21:09:21.135Z	[34mINFO[0m	collecting garbage operations	{"operations_removed": 0, "removed_by_age": 0, "removed_by_limit": 0, "removed_by_snapshot_forgotten": 0, "removed_by_type": {}, "removed_by_unknown_peer_keyid": 0}
+2026-11-18T21:09:21.144Z	[34mINFO[0m	collecting garbage logs	{"logs_removed": 0}
+2026-11-18T21:09:21.149Z	[34mINFO[0m	scheduled task	{"task": "collect garbage", "runAt": "2026-11-19T21:09:21Z"}

@@ -1,0 +1,236 @@
+2026-11-18T20:13:12Z   not ready (running, 0 containers, throttled=0x0, load 0.80, temp=42.2'C); waiting, checking every 30 s
+2026-11-18T20:15:01Z   ready after waiting 90 s
+2026-11-18T20:15:01Z   ready state OK: running, 0 containers, throttled=0x0, load 0.49, temp=40.1'C
+2026-11-18T20:17:00Z 1/60 A hashicorp/nomad-autoscaler:0.4.4@sha256:83177fdfc946885e442b: T1 crash-sigill; T2 crash-sigill; free ['26129309696']
+2026-11-18T20:17:02Z   not ready (running, 0 containers, throttled=0x0, load 1.95, temp=44.4'C); waiting, checking every 30 s
+2026-11-18T20:20:41Z   ready after waiting 180 s
+2026-11-18T20:20:41Z   ready state OK: running, 0 containers, throttled=0x0, load 0.40, temp=40.1'C
+2026-11-18T20:22:04Z 2/60 A ncabatoff/process-exporter:latest@sha256:bc2363ff7e05ada1b2a: T1 crash-sigill; T2 crash-sigill; free ['26129301504']
+2026-11-18T20:22:06Z   not ready (running, 0 containers, throttled=0x0, load 1.88, temp=43.3'C); waiting, checking every 30 s
+2026-11-18T20:28:03Z   ready after waiting 300 s
+2026-11-18T20:28:03Z   ready state OK: running, 0 containers, throttled=0x0, load 0.43, temp=39.5'C
+2026-11-18T20:31:49Z 3/60 A swarmpit/install:1.9@sha256:9f96cca213242c03bc1888dccd27ee39: T1 error; T2 crash-other; free ['26129190912']
+2026-11-18T20:31:51Z   not ready (running, 0 containers, throttled=0x0, load 2.27, temp=46.0'C); waiting, checking every 30 s
+2026-11-18T20:38:24Z   ready after waiting 330 s
+2026-11-18T20:38:24Z   ready state OK: running, 0 containers, throttled=0x0, load 0.47, temp=39.0'C
+2026-11-18T20:43:47Z 4/60 A certbot/dns-dnsimple:latest@sha256:1efd0834df71ee23328a123ad: T1 crash-other; T2 crash-other; free ['26129174528']
+2026-11-18T20:43:48Z   not ready (running, 0 containers, throttled=0x0, load 2.17, temp=46.5'C); waiting, checking every 30 s
+2026-11-18T20:46:11Z   ready after waiting 120 s
+2026-11-18T20:46:11Z   ready state OK: running, 0 containers, throttled=0x0, load 0.43, temp=42.2'C
+2026-11-18T20:48:07Z 5/60 A theohbrothers/docker-kubectl:latest@sha256:d3666c8c08b7d2912: T1 crash-sigill; T2 crash-sigill; free ['26129141760']
+2026-11-18T20:48:08Z   not ready (running, 0 containers, throttled=0x0, load 2.94, temp=44.9'C); waiting, checking every 30 s
+2026-11-18T20:57:41Z   ready after waiting 480 s
+2026-11-18T20:57:41Z   ready state OK: running, 0 containers, throttled=0x0, load 0.48, temp=39.0'C
+2026-11-18T21:03:13Z 6/60 A certbot/dns-ovh:latest@sha256:72776838f2b0bfe5d0d77866e7c0a4: T1 crash-other; T2 crash-other; free ['26129125376']
+2026-11-18T21:03:15Z   not ready (running, 0 containers, throttled=0x0, load 1.98, temp=45.5'C); waiting, checking every 30 s
+2026-11-18T21:05:38Z   ready after waiting 120 s
+2026-11-18T21:05:38Z   ready state OK: running, 0 containers, throttled=0x0, load 0.44, temp=41.2'C
+2026-11-18T21:14:04Z 7/60 A garethgeorge/backrest:latest@sha256:b852979754281026230cc69f: T1 running; T2 crash-sigill; free ['26129084416']
+2026-11-18T21:14:05Z   not ready (running, 0 containers, throttled=0x0, load 1.73, temp=41.7'C); waiting, checking every 30 s
+2026-11-18T21:17:40Z   ready after waiting 180 s
+2026-11-18T21:17:40Z   ready state OK: running, 0 containers, throttled=0x0, load 0.37, temp=39.0'C
+2026-11-18T21:19:07Z 8/60 A mindflavor/prometheus-wireguard-exporter:3.6.6@sha256:3d46c7: T1 error; T2 exit-0; free ['26129043456']
+2026-11-18T21:19:08Z   not ready (running, 0 containers, throttled=0x0, load 2.43, temp=42.8'C); waiting, checking every 30 s
+2026-11-18T21:25:05Z   ready after waiting 300 s
+2026-11-18T21:25:05Z   ready state OK: running, 0 containers, throttled=0x0, load 0.39, temp=38.5'C
+2026-11-18T21:29:46Z 9/60 A hashicorppreview/consul-enterprise:latest@sha256:2172be4263f: T1 crash-sigill; T2 crash-sigill; free ['26128982016']
+2026-11-18T21:29:48Z   not ready (running, 0 containers, throttled=0x0, load 2.66, temp=46.5'C); waiting, checking every 30 s
+2026-11-18T21:35:10Z   ready after waiting 270 s
+2026-11-18T21:35:10Z   ready state OK: running, 0 containers, throttled=0x0, load 0.49, temp=39.5'C
+2026-11-18T21:39:53Z 10/60 A jokobsk/pi.alert:latest@sha256:ff036c6bdd2f183140efb8feeac37: T1 error; T2 crash-other; free ['26128924672']
+2026-11-18T21:39:55Z   not ready (running, 0 containers, throttled=0x0, load 2.55, temp=46.0'C); waiting, checking every 30 s
+2026-11-18T21:46:27Z   ready after waiting 330 s
+2026-11-18T21:46:27Z   ready state OK: running, 0 containers, throttled=0x0, load 0.45, temp=39.5'C
+2026-11-18T21:48:12Z 11/60 A regclient/regsync:alpine@sha256:54f59b04543817ffdcb67e662839: T1 crash-sigill; T2 crash-sigill; free ['26128883712']
+2026-11-18T21:48:13Z   not ready (running, 0 containers, throttled=0x0, load 2.23, temp=42.8'C); waiting, checking every 30 s
+2026-11-18T21:52:59Z   ready after waiting 240 s
+2026-11-18T21:52:59Z   ready state OK: running, 0 containers, throttled=0x0, load 0.37, temp=39.0'C
+2026-11-18T22:02:57Z 12/60 A niccokunzmann/open-web-calendar:latest@sha256:c01a3411c10d6f: T1 running; T2 crash-other; free ['26128769024']
+2026-11-18T22:02:59Z   not ready (running, 0 containers, throttled=0x0, load 3.25, temp=48.2'C); waiting, checking every 30 s
+2026-11-18T22:07:14Z   ready after waiting 210 s
+2026-11-18T22:07:14Z   ready state OK: running, 0 containers, throttled=0x0, load 0.49, temp=40.6'C
+2026-11-18T22:08:41Z 13/60 A mindflavor/prometheus-wireguard-exporter:latest@sha256:9d2e9: T1 error; T2 exit-0; free ['26128732160']
+2026-11-18T22:08:43Z   not ready (running, 0 containers, throttled=0x0, load 2.34, temp=44.4'C); waiting, checking every 30 s
+2026-11-18T22:18:16Z   ready after waiting 480 s
+2026-11-18T22:18:16Z   ready state OK: running, 0 containers, throttled=0x0, load 0.39, temp=38.5'C
+2026-11-18T22:19:51Z 14/60 A promhippie/prometheus-hcloud-sd:2.36.0@sha256:972055d2c78b73: T1 crash-sigill; T2 crash-sigill; free ['26128715776']
+2026-11-18T22:19:53Z   not ready (running, 0 containers, throttled=0x0, load 2.03, temp=42.8'C); waiting, checking every 30 s
+2026-11-18T22:22:51Z   ready after waiting 150 s
+2026-11-18T22:22:51Z   ready state OK: running, 0 containers, throttled=0x0, load 0.49, temp=39.5'C
+2026-11-18T22:24:27Z 15/60 A promhippie/hcloud-exporter:latest@sha256:fa9ca26190c080a6499: T1 crash-sigill; T2 crash-sigill; free ['26128699392']
+2026-11-18T22:24:28Z   not ready (running, 0 containers, throttled=0x0, load 2.32, temp=42.8'C); waiting, checking every 30 s
+2026-11-18T22:28:02Z   ready after waiting 180 s
+2026-11-18T22:28:02Z   ready state OK: running, 0 containers, throttled=0x0, load 0.47, temp=40.1'C
+2026-11-18T22:33:27Z 16/60 A mikenye/fr24feed:latest@sha256:82baf8957802018d3e1abea441269: T1 crash-other; T2 exit-0; free ['26128658432']
+2026-11-18T22:33:29Z   not ready (running, 0 containers, throttled=0x0, load 2.45, temp=47.1'C); waiting, checking every 30 s
+2026-11-18T22:37:04Z   ready after waiting 180 s
+2026-11-18T22:37:04Z   ready state OK: running, 0 containers, throttled=0x0, load 0.37, temp=40.6'C
+2026-11-18T22:38:54Z 17/60 A ghcr.io/kiwix/kiwix-tools:latest@sha256:2914a200ff64e0861c82: T1 exit-0; T2 exit-0; free ['26128642048']
+2026-11-18T22:38:55Z   not ready (running, 0 containers, throttled=0x0, load 2.87, temp=44.9'C); waiting, checking every 30 s
+2026-11-18T22:42:30Z   ready after waiting 180 s
+2026-11-18T22:42:30Z   ready state OK: running, 0 containers, throttled=0x0, load 0.47, temp=40.6'C
+2026-11-18T22:45:17Z 18/60 A ghcr.io/sentriz/wrtag:latest@sha256:69df2e15e13cb314a78c4c6b: T1 crash-sigill; T2 crash-sigill; free ['26128613376']
+2026-11-18T22:45:19Z   not ready (running, 0 containers, throttled=0x0, load 2.22, temp=45.5'C); waiting, checking every 30 s
+2026-11-18T22:50:04Z   ready after waiting 240 s
+2026-11-18T22:50:04Z   ready state OK: running, 0 containers, throttled=0x0, load 0.43, temp=39.0'C
+2026-11-18T23:05:35Z 19/60 A cyrilix/argocd:1.2.3@sha256:b1cc50b6926c91daf465ce6bd5a8f1dd: T1 crash-other; T2 crash-other; free ['26128490496']
+2026-11-18T23:05:36Z   not ready (running, 0 containers, throttled=0x0, load 2.92, temp=48.7'C); waiting, checking every 30 s
+2026-11-18T23:09:47Z   ready after waiting 210 s
+2026-11-18T23:09:47Z   ready state OK: running, 0 containers, throttled=0x0, load 0.46, temp=40.6'C
+2026-11-18T23:17:56Z 20/60 A jaedle/cleanup-docker:latest@sha256:0cb4f3dba5c819e4e360a1d4: T1 running; T2 crash-other; free ['26128474112']
+2026-11-18T23:17:58Z   not ready (running, 0 containers, throttled=0x0, load 1.84, temp=41.2'C); waiting, checking every 30 s
+2026-11-18T23:21:34Z   ready after waiting 180 s
+2026-11-18T23:21:34Z   ready state OK: running, 0 containers, throttled=0x0, load 0.38, temp=37.9'C
+2026-11-18T23:23:19Z 21/60 A zoeyvid/cloudflared:latest@sha256:1918cef814baf86adf13a65d69: T1 crash-sigill; T2 crash-sigill; free ['26128457728']
+2026-11-18T23:23:21Z   not ready (running, 0 containers, throttled=0x0, load 2.43, temp=42.8'C); waiting, checking every 30 s
+2026-11-18T23:26:55Z   ready after waiting 180 s
+2026-11-18T23:26:55Z   ready state OK: running, 0 containers, throttled=0x0, load 0.38, temp=39.5'C
+2026-11-18T23:35:48Z 22/60 A faucet/faucet:latest@sha256:34c5d8c1ce207de37abc7e4d9b1b60e0: T1 running; T2 crash-other; free ['26128400384']
+2026-11-18T23:35:50Z   not ready (running, 0 containers, throttled=0x0, load 2.37, temp=46.5'C); waiting, checking every 30 s
+2026-11-18T23:40:01Z   ready after waiting 210 s
+2026-11-18T23:40:01Z   ready state OK: running, 0 containers, throttled=0x0, load 0.44, temp=39.5'C
+2026-11-18T23:41:50Z 23/60 A ghcr.io/iyear/tdl:latest@sha256:66fcaff85f696b63a2a45fbfbcb8: T1 crash-sigill; T2 crash-sigill; free ['26128384000']
+2026-11-18T23:41:52Z   not ready (running, 0 containers, throttled=0x0, load 2.56, temp=43.9'C); waiting, checking every 30 s
+2026-11-18T23:47:54Z   ready after waiting 300 s
+2026-11-18T23:47:54Z   ready state OK: running, 0 containers, throttled=0x0, load 0.45, temp=39.0'C
+2026-11-19T00:00:21Z 24/60 A ghcr.io/leoklaus/equilibrium:latest@sha256:825ab115ab5e205b4: T1 running; T2 exit-0; free ['26128293888']
+2026-11-19T00:00:22Z   not ready (running, 0 containers, throttled=0x0, load 1.70, temp=45.5'C); waiting, checking every 30 s
+2026-11-19T00:05:08Z   ready after waiting 240 s
+2026-11-19T00:05:08Z   ready state OK: running, 0 containers, throttled=0x0, load 0.46, temp=39.5'C
+2026-11-19T00:07:58Z 25/60 A trollin/docker:18.09.6@sha256:bf929409251faa1d1fcf63af68d02b: T1 exit-0; T2 crash-other; free ['26128236544']
+2026-11-19T00:07:59Z   not ready (running, 0 containers, throttled=0x0, load 2.41, temp=44.4'C); waiting, checking every 30 s
+2026-11-19T00:13:20Z   ready after waiting 270 s
+2026-11-19T00:13:20Z   ready state OK: running, 0 containers, throttled=0x0, load 0.37, temp=39.0'C
+2026-11-19T00:16:30Z 26/60 A snowdreamtech/unigo:0.5.0-alpine@sha256:580afb89c0b1d5bda638: T1 exit-0; T2 crash-sigill; free ['26128220160']
+2026-11-19T00:16:32Z   not ready (running, 0 containers, throttled=0x0, load 2.46, temp=44.9'C); waiting, checking every 30 s
+2026-11-19T00:19:31Z   ready after waiting 150 s
+2026-11-19T00:19:31Z   ready state OK: running, 0 containers, throttled=0x0, load 0.39, temp=40.1'C
+2026-11-19T00:21:39Z 27/60 A hashicorp/vault-csi-provider:1.7.4@sha256:6510bbc21b3e39e3f2: T1 crash-sigill; T2 crash-sigill; free ['26128191488']
+2026-11-19T00:21:41Z   not ready (running, 0 containers, throttled=0x0, load 2.28, temp=44.4'C); waiting, checking every 30 s
+2026-11-19T00:25:51Z   ready after waiting 210 s
+2026-11-19T00:25:51Z   ready state OK: running, 0 containers, throttled=0x0, load 0.44, temp=39.0'C
+2026-11-19T00:34:33Z 28/60 A faucet/gauge:latest@sha256:a44c15c8c2dc2a67affceddc63426e40e: T1 running; T2 crash-other; free ['26128191488']
+2026-11-19T00:34:35Z   not ready (running, 0 containers, throttled=0x0, load 1.94, temp=45.5'C); waiting, checking every 30 s
+2026-11-19T00:41:43Z   ready after waiting 360 s
+2026-11-19T00:41:43Z   ready state OK: running, 0 containers, throttled=0x0, load 0.39, temp=39.0'C
+2026-11-19T00:44:23Z 29/60 A d3fk/python_in_bottle:latest@sha256:10e9a78e24edf50355aaa7cb: T1 exit-0; T2 crash-other; free ['26128183296']
+2026-11-19T00:44:25Z   not ready (running, 0 containers, throttled=0x0, load 1.90, temp=43.3'C); waiting, checking every 30 s
+2026-11-19T00:47:59Z   ready after waiting 180 s
+2026-11-19T00:47:59Z   ready state OK: running, 0 containers, throttled=0x0, load 0.48, temp=39.0'C
+2026-11-19T00:49:53Z 30/60 A billimek/prometheus-speedtest-exporter:latest@sha256:143d88c: T1 crash-sigill; T2 crash-sigill; free ['26128125952']
+2026-11-19T00:49:55Z   not ready (running, 0 containers, throttled=0x0, load 2.20, temp=43.3'C); waiting, checking every 30 s
+2026-11-19T00:52:26Z   ready after waiting 120 s
+2026-11-19T00:52:26Z   ready state OK: running, 0 containers, throttled=0x0, load 0.47, temp=40.1'C
+2026-11-19T00:53:34Z 31/60 B woahbase/alpine-s6:latest@sha256:4ee373c48d55a9e104d677b4aba: T1 error; free ['26128068608']
+2026-11-19T00:53:36Z   not ready (running, 0 containers, throttled=0x0, load 1.53, temp=42.8'C); waiting, checking every 30 s
+2026-11-19T00:57:10Z   ready after waiting 180 s
+2026-11-19T00:57:10Z   ready state OK: running, 0 containers, throttled=0x0, load 0.48, temp=39.0'C
+2026-11-19T01:05:19Z 32/60 B dnxsolutions/aws:1.22.48@sha256:e8ef4f6fe53b01e61e1e56fb8e13: T1 exit-0; free ['26128027648']
+2026-11-19T01:05:20Z   not ready (running, 0 containers, throttled=0x0, load 1.62, temp=46.5'C); waiting, checking every 30 s
+2026-11-19T01:07:07Z   ready after waiting 90 s
+2026-11-19T01:07:07Z   ready state OK: running, 0 containers, throttled=0x0, load 0.45, temp=42.2'C
+2026-11-19T01:14:44Z 33/60 B jaymoulin/google-musicmanager-dedup-api:latest@sha256:8ba2c7: T1 running; free ['26127945728']
+2026-11-19T01:14:46Z   not ready (running, 0 containers, throttled=0x0, load 1.24, temp=40.1'C); waiting, checking every 30 s
+2026-11-19T01:19:33Z   ready after waiting 240 s
+2026-11-19T01:19:33Z   ready state OK: running, 0 containers, throttled=0x0, load 0.36, temp=36.9'C
+2026-11-19T01:21:10Z 34/60 B ghcr.io/acmesh-official/acme.sh:latest@sha256:475e6c0f1fb861: T1 exit-0; free ['26127851520']
+2026-11-19T01:21:11Z   not ready (running, 0 containers, throttled=0x0, load 2.04, temp=40.1'C); waiting, checking every 30 s
+2026-11-19T01:24:09Z   ready after waiting 150 s
+2026-11-19T01:24:09Z   ready state OK: running, 0 containers, throttled=0x0, load 0.45, temp=36.3'C
+2026-11-19T01:25:47Z 35/60 B ghcr.io/acmesh-official/acme.sh:3.1.6@sha256:fd072646a6acf33: T1 exit-0; free ['26127761408']
+2026-11-19T01:25:49Z   not ready (running, 0 containers, throttled=0x0, load 2.23, temp=40.1'C); waiting, checking every 30 s
+2026-11-19T01:29:59Z   ready after waiting 210 s
+2026-11-19T01:29:59Z   ready state OK: running, 0 containers, throttled=0x0, load 0.36, temp=35.8'C
+2026-11-19T01:35:51Z 36/60 B mannkind/litterrobot2mqtt:v0.2.19360.0428@sha256:b6f351eee92: T1 running; free ['26127736832']
+2026-11-19T01:35:53Z   not ready (running, 0 containers, throttled=0x0, load 0.88, temp=39.0'C); waiting, checking every 30 s
+2026-11-19T01:38:15Z   ready after waiting 120 s
+2026-11-19T01:38:15Z   ready state OK: running, 0 containers, throttled=0x0, load 0.39, temp=39.0'C
+2026-11-19T01:48:53Z 37/60 B hivesolutions/hello_appier:latest@sha256:3d3e0119d4854788c95: T1 running; free ['26127683584']
+2026-11-19T01:48:54Z   not ready (running, 0 containers, throttled=0x0, load 1.01, temp=42.2'C); waiting, checking every 30 s
+2026-11-19T01:51:17Z   ready after waiting 120 s
+2026-11-19T01:51:17Z   ready state OK: running, 0 containers, throttled=0x0, load 0.38, temp=40.1'C
+2026-11-19T01:59:24Z 38/60 B synclounge/synclounge:5.2.5@sha256:3040f041315fdbfd67071928a: T1 running; free ['26127601664']
+2026-11-19T01:59:26Z   not ready (running, 0 containers, throttled=0x0, load 0.50, temp=39.0'C); waiting, checking every 30 s
+2026-11-19T02:00:38Z   ready after waiting 60 s
+2026-11-19T02:00:38Z   ready state OK: running, 0 containers, throttled=0x0, load 0.46, temp=37.9'C
+2026-11-19T02:02:49Z 39/60 B ghcr.io/shizunge/gantry-development:latest@sha256:5e9a3a3602: T1 error; free ['26127577088']
+2026-11-19T02:02:50Z   not ready (running, 0 containers, throttled=0x0, load 2.17, temp=42.2'C); waiting, checking every 30 s
+2026-11-19T02:05:48Z   ready after waiting 150 s
+2026-11-19T02:05:48Z   ready state OK: running, 0 containers, throttled=0x0, load 0.44, temp=37.9'C
+2026-11-19T02:11:51Z 40/60 B trollin/nginx:alpine@sha256:17bd1698318e9c0f9ba2c5ed49f53d69: T1 running; free ['26127568896']
+2026-11-19T02:11:52Z   not ready (running, 0 containers, throttled=0x0, load 0.72, temp=36.3'C); waiting, checking every 30 s
+2026-11-19T02:13:39Z   ready after waiting 90 s
+2026-11-19T02:13:39Z   ready state OK: running, 0 containers, throttled=0x0, load 0.38, temp=35.8'C
+2026-11-19T02:19:48Z 41/60 B dperson/nginx:latest@sha256:c94b65bc66a45076a56335b4856fac97: T1 running; free ['26127495168']
+2026-11-19T02:19:50Z   not ready (running, 0 containers, throttled=0x0, load 1.56, temp=36.3'C); waiting, checking every 30 s
+2026-11-19T02:25:47Z   ready after waiting 300 s
+2026-11-19T02:25:47Z   ready state OK: running, 0 containers, throttled=0x0, load 0.45, temp=34.7'C
+2026-11-19T02:26:30Z 42/60 B intrepidde/rpi-lighttpd-wpad:latest@sha256:4d3cf00dfd03081c8: T1 error; free ['26127478784']
+2026-11-19T02:26:32Z   not ready (running, 0 containers, throttled=0x0, load 1.67, temp=37.4'C); waiting, checking every 30 s
+2026-11-19T02:31:16Z   ready after waiting 240 s
+2026-11-19T02:31:16Z   ready state OK: running, 0 containers, throttled=0x0, load 0.41, temp=34.7'C
+2026-11-19T02:36:56Z 43/60 B serjs/go-socks5-proxy:v0.0.3@sha256:6c712ceaa289fdb14550735b: T1 running; free ['26127450112']
+2026-11-19T02:36:58Z   ready state OK: running, 0 containers, throttled=0x0, load 0.39, temp=34.2'C
+2026-11-19T02:38:22Z 44/60 B qmcgaw/private-internet-access:latest@sha256:cbafe0945d0fe5a: T1 error; free ['26127433728']
+2026-11-19T02:38:24Z   not ready (running, 0 containers, throttled=0x0, load 1.76, temp=38.5'C); waiting, checking every 30 s
+2026-11-19T02:41:22Z   ready after waiting 150 s
+2026-11-19T02:41:22Z   ready state OK: running, 0 containers, throttled=0x0, load 0.40, temp=35.2'C
+2026-11-19T02:47:29Z 45/60 B ghcr.io/crowdsecurity/crowdsec:latest@sha256:65b74942f7e7ed5: T1 exit-0; free ['26127368192']
+2026-11-19T02:47:30Z   not ready (running, 0 containers, throttled=0x0, load 2.82, temp=42.2'C); waiting, checking every 30 s
+2026-11-19T02:51:04Z   ready after waiting 180 s
+2026-11-19T02:51:04Z   ready state OK: running, 0 containers, throttled=0x0, load 0.41, temp=35.8'C
+2026-11-19T03:00:27Z 46/60 B robertslando/zwave2mqtt:latest@sha256:b28783eaa330aae1124573: T1 running; free ['26127310848']
+2026-11-19T03:00:29Z   not ready (running, 0 containers, throttled=0x0, load 1.18, temp=36.9'C); waiting, checking every 30 s
+2026-11-19T03:02:52Z   ready after waiting 120 s
+2026-11-19T03:02:52Z   ready state OK: running, 0 containers, throttled=0x0, load 0.42, temp=34.7'C
+2026-11-19T03:05:29Z 47/60 B jaedle/backup-raspberry-pis:latest@sha256:2b130700dbfc3ba180: T1 error; free ['26127278080']
+2026-11-19T03:05:30Z   not ready (running, 0 containers, throttled=0x0, load 2.35, temp=39.5'C); waiting, checking every 30 s
+2026-11-19T03:12:01Z   ready after waiting 330 s
+2026-11-19T03:12:01Z   ready state OK: running, 0 containers, throttled=0x0, load 0.41, temp=34.2'C
+2026-11-19T03:21:08Z 48/60 B jaymoulin/google-music-uploader:latest@sha256:448550f8cd833e: T1 running; free ['26127212544']
+2026-11-19T03:21:10Z   not ready (running, 0 containers, throttled=0x0, load 0.83, temp=35.8'C); waiting, checking every 30 s
+2026-11-19T03:23:32Z   ready after waiting 120 s
+2026-11-19T03:23:32Z   ready state OK: running, 0 containers, throttled=0x0, load 0.48, temp=33.6'C
+2026-11-19T03:24:41Z 49/60 B zydou/v2ray:latest@sha256:98c9c48dc97d03d14ab12800a5539d07f3: T1 error; free ['26127187968']
+2026-11-19T03:24:42Z   not ready (running, 0 containers, throttled=0x0, load 0.91, temp=37.9'C); waiting, checking every 30 s
+2026-11-19T03:30:03Z   ready after waiting 270 s
+2026-11-19T03:30:03Z   ready state OK: running, 0 containers, throttled=0x0, load 0.47, temp=33.6'C
+2026-11-19T03:37:33Z 50/60 B weejewel/pivpn-web:latest@sha256:c7670f75f061b28c98b78117135: T1 running; free ['26127093760']
+2026-11-19T03:37:35Z   not ready (running, 0 containers, throttled=0x0, load 0.56, temp=34.7'C); waiting, checking every 30 s
+2026-11-19T03:41:45Z   ready after waiting 210 s
+2026-11-19T03:41:45Z   ready state OK: running, 0 containers, throttled=0x0, load 0.48, temp=33.6'C
+2026-11-19T03:50:33Z 51/60 B ghcr.io/jfarseneau/antennas:latest@sha256:c9a34b12023840fd8d: T1 running; free ['26127077376']
+2026-11-19T03:50:35Z   not ready (running, 0 containers, throttled=0x0, load 1.65, temp=37.9'C); waiting, checking every 30 s
+2026-11-19T03:52:22Z   ready after waiting 90 s
+2026-11-19T03:52:22Z   ready state OK: running, 0 containers, throttled=0x0, load 0.49, temp=35.2'C
+2026-11-19T03:53:02Z 52/60 B thegeeklab/wait-for:latest@sha256:cbf9cee789ee6a874d430787c2: T1 error; free ['26127060992']
+2026-11-19T03:53:03Z   not ready (running, 0 containers, throttled=0x0, load 1.70, temp=36.9'C); waiting, checking every 30 s
+2026-11-19T03:56:37Z   ready after waiting 180 s
+2026-11-19T03:56:37Z   ready state OK: running, 0 containers, throttled=0x0, load 0.43, temp=34.7'C
+2026-11-19T04:00:55Z 53/60 B woahbase/alpine-mysql:latest@sha256:3940d72f61b5c4e352383f62: T1 error; free ['26127044608']
+2026-11-19T04:00:57Z   not ready (running, 0 containers, throttled=0x0, load 2.73, temp=40.6'C); waiting, checking every 30 s
+2026-11-19T04:05:42Z   ready after waiting 240 s
+2026-11-19T04:05:42Z   ready state OK: running, 0 containers, throttled=0x0, load 0.42, temp=34.2'C
+2026-11-19T04:08:48Z 54/60 B tarampampam/node:alpine@sha256:cc228b520ce6bcb8314029f41fc4b: T1 exit-0; free ['26127011840']
+2026-11-19T04:08:49Z   not ready (running, 0 containers, throttled=0x0, load 2.17, temp=40.1'C); waiting, checking every 30 s
+2026-11-19T04:12:58Z   ready after waiting 210 s
+2026-11-19T04:12:58Z   ready state OK: running, 0 containers, throttled=0x0, load 0.39, temp=34.7'C
+2026-11-19T04:18:54Z 55/60 B abali/janitor:latest@sha256:35d0cd6d2228446b79e5f2f74151eaac: T1 running; free ['26126987264']
+2026-11-19T04:18:56Z   not ready (running, 0 containers, throttled=0x0, load 0.67, temp=33.6'C); waiting, checking every 30 s
+2026-11-19T04:20:07Z   ready after waiting 60 s
+2026-11-19T04:20:07Z   ready state OK: running, 0 containers, throttled=0x0, load 0.48, temp=33.6'C
+2026-11-19T04:20:55Z 56/60 B ghcr.io/jpillora/chisel:latest@sha256:e5538d0a8432f53788bf63: T1 exit-0; free ['26126954496']
+2026-11-19T04:20:56Z   not ready (running, 0 containers, throttled=0x0, load 2.16, temp=35.8'C); waiting, checking every 30 s
+2026-11-19T04:25:06Z   ready after waiting 210 s
+2026-11-19T04:25:06Z   ready state OK: running, 0 containers, throttled=0x0, load 0.40, temp=33.6'C
+2026-11-19T04:31:16Z 57/60 B ghcr.io/deepch/rtsptoweb:latest@sha256:f55dcb4277ecfb8d24ac9: T1 running; free ['26126905344']
+2026-11-19T04:31:18Z   ready state OK: running, 0 containers, throttled=0x0, load 0.40, temp=34.7'C
+2026-11-19T04:32:01Z 58/60 B alpine/sqlite:latest@sha256:b3a9a92faf8653d957c65bfe28ffd5d9: T1 exit-0; free ['26126897152']
+2026-11-19T04:32:02Z   not ready (running, 0 containers, throttled=0x0, load 0.88, temp=36.9'C); waiting, checking every 30 s
+2026-11-19T04:36:11Z   ready after waiting 210 s
+2026-11-19T04:36:11Z   ready state OK: running, 0 containers, throttled=0x0, load 0.38, temp=34.2'C
+2026-11-19T04:39:09Z 59/60 B ngosang/restic-exporter:latest@sha256:d52129303925520186bf17: T1 error; free ['26126856192']
+2026-11-19T04:39:10Z   not ready (running, 0 containers, throttled=0x0, load 2.48, temp=39.0'C); waiting, checking every 30 s
+2026-11-19T04:45:08Z   ready after waiting 300 s
+2026-11-19T04:45:08Z   ready state OK: running, 0 containers, throttled=0x0, load 0.37, temp=33.6'C
+2026-11-19T04:45:56Z 60/60 B gaiaadm/pumba:0.8.0@sha256:91a6dd71e3184edc93339dfbc50c58b11: T1 exit-0; free ['26126839808']

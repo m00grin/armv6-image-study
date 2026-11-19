@@ -2108,3 +2108,23 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   -12.4 (-21.2 to -2.5), so the result does not depend on the settling.
 - Reading: images that crash are not more likely to advertise ARMv6 support;
   if anything less. Most crashing images (77.6%) make no claim at all.
+
+### 20:12 to 04:45 (2026-11-19): protocol 1.17, extension list on the Zero W
+
+- **`2026-11-18-t11ext-P4-1`** (`batch.py P4:t11ext`), all 60 images, exit 0,
+  no stop, no mixed outcomes. Analysis: `lab/validation/t11ext-analysis.md`
+  (`lab/tools/t11ext-analyze.py`, plan 1.17 section 4).
+- **PPV:** the flagged file faults on the board when loaded in 25 of 30 (83.3%,
+  95% Wilson 66.4 to 92.7). **NPV:** no fault in 46 of 46 clean images (B 30,
+  T11 G3 16; 92.3 to 100).
+- **Corrected estimate (model-based):** 8.9% to 26.8% of the 1,685 tags,
+  against the static 32.1%. The lower end counts only the 179 flagged tags
+  testable by loading one file; the 17.9-point width is the flagged code that
+  test cannot reach. With the intervals' ends: 7.1% to 35.0%.
+- **P2 against P4:** 53 of 55 agree, kappa 0.926 (T11: 0.895). The
+  prediction (every image) is **not met**: 19 `cyrilix/argocd` and 25
+  `trollin/docker` fault on the board but never started on P2, where Docker
+  refused them ("does not provide the specified platform (linux/arm/v6)",
+  exit 125). That is the workstation's Docker, not QEMU disagreeing. Among
+  images that ran on both, P2 and P4 agree on every one.
+- 7 board faults are SIGSEGV, not SIGILL, where P2 gave SIGILL, as in T11.

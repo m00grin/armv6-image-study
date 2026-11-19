@@ -1,0 +1,60 @@
+time="2026-11-19T04:26:55Z" level=info msg="Server CORE start" func=main module=main
+time="2026-11-19T04:26:55Z" level=info msg="Server HTTP start" call=Start func=RTSPServer module=http_server
+time="2026-11-19T04:26:55Z" level=info msg="Server RTSP start" call=Start func=RTSPServer module=rtsp_server
+time="2026-11-19T04:26:55Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:26:55Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:26:55Z" level=info msg="Server start success a wait signals" func=main module=main
+time="2026-11-19T04:26:57Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:26:57Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:26:59Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:26:59Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:01Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:01Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:03Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:03Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:05Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:05Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:07Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:07Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:09Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:09Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:11Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:11Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:13Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:13Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:15Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:15Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:17Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:17Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:19Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:19Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:21Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:21Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:23Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:23Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:25Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:25Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:27Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:27Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:29Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:29Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:31Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:31Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:33Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:33Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:35Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:35Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:37Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:37Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:39Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:39Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:41Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:41Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:43Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:43Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:45Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:45Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:47Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:47Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart
+time="2026-11-19T04:27:49Z" level=info msg="Run stream" call=Run channel=0 func=StreamServerRunStreamDo module=core stream=27aec28e-6181-4753-9acd-0456a75f0289
+time="2026-11-19T04:27:49Z" level=error msg="Stream error restart stream dial tcp 171.25.232.10:1935: connect: network is unreachable" call=Restart

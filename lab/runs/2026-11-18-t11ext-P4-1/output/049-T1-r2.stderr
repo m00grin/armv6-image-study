@@ -1,0 +1,13 @@
+panic: open /etc/v2ray/config.json: no such file or directory
+
+goroutine 1 [running]:
+github.com/v2fly/v2ray-core/v4/common.Must(...)
+	github.com/v2fly/v2ray-core/v4/common/common.go:27
+github.com/v2fly/v2ray-core/v4/main/jsonem.init.0.func1({0x8db528, 0x300da30})
+	github.com/v2fly/v2ray-core/v4/main/jsonem/jsonem.go:25 +0x394
+github.com/v2fly/v2ray-core/v4.LoadConfig({0x9c2add, 0x4}, {0xbeb21f62, 0x16}, {0x8db528, 0x300da30})
+	github.com/v2fly/v2ray-core/v4/config.go:68 +0x23c
+main.startV2Ray()
+	github.com/v2fly/v2ray-core/v4/main/main.go:109 +0x118
+main.main()
+	github.com/v2fly/v2ray-core/v4/main/main.go:138 +0x94
