@@ -1,6 +1,6 @@
 # Proposal for protocol 1.19: the BuildKit change, built and tested
 
-**Status: draft, not approved. Nothing in it has been built or run.**
+**Status: approved 2026-11-19 as protocol 1.19** (approval in chat: "Approve 1.19"; draft f65e364).
 
 The BuildKit issue draft proposes that BuildKit set `QEMU_CPU=arm1176` for
 `linux/arm/v6` steps. 1.18 tested the mechanism by hand. Here the change itself
