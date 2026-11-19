@@ -4,14 +4,16 @@ Final text for review (2026-11-19). Nothing sent. Evidence: protocol 1.9 and
 1.16, runs `2026-11-18-webp-P4-2` (Zero W, Bookworm and Trixie) and
 `2026-11-18-webp-P3-1` (Zero 2 W), `lab/webp/upstream-status.md`. Rechecked
 2026-11-19: no existing report in raspberrypi/trixie-feedback, the Debian BTS,
-or GitHub.
+or GitHub; upstream `main` (820b4c7118b1) still never sets
+`WEBP_HAVE_NEON_RTCD`. Upstream form:
+https://issues.webmproject.org/issues/new?component=1618983&template=2023995
 
 ## Common body
 
 **What's wrong**
 
-libwebp 1.5.0 and later, built with CMake, has no run-time NEON check on 32-bit
-ARM: `VP8GetCPUInfo(kNEON)` always returns 1. On a CPU without NEON, the first
+libwebp built with CMake has no run-time NEON check on 32-bit ARM (checked in
+v1.5.0, v1.6.0, and `main` as of 2026-11-18): `VP8GetCPUInfo(kNEON)` always returns 1. On a CPU without NEON, the first
 decode is killed by SIGILL. Raspberry Pi OS Trixie ships this build for ARMv6,
 so decoding any WebP image crashes on a Raspberry Pi Zero, Zero W, or Pi 1.
 
@@ -79,8 +81,8 @@ Severity: normal
 
 Then the common body, plus:
 
-> Since the move to CMake (1.5.0-0.1, after #1040972), this affects Debian's own
-> armhf packages too: the armhf baseline does not require NEON, so ARMv7 CPUs
+> Since the switch to CMake (#1040972, first in 1.3.2-0.1~exp1), this affects
+> Debian's own armhf packages too: the armhf baseline does not require NEON, so ARMv7 CPUs
 > without it should crash the same way (I have not tested one). The armhf
 > 1.6.0-0.1 in forky/sid has the same code; bookworm-backports carries
 > 1.5.0-0.1~bpo12+1 (I have not checked that binary).
