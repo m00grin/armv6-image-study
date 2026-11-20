@@ -2266,3 +2266,11 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   production on Pi Zero W) and #1648 (2026, Pi Zero W; capability error also on
   x86, then a `python3 -m server` segfault not seen on a Pi 4; open, 31
   comments). Added to report 3.4 as exploratory; the crash was not reproduced.
+
+### 20:55 (2026-11-20): certbot_dns_duckdns fixed as suggested
+
+- Owner replied on #224, labeled it `bug`, and closed it; commit fe97de263ad0
+  sets `PIP_NO_BINARY=charset-normalizer` on arm/v6, which covers both flagged
+  files. Ships in v1.10.0, promised before 2026-12-18; owner asked for a board
+  test then. `:latest` not rebuilt yet. Report counts now 7 of 24 acted, 5
+  fixed as suggested, within two days (abstract, section 4, conclusion).

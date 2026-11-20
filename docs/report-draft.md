@@ -20,7 +20,7 @@ and a CMake build of libwebp that lost its NEON check are two more. QEMU's
 ARMv6 model, the usual way to test, misses two classes of fault, and the real
 CPU can silently compute the wrong result. Images that crash are not more
 likely to claim ARMv6 support, if anything less (18.1% against 29.6%).
-Maintainers of 6 of 24 affected projects acted within a day of being told.
+Maintainers of 7 of 24 affected projects acted within two days of being told.
 
 ## 1. Introduction
 
@@ -341,9 +341,9 @@ pulls by architecture.
 Before naming any image, I reported each of the 34 images confirmed broken on
 the Zero W to its maintainers (24 contacts, 2026-11-18;
 `lab/outreach/sent.jsonl`), with the cause and a suggested fix, and said this
-report would be published on 2026-12-18. Within about a day 6 had acted
-(`lab/outreach/responses.md`): 4 fixed the build as suggested (go2rtc, two
-Storj projects, nginx-ui) and 2 dropped arm/v6 (vals-operator's release
+report would be published on 2026-12-18. Within two days 7 had acted
+(`lab/outreach/responses.md`): 5 fixed the build as suggested (go2rtc, two
+Storj projects, nginx-ui, certbot_dns_duckdns) and 2 dropped arm/v6 (vals-operator's release
 v0.13.0 no longer has it). The fixed
 go2rtc and nginx-ui images were run on the Zero W and no longer fail
 (`lab/runs/2026-11-19-fixcheck-P4-*`). The libwebp finding went to upstream,
@@ -400,7 +400,7 @@ About a third of popular arm/v6 tags carry ARMv7 code, and on a real Pi Zero W
 an estimated one in eleven to one in four tags fails. The usual safety net,
 QEMU, is the main cause when it builds under its default CPU and an imperfect
 check when it tests under its ARMv6 model. The fixes are small, a build
-variable or a CPU flag, and maintainers made them within a day of being shown
+variable or a CPU flag, and maintainers made them within two days of being shown
 the evidence.
 
 ## Acknowledgments
