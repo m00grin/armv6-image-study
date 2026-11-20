@@ -2258,3 +2258,11 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   issue's timeline, not in its events, and does not change `updated_at`.
   Checks now also read each timeline for references by others; a full pass
   found nothing else new.
+
+### 10:24 (2026-11-20): user reports, exploratory
+
+- Hand-read T8's I4 issue matches for the 24 contacted projects. Only NetAlertX
+  has self-reports of arm/v6 use: #527 (2024, ARMv6 image requested, run in
+  production on Pi Zero W) and #1648 (2026, Pi Zero W; capability error also on
+  x86, then a `python3 -m server` segfault not seen on a Pi 4; open, 31
+  comments). Added to report 3.4 as exploratory; the crash was not reproduced.

@@ -320,6 +320,22 @@ platform is in the list, not in the documentation. T8's pre-registered rule
 (any arm/v7 build counts as intent) gave 73 of 117 "intended", a rule a copied
 list satisfies on its own; 18 of 117 (15%) name ARMv6 hardware or arm/v6.
 
+**Users who asked for it** (exploratory: I read T8's issue matches for the 24
+projects I contacted by hand; not a pre-registered test). One project shows
+that the tag matters to real users. In January 2024 a NetAlertX user asked for
+an ARMv6 image to run on Pi Zero W boards; the maintainer published one the
+same day, and the user reported it running in production
+(netalertx/NetAlertX#527). In May 2026 another user reported that the
+container would not start on a Pi Zero W (netalertx/NetAlertX#1648). Over 31
+comments the thread separated a capability error, which also appeared on
+x86-64, from a segmentation fault in `python3 -m server` that the maintainer
+could not reproduce on a Pi 4; the issue is still open. The segfault fits the
+ARMv7 code in the image (32 compiled Python modules from `armv7l` wheels in
+the tag I tested), but I did not reproduce that user's crash. For the other 23
+projects I found no such report. That is not evidence of no users: a crash
+without a clear error is easy to give up on, and Docker Hub does not count
+pulls by architecture.
+
 ## 4. Disclosure
 
 Before naming any image, I reported each of the 34 images confirmed broken on
