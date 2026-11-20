@@ -20,6 +20,6 @@ reply alone.
 | libwebp upstream | issues.webmproject.org 587464232 | triaged 2026-11-19 03:21 by a Google maintainer: status Assigned (to a libwebp developer), Bug, P2, S2; no code change yet (checked 2026-11-19, `webmproject/libwebp` main at eceabea8c5f7) |
 | Raspberry Pi OS | raspberrypi/trixie-feedback#122 | none yet |
 | Debian | #1154426 (follow-up with the file names Gmail had turned into links, sent by hand) | auto-acknowledged |
-| Docker docs | docker/docs#26674 | none yet |
+| Docker docs | docker/docs#26674 | PR docker/docs#26675 opened 2026-11-19 04:20 by an outside contributor (author association NONE), "Fixes #26674": adds `ARG TARGETVARIANT` and `GOARM=${TARGETVARIANT#v}` to the Go examples in `build/building/multi-platform.md` and `build/bake/targets.md`, as the issue suggested; label `area/build`, review requested from a docs maintainer, CI passing, not merged (checked 2026-11-20 10:05). The pattern builds with Go 1.27.4 for amd64, arm64, arm64/v8, arm/v6 (`GOARM` 6), arm/v7 (7), and 386 (checked 2026-11-20 in an offline container; not a protocol run) |
 | BuildKit | moby/buildkit#7447 (sent 2026-11-19 10:23; tested patch, protocol 1.19) | none yet |
 | binfmt | tonistiigi/binfmt#372 (sent 2026-11-19 10:23; QEMU CBZ/IT fix, two routes) | none yet |

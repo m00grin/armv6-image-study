@@ -2248,3 +2248,13 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   #1154426, or libwebp 587464232 (no fix on main at 67b8deeacb09). Docker Hub
   `:latest` for go2rtc, sabnzbd_exporter, and the four Storj images: not
   rebuilt, still with arm/v6.
+
+### 10:05 (2026-11-20): docker/docs PR found late
+
+- docker/docs#26674 has had a linked PR since 2026-11-19 04:20: docker/docs#26675
+  by an outside contributor, implementing the issue's suggestion; review
+  requested, CI passing, not merged. Recorded in `outreach/responses.md`.
+- Missed in the three checks on 2026-11-19: a linked PR appears only in an
+  issue's timeline, not in its events, and does not change `updated_at`.
+  Checks now also read each timeline for references by others; a full pass
+  found nothing else new.
