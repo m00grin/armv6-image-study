@@ -4,6 +4,26 @@ One line per response, from the maintainers' own words and commits. "Fixed"
 is confirmed only by rescanning the published image (column 5), not by the
 reply alone.
 
+## Retest when released
+
+Fixes that are in the code but not yet in a published image. For each: wait
+for a new image, scan it (static), then run it on the Zero W (board run needs
+the user's yes each time), record it in column 5, and post the result to the
+issue only after the user approves the text. Drops need only a platform check.
+
+| Project | Watch | Fixed in | Asked for a test? | Check |
+|---|---|---|---|---|
+| certbot_dns_duckdns #224 | `ghcr.io/infinityofspace/certbot_dns_duckdns`, release v1.10.0 (promised before 2026-12-18) | fe97de263ad0 | yes, the owner | scan, board, reply |
+| go2rtc #2698 | `alexxit/go2rtc:latest` (next release; `:master` already checked on the board) | 9c63677 | no | scan, board |
+| storj/gateway-st #112 | `storjlabs/gateway:latest` | 2273465 | no | scan, board |
+| storj/edge #610 | `storjlabs/linksharing:latest` (reported); `authservice` and `gateway-mt` use the same build script | fdadad8 | no | scan, board for linksharing; scan the other two |
+| sabnzbd_exporter #35 | `msroest/sabnzbd_exporter:latest` | PR #36 (drop) | no | platforms: no arm/v6 |
+| docker/docs #26674 | PR docker/docs#26675 | not merged | no | note the merge |
+
+Everything else (the 17 with no reply) is rescanned with all 24 on 2026-12-18.
+
+## Responses
+
 | Repository | Who, when (UTC) | What they did | Change | Published image rescanned |
 |---|---|---|---|---|
 | AlexxIT/go2rtc #2698 | owner, 2026-11-18 20:28 ("Fixed in master version"); issue labeled `bug`, left open | Fixed as suggested | Commit 9c63677 (20:19): `ARG TARGETVARIANT` and `GOARM="${TARGETVARIANT#v}"` in `docker/Dockerfile`; also `linux/arm64/v8` to `linux/arm64` in the workflow | Static, 2026-11-19 01:17: `:master` (arm/v6 `sha256:ba88994470d8`, built 20:22) has `go2rtc` with `GOARM=6` and `vcs.revision` 9c63677, no longer flagged. Still flagged: 4 Alpine system libraries (libdav1d, libtheora x3), the same as before and not part of this report. `:latest` is unchanged until a release. Board, 2026-11-19 05:00 (`2026-11-19-fixcheck-P4-1`): T1 running 5/5, `go2rtc --version` exit 0 5/5, no CPU fault; board result posted to the issue 2026-11-19 06:02 |
