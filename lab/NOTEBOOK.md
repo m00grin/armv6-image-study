@@ -2274,3 +2274,14 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   files. Ships in v1.10.0, promised before 2026-12-18; owner asked for a board
   test then. `:latest` not rebuilt yet. Report counts now 7 of 24 acted, 5
   fixed as suggested, within two days (abstract, section 4, conclusion).
+
+### 01:05 (2026-11-21): outreach check
+
+- **libwebp fixed upstream.** 129bfbabbeab (2026-11-20 22:20, the assignee):
+  CMake now defines `WEBP_HAVE_NEON_RTCD` on Linux when NEON needs
+  `-mfpu=neon`, the fix the report suggested; issue 587464232 marked Fixed. On
+  `main` only, no release; Debian #1154426 has no reply. Not built or run here.
+  Report section 4 updated (also mentions docker/docs#26675).
+- Nothing else new: no activity on any of the 27 GitHub reports (timelines
+  read), certbot's discussion, or docker/docs#26675 (open). No retest-list
+  image rebuilt; certbot_dns_duckdns still at v1.9.0, go2rtc at v1.9.15.
