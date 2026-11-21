@@ -1,0 +1,1 @@
+bash: line 1:  8059 Illegal instruction     LD_LIBRARY_PATH=/tmp/armv6t13.rVXPeh/B timeout 60 python3 -I decode.py w2-lossless.webp

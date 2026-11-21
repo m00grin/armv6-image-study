@@ -2291,3 +2291,12 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - Proposal committed as a draft (60b0248, `proposals/webpfix-1.20.md`) with
   the Dockerfile, `neon.py`, and harness `webpfix.py`; approved in chat ("Yes",
   in reply to "Do you approve protocol 1.20 as drafted?") before any build.
+- Builds B (ef1ef5a8d2a9) and F (129bfbabbeab) in T10's Trixie root file
+  system. Two harness errors of mine first, both before anything was built or
+  copied: an uppercase Docker tag (cc3924b) and a missing output folder
+  (0b1a38c). `config.h` as predicted (a1d96ec).
+- Runs, all as predicted (`webp/results-1.20.md`): B reports NEON everywhere
+  and is killed by SIGILL on P2 and on the Zero W (10 of 10 each); F reports
+  NEON on P1 and the Zero 2 W, not on P2 or the Zero W, and decodes correctly
+  everywhere (10 of 10 each). Boards: ready state OK, temporary folders
+  removed. Report section 4, README, and responses updated.

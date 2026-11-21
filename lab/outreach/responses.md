@@ -19,7 +19,7 @@ issue only after the user approves the text. Drops need only a platform check.
 | storj/edge #610 | `storjlabs/linksharing:latest` (reported); `authservice` and `gateway-mt` use the same build script | fdadad8 | no | scan, board for linksharing; scan the other two |
 | sabnzbd_exporter #35 | `msroest/sabnzbd_exporter:latest` | PR #36 (drop) | no | platforms: no arm/v6 |
 | docker/docs #26674 | PR docker/docs#26675 | not merged | no | note the merge |
-| libwebp 587464232 | a libwebp release with 129bfbabbeab, then Debian #1154426 | 129bfbabbeab | no | note the release; testing it needs a new protocol |
+| libwebp 587464232 | a libwebp release with 129bfbabbeab, then Debian #1154426 | 129bfbabbeab | no | note the release (fix tested on the board: T13) |
 
 Everything else (the 17 with no reply) is rescanned with all 24 on 2026-12-18.
 
@@ -39,7 +39,7 @@ Everything else (the 17 with no reply) is rescanned with all 24 on 2026-12-18.
 
 | Where | Report | Response |
 |---|---|---|
-| libwebp upstream | issues.webmproject.org 587464232 | triaged 2026-11-19 03:21 by a Google maintainer (Assigned, Bug, P2, S2). **Fixed** 2026-11-20 22:20: commit 129bfbabbeab by the assignee, "Enable runtime NEON detection in CMake when -mfpu=neon is needed" (`Bug: 587464232`): `cmake/cpu.cmake` defines `WEBP_HAVE_NEON_RTCD` on Linux when NEON needs `-mfpu=neon`, as the report suggested, and turns NEON off with a warning elsewhere; issue marked Fixed. On `main` only; newest tag still v1.6.0 (checked 2026-11-21 01:05). Not tested here |
+| libwebp upstream | issues.webmproject.org 587464232 | triaged 2026-11-19 03:21 by a Google maintainer (Assigned, Bug, P2, S2). **Fixed** 2026-11-20 22:20: commit 129bfbabbeab by the assignee, "Enable runtime NEON detection in CMake when -mfpu=neon is needed" (`Bug: 587464232`): `cmake/cpu.cmake` defines `WEBP_HAVE_NEON_RTCD` on Linux when NEON needs `-mfpu=neon`, as the report suggested, and turns NEON off with a warning elsewhere; issue marked Fixed. On `main` only; newest tag still v1.6.0 (checked 2026-11-21 01:05). **Tested 2026-11-21 (T13, protocol 1.20):** built with CMake in Raspberry Pi OS Trixie, the fix decodes W1 and W2 on the Zero W 10 of 10 (the parent commit: SIGILL 10 of 10) and still uses NEON on the Zero 2 W (`lab/webp/results-1.20.md`) |
 | Raspberry Pi OS | raspberrypi/trixie-feedback#122 | none yet |
 | Debian | #1154426 (follow-up with the file names Gmail had turned into links, sent by hand) | auto-acknowledged |
 | Docker docs | docker/docs#26674 | PR docker/docs#26675 opened 2026-11-19 04:20 by an outside contributor (author association NONE), "Fixes #26674": adds `ARG TARGETVARIANT` and `GOARM=${TARGETVARIANT#v}` to the Go examples in `build/building/multi-platform.md` and `build/bake/targets.md`, as the issue suggested; label `area/build`, review requested from a docs maintainer, CI passing, not merged (checked 2026-11-20 10:05). The pattern builds with Go 1.27.4 for amd64, arm64, arm64/v8, arm/v6 (`GOARM` 6), arm/v7 (7), and 386 (checked 2026-11-20 in an offline container; not a protocol run) |

@@ -52,7 +52,7 @@ of project documentation. Mining fits RQ1 because the question is what the
 published images contain, which the images themselves answer without relying
 on what maintainers believe they ship. Every test was written as a protocol amendment with
 its expected outcomes and committed before it ran (`lab/proposals/`; protocol
-1.19, `lab/PROTOCOL.md`). Misses are kept and described, not rerun. The lab
+1.20, `lab/PROTOCOL.md`). Misses are kept and described, not rerun. The lab
 notebook (`lab/NOTEBOOK.md`) records every run, correction, and error. Times
 are UTC.
 
@@ -348,9 +348,13 @@ v0.13.0 no longer has it). The fixed
 go2rtc and nginx-ui images were run on the Zero W and no longer fail
 (`lab/runs/2026-11-19-fixcheck-P4-*`). The libwebp finding went to upstream,
 Raspberry Pi OS, and Debian (#1154426); upstream fixed CMake two days later
-(129bfbabbeab, 2026-11-20; not yet in a release). The Go pattern went to
-Docker's documentation, where an outside contributor opened the suggested
-change (docker/docs#26675, not merged). The build-tool cause went to BuildKit with the tested change
+(129bfbabbeab, 2026-11-20; not yet in a release). Built the way Raspberry Pi
+OS builds it, the fixed libwebp decodes both files on the Zero W, 10 of 10,
+where the commit before it is killed by SIGILL, 10 of 10, and it still uses
+NEON on the Zero 2 W (T13, protocol 1.20, `lab/webp/results-1.20.md`). The
+Go pattern went to Docker's documentation, where an outside contributor
+opened the suggested change (docker/docs#26675, not merged). The build-tool
+cause went to BuildKit with the tested change
 (moby/buildkit#7447) and the QEMU gap to binfmt (tonistiigi/binfmt#372), both
 on 2026-11-19.
 

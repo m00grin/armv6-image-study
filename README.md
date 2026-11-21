@@ -14,10 +14,11 @@ This repository holds a read-only scanner that finds such images without pulling
 or running them, the dataset it produces, the lab records of the tests on
 emulation and on a real Raspberry Pi Zero W, and the write-up.
 
-## Status (2026-11-19)
+## Status (2026-11-21)
 
 All tests are done, including the validation extension (protocol 1.17), the
-claim coding (T12), and checks of a build-tool fix (protocols 1.18 and 1.19).
+claim coding (T12), and checks of a build-tool fix (protocols 1.18 and 1.19), and a check of
+libwebp's upstream fix on the boards (protocol 1.20).
 The report is in its second draft. Nothing here is final until the release on
 2026-12-18.
 
