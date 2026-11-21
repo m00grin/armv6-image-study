@@ -1,6 +1,6 @@
 # Proposal for protocol 1.20: libwebp's upstream fix, built and run (T13)
 
-**Status: draft, not approved.**
+**Status: approved 2026-11-21 as protocol 1.20** (approval in chat: "Yes", in reply to "Do you approve protocol 1.20 as drafted?"; draft 60b0248).
 
 libwebp fixed the CMake bug this study reported (issue 587464232) in commit
 129bfbabbeabd361b7dc88cafaa73660c05d847a (2026-11-20, "Enable runtime NEON

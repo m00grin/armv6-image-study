@@ -2285,3 +2285,9 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - Nothing else new: no activity on any of the 27 GitHub reports (timelines
   read), certbot's discussion, or docker/docs#26675 (open). No retest-list
   image rebuilt; certbot_dns_duckdns still at v1.9.0, go2rtc at v1.9.15.
+
+### 2026-11-21: protocol 1.20 (T13)
+
+- Proposal committed as a draft (60b0248, `proposals/webpfix-1.20.md`) with
+  the Dockerfile, `neon.py`, and harness `webpfix.py`; approved in chat ("Yes",
+  in reply to "Do you approve protocol 1.20 as drafted?") before any build.
