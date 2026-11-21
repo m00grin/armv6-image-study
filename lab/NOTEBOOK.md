@@ -2306,3 +2306,11 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - The user posted the approved T13 comment on libwebp 587464232 (#4, 01:20).
 - certbot discussion #10831: first reply, from a non-maintainer, with CI
   advice; no maintainer response. Logged in `outreach/responses.md`.
+
+### 21:35 (2026-11-21): outreach check
+
+- Nothing new: no activity on any of the 27 GitHub reports (timelines read)
+  since 01:00; certbot's discussion has only the non-maintainer reply;
+  docker/docs#26675 open, unreviewed; Debian #1154426 unchanged; libwebp
+  587464232 Fixed with 4 comments, newest tag still v1.6.0. No retest-list
+  image rebuilt (certbot_dns_duckdns v1.9.0, go2rtc v1.9.15).
