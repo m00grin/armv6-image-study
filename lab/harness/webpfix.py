@@ -66,6 +66,7 @@ def build():
             print(f"building {name} ({c[:12]})", flush=True)
             subprocess.run(["docker", "build", "--platform", "linux/arm/v6", "--progress", "plain", "-t", tag,
                             "-f", os.path.join(WEBP, "Dockerfile.build-1.20"), ctx], check=True)
+            os.makedirs(OUT, exist_ok=True)
             dest = os.path.join(OUT, name)
             if os.path.exists(dest):
                 sys.exit(f"{dest} exists; remove it to rebuild")
