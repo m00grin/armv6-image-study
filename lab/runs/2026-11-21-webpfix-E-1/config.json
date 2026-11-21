@@ -1,0 +1,15 @@
+{
+ "run_id": "2026-11-21-webpfix-E-1",
+ "test": "T13",
+ "protocol_version": "1.20",
+ "platform": "E",
+ "commits": {
+  "B": "ef1ef5a8d2a926e0fbdb5768a56d0310c2822284",
+  "F": "129bfbabbeabd361b7dc88cafaa73660c05d847a"
+ },
+ "limit_s": 60,
+ "repeats": 5,
+ "build_json_sha256": "5b3eaa418c43d5c4c521557a7f07d05fad3775f5a5f2f7279b6de11fbb7420d4",
+ "started_utc": "2026-11-21T01:15:32Z",
+ "finished_utc": "2026-11-21T01:16:14Z"
+}
