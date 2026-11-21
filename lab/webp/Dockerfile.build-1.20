@@ -1,0 +1,19 @@
+# Protocol 1.20 (T13): libwebp built with CMake in T10's Raspberry Pi OS Trixie
+# root file system (its own gcc, which targets ARMv6 with VFP). Context: a
+# directory with the libwebp source in src/ (git archive of one commit).
+FROM armv6study-webp-base-trixie:1.9
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends cmake make gcc libc6-dev \
+ && dpkg-query -W -f='${Package} ${Version}\n' cmake make gcc libc6-dev > /packages.txt \
+ && gcc -Q --help=target | grep -E '^ +-m(arch|cpu|fpu|float-abi)=' > /gcc-target.txt
+COPY src/ /src/
+RUN { cmake -S /src -B /build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON \
+        -DWEBP_BUILD_ANIM_UTILS=OFF -DWEBP_BUILD_CWEBP=OFF -DWEBP_BUILD_DWEBP=OFF \
+        -DWEBP_BUILD_GIF2WEBP=OFF -DWEBP_BUILD_IMG2WEBP=OFF -DWEBP_BUILD_VWEBP=OFF \
+        -DWEBP_BUILD_WEBPINFO=OFF -DWEBP_BUILD_LIBWEBPMUX=OFF -DWEBP_BUILD_WEBPMUX=OFF \
+        -DWEBP_BUILD_EXTRAS=OFF \
+      && cmake --build /build --target webp -j4 -- VERBOSE=1; } > /build.log 2>&1 \
+      || { tail -n 60 /build.log; exit 1; } \
+ && mkdir /out \
+ && cp -a /build/libwebp.so* /build/libsharpyuv.so* /out/ \
+ && cp /build/src/webp/config.h /build.log /packages.txt /gcc-target.txt /out/

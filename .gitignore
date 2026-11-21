@@ -8,3 +8,4 @@ data/sample.csv.checked
 data/sample.txt
 lab/tools/images/
 cache-nonhub/
+lab/webp/build-1.20/*/lib*
