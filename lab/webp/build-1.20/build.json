@@ -1,0 +1,78 @@
+{
+ "protocol_version": "1.20",
+ "repo": "https://chromium.googlesource.com/webm/libwebp",
+ "commits": {
+  "B": "ef1ef5a8d2a926e0fbdb5768a56d0310c2822284",
+  "F": "129bfbabbeabd361b7dc88cafaa73660c05d847a"
+ },
+ "started_utc": "2026-11-21T01:13:01Z",
+ "B": {
+  "image": "armv6study-webpfix-b:1.20",
+  "image_id": "sha256:e758e40b32b5b9aa67c5c7d68c5dd62c8c08d5edaaf1be93e5acefc4c9825636",
+  "files": {
+   "build.log": "fa3fa07d0699f727f0b6f74d17c6321ef696065084aeba49aea3cb45643fa5fe",
+   "config.h": "801c98a4b42a9999d0a9a9c8190e9372b72976ead7d13339ea8ea9783d34ee67",
+   "gcc-target.txt": "867b71e5e9d2fd117e1f76d46772bead13616a0fbc9b83925562cc6c622f6e97",
+   "libsharpyuv.so": "libsharpyuv.so.0",
+   "libsharpyuv.so.0": "libsharpyuv.so.0.1.2",
+   "libsharpyuv.so.0.1.2": "376a93c27ff8783a34b897489af4f9fd26437910021157c7125389612427bb44",
+   "libwebp.so": "libwebp.so.7",
+   "libwebp.so.7": "libwebp.so.7.2.0",
+   "libwebp.so.7.2.0": "880ef1c3e816a79d426d841969bdd5d9d779f3ca53599bc2b5091fb302a95f23",
+   "packages.txt": "b904d0720db475f1026fb66bbe1dafe37495a7a79859a06d177dd4e63fb7b850"
+  },
+  "config_h": [
+   "#define WEBP_HAVE_NEON",
+   "/* #undef WEBP_HAVE_NEON_RTCD */"
+  ],
+  "packages": [
+   "cmake 3.31.6-2+rpi1",
+   "gcc 4:14.2.0-1+rpi1",
+   "libc6-dev 2.41-12+rpt1+deb13u4",
+   "make 4.4.1-2",
+   ""
+  ],
+  "gcc_target": [
+   "  -march=                     \t\tarmv6+fp",
+   "  -mcpu=                      \t\t",
+   "  -mfloat-abi=                \t\thard",
+   "  -mfpu=                      \t\tauto",
+   ""
+  ]
+ },
+ "F": {
+  "image": "armv6study-webpfix-f:1.20",
+  "image_id": "sha256:f53071c99f16a9c7c23f492c3d30073b0a4df751f81720fc1075c55de033dff9",
+  "files": {
+   "build.log": "44905ce9fe8fe3238fd13e134ab47568f3e56aea04cdc4acc714209d54a3e35c",
+   "config.h": "f2b9c9d386c79703f475740d0e64caecb7bb93ad656cf221e5d1f64d1c43d140",
+   "gcc-target.txt": "867b71e5e9d2fd117e1f76d46772bead13616a0fbc9b83925562cc6c622f6e97",
+   "libsharpyuv.so": "libsharpyuv.so.0",
+   "libsharpyuv.so.0": "libsharpyuv.so.0.1.2",
+   "libsharpyuv.so.0.1.2": "dae84fc859088370cb5c0ce45faaa0ab345fd17c0b72004611ae2ea440056fda",
+   "libwebp.so": "libwebp.so.7",
+   "libwebp.so.7": "libwebp.so.7.2.0",
+   "libwebp.so.7.2.0": "92e87d017459d34b0036e3b3f3e2480959192d9860c0e4674c6e67291ea73868",
+   "packages.txt": "b904d0720db475f1026fb66bbe1dafe37495a7a79859a06d177dd4e63fb7b850"
+  },
+  "config_h": [
+   "#define WEBP_HAVE_NEON 1",
+   "#define WEBP_HAVE_NEON_RTCD 1"
+  ],
+  "packages": [
+   "cmake 3.31.6-2+rpi1",
+   "gcc 4:14.2.0-1+rpi1",
+   "libc6-dev 2.41-12+rpt1+deb13u4",
+   "make 4.4.1-2",
+   ""
+  ],
+  "gcc_target": [
+   "  -march=                     \t\tarmv6+fp",
+   "  -mcpu=                      \t\t",
+   "  -mfloat-abi=                \t\thard",
+   "  -mfpu=                      \t\tauto",
+   ""
+  ]
+ },
+ "finished_utc": "2026-11-21T01:15:22Z"
+}

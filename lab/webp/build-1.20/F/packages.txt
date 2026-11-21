@@ -1,0 +1,4 @@
+cmake 3.31.6-2+rpi1
+gcc 4:14.2.0-1+rpi1
+libc6-dev 2.41-12+rpt1+deb13u4
+make 4.4.1-2

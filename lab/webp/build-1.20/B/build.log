@@ -1,0 +1,470 @@
+-- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Performing Test HAVE_BUILTIN_BSWAP16
+-- Performing Test HAVE_BUILTIN_BSWAP16 - Success
+-- Performing Test HAVE_BUILTIN_BSWAP32
+-- Performing Test HAVE_BUILTIN_BSWAP32 - Success
+-- Performing Test HAVE_BUILTIN_BSWAP64
+-- Performing Test HAVE_BUILTIN_BSWAP64 - Success
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Could NOT find OpenGL (missing: OPENGL_opengl_LIBRARY OPENGL_glx_LIBRARY OPENGL_INCLUDE_DIR) 
+-- Performing Test HAVE_MATH_LIBRARY
+-- Performing Test HAVE_MATH_LIBRARY - Failed
+-- Adding -lm flag.
+-- Looking for include file GLUT/glut.h
+-- Looking for include file GLUT/glut.h - not found
+-- Looking for include file GL/glut.h
+-- Looking for include file GL/glut.h - not found
+-- Looking for include file OpenGL/glut.h
+-- Looking for include file OpenGL/glut.h - not found
+-- Looking for include file shlwapi.h
+-- Looking for include file shlwapi.h - not found
+-- Looking for include file unistd.h
+-- Looking for include file unistd.h - found
+-- Looking for include file wincodec.h
+-- Looking for include file wincodec.h - not found
+-- Looking for include file windows.h
+-- Looking for include file windows.h - not found
+-- Performing Test WEBP_HAVE_FLAG_AVX2
+-- Performing Test WEBP_HAVE_FLAG_AVX2 - Failed
+-- Performing Test WEBP_HAVE_FLAG_AVX2
+-- Performing Test WEBP_HAVE_FLAG_AVX2 - Failed
+-- Performing Test WEBP_HAVE_FLAG_SSE41
+-- Performing Test WEBP_HAVE_FLAG_SSE41 - Failed
+-- Performing Test WEBP_HAVE_FLAG_SSE41
+-- Performing Test WEBP_HAVE_FLAG_SSE41 - Failed
+-- Performing Test WEBP_HAVE_FLAG_SSE2
+-- Performing Test WEBP_HAVE_FLAG_SSE2 - Failed
+-- Performing Test WEBP_HAVE_FLAG_SSE2
+-- Performing Test WEBP_HAVE_FLAG_SSE2 - Failed
+-- Performing Test WEBP_HAVE_FLAG_MIPS32
+-- Performing Test WEBP_HAVE_FLAG_MIPS32 - Failed
+-- Performing Test WEBP_HAVE_FLAG_MIPS32
+-- Performing Test WEBP_HAVE_FLAG_MIPS32 - Failed
+-- Performing Test WEBP_HAVE_FLAG_MIPS_DSP_R2
+-- Performing Test WEBP_HAVE_FLAG_MIPS_DSP_R2 - Failed
+-- Performing Test WEBP_HAVE_FLAG_MIPS_DSP_R2
+-- Performing Test WEBP_HAVE_FLAG_MIPS_DSP_R2 - Failed
+-- Performing Test WEBP_HAVE_FLAG_NEON
+-- Performing Test WEBP_HAVE_FLAG_NEON - Failed
+-- Performing Test WEBP_HAVE_FLAG_NEON
+-- Performing Test WEBP_HAVE_FLAG_NEON - Success
+-- Performing Test WEBP_HAVE_FLAG_MSA
+-- Performing Test WEBP_HAVE_FLAG_MSA - Failed
+-- Performing Test WEBP_HAVE_FLAG_MSA
+-- Performing Test WEBP_HAVE_FLAG_MSA - Failed
+-- Performing Test WEBP_HAVE_FLAG_VSX
+-- Performing Test WEBP_HAVE_FLAG_VSX - Failed
+-- Performing Test WEBP_HAVE_FLAG_VSX
+-- Performing Test WEBP_HAVE_FLAG_VSX - Failed
+-- Configuring done (26.1s)
+-- Generating done (0.4s)
+-- Build files have been written to: /build
+/usr/bin/cmake -S/src -B/build --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/gmake  -f CMakeFiles/Makefile2 webp
+gmake[1]: Entering directory '/build'
+/usr/bin/cmake -S/src -B/build --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/cmake -E cmake_progress_start /build/CMakeFiles 92
+/usr/bin/gmake  -f CMakeFiles/Makefile2 CMakeFiles/webp.dir/all
+gmake[2]: Entering directory '/build'
+/usr/bin/gmake  -f CMakeFiles/webpdsp.dir/build.make CMakeFiles/webpdsp.dir/depend
+/usr/bin/gmake  -f CMakeFiles/webpdspdecode.dir/build.make CMakeFiles/webpdspdecode.dir/depend
+/usr/bin/gmake  -f CMakeFiles/sharpyuv.dir/build.make CMakeFiles/sharpyuv.dir/depend
+/usr/bin/gmake  -f CMakeFiles/webputils.dir/build.make CMakeFiles/webputils.dir/depend
+gmake[3]: Entering directory '/build'
+cd /build && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /src /src /build /build /build/CMakeFiles/sharpyuv.dir/DependInfo.cmake "--color="
+gmake[3]: Entering directory '/build'
+cd /build && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /src /src /build /build /build/CMakeFiles/webputils.dir/DependInfo.cmake "--color="
+gmake[3]: Entering directory '/build'
+cd /build && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /src /src /build /build /build/CMakeFiles/webpdspdecode.dir/DependInfo.cmake "--color="
+gmake[3]: Entering directory '/build'
+cd /build && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /src /src /build /build /build/CMakeFiles/webpdsp.dir/DependInfo.cmake "--color="
+gmake[3]: Leaving directory '/build'
+gmake[3]: Leaving directory '/build'
+/usr/bin/gmake  -f CMakeFiles/webputils.dir/build.make CMakeFiles/webputils.dir/build
+/usr/bin/gmake  -f CMakeFiles/sharpyuv.dir/build.make CMakeFiles/sharpyuv.dir/build
+gmake[3]: Leaving directory '/build'
+gmake[3]: Leaving directory '/build'
+/usr/bin/gmake  -f CMakeFiles/webpdspdecode.dir/build.make CMakeFiles/webpdspdecode.dir/build
+/usr/bin/gmake  -f CMakeFiles/webpdsp.dir/build.make CMakeFiles/webpdsp.dir/build
+gmake[3]: Entering directory '/build'
+gmake[3]: Entering directory '/build'
+gmake[3]: Entering directory '/build'
+gmake[3]: Entering directory '/build'
+[  0%] Building C object CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_sse2.c.o
+[  0%] Building C object CMakeFiles/webputils.dir/src/utils/bit_reader_utils.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -Dsharpyuv_EXPORTS -I/src -I/build -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -MD -MT CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_sse2.c.o -MF CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_sse2.c.o.d -o CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_sse2.c.o -c /src/sharpyuv/sharpyuv_sse2.c
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webputils.dir/src/utils/bit_reader_utils.c.o -MF CMakeFiles/webputils.dir/src/utils/bit_reader_utils.c.o.d -o CMakeFiles/webputils.dir/src/utils/bit_reader_utils.c.o -c /src/src/utils/bit_reader_utils.c
+[  0%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/alpha_processing.c.o
+[  0%] Building C object CMakeFiles/webpdsp.dir/src/dsp/alpha_processing.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/alpha_processing.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/alpha_processing.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/alpha_processing.c.o -c /src/src/dsp/alpha_processing.c
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/alpha_processing.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/alpha_processing.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/alpha_processing.c.o -c /src/src/dsp/alpha_processing.c
+[  1%] Building C object CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_avx2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -Dsharpyuv_EXPORTS -I/src -I/build -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -MD -MT CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_avx2.c.o -MF CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_avx2.c.o.d -o CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_avx2.c.o -c /src/sharpyuv/sharpyuv_avx2.c
+[  1%] Building C object CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_neon.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -Dsharpyuv_EXPORTS -I/src -I/build -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -mfpu=neon -MD -MT CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_neon.c.o -MF CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_neon.c.o.d -o CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_neon.c.o -c /src/sharpyuv/sharpyuv_neon.c
+[  2%] Building C object CMakeFiles/webputils.dir/src/utils/color_cache_utils.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webputils.dir/src/utils/color_cache_utils.c.o -MF CMakeFiles/webputils.dir/src/utils/color_cache_utils.c.o.d -o CMakeFiles/webputils.dir/src/utils/color_cache_utils.c.o -c /src/src/utils/color_cache_utils.c
+[  4%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/cpu.c.o
+[  4%] Building C object CMakeFiles/webpdsp.dir/src/dsp/cpu.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/cpu.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/cpu.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/cpu.c.o -c /src/src/dsp/cpu.c
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/cpu.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/cpu.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/cpu.c.o -c /src/src/dsp/cpu.c
+[  4%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/dec.c.o
+[  5%] Building C object CMakeFiles/webpdsp.dir/src/dsp/dec.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/dec.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/dec.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/dec.c.o -c /src/src/dsp/dec.c
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/dec.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/dec.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/dec.c.o -c /src/src/dsp/dec.c
+[  5%] Building C object CMakeFiles/webputils.dir/src/utils/filters_utils.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webputils.dir/src/utils/filters_utils.c.o -MF CMakeFiles/webputils.dir/src/utils/filters_utils.c.o.d -o CMakeFiles/webputils.dir/src/utils/filters_utils.c.o -c /src/src/utils/filters_utils.c
+[  6%] Building C object CMakeFiles/webputils.dir/src/utils/huffman_utils.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webputils.dir/src/utils/huffman_utils.c.o -MF CMakeFiles/webputils.dir/src/utils/huffman_utils.c.o.d -o CMakeFiles/webputils.dir/src/utils/huffman_utils.c.o -c /src/src/utils/huffman_utils.c
+[  7%] Building C object CMakeFiles/webputils.dir/src/utils/palette.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webputils.dir/src/utils/palette.c.o -MF CMakeFiles/webputils.dir/src/utils/palette.c.o.d -o CMakeFiles/webputils.dir/src/utils/palette.c.o -c /src/src/utils/palette.c
+[  8%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/dec_clip_tables.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/dec_clip_tables.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/dec_clip_tables.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/dec_clip_tables.c.o -c /src/src/dsp/dec_clip_tables.c
+[  8%] Building C object CMakeFiles/webpdsp.dir/src/dsp/dec_clip_tables.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/dec_clip_tables.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/dec_clip_tables.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/dec_clip_tables.c.o -c /src/src/dsp/dec_clip_tables.c
+[  9%] Building C object CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_cpu.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -Dsharpyuv_EXPORTS -I/src -I/build -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -MD -MT CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_cpu.c.o -MF CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_cpu.c.o.d -o CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_cpu.c.o -c /src/sharpyuv/sharpyuv_cpu.c
+[  9%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/filters.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/filters.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/filters.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/filters.c.o -c /src/src/dsp/filters.c
+[ 10%] Building C object CMakeFiles/webpdsp.dir/src/dsp/filters.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/filters.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/filters.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/filters.c.o -c /src/src/dsp/filters.c
+[ 10%] Building C object CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_csp.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -Dsharpyuv_EXPORTS -I/src -I/build -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -MD -MT CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_csp.c.o -MF CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_csp.c.o.d -o CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_csp.c.o -c /src/sharpyuv/sharpyuv_csp.c
+[ 10%] Building C object CMakeFiles/webputils.dir/src/utils/quant_levels_dec_utils.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webputils.dir/src/utils/quant_levels_dec_utils.c.o -MF CMakeFiles/webputils.dir/src/utils/quant_levels_dec_utils.c.o.d -o CMakeFiles/webputils.dir/src/utils/quant_levels_dec_utils.c.o -c /src/src/utils/quant_levels_dec_utils.c
+[ 11%] Building C object CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_dsp.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -Dsharpyuv_EXPORTS -I/src -I/build -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -MD -MT CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_dsp.c.o -MF CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_dsp.c.o.d -o CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_dsp.c.o -c /src/sharpyuv/sharpyuv_dsp.c
+[ 13%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/lossless.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/lossless.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/lossless.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/lossless.c.o -c /src/src/dsp/lossless.c
+[ 13%] Building C object CMakeFiles/webpdsp.dir/src/dsp/lossless.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/lossless.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/lossless.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/lossless.c.o -c /src/src/dsp/lossless.c
+[ 14%] Building C object CMakeFiles/webputils.dir/src/utils/rescaler_utils.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webputils.dir/src/utils/rescaler_utils.c.o -MF CMakeFiles/webputils.dir/src/utils/rescaler_utils.c.o.d -o CMakeFiles/webputils.dir/src/utils/rescaler_utils.c.o -c /src/src/utils/rescaler_utils.c
+[ 14%] Building C object CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_gamma.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -Dsharpyuv_EXPORTS -I/src -I/build -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -MD -MT CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_gamma.c.o -MF CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_gamma.c.o.d -o CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_gamma.c.o -c /src/sharpyuv/sharpyuv_gamma.c
+[ 14%] Building C object CMakeFiles/webputils.dir/src/utils/random_utils.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webputils.dir/src/utils/random_utils.c.o -MF CMakeFiles/webputils.dir/src/utils/random_utils.c.o.d -o CMakeFiles/webputils.dir/src/utils/random_utils.c.o -c /src/src/utils/random_utils.c
+[ 15%] Building C object CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -Dsharpyuv_EXPORTS -I/src -I/build -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -MD -MT CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv.c.o -MF CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv.c.o.d -o CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv.c.o -c /src/sharpyuv/sharpyuv.c
+[ 16%] Building C object CMakeFiles/webputils.dir/src/utils/thread_utils.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webputils.dir/src/utils/thread_utils.c.o -MF CMakeFiles/webputils.dir/src/utils/thread_utils.c.o.d -o CMakeFiles/webputils.dir/src/utils/thread_utils.c.o -c /src/src/utils/thread_utils.c
+[ 16%] Building C object CMakeFiles/webputils.dir/src/utils/utils.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webputils.dir/src/utils/utils.c.o -MF CMakeFiles/webputils.dir/src/utils/utils.c.o.d -o CMakeFiles/webputils.dir/src/utils/utils.c.o -c /src/src/utils/utils.c
+[ 16%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/rescaler.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/rescaler.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/rescaler.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/rescaler.c.o -c /src/src/dsp/rescaler.c
+[ 17%] Building C object CMakeFiles/webpdsp.dir/src/dsp/rescaler.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/rescaler.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/rescaler.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/rescaler.c.o -c /src/src/dsp/rescaler.c
+[ 18%] Building C object CMakeFiles/webputils.dir/src/utils/bit_writer_utils.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webputils.dir/src/utils/bit_writer_utils.c.o -MF CMakeFiles/webputils.dir/src/utils/bit_writer_utils.c.o.d -o CMakeFiles/webputils.dir/src/utils/bit_writer_utils.c.o -c /src/src/utils/bit_writer_utils.c
+[ 19%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/upsampling.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/upsampling.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/upsampling.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/upsampling.c.o -c /src/src/dsp/upsampling.c
+[ 20%] Linking C shared library libsharpyuv.so
+/usr/bin/cmake -E cmake_link_script CMakeFiles/sharpyuv.dir/link.txt --verbose=1
+[ 20%] Building C object CMakeFiles/webpdsp.dir/src/dsp/upsampling.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/upsampling.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/upsampling.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/upsampling.c.o -c /src/src/dsp/upsampling.c
+/usr/bin/cc -fPIC  -pthread -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/sharpyuv.dir/link.d -shared -Wl,-soname,libsharpyuv.so.0 -o libsharpyuv.so.0.1.2 CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_sse2.c.o CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_avx2.c.o CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_neon.c.o CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_cpu.c.o CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_csp.c.o CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_dsp.c.o CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv_gamma.c.o CMakeFiles/sharpyuv.dir/sharpyuv/sharpyuv.c.o  -Wl,-rpath,:::::::::::::: -lm
+/usr/bin/cmake -E cmake_symlink_library libsharpyuv.so.0.1.2 libsharpyuv.so.0 libsharpyuv.so
+gmake[3]: Leaving directory '/build'
+[ 20%] Built target sharpyuv
+[ 20%] Building C object CMakeFiles/webputils.dir/src/utils/huffman_encode_utils.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webputils.dir/src/utils/huffman_encode_utils.c.o -MF CMakeFiles/webputils.dir/src/utils/huffman_encode_utils.c.o.d -o CMakeFiles/webputils.dir/src/utils/huffman_encode_utils.c.o -c /src/src/utils/huffman_encode_utils.c
+/usr/bin/gmake  -f CMakeFiles/webpencode.dir/build.make CMakeFiles/webpencode.dir/depend
+gmake[3]: Entering directory '/build'
+cd /build && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /src /src /build /build /build/CMakeFiles/webpencode.dir/DependInfo.cmake "--color="
+gmake[3]: Leaving directory '/build'
+/usr/bin/gmake  -f CMakeFiles/webpencode.dir/build.make CMakeFiles/webpencode.dir/build
+gmake[3]: Entering directory '/build'
+[ 21%] Building C object CMakeFiles/webpencode.dir/src/enc/alpha_enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpencode.dir/src/enc/alpha_enc.c.o -MF CMakeFiles/webpencode.dir/src/enc/alpha_enc.c.o.d -o CMakeFiles/webpencode.dir/src/enc/alpha_enc.c.o -c /src/src/enc/alpha_enc.c
+[ 22%] Building C object CMakeFiles/webputils.dir/src/utils/quant_levels_utils.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webputils.dir/src/utils/quant_levels_utils.c.o -MF CMakeFiles/webputils.dir/src/utils/quant_levels_utils.c.o.d -o CMakeFiles/webputils.dir/src/utils/quant_levels_utils.c.o -c /src/src/utils/quant_levels_utils.c
+[ 22%] Building C object CMakeFiles/webpencode.dir/src/enc/analysis_enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpencode.dir/src/enc/analysis_enc.c.o -MF CMakeFiles/webpencode.dir/src/enc/analysis_enc.c.o.d -o CMakeFiles/webpencode.dir/src/enc/analysis_enc.c.o -c /src/src/enc/analysis_enc.c
+gmake[3]: Leaving directory '/build'
+[ 22%] Built target webputils
+[ 23%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/yuv.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/yuv.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/yuv.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/yuv.c.o -c /src/src/dsp/yuv.c
+[ 25%] Building C object CMakeFiles/webpencode.dir/src/enc/backward_references_cost_enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpencode.dir/src/enc/backward_references_cost_enc.c.o -MF CMakeFiles/webpencode.dir/src/enc/backward_references_cost_enc.c.o.d -o CMakeFiles/webpencode.dir/src/enc/backward_references_cost_enc.c.o -c /src/src/enc/backward_references_cost_enc.c
+[ 25%] Building C object CMakeFiles/webpencode.dir/src/enc/backward_references_enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpencode.dir/src/enc/backward_references_enc.c.o -MF CMakeFiles/webpencode.dir/src/enc/backward_references_enc.c.o.d -o CMakeFiles/webpencode.dir/src/enc/backward_references_enc.c.o -c /src/src/enc/backward_references_enc.c
+[ 26%] Building C object CMakeFiles/webpdsp.dir/src/dsp/yuv.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/yuv.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/yuv.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/yuv.c.o -c /src/src/dsp/yuv.c
+[ 27%] Building C object CMakeFiles/webpencode.dir/src/enc/config_enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpencode.dir/src/enc/config_enc.c.o -MF CMakeFiles/webpencode.dir/src/enc/config_enc.c.o.d -o CMakeFiles/webpencode.dir/src/enc/config_enc.c.o -c /src/src/enc/config_enc.c
+[ 27%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/lossless_avx2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/lossless_avx2.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/lossless_avx2.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/lossless_avx2.c.o -c /src/src/dsp/lossless_avx2.c
+[ 28%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/alpha_processing_sse41.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/alpha_processing_sse41.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/alpha_processing_sse41.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/alpha_processing_sse41.c.o -c /src/src/dsp/alpha_processing_sse41.c
+[ 28%] Building C object CMakeFiles/webpdsp.dir/src/dsp/lossless_avx2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/lossless_avx2.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/lossless_avx2.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/lossless_avx2.c.o -c /src/src/dsp/lossless_avx2.c
+[ 28%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/dec_sse41.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/dec_sse41.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/dec_sse41.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/dec_sse41.c.o -c /src/src/dsp/dec_sse41.c
+[ 28%] Building C object CMakeFiles/webpencode.dir/src/enc/cost_enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpencode.dir/src/enc/cost_enc.c.o -MF CMakeFiles/webpencode.dir/src/enc/cost_enc.c.o.d -o CMakeFiles/webpencode.dir/src/enc/cost_enc.c.o -c /src/src/enc/cost_enc.c
+[ 29%] Building C object CMakeFiles/webpencode.dir/src/enc/filter_enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpencode.dir/src/enc/filter_enc.c.o -MF CMakeFiles/webpencode.dir/src/enc/filter_enc.c.o.d -o CMakeFiles/webpencode.dir/src/enc/filter_enc.c.o -c /src/src/enc/filter_enc.c
+[ 30%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/lossless_sse41.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/lossless_sse41.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/lossless_sse41.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/lossless_sse41.c.o -c /src/src/dsp/lossless_sse41.c
+[ 30%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/upsampling_sse41.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/upsampling_sse41.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/upsampling_sse41.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/upsampling_sse41.c.o -c /src/src/dsp/upsampling_sse41.c
+[ 31%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/yuv_sse41.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/yuv_sse41.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/yuv_sse41.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/yuv_sse41.c.o -c /src/src/dsp/yuv_sse41.c
+[ 32%] Building C object CMakeFiles/webpdsp.dir/src/dsp/alpha_processing_sse41.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/alpha_processing_sse41.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/alpha_processing_sse41.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/alpha_processing_sse41.c.o -c /src/src/dsp/alpha_processing_sse41.c
+[ 33%] Building C object CMakeFiles/webpdsp.dir/src/dsp/dec_sse41.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/dec_sse41.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/dec_sse41.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/dec_sse41.c.o -c /src/src/dsp/dec_sse41.c
+[ 33%] Building C object CMakeFiles/webpencode.dir/src/enc/frame_enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpencode.dir/src/enc/frame_enc.c.o -MF CMakeFiles/webpencode.dir/src/enc/frame_enc.c.o.d -o CMakeFiles/webpencode.dir/src/enc/frame_enc.c.o -c /src/src/enc/frame_enc.c
+[ 33%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/alpha_processing_sse2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/alpha_processing_sse2.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/alpha_processing_sse2.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/alpha_processing_sse2.c.o -c /src/src/dsp/alpha_processing_sse2.c
+[ 33%] Building C object CMakeFiles/webpdsp.dir/src/dsp/lossless_sse41.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/lossless_sse41.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/lossless_sse41.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/lossless_sse41.c.o -c /src/src/dsp/lossless_sse41.c
+[ 34%] Building C object CMakeFiles/webpencode.dir/src/enc/histogram_enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpencode.dir/src/enc/histogram_enc.c.o -MF CMakeFiles/webpencode.dir/src/enc/histogram_enc.c.o.d -o CMakeFiles/webpencode.dir/src/enc/histogram_enc.c.o -c /src/src/enc/histogram_enc.c
+[ 35%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/dec_sse2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/dec_sse2.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/dec_sse2.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/dec_sse2.c.o -c /src/src/dsp/dec_sse2.c
+[ 36%] Building C object CMakeFiles/webpdsp.dir/src/dsp/upsampling_sse41.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/upsampling_sse41.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/upsampling_sse41.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/upsampling_sse41.c.o -c /src/src/dsp/upsampling_sse41.c
+[ 38%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/filters_sse2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/filters_sse2.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/filters_sse2.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/filters_sse2.c.o -c /src/src/dsp/filters_sse2.c
+[ 38%] Building C object CMakeFiles/webpdsp.dir/src/dsp/yuv_sse41.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/yuv_sse41.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/yuv_sse41.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/yuv_sse41.c.o -c /src/src/dsp/yuv_sse41.c
+[ 38%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/lossless_sse2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/lossless_sse2.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/lossless_sse2.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/lossless_sse2.c.o -c /src/src/dsp/lossless_sse2.c
+[ 39%] Building C object CMakeFiles/webpdsp.dir/src/dsp/alpha_processing_sse2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/alpha_processing_sse2.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/alpha_processing_sse2.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/alpha_processing_sse2.c.o -c /src/src/dsp/alpha_processing_sse2.c
+[ 40%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/rescaler_sse2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/rescaler_sse2.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/rescaler_sse2.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/rescaler_sse2.c.o -c /src/src/dsp/rescaler_sse2.c
+[ 40%] Building C object CMakeFiles/webpdsp.dir/src/dsp/dec_sse2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/dec_sse2.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/dec_sse2.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/dec_sse2.c.o -c /src/src/dsp/dec_sse2.c
+[ 40%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/upsampling_sse2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/upsampling_sse2.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/upsampling_sse2.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/upsampling_sse2.c.o -c /src/src/dsp/upsampling_sse2.c
+[ 41%] Building C object CMakeFiles/webpdsp.dir/src/dsp/filters_sse2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/filters_sse2.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/filters_sse2.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/filters_sse2.c.o -c /src/src/dsp/filters_sse2.c
+[ 42%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/yuv_sse2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/yuv_sse2.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/yuv_sse2.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/yuv_sse2.c.o -c /src/src/dsp/yuv_sse2.c
+[ 42%] Building C object CMakeFiles/webpdsp.dir/src/dsp/lossless_sse2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/lossless_sse2.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/lossless_sse2.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/lossless_sse2.c.o -c /src/src/dsp/lossless_sse2.c
+[ 43%] Building C object CMakeFiles/webpdsp.dir/src/dsp/rescaler_sse2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/rescaler_sse2.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/rescaler_sse2.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/rescaler_sse2.c.o -c /src/src/dsp/rescaler_sse2.c
+[ 43%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/alpha_processing_neon.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -mfpu=neon -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/alpha_processing_neon.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/alpha_processing_neon.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/alpha_processing_neon.c.o -c /src/src/dsp/alpha_processing_neon.c
+[ 44%] Building C object CMakeFiles/webpencode.dir/src/enc/iterator_enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpencode.dir/src/enc/iterator_enc.c.o -MF CMakeFiles/webpencode.dir/src/enc/iterator_enc.c.o.d -o CMakeFiles/webpencode.dir/src/enc/iterator_enc.c.o -c /src/src/enc/iterator_enc.c
+[ 45%] Building C object CMakeFiles/webpdsp.dir/src/dsp/upsampling_sse2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/upsampling_sse2.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/upsampling_sse2.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/upsampling_sse2.c.o -c /src/src/dsp/upsampling_sse2.c
+[ 45%] Building C object CMakeFiles/webpdsp.dir/src/dsp/yuv_sse2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/yuv_sse2.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/yuv_sse2.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/yuv_sse2.c.o -c /src/src/dsp/yuv_sse2.c
+[ 46%] Building C object CMakeFiles/webpdsp.dir/src/dsp/alpha_processing_neon.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -mfpu=neon -MD -MT CMakeFiles/webpdsp.dir/src/dsp/alpha_processing_neon.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/alpha_processing_neon.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/alpha_processing_neon.c.o -c /src/src/dsp/alpha_processing_neon.c
+[ 46%] Building C object CMakeFiles/webpdsp.dir/src/dsp/dec_neon.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -mfpu=neon -MD -MT CMakeFiles/webpdsp.dir/src/dsp/dec_neon.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/dec_neon.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/dec_neon.c.o -c /src/src/dsp/dec_neon.c
+[ 47%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/dec_neon.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -mfpu=neon -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/dec_neon.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/dec_neon.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/dec_neon.c.o -c /src/src/dsp/dec_neon.c
+[ 47%] Building C object CMakeFiles/webpencode.dir/src/enc/near_lossless_enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpencode.dir/src/enc/near_lossless_enc.c.o -MF CMakeFiles/webpencode.dir/src/enc/near_lossless_enc.c.o.d -o CMakeFiles/webpencode.dir/src/enc/near_lossless_enc.c.o -c /src/src/enc/near_lossless_enc.c
+[ 48%] Building C object CMakeFiles/webpencode.dir/src/enc/picture_enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpencode.dir/src/enc/picture_enc.c.o -MF CMakeFiles/webpencode.dir/src/enc/picture_enc.c.o.d -o CMakeFiles/webpencode.dir/src/enc/picture_enc.c.o -c /src/src/enc/picture_enc.c
+[ 48%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/filters_neon.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -mfpu=neon -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/filters_neon.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/filters_neon.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/filters_neon.c.o -c /src/src/dsp/filters_neon.c
+[ 48%] Building C object CMakeFiles/webpencode.dir/src/enc/picture_csp_enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpencode.dir/src/enc/picture_csp_enc.c.o -MF CMakeFiles/webpencode.dir/src/enc/picture_csp_enc.c.o.d -o CMakeFiles/webpencode.dir/src/enc/picture_csp_enc.c.o -c /src/src/enc/picture_csp_enc.c
+[ 50%] Building C object CMakeFiles/webpdsp.dir/src/dsp/filters_neon.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -mfpu=neon -MD -MT CMakeFiles/webpdsp.dir/src/dsp/filters_neon.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/filters_neon.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/filters_neon.c.o -c /src/src/dsp/filters_neon.c
+[ 51%] Building C object CMakeFiles/webpencode.dir/src/enc/picture_psnr_enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpencode.dir/src/enc/picture_psnr_enc.c.o -MF CMakeFiles/webpencode.dir/src/enc/picture_psnr_enc.c.o.d -o CMakeFiles/webpencode.dir/src/enc/picture_psnr_enc.c.o -c /src/src/enc/picture_psnr_enc.c
+[ 52%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/lossless_neon.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -mfpu=neon -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/lossless_neon.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/lossless_neon.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/lossless_neon.c.o -c /src/src/dsp/lossless_neon.c
+[ 52%] Building C object CMakeFiles/webpencode.dir/src/enc/picture_rescale_enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpencode.dir/src/enc/picture_rescale_enc.c.o -MF CMakeFiles/webpencode.dir/src/enc/picture_rescale_enc.c.o.d -o CMakeFiles/webpencode.dir/src/enc/picture_rescale_enc.c.o -c /src/src/enc/picture_rescale_enc.c
+[ 52%] Building C object CMakeFiles/webpdsp.dir/src/dsp/lossless_neon.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -mfpu=neon -MD -MT CMakeFiles/webpdsp.dir/src/dsp/lossless_neon.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/lossless_neon.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/lossless_neon.c.o -c /src/src/dsp/lossless_neon.c
+[ 53%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/rescaler_neon.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -mfpu=neon -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/rescaler_neon.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/rescaler_neon.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/rescaler_neon.c.o -c /src/src/dsp/rescaler_neon.c
+[ 54%] Building C object CMakeFiles/webpencode.dir/src/enc/picture_tools_enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpencode.dir/src/enc/picture_tools_enc.c.o -MF CMakeFiles/webpencode.dir/src/enc/picture_tools_enc.c.o.d -o CMakeFiles/webpencode.dir/src/enc/picture_tools_enc.c.o -c /src/src/enc/picture_tools_enc.c
+[ 54%] Building C object CMakeFiles/webpencode.dir/src/enc/predictor_enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpencode.dir/src/enc/predictor_enc.c.o -MF CMakeFiles/webpencode.dir/src/enc/predictor_enc.c.o.d -o CMakeFiles/webpencode.dir/src/enc/predictor_enc.c.o -c /src/src/enc/predictor_enc.c
+[ 54%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/upsampling_neon.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -mfpu=neon -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/upsampling_neon.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/upsampling_neon.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/upsampling_neon.c.o -c /src/src/dsp/upsampling_neon.c
+[ 55%] Building C object CMakeFiles/webpdsp.dir/src/dsp/rescaler_neon.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -mfpu=neon -MD -MT CMakeFiles/webpdsp.dir/src/dsp/rescaler_neon.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/rescaler_neon.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/rescaler_neon.c.o -c /src/src/dsp/rescaler_neon.c
+[ 56%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/yuv_neon.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -mfpu=neon -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/yuv_neon.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/yuv_neon.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/yuv_neon.c.o -c /src/src/dsp/yuv_neon.c
+[ 56%] Building C object CMakeFiles/webpdsp.dir/src/dsp/upsampling_neon.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -mfpu=neon -MD -MT CMakeFiles/webpdsp.dir/src/dsp/upsampling_neon.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/upsampling_neon.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/upsampling_neon.c.o -c /src/src/dsp/upsampling_neon.c
+[ 57%] Building C object CMakeFiles/webpencode.dir/src/enc/quant_enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpencode.dir/src/enc/quant_enc.c.o -MF CMakeFiles/webpencode.dir/src/enc/quant_enc.c.o.d -o CMakeFiles/webpencode.dir/src/enc/quant_enc.c.o -c /src/src/enc/quant_enc.c
+[ 58%] Building C object CMakeFiles/webpdsp.dir/src/dsp/yuv_neon.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -mfpu=neon -MD -MT CMakeFiles/webpdsp.dir/src/dsp/yuv_neon.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/yuv_neon.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/yuv_neon.c.o -c /src/src/dsp/yuv_neon.c
+[ 59%] Building C object CMakeFiles/webpencode.dir/src/enc/syntax_enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpencode.dir/src/enc/syntax_enc.c.o -MF CMakeFiles/webpencode.dir/src/enc/syntax_enc.c.o.d -o CMakeFiles/webpencode.dir/src/enc/syntax_enc.c.o -c /src/src/enc/syntax_enc.c
+[ 59%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/dec_msa.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/dec_msa.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/dec_msa.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/dec_msa.c.o -c /src/src/dsp/dec_msa.c
+[ 60%] Building C object CMakeFiles/webpdsp.dir/src/dsp/dec_msa.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/dec_msa.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/dec_msa.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/dec_msa.c.o -c /src/src/dsp/dec_msa.c
+[ 61%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/filters_msa.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/filters_msa.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/filters_msa.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/filters_msa.c.o -c /src/src/dsp/filters_msa.c
+[ 61%] Building C object CMakeFiles/webpdsp.dir/src/dsp/filters_msa.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/filters_msa.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/filters_msa.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/filters_msa.c.o -c /src/src/dsp/filters_msa.c
+[ 61%] Building C object CMakeFiles/webpencode.dir/src/enc/token_enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpencode.dir/src/enc/token_enc.c.o -MF CMakeFiles/webpencode.dir/src/enc/token_enc.c.o.d -o CMakeFiles/webpencode.dir/src/enc/token_enc.c.o -c /src/src/enc/token_enc.c
+[ 61%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/lossless_msa.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/lossless_msa.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/lossless_msa.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/lossless_msa.c.o -c /src/src/dsp/lossless_msa.c
+[ 63%] Building C object CMakeFiles/webpdsp.dir/src/dsp/lossless_msa.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/lossless_msa.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/lossless_msa.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/lossless_msa.c.o -c /src/src/dsp/lossless_msa.c
+[ 64%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/rescaler_msa.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/rescaler_msa.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/rescaler_msa.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/rescaler_msa.c.o -c /src/src/dsp/rescaler_msa.c
+[ 64%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/upsampling_msa.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/upsampling_msa.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/upsampling_msa.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/upsampling_msa.c.o -c /src/src/dsp/upsampling_msa.c
+[ 65%] Building C object CMakeFiles/webpencode.dir/src/enc/tree_enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpencode.dir/src/enc/tree_enc.c.o -MF CMakeFiles/webpencode.dir/src/enc/tree_enc.c.o.d -o CMakeFiles/webpencode.dir/src/enc/tree_enc.c.o -c /src/src/enc/tree_enc.c
+[ 66%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/dec_mips32.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/dec_mips32.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/dec_mips32.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/dec_mips32.c.o -c /src/src/dsp/dec_mips32.c
+[ 67%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/rescaler_mips32.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/rescaler_mips32.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/rescaler_mips32.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/rescaler_mips32.c.o -c /src/src/dsp/rescaler_mips32.c
+[ 67%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/yuv_mips32.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/yuv_mips32.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/yuv_mips32.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/yuv_mips32.c.o -c /src/src/dsp/yuv_mips32.c
+[ 67%] Building C object CMakeFiles/webpdsp.dir/src/dsp/rescaler_msa.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/rescaler_msa.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/rescaler_msa.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/rescaler_msa.c.o -c /src/src/dsp/rescaler_msa.c
+[ 67%] Building C object CMakeFiles/webpencode.dir/src/enc/vp8l_enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpencode.dir/src/enc/vp8l_enc.c.o -MF CMakeFiles/webpencode.dir/src/enc/vp8l_enc.c.o.d -o CMakeFiles/webpencode.dir/src/enc/vp8l_enc.c.o -c /src/src/enc/vp8l_enc.c
+[ 68%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/alpha_processing_mips_dsp_r2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/alpha_processing_mips_dsp_r2.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/alpha_processing_mips_dsp_r2.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/alpha_processing_mips_dsp_r2.c.o -c /src/src/dsp/alpha_processing_mips_dsp_r2.c
+[ 68%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/dec_mips_dsp_r2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/dec_mips_dsp_r2.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/dec_mips_dsp_r2.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/dec_mips_dsp_r2.c.o -c /src/src/dsp/dec_mips_dsp_r2.c
+[ 69%] Building C object CMakeFiles/webpdsp.dir/src/dsp/upsampling_msa.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/upsampling_msa.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/upsampling_msa.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/upsampling_msa.c.o -c /src/src/dsp/upsampling_msa.c
+[ 69%] Building C object CMakeFiles/webpdsp.dir/src/dsp/dec_mips32.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/dec_mips32.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/dec_mips32.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/dec_mips32.c.o -c /src/src/dsp/dec_mips32.c
+[ 70%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/filters_mips_dsp_r2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/filters_mips_dsp_r2.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/filters_mips_dsp_r2.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/filters_mips_dsp_r2.c.o -c /src/src/dsp/filters_mips_dsp_r2.c
+[ 70%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/lossless_mips_dsp_r2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/lossless_mips_dsp_r2.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/lossless_mips_dsp_r2.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/lossless_mips_dsp_r2.c.o -c /src/src/dsp/lossless_mips_dsp_r2.c
+[ 71%] Building C object CMakeFiles/webpdsp.dir/src/dsp/rescaler_mips32.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/rescaler_mips32.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/rescaler_mips32.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/rescaler_mips32.c.o -c /src/src/dsp/rescaler_mips32.c
+[ 71%] Building C object CMakeFiles/webpdsp.dir/src/dsp/yuv_mips32.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/yuv_mips32.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/yuv_mips32.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/yuv_mips32.c.o -c /src/src/dsp/yuv_mips32.c
+[ 72%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/rescaler_mips_dsp_r2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/rescaler_mips_dsp_r2.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/rescaler_mips_dsp_r2.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/rescaler_mips_dsp_r2.c.o -c /src/src/dsp/rescaler_mips_dsp_r2.c
+[ 72%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/upsampling_mips_dsp_r2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/upsampling_mips_dsp_r2.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/upsampling_mips_dsp_r2.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/upsampling_mips_dsp_r2.c.o -c /src/src/dsp/upsampling_mips_dsp_r2.c
+[ 73%] Building C object CMakeFiles/webpdsp.dir/src/dsp/alpha_processing_mips_dsp_r2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/alpha_processing_mips_dsp_r2.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/alpha_processing_mips_dsp_r2.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/alpha_processing_mips_dsp_r2.c.o -c /src/src/dsp/alpha_processing_mips_dsp_r2.c
+[ 75%] Building C object CMakeFiles/webpdsp.dir/src/dsp/dec_mips_dsp_r2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/dec_mips_dsp_r2.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/dec_mips_dsp_r2.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/dec_mips_dsp_r2.c.o -c /src/src/dsp/dec_mips_dsp_r2.c
+[ 76%] Building C object CMakeFiles/webpdspdecode.dir/src/dsp/yuv_mips_dsp_r2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdspdecode.dir/src/dsp/yuv_mips_dsp_r2.c.o -MF CMakeFiles/webpdspdecode.dir/src/dsp/yuv_mips_dsp_r2.c.o.d -o CMakeFiles/webpdspdecode.dir/src/dsp/yuv_mips_dsp_r2.c.o -c /src/src/dsp/yuv_mips_dsp_r2.c
+[ 77%] Building C object CMakeFiles/webpencode.dir/src/enc/webp_enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -I/src/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpencode.dir/src/enc/webp_enc.c.o -MF CMakeFiles/webpencode.dir/src/enc/webp_enc.c.o.d -o CMakeFiles/webpencode.dir/src/enc/webp_enc.c.o -c /src/src/enc/webp_enc.c
+[ 77%] Building C object CMakeFiles/webpdsp.dir/src/dsp/filters_mips_dsp_r2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/filters_mips_dsp_r2.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/filters_mips_dsp_r2.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/filters_mips_dsp_r2.c.o -c /src/src/dsp/filters_mips_dsp_r2.c
+gmake[3]: Leaving directory '/build'
+[ 77%] Built target webpdspdecode
+[ 78%] Building C object CMakeFiles/webpdsp.dir/src/dsp/lossless_mips_dsp_r2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/lossless_mips_dsp_r2.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/lossless_mips_dsp_r2.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/lossless_mips_dsp_r2.c.o -c /src/src/dsp/lossless_mips_dsp_r2.c
+/usr/bin/gmake  -f CMakeFiles/webpdecode.dir/build.make CMakeFiles/webpdecode.dir/depend
+gmake[3]: Entering directory '/build'
+cd /build && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /src /src /build /build /build/CMakeFiles/webpdecode.dir/DependInfo.cmake "--color="
+gmake[3]: Leaving directory '/build'
+/usr/bin/gmake  -f CMakeFiles/webpdecode.dir/build.make CMakeFiles/webpdecode.dir/build
+gmake[3]: Entering directory '/build'
+[ 79%] Building C object CMakeFiles/webpdecode.dir/src/dec/alpha_dec.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/src -I/build -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdecode.dir/src/dec/alpha_dec.c.o -MF CMakeFiles/webpdecode.dir/src/dec/alpha_dec.c.o.d -o CMakeFiles/webpdecode.dir/src/dec/alpha_dec.c.o -c /src/src/dec/alpha_dec.c
+[ 79%] Building C object CMakeFiles/webpdsp.dir/src/dsp/rescaler_mips_dsp_r2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/rescaler_mips_dsp_r2.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/rescaler_mips_dsp_r2.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/rescaler_mips_dsp_r2.c.o -c /src/src/dsp/rescaler_mips_dsp_r2.c
+[ 80%] Building C object CMakeFiles/webpdsp.dir/src/dsp/upsampling_mips_dsp_r2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/upsampling_mips_dsp_r2.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/upsampling_mips_dsp_r2.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/upsampling_mips_dsp_r2.c.o -c /src/src/dsp/upsampling_mips_dsp_r2.c
+[ 80%] Building C object CMakeFiles/webpdsp.dir/src/dsp/yuv_mips_dsp_r2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/yuv_mips_dsp_r2.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/yuv_mips_dsp_r2.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/yuv_mips_dsp_r2.c.o -c /src/src/dsp/yuv_mips_dsp_r2.c
+[ 80%] Building C object CMakeFiles/webpdecode.dir/src/dec/buffer_dec.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/src -I/build -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdecode.dir/src/dec/buffer_dec.c.o -MF CMakeFiles/webpdecode.dir/src/dec/buffer_dec.c.o.d -o CMakeFiles/webpdecode.dir/src/dec/buffer_dec.c.o -c /src/src/dec/buffer_dec.c
+[ 81%] Building C object CMakeFiles/webpdsp.dir/src/dsp/cost.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/cost.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/cost.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/cost.c.o -c /src/src/dsp/cost.c
+[ 82%] Building C object CMakeFiles/webpdecode.dir/src/dec/frame_dec.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/src -I/build -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdecode.dir/src/dec/frame_dec.c.o -MF CMakeFiles/webpdecode.dir/src/dec/frame_dec.c.o.d -o CMakeFiles/webpdecode.dir/src/dec/frame_dec.c.o -c /src/src/dec/frame_dec.c
+gmake[3]: Leaving directory '/build'
+[ 82%] Built target webpencode
+[ 82%] Building C object CMakeFiles/webpdecode.dir/src/dec/idec_dec.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/src -I/build -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdecode.dir/src/dec/idec_dec.c.o -MF CMakeFiles/webpdecode.dir/src/dec/idec_dec.c.o.d -o CMakeFiles/webpdecode.dir/src/dec/idec_dec.c.o -c /src/src/dec/idec_dec.c
+[ 82%] Building C object CMakeFiles/webpdsp.dir/src/dsp/enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/enc.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/enc.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/enc.c.o -c /src/src/dsp/enc.c
+[ 83%] Building C object CMakeFiles/webpdsp.dir/src/dsp/lossless_enc.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/lossless_enc.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/lossless_enc.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/lossless_enc.c.o -c /src/src/dsp/lossless_enc.c
+[ 84%] Building C object CMakeFiles/webpdsp.dir/src/dsp/ssim.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/ssim.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/ssim.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/ssim.c.o -c /src/src/dsp/ssim.c
+[ 85%] Building C object CMakeFiles/webpdecode.dir/src/dec/io_dec.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/src -I/build -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdecode.dir/src/dec/io_dec.c.o -MF CMakeFiles/webpdecode.dir/src/dec/io_dec.c.o.d -o CMakeFiles/webpdecode.dir/src/dec/io_dec.c.o -c /src/src/dec/io_dec.c
+[ 85%] Building C object CMakeFiles/webpdecode.dir/src/dec/quant_dec.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/src -I/build -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdecode.dir/src/dec/quant_dec.c.o -MF CMakeFiles/webpdecode.dir/src/dec/quant_dec.c.o.d -o CMakeFiles/webpdecode.dir/src/dec/quant_dec.c.o -c /src/src/dec/quant_dec.c
+[ 86%] Building C object CMakeFiles/webpdecode.dir/src/dec/tree_dec.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/src -I/build -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdecode.dir/src/dec/tree_dec.c.o -MF CMakeFiles/webpdecode.dir/src/dec/tree_dec.c.o.d -o CMakeFiles/webpdecode.dir/src/dec/tree_dec.c.o -c /src/src/dec/tree_dec.c
+[ 86%] Building C object CMakeFiles/webpdsp.dir/src/dsp/cost_sse2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/cost_sse2.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/cost_sse2.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/cost_sse2.c.o -c /src/src/dsp/cost_sse2.c
+[ 88%] Building C object CMakeFiles/webpdecode.dir/src/dec/vp8_dec.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/src -I/build -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdecode.dir/src/dec/vp8_dec.c.o -MF CMakeFiles/webpdecode.dir/src/dec/vp8_dec.c.o.d -o CMakeFiles/webpdecode.dir/src/dec/vp8_dec.c.o -c /src/src/dec/vp8_dec.c
+[ 88%] Building C object CMakeFiles/webpdecode.dir/src/dec/vp8l_dec.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/src -I/build -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdecode.dir/src/dec/vp8l_dec.c.o -MF CMakeFiles/webpdecode.dir/src/dec/vp8l_dec.c.o.d -o CMakeFiles/webpdecode.dir/src/dec/vp8l_dec.c.o -c /src/src/dec/vp8l_dec.c
+[ 89%] Building C object CMakeFiles/webpdsp.dir/src/dsp/enc_sse2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/enc_sse2.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/enc_sse2.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/enc_sse2.c.o -c /src/src/dsp/enc_sse2.c
+[ 89%] Building C object CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_sse2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_sse2.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_sse2.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_sse2.c.o -c /src/src/dsp/lossless_enc_sse2.c
+[ 90%] Building C object CMakeFiles/webpdsp.dir/src/dsp/ssim_sse2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/ssim_sse2.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/ssim_sse2.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/ssim_sse2.c.o -c /src/src/dsp/ssim_sse2.c
+[ 90%] Building C object CMakeFiles/webpdsp.dir/src/dsp/enc_sse41.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/enc_sse41.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/enc_sse41.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/enc_sse41.c.o -c /src/src/dsp/enc_sse41.c
+[ 91%] Building C object CMakeFiles/webpdecode.dir/src/dec/webp_dec.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/src -I/build -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdecode.dir/src/dec/webp_dec.c.o -MF CMakeFiles/webpdecode.dir/src/dec/webp_dec.c.o.d -o CMakeFiles/webpdecode.dir/src/dec/webp_dec.c.o -c /src/src/dec/webp_dec.c
+[ 92%] Building C object CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_sse41.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_sse41.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_sse41.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_sse41.c.o -c /src/src/dsp/lossless_enc_sse41.c
+[ 92%] Building C object CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_avx2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_avx2.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_avx2.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_avx2.c.o -c /src/src/dsp/lossless_enc_avx2.c
+[ 93%] Building C object CMakeFiles/webpdsp.dir/src/dsp/cost_neon.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -mfpu=neon -MD -MT CMakeFiles/webpdsp.dir/src/dsp/cost_neon.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/cost_neon.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/cost_neon.c.o -c /src/src/dsp/cost_neon.c
+[ 94%] Building C object CMakeFiles/webpdsp.dir/src/dsp/enc_neon.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -mfpu=neon -MD -MT CMakeFiles/webpdsp.dir/src/dsp/enc_neon.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/enc_neon.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/enc_neon.c.o -c /src/src/dsp/enc_neon.c
+[ 94%] Building C object CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_neon.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -mfpu=neon -MD -MT CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_neon.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_neon.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_neon.c.o -c /src/src/dsp/lossless_enc_neon.c
+[ 95%] Building C object CMakeFiles/webpdsp.dir/src/dsp/enc_msa.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/enc_msa.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/enc_msa.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/enc_msa.c.o -c /src/src/dsp/enc_msa.c
+[ 95%] Building C object CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_msa.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_msa.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_msa.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_msa.c.o -c /src/src/dsp/lossless_enc_msa.c
+[ 96%] Building C object CMakeFiles/webpdsp.dir/src/dsp/enc_mips32.c.o
+[ 96%] Building C object CMakeFiles/webpdsp.dir/src/dsp/cost_mips32.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/enc_mips32.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/enc_mips32.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/enc_mips32.c.o -c /src/src/dsp/enc_mips32.c
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/cost_mips32.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/cost_mips32.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/cost_mips32.c.o -c /src/src/dsp/cost_mips32.c
+gmake[3]: Leaving directory '/build'
+[ 96%] Built target webpdecode
+[ 97%] Building C object CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_mips32.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_mips32.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_mips32.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_mips32.c.o -c /src/src/dsp/lossless_enc_mips32.c
+[ 98%] Building C object CMakeFiles/webpdsp.dir/src/dsp/cost_mips_dsp_r2.c.o
+[ 98%] Building C object CMakeFiles/webpdsp.dir/src/dsp/enc_mips_dsp_r2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/cost_mips_dsp_r2.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/cost_mips_dsp_r2.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/cost_mips_dsp_r2.c.o -c /src/src/dsp/cost_mips_dsp_r2.c
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/enc_mips_dsp_r2.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/enc_mips_dsp_r2.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/enc_mips_dsp_r2.c.o -c /src/src/dsp/enc_mips_dsp_r2.c
+[100%] Building C object CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_mips_dsp_r2.c.o
+/usr/bin/cc -DHAVE_CONFIG_H -I/build -I/src -pthread -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wall -MD -MT CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_mips_dsp_r2.c.o -MF CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_mips_dsp_r2.c.o.d -o CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_mips_dsp_r2.c.o -c /src/src/dsp/lossless_enc_mips_dsp_r2.c
+gmake[3]: Leaving directory '/build'
+[100%] Built target webpdsp
+/usr/bin/gmake  -f CMakeFiles/webp.dir/build.make CMakeFiles/webp.dir/depend
+gmake[3]: Entering directory '/build'
+cd /build && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /src /src /build /build /build/CMakeFiles/webp.dir/DependInfo.cmake "--color="
+gmake[3]: Leaving directory '/build'
+/usr/bin/gmake  -f CMakeFiles/webp.dir/build.make CMakeFiles/webp.dir/build
+gmake[3]: Entering directory '/build'
+[100%] Linking C shared library libwebp.so
+/usr/bin/cmake -E cmake_link_script CMakeFiles/webp.dir/link.txt --verbose=1
+/usr/bin/cc -fPIC  -pthread -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/webp.dir/link.d -shared -Wl,-soname,libwebp.so.7 -o libwebp.so.7.2.0 CMakeFiles/webpdecode.dir/src/dec/alpha_dec.c.o CMakeFiles/webpdecode.dir/src/dec/buffer_dec.c.o CMakeFiles/webpdecode.dir/src/dec/frame_dec.c.o CMakeFiles/webpdecode.dir/src/dec/idec_dec.c.o CMakeFiles/webpdecode.dir/src/dec/io_dec.c.o CMakeFiles/webpdecode.dir/src/dec/quant_dec.c.o CMakeFiles/webpdecode.dir/src/dec/tree_dec.c.o CMakeFiles/webpdecode.dir/src/dec/vp8_dec.c.o CMakeFiles/webpdecode.dir/src/dec/vp8l_dec.c.o CMakeFiles/webpdecode.dir/src/dec/webp_dec.c.o CMakeFiles/webpdsp.dir/src/dsp/alpha_processing.c.o CMakeFiles/webpdsp.dir/src/dsp/cpu.c.o CMakeFiles/webpdsp.dir/src/dsp/dec.c.o CMakeFiles/webpdsp.dir/src/dsp/dec_clip_tables.c.o CMakeFiles/webpdsp.dir/src/dsp/filters.c.o CMakeFiles/webpdsp.dir/src/dsp/lossless.c.o CMakeFiles/webpdsp.dir/src/dsp/rescaler.c.o CMakeFiles/webpdsp.dir/src/dsp/upsampling.c.o CMakeFiles/webpdsp.dir/src/dsp/yuv.c.o CMakeFiles/webpdsp.dir/src/dsp/lossless_avx2.c.o CMakeFiles/webpdsp.dir/src/dsp/alpha_processing_sse41.c.o CMakeFiles/webpdsp.dir/src/dsp/dec_sse41.c.o CMakeFiles/webpdsp.dir/src/dsp/lossless_sse41.c.o CMakeFiles/webpdsp.dir/src/dsp/upsampling_sse41.c.o CMakeFiles/webpdsp.dir/src/dsp/yuv_sse41.c.o CMakeFiles/webpdsp.dir/src/dsp/alpha_processing_sse2.c.o CMakeFiles/webpdsp.dir/src/dsp/dec_sse2.c.o CMakeFiles/webpdsp.dir/src/dsp/filters_sse2.c.o CMakeFiles/webpdsp.dir/src/dsp/lossless_sse2.c.o CMakeFiles/webpdsp.dir/src/dsp/rescaler_sse2.c.o CMakeFiles/webpdsp.dir/src/dsp/upsampling_sse2.c.o CMakeFiles/webpdsp.dir/src/dsp/yuv_sse2.c.o CMakeFiles/webpdsp.dir/src/dsp/alpha_processing_neon.c.o CMakeFiles/webpdsp.dir/src/dsp/dec_neon.c.o CMakeFiles/webpdsp.dir/src/dsp/filters_neon.c.o CMakeFiles/webpdsp.dir/src/dsp/lossless_neon.c.o CMakeFiles/webpdsp.dir/src/dsp/rescaler_neon.c.o CMakeFiles/webpdsp.dir/src/dsp/upsampling_neon.c.o CMakeFiles/webpdsp.dir/src/dsp/yuv_neon.c.o CMakeFiles/webpdsp.dir/src/dsp/dec_msa.c.o CMakeFiles/webpdsp.dir/src/dsp/filters_msa.c.o CMakeFiles/webpdsp.dir/src/dsp/lossless_msa.c.o CMakeFiles/webpdsp.dir/src/dsp/rescaler_msa.c.o CMakeFiles/webpdsp.dir/src/dsp/upsampling_msa.c.o CMakeFiles/webpdsp.dir/src/dsp/dec_mips32.c.o CMakeFiles/webpdsp.dir/src/dsp/rescaler_mips32.c.o CMakeFiles/webpdsp.dir/src/dsp/yuv_mips32.c.o CMakeFiles/webpdsp.dir/src/dsp/alpha_processing_mips_dsp_r2.c.o CMakeFiles/webpdsp.dir/src/dsp/dec_mips_dsp_r2.c.o CMakeFiles/webpdsp.dir/src/dsp/filters_mips_dsp_r2.c.o CMakeFiles/webpdsp.dir/src/dsp/lossless_mips_dsp_r2.c.o CMakeFiles/webpdsp.dir/src/dsp/rescaler_mips_dsp_r2.c.o CMakeFiles/webpdsp.dir/src/dsp/upsampling_mips_dsp_r2.c.o CMakeFiles/webpdsp.dir/src/dsp/yuv_mips_dsp_r2.c.o CMakeFiles/webpdsp.dir/src/dsp/cost.c.o CMakeFiles/webpdsp.dir/src/dsp/enc.c.o CMakeFiles/webpdsp.dir/src/dsp/lossless_enc.c.o CMakeFiles/webpdsp.dir/src/dsp/ssim.c.o CMakeFiles/webpdsp.dir/src/dsp/cost_sse2.c.o CMakeFiles/webpdsp.dir/src/dsp/enc_sse2.c.o CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_sse2.c.o CMakeFiles/webpdsp.dir/src/dsp/ssim_sse2.c.o CMakeFiles/webpdsp.dir/src/dsp/enc_sse41.c.o CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_sse41.c.o CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_avx2.c.o CMakeFiles/webpdsp.dir/src/dsp/cost_neon.c.o CMakeFiles/webpdsp.dir/src/dsp/enc_neon.c.o CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_neon.c.o CMakeFiles/webpdsp.dir/src/dsp/enc_msa.c.o CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_msa.c.o CMakeFiles/webpdsp.dir/src/dsp/cost_mips32.c.o CMakeFiles/webpdsp.dir/src/dsp/enc_mips32.c.o CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_mips32.c.o CMakeFiles/webpdsp.dir/src/dsp/cost_mips_dsp_r2.c.o CMakeFiles/webpdsp.dir/src/dsp/enc_mips_dsp_r2.c.o CMakeFiles/webpdsp.dir/src/dsp/lossless_enc_mips_dsp_r2.c.o CMakeFiles/webpencode.dir/src/enc/alpha_enc.c.o CMakeFiles/webpencode.dir/src/enc/analysis_enc.c.o CMakeFiles/webpencode.dir/src/enc/backward_references_cost_enc.c.o CMakeFiles/webpencode.dir/src/enc/backward_references_enc.c.o CMakeFiles/webpencode.dir/src/enc/config_enc.c.o CMakeFiles/webpencode.dir/src/enc/cost_enc.c.o CMakeFiles/webpencode.dir/src/enc/filter_enc.c.o CMakeFiles/webpencode.dir/src/enc/frame_enc.c.o CMakeFiles/webpencode.dir/src/enc/histogram_enc.c.o CMakeFiles/webpencode.dir/src/enc/iterator_enc.c.o CMakeFiles/webpencode.dir/src/enc/near_lossless_enc.c.o CMakeFiles/webpencode.dir/src/enc/picture_enc.c.o CMakeFiles/webpencode.dir/src/enc/picture_csp_enc.c.o CMakeFiles/webpencode.dir/src/enc/picture_psnr_enc.c.o CMakeFiles/webpencode.dir/src/enc/picture_rescale_enc.c.o CMakeFiles/webpencode.dir/src/enc/picture_tools_enc.c.o CMakeFiles/webpencode.dir/src/enc/predictor_enc.c.o CMakeFiles/webpencode.dir/src/enc/quant_enc.c.o CMakeFiles/webpencode.dir/src/enc/syntax_enc.c.o CMakeFiles/webpencode.dir/src/enc/token_enc.c.o CMakeFiles/webpencode.dir/src/enc/tree_enc.c.o CMakeFiles/webpencode.dir/src/enc/vp8l_enc.c.o CMakeFiles/webpencode.dir/src/enc/webp_enc.c.o CMakeFiles/webputils.dir/src/utils/bit_reader_utils.c.o CMakeFiles/webputils.dir/src/utils/color_cache_utils.c.o CMakeFiles/webputils.dir/src/utils/filters_utils.c.o CMakeFiles/webputils.dir/src/utils/huffman_utils.c.o CMakeFiles/webputils.dir/src/utils/palette.c.o CMakeFiles/webputils.dir/src/utils/quant_levels_dec_utils.c.o CMakeFiles/webputils.dir/src/utils/rescaler_utils.c.o CMakeFiles/webputils.dir/src/utils/random_utils.c.o CMakeFiles/webputils.dir/src/utils/thread_utils.c.o CMakeFiles/webputils.dir/src/utils/utils.c.o CMakeFiles/webputils.dir/src/utils/bit_writer_utils.c.o CMakeFiles/webputils.dir/src/utils/huffman_encode_utils.c.o CMakeFiles/webputils.dir/src/utils/quant_levels_utils.c.o  -Wl,-rpath,/build:::::::: libsharpyuv.so.0.1.2 -lm
+/usr/bin/cmake -E cmake_symlink_library libwebp.so.7.2.0 libwebp.so.7 libwebp.so
+gmake[3]: Leaving directory '/build'
+[100%] Built target webp
+gmake[2]: Leaving directory '/build'
+/usr/bin/cmake -E cmake_progress_start /build/CMakeFiles 0
+gmake[1]: Leaving directory '/build'

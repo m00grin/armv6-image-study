@@ -1,0 +1,4 @@
+  -march=                     		armv6+fp
+  -mcpu=                      		
+  -mfloat-abi=                		hard
+  -mfpu=                      		auto
