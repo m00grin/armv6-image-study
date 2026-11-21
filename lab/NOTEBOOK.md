@@ -2300,3 +2300,9 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   NEON on P1 and the Zero 2 W, not on P2 or the Zero W, and decodes correctly
   everywhere (10 of 10 each). Boards: ready state OK, temporary folders
   removed. Report section 4, README, and responses updated.
+
+### 01:25 (2026-11-21): two updates
+
+- The user posted the approved T13 comment on libwebp 587464232 (#4, 01:20).
+- certbot discussion #10831: first reply, from a non-maintainer, with CI
+  advice; no maintainer response. Logged in `outreach/responses.md`.

@@ -1,4 +1,4 @@
-# Draft (not sent): comment on libwebp 587464232 with the T13 result
+# Sent 2026-11-21 01:20 UTC (by the user, comment #4): comment on libwebp 587464232 with the T13 result
 
 Facts from `lab/webp/results-1.20.md` (protocol 1.20). Send only after the
 user approves the exact text.
