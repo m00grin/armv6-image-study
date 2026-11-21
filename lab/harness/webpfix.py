@@ -62,7 +62,7 @@ def build():
             ctx = os.path.join(tmp, f"ctx-{name}")
             os.makedirs(os.path.join(ctx, "src"))
             subprocess.run(f"git -C {src} archive {c} | tar -x -C {ctx}/src", shell=True, check=True)
-            tag = f"armv6study-webpfix-{name}:1.20"
+            tag = f"armv6study-webpfix-{name.lower()}:1.20"
             print(f"building {name} ({c[:12]})", flush=True)
             subprocess.run(["docker", "build", "--platform", "linux/arm/v6", "--progress", "plain", "-t", tag,
                             "-f", os.path.join(WEBP, "Dockerfile.build-1.20"), ctx], check=True)
