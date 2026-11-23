@@ -62,8 +62,11 @@ So the same tool that puts the wrong code in also hides it. QEMU can be told
 to imitate the older chip instead, which helps a lot, but as I found, even that
 mode does not match the real chip exactly.
 
-I found this in my own project first: one release of my software crashed on a
-Pi Zero, even though every automated test had passed.
+I found this in my own project first. I maintain ph-intercept, an
+open-source dashboard for home network ad blockers such as Pi-hole. Its
+release 1.5.4 crashed on a Pi Zero with "Illegal instruction," even though
+every automated test had passed; release 1.5.5 fixed it. Working out why led
+to this study.
 
 ## What I asked
 
@@ -191,8 +194,9 @@ Pi Zero, even though every automated test had passed.
 - 26 image versions whose contents are mostly for a different kind of chip
   altogether could not be tested in the simulator.
 - I wrote the scanning tool, the test plans, and the predictions myself, and I
-  maintain one of the affected projects. Writing every prediction down before
-  running it, and keeping the misses, are my safeguards against bias.
+  maintain ph-intercept, the project whose bug started the study (its current
+  image is in the sample and scans clean). Writing every prediction down
+  before running it, and keeping the misses, are my safeguards against bias.
 
 ## How I worked
 

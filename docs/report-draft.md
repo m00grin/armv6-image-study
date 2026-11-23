@@ -394,7 +394,8 @@ set holds only their URLs, SHA-256 hashes, and the codes (protocol 1.12 section 
   (11,963 runnable) as not broken. The claim rubric reads documentation, not
   intent.
 - **Internal:** I wrote the scanner, the protocol, and the predictions, and I
-  maintain one affected project; pre-registration and kept misses are the
+  maintain ph-intercept, whose 1.5.4 release started the study (its `latest`
+  is in the sample and scans clean); pre-registration and kept misses are the
   safeguards. Coder A is an AI model; coder B (me) checked 40 of its 345. P1
   and P2 use one QEMU version (8.2.2). Owner clustering (2.5).
 - **External:** one ARMv6 board, one SD card, one OS build; the ARM1176's
