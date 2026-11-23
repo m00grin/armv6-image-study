@@ -14,6 +14,9 @@ This repository holds a read-only scanner that finds such images without pulling
 or running them, the dataset it produces, the lab records of the tests on
 emulation and on a real Raspberry Pi Zero W, and the write-up.
 
+New to the topic? Start with the [plain-language summary](docs/summary.md).
+The full write-up is the [report draft](docs/report-draft.md).
+
 ## Status (2026-11-23)
 
 All tests are done, including the validation extension (protocol 1.17), the

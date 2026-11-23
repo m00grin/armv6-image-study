@@ -1,0 +1,162 @@
+# Plain-language summary
+
+**How many arm/v6 container images are quietly broken?** Michael Ugrin
+
+This is a short, non-technical companion to the full report
+([report-draft.md](report-draft.md)). It explains what I studied, what I
+found, and why it matters, for readers who are not software engineers.
+Status: 2026-11-23. It will be updated with the report until the study is
+published on 2026-12-18.
+
+## The short version
+
+Software for small, older Raspberry Pi computers is often packaged in a way
+that cannot run on them. I checked 1,685 popular software packages labeled for
+these computers and found that about a third contain code the computer cannot
+run. Tested on the real hardware, an estimated one in eleven to one in four
+fails. The cause is mostly in the tools developers use to build and test the
+packages: those tools quietly pretend to be a newer computer, so the mistake
+never shows up in testing. When I told the developers, 7 of 24 projects fixed
+or changed their packages within two days, and Google fixed a related bug in
+one of its own libraries.
+
+## The background, in plain terms
+
+**Containers.** Much of today's software is shipped as a "container image": the
+program plus everything it needs, packed into one bundle that runs the same way
+anywhere. A single image is usually built several times, once for each kind of
+computer chip, and each build carries a label saying which chip it is for.
+
+**The chips.** Chips understand a fixed vocabulary of instructions. Newer chips
+learn new words; older ones do not know them. The Raspberry Pi Zero, Zero W,
+and the original Pi 1 use an older chip (its vocabulary is called ARMv6).
+Most Raspberry Pis sold since then use newer chips (ARMv7 and later). An image
+labeled for the older chip ("arm/v6") should only use the older words.
+
+**What goes wrong.** If an arm/v6 image contains newer instructions, the older
+chip hits a word it does not know. Usually the program is killed with an error
+such as "Illegal instruction." In one case I measured, the chip did something
+worse: it misread the instruction, carried on, and produced a wrong answer
+without reporting any error.
+
+**Why nobody notices.** Developers rarely test on the real, slow, older
+hardware. They test on a simulator (called QEMU) running on a normal computer.
+By default, that simulator pretends to be a *newer* chip. So the image passes
+its tests, gets published, and only fails when someone runs it on the real
+device.
+
+I found this in my own project first: one release of my software crashed on a
+Pi Zero, even though every automated test had passed.
+
+## What I asked
+
+1. How many images labeled for the older chip contain newer code?
+2. Does that code actually fail, in the simulator and on the real chip?
+3. How does it get there?
+4. Do these projects even say they support the older chip?
+
+## How I did it
+
+- **A large scan.** I collected 1,685 popular image versions from the three
+  main public registries (most have over 100,000 downloads) and wrote a tool
+  that reads every program inside each image and checks which chip vocabulary
+  it uses, without running anything.
+- **Real hardware.** I used the actual devices: a Pi Zero W (the older
+  chip, the "ground truth") and a Pi Zero 2 W (a newer chip, as a comparison),
+  and ran the images on them, five times each, alongside the simulator.
+- **Predictions written first.** Before every test, I wrote down what I
+  expected to happen and saved it with a timestamp. When a prediction was
+  wrong, I kept the result and explained it rather than rerunning until it
+  looked right. A lab notebook records every run, error, and correction.
+- **Responsible disclosure.** Before naming any broken image, I told its
+  developers privately, with the cause and a suggested fix, and gave them 30
+  days.
+
+## What I found
+
+- **About a third contain newer code.** 541 of 1,685 (32%). Some of these are
+  safe, because well-written libraries check which chip they are on before
+  using newer instructions.
+- **Many really do fail.** Allowing for those safe cases, I estimate that one
+  in eleven to one in four of the images fails on the real chip. Of 30 images
+  that crashed in the simulator set to the older chip, 29 also crashed on the
+  real Pi Zero W.
+- **The main cause is the simulator's default.** I built the same simple
+  package four ways. Built in the simulator pretending to be a newer chip, the
+  installer downloaded a ready-made component for the newer chip, and the
+  result crashed on the Pi Zero W. Built in the simulator set to the older
+  chip, or on the Pi itself, it worked. Two smaller causes: a common
+  programming language (Go) that targets newer chips unless told otherwise,
+  and a widely used image library from Google (libwebp) whose safety check had
+  been accidentally removed from one build method.
+- **Even the careful test is imperfect.** The simulator's "older chip" mode
+  differs from the real chip in two ways: it rejects some code the real chip
+  runs (wrongly), and it accepts some code the real chip rejects. Only the
+  real hardware gives the true answer.
+- **The label is usually not a promise.** Broken images were *less* likely
+  than others to say anywhere that they support the older Pis (18% against
+  about 30%). Most got the label by copying a common list of chip types into
+  their build settings, not by deciding to support these devices. Still, the
+  label matters to real people: one project's issue tracker shows a user who
+  asked for Pi Zero support, ran it happily, and a later user who spent months
+  trying to work out why it would not start.
+
+## What has happened since
+
+- **Projects fixed their images.** Within two days of my reports, 7 of the 24
+  projects acted: 5 fixed their build the way I suggested and 2 removed the
+  older-chip label. I tested three of the fixed images on the Pi Zero W, and
+  all three now work.
+- **Google fixed libwebp.** Two days after my report, a Google engineer fixed
+  the library's build. I built the fixed version and confirmed on the Pi Zero
+  W that it no longer crashes, while it still uses the faster instructions on
+  the newer chip of the Pi Zero 2 W.
+- **Fixes at the source.** I proposed a change to BuildKit, the engine
+  behind Docker's image builds, so that it asks the simulator for the right
+  chip automatically. I built and tested that change: an image that used to
+  crash now works on the Pi Zero W. If adopted, it would fix the main cause for
+  every project at once, rather than one by one. I also reported the
+  simulator's gaps to the project that packages it for automated testing, and
+  an outside contributor has proposed the fix I suggested to Docker's
+  official documentation, which many developers copy. These are still under review.
+
+## What this study does not show
+
+- It covers popular images from three registries at one point in time
+  (November 2026), not every image ever published.
+- It used one older-chip device. Other devices with the same chip should
+  behave the same way, but I tested one.
+- A passing test means the program started and loaded the suspect code; it
+  does not prove every feature works.
+- Download counts do not say how many people run these images on a Pi Zero,
+  so I cannot say how many users were affected.
+
+## How I worked
+
+Most of the code, test runs, and drafts were produced with an AI assistant
+(Claude, by Anthropic), under my direction. I set the questions, approved
+every test plan and every message to a developer, and checked the results. The
+report describes this in detail (section 2.6).
+
+## Reading the full report
+
+You do not need to read it all. A suggested path:
+
+- **Abstract and section 1:** the problem and the four questions.
+- **Section 3.3.1:** the four-way build experiment, the clearest single result.
+- **Section 4:** what was reported and what changed.
+- **Sections 5 and 6:** what developers should do, and the study's limits.
+
+Sections 2 and 3.2 hold the method and statistics; they are there so others
+can check and repeat the work.
+
+## A few terms
+
+- **Container image:** a packaged program with everything it needs to run.
+- **arm/v6:** the label for builds meant for the older Raspberry Pi chip.
+- **Simulator (QEMU):** software that imitates a chip on a different computer,
+  used for testing.
+- **Registry:** an online library of container images (Docker Hub, GitHub's,
+  and Quay are the main public ones).
+- **Upstream:** the original project that others build on; a fix upstream
+  reaches everyone who uses it.

@@ -2342,3 +2342,16 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - Clean-up check: no study containers or processes on the workstation; both
   boards ready, no containers, no temporary folders, only the 5 study tool
   images. README status and disclosure line updated (a4f8753).
+
+### 22:35 (2026-11-23): currency pass and plain-language summary
+
+- Outreach check: nothing new since 05:10 (27 GitHub timelines, certbot's
+  discussion, docker/docs#26675, Debian, libwebp tags, retest-list images).
+- Brought up to date (851a119): report status line, abstract (libwebp fix),
+  3.3.3 (pointer to the fix), section 4 line wrapping; links rechecked, 6 of 6
+  return 200; `lab/webp/upstream-status.md` (fixed upstream, T13);
+  `docs/release-plan.md` (done items marked, the 2026-12-18 rescan and summary
+  update added).
+- New `docs/summary.md`, a plain-language summary for non-specialist readers,
+  every statement checked against the report; linked from the README. To be
+  updated with the report until release.
