@@ -96,19 +96,27 @@ Pi Zero, even though every automated test had passed.
 
 ## What I found
 
-- **About a third contain newer code.** 541 of 1,685 (32%). Some of these are
-  safe, because well-written libraries check which chip they are on before
-  using newer instructions.
+- **About a third contain newer code.** 541 of 1,685 (32%), and 99 of them
+  (6%) in the program that starts first. Even Docker's own curated
+  "Official Images" are not immune: 5 of 41. Some of this code is safe,
+  because well-written libraries check which chip they are on before using
+  newer instructions.
 - **Many really do fail.** Allowing for those safe cases, I estimate that one
-  in eleven to one in four of the images fails on the real chip. Of 30 images
+  in eleven to one in four of the images fails on the real chip. In QEMU set
+  to the older chip, 138 of the 541 crashed at startup every time. Of 30 images
   that crashed in QEMU set to the older chip, 29 also crashed on the real Pi
-  Zero W.
+  Zero W. In all, I confirmed 34 broken images on the real hardware.
+- **The scan does not cry wolf.** All 46 images that my scan found clean ran
+  without a chip error on the Pi Zero W.
 - **The main cause is QEMU's default setting.** I built the same simple
   package four ways. Built in QEMU imitating a newer chip, the installer
   downloaded a ready-made component for the newer chip, and the result
   crashed on the Pi Zero W. Built in QEMU set to the older chip, or on the Pi
-  itself, it worked. Nothing else changed. A second cause: a common
-  programming language (Go) targets newer chips unless told otherwise.
+  itself, it worked. Nothing else changed.
+- **A second cause is in Docker's own example.** The programming language Go
+  builds for newer chips unless told otherwise, and the multi-platform example
+  in Docker's documentation does not tell it. Nine unrelated broken projects
+  I confirmed on the board build this way.
 - **The bug also reaches the Pi's own operating system.** libwebp, Google's
   widely used library for WebP images, normally checks which chip it is on
   before using faster, newer instructions. When Debian, the Linux
@@ -121,7 +129,9 @@ Pi Zero, even though every automated test had passed.
 - **Even QEMU's careful mode is imperfect.** Its "older chip" mode differs
   from the real chip in two ways: it rejects some code that the real chip
   runs (and runs wrongly), and it accepts some code that the real chip
-  rejects. Only the real hardware gives the true answer.
+  rejects. QEMU's developers have already fixed the second gap in their
+  newest versions, but the copy that Docker's standard setup for GitHub's
+  automated testing installs does not have that fix yet. Only the real hardware gives the true answer.
 - **The label is usually not a promise.** Broken images were *less* likely
   than others to say anywhere that they support the older Pis (18% against
   about 30%). Most got the label by copying a common list of chip types into
@@ -132,8 +142,9 @@ Pi Zero, even though every automated test had passed.
 
 ## What has happened since
 
-- **Projects fixed their images.** Within two days of my reports, 7 of the 24
-  projects acted: 5 fixed their build the way I suggested and 2 removed the
+- **Projects fixed their images.** I reported all 34 confirmed broken images
+  to their developers (24 contacts). Within two days, 7 of the 24 projects
+  acted: 5 fixed their build the way I suggested and 2 removed the
   older-chip label. I tested three of the fixed images on the Pi Zero W, and
   all three now work.
 - **Google fixed libwebp.** I reported the bug to the libwebp project,
@@ -147,10 +158,22 @@ Pi Zero, even though every automated test had passed.
   behind Docker's image builds, so that it asks QEMU for the right chip
   automatically. I built and tested that change: an image that used to
   crash now works on the Pi Zero W. If adopted, it would fix the main cause for
-  every project at once, rather than one by one. I also reported QEMU's
-  gaps to the project that packages it for automated testing, and
-  an outside contributor has proposed the fix I suggested to Docker's
-  official documentation, which many developers copy. These are still under review.
+  every project at once, rather than one by one. I also asked the project
+  that packages QEMU for automated testing to ship QEMU's newer fix, and an
+  outside contributor has proposed the fix I suggested to Docker's official
+  documentation, which many developers copy. All three are still awaiting
+  review.
+
+## What developers can do
+
+- Test arm/v6 images with QEMU set to the older chip, not its default, and
+  remember that even this mode is not exact.
+- For Go programs, tell the compiler which chip version to build for.
+- For Python, build the packages that come with ready-made newer-chip parts
+  from source for the older chip, or build on the device itself.
+- Or drop the older-chip label if nobody tests it.
+- For operating-system builders: a chip check is part of the build, and
+  changing the build method can remove it without anyone noticing.
 
 ## What this study does not show
 
@@ -162,6 +185,14 @@ Pi Zero, even though every automated test had passed.
   does not prove every feature works.
 - Download counts do not say how many people run these images on a Pi Zero,
   so I cannot say how many users were affected.
+- The findings are about the images themselves, so they hold whatever runs
+  them (Docker, Podman, or Kubernetes). I did not test build tools other than
+  Docker's BuildKit.
+- 26 image versions whose contents are mostly for a different kind of chip
+  altogether could not be tested in the simulator.
+- I wrote the scanning tool, the test plans, and the predictions myself, and I
+  maintain one of the affected projects. Writing every prediction down before
+  running it, and keeping the misses, are my safeguards against bias.
 
 ## How I worked
 

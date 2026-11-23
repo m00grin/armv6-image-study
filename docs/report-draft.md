@@ -359,8 +359,10 @@ where the commit before it is killed by SIGILL, 10 of 10, and it still uses
 NEON on the Zero 2 W (T13, protocol 1.20, `lab/webp/results-1.20.md`). The
 Go pattern went to Docker's documentation, where an outside contributor
 opened the suggested change (docker/docs#26675, not merged). The build-tool
-cause went to BuildKit with the tested change (moby/buildkit#7447) and the QEMU gap to binfmt (tonistiigi/binfmt#372), both
-on 2026-11-19.
+cause went to BuildKit with the tested change (moby/buildkit#7447) and the
+QEMU gap to binfmt (tonistiigi/binfmt#372), both on 2026-11-19. By 2026-11-23,
+Raspberry Pi OS, Debian, BuildKit, and binfmt had not replied, and 17 of the
+24 maintainers had not acted.
 
 The images are public, but a list of broken ones is new information, so no
 image is named in public before its maintainers were told and given 30 days.
