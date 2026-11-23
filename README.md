@@ -14,11 +14,11 @@ This repository holds a read-only scanner that finds such images without pulling
 or running them, the dataset it produces, the lab records of the tests on
 emulation and on a real Raspberry Pi Zero W, and the write-up.
 
-## Status (2026-11-21)
+## Status (2026-11-23)
 
 All tests are done, including the validation extension (protocol 1.17), the
-claim coding (T12), and checks of a build-tool fix (protocols 1.18 and 1.19), and a check of
-libwebp's upstream fix on the boards (protocol 1.20).
+claim coding (T12), checks of a build-tool fix (protocols 1.18 and 1.19), and
+a check of libwebp's upstream fix on the boards (protocol 1.20).
 The report is in its second draft. Nothing here is final until the release on
 2026-12-18.
 
@@ -33,10 +33,13 @@ The report is in its second draft. Nothing here is final until the release on
   the Pi itself ([T6](lab/build/t6-results-1.15.md)).
 - QEMU's arm1176 model differs from the real CPU in both directions
   ([report draft](docs/report-draft.md), section 3.2.4).
-- Disclosure: 24 maintainers contacted on 2026-11-18. Within a day, 4 projects
-  fixed or are fixing their build and 2 are dropping `linux/arm/v6`
-  ([responses](lab/outreach/responses.md)). Upstream reports went to libwebp,
-  Raspberry Pi OS, Debian (#1154426), Docker's docs, and the build tools:
+- Disclosure: 24 maintainers contacted on 2026-11-18. Within two days, 7
+  projects acted: 5 fixed their build as suggested and 2 dropped
+  `linux/arm/v6`; 3 fixed images run on the Zero W
+  ([responses](lab/outreach/responses.md)). Upstream: libwebp fixed its CMake
+  build (the fix runs on the Zero W, [T13](lab/webp/results-1.20.md)); reports
+  also went to Raspberry Pi OS, Debian (#1154426), Docker's docs (an outside
+  contributor opened the fix, docker/docs#26675), and the build tools:
   BuildKit (moby/buildkit#7447, with a patch tested on the Zero W) and binfmt
   (tonistiigi/binfmt#372, QEMU's CBZ and IT fix).
 
