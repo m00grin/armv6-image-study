@@ -2314,3 +2314,18 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   docker/docs#26675 open, unreviewed; Debian #1154426 unchanged; libwebp
   587464232 Fixed with 4 comments, newest tag still v1.6.0. No retest-list
   image rebuilt (certbot_dns_duckdns v1.9.0, go2rtc v1.9.15).
+
+### 04:50 (2026-11-23): boards and outreach check
+
+- Both boards read-only against their 2026-11-17 baselines (`inventory.sh`,
+  output not kept): no package, kernel, or configuration change. Differences:
+  a few networking kernel modules now loaded (`veth`, `xt_nat`, `xt_tcpudp`,
+  `inet_diag`, `tcp_diag`) and 5 Docker images, the study's own tool images
+  (probe 1.5, 1.13, 1.14, decode 1.5, bench 1.3). No containers or volumes;
+  ready state OK on both.
+- **certbot_dns_duckdns v1.10.0** released 2026-11-22 19:55 with the fix;
+  static scan of its arm/v6 image clean (0 incompatible, before 2). Board
+  check not run yet.
+- Nothing else new: 27 GitHub reports (timelines), certbot's discussion,
+  docker/docs#26675 (open), Debian #1154426, libwebp (newest tag v1.6.0). No
+  other retest-list image rebuilt.
