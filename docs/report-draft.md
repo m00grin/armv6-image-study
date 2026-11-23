@@ -400,7 +400,10 @@ set holds only their URLs, SHA-256 hashes, and the codes (protocol 1.12 section 
   sample is popular tags from three registries (2.1), frozen on
   2026-11-17, not all arm/v6 images; tags change after the freeze. T11 is a
   validation set, not a sample of the population. Mislabeled images (26 tags)
-  are not tested under emulation.
+  are not tested under emulation. The images follow the OCI format, which
+  Podman, containerd, and Kubernetes run as Docker does, so the findings are
+  about the images, not one runtime; build tools other than BuildKit (for
+  example Buildah) were not tested.
 - The board and emulator benchmarks in the repository are context, not
   findings, and are not reported here.
 
