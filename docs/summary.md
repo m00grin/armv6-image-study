@@ -14,9 +14,10 @@ Software for small, older Raspberry Pi computers is often packaged in a way
 that cannot run on them. I checked 1,685 popular software packages labeled for
 these computers and found that about a third contain code the computer cannot
 run. Tested on the real hardware, an estimated one in eleven to one in four
-fails. The cause is mostly in the tools developers use to build and test the
-packages: those tools quietly pretend to be a newer computer, so the mistake
-never shows up in testing. When I told the developers, 7 of 24 projects fixed
+fails. At the center is one tool: QEMU, the simulator developers use to build
+and test these packages on ordinary computers. By default it pretends to be a
+newer chip. That one setting is the main way the wrong code gets in, and the
+reason testing never catches it. When I told the developers, 7 of 24 projects fixed
 or changed their packages within two days, and Google fixed a related bug in
 one of its own libraries.
 
@@ -39,11 +40,21 @@ such as "Illegal instruction." In one case I measured, the chip did something
 worse: it misread the instruction, carried on, and produced a wrong answer
 without reporting any error.
 
-**Why nobody notices.** Developers rarely test on the real, slow, older
-hardware. They test on a simulator (called QEMU) running on a normal computer.
-By default, that simulator pretends to be a *newer* chip. So the image passes
-its tests, gets published, and only fails when someone runs it on the real
-device.
+**QEMU, at the center of it all.** Developers rarely build or test on the
+real, slow, older hardware. Instead they use QEMU, a simulator that lets an
+ordinary computer imitate a Raspberry Pi's chip. QEMU plays two roles, and its
+default setting, which imitates a *newer* chip, undermines both:
+
+- **When building**, the software that assembles a package asks "what chip am
+  I on?" QEMU answers "a newer one," so the package gets parts made for the
+  newer chip.
+- **When testing**, QEMU runs those parts without complaint, because it is
+  imitating a chip that understands them. The image passes, gets published,
+  and only fails when someone runs it on the real device.
+
+So the same tool that puts the wrong code in also hides it. QEMU can be told
+to imitate the older chip instead, which helps a lot, but as I found, even that
+mode does not match the real chip exactly.
 
 I found this in my own project first: one release of my software crashed on a
 Pi Zero, even though every automated test had passed.
@@ -61,9 +72,14 @@ Pi Zero, even though every automated test had passed.
   main public registries (most have over 100,000 downloads) and wrote a tool
   that reads every program inside each image and checks which chip vocabulary
   it uses, without running anything.
-- **Real hardware.** I used the actual devices: a Pi Zero W (the older
-  chip, the "ground truth") and a Pi Zero 2 W (a newer chip, as a comparison),
-  and ran the images on them, five times each, alongside the simulator.
+- **Four ways of running each test.** To compare what developers see with
+  what really happens, I ran the same images, five times each, on:
+  1. QEMU in its default mode (imitating a newer chip), as most developers
+     test;
+  2. QEMU set to imitate the older chip, the better test a careful developer
+     can run;
+  3. a real Raspberry Pi Zero 2 W (a newer chip, as a comparison); and
+  4. a real Raspberry Pi Zero W (the older chip, the "ground truth").
 - **Predictions written first.** Before every test, I wrote down what I
   expected to happen and saved it with a timestamp. When a prediction was
   wrong, I kept the result and explained it rather than rerunning until it
@@ -79,20 +95,20 @@ Pi Zero, even though every automated test had passed.
   using newer instructions.
 - **Many really do fail.** Allowing for those safe cases, I estimate that one
   in eleven to one in four of the images fails on the real chip. Of 30 images
-  that crashed in the simulator set to the older chip, 29 also crashed on the
-  real Pi Zero W.
-- **The main cause is the simulator's default.** I built the same simple
-  package four ways. Built in the simulator pretending to be a newer chip, the
-  installer downloaded a ready-made component for the newer chip, and the
-  result crashed on the Pi Zero W. Built in the simulator set to the older
-  chip, or on the Pi itself, it worked. Two smaller causes: a common
+  that crashed in QEMU set to the older chip, 29 also crashed on the real Pi
+  Zero W.
+- **The main cause is QEMU's default setting.** I built the same simple
+  package four ways. Built in QEMU imitating a newer chip, the installer
+  downloaded a ready-made component for the newer chip, and the result
+  crashed on the Pi Zero W. Built in QEMU set to the older chip, or on the Pi
+  itself, it worked. Nothing else changed. Two smaller causes: a common
   programming language (Go) that targets newer chips unless told otherwise,
   and a widely used image library from Google (libwebp) whose safety check had
   been accidentally removed from one build method.
-- **Even the careful test is imperfect.** The simulator's "older chip" mode
-  differs from the real chip in two ways: it rejects some code the real chip
-  runs (wrongly), and it accepts some code the real chip rejects. Only the
-  real hardware gives the true answer.
+- **Even QEMU's careful mode is imperfect.** Its "older chip" mode differs
+  from the real chip in two ways: it rejects some code that the real chip
+  runs (and runs wrongly), and it accepts some code that the real chip
+  rejects. Only the real hardware gives the true answer.
 - **The label is usually not a promise.** Broken images were *less* likely
   than others to say anywhere that they support the older Pis (18% against
   about 30%). Most got the label by copying a common list of chip types into
@@ -112,11 +128,11 @@ Pi Zero, even though every automated test had passed.
   W that it no longer crashes, while it still uses the faster instructions on
   the newer chip of the Pi Zero 2 W.
 - **Fixes at the source.** I proposed a change to BuildKit, the engine
-  behind Docker's image builds, so that it asks the simulator for the right
-  chip automatically. I built and tested that change: an image that used to
+  behind Docker's image builds, so that it asks QEMU for the right chip
+  automatically. I built and tested that change: an image that used to
   crash now works on the Pi Zero W. If adopted, it would fix the main cause for
-  every project at once, rather than one by one. I also reported the
-  simulator's gaps to the project that packages it for automated testing, and
+  every project at once, rather than one by one. I also reported QEMU's
+  gaps to the project that packages it for automated testing, and
   an outside contributor has proposed the fix I suggested to Docker's
   official documentation, which many developers copy. These are still under review.
 
