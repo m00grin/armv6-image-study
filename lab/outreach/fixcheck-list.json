@@ -60,9 +60,15 @@
    "registry": "ghcr.io",
    "repository": "infinityofspace/certbot_dns_duckdns",
    "armv6_digest": "sha256:3c4d1471989a3850b5a8d1507663ffe6413501e3da9bb02052373d5e6b581e57",
-   "t7_p2": null,
-   "expected_p4": null,
-   "expected_note": "Added 2026-11-23T05:00Z, before any run of this image. Before the fix (v1.9.0 = old latest), T11: P1 T1 error, P2 and P4 T1 and T2 crash (P4 SIGSEGV). Predictions are set from a P2 run (QEMU arm1176) before the board run.",
+   "t7_p2": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "expected_p4": "error",
+   "expected_note": "Added 2026-11-23T05:00Z, before any run of this image. Before the fix (v1.9.0 = old latest), T11: P1 T1 error, P2 and P4 T1 and T2 crash (P4 SIGSEGV). Predictions are set from a P2 run (QEMU arm1176) before the board run. P2 run 2026-11-23-fixcheck-P2-1: T1 error 5/5 (exit 1, certbot's 'doesn't know how to automatically configure the web server' message, i.e. it starts and runs), T2 exit-0 5/5. Expected on P4, written 2026-11-23T04:56Z before the board run: T1 error (exit 1, the same message), T2 exit-0, 5 of 5 each. Any CPU fault (SIGILL, SIGSEGV, SIGBUS) is a miss. Before the fix, P4: T1 and T2 SIGSEGV 5/5.",
    "t2": {
     "file": "charset_normalizer.cd (module; the static scan finds no compiled charset_normalizer file in v1.10.0)",
     "argv": [
