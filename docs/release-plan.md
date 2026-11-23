@@ -1,4 +1,4 @@
-# Release plan (draft, updated 2026-11-19)
+# Release plan (draft, updated 2026-11-23)
 
 Nothing has been pushed or uploaded. This lists what the first release would
 hold, and the decisions that are the study owner's to make first.
@@ -29,7 +29,7 @@ hold, and the decisions that are the study owner's to make first.
 | Scanner `armv6scan/`, `scan.py`, `tests/` | small | yes | yes (git archive) |
 | Harness and tools `lab/harness/`, `lab/tools/`, `analysis/` | small | yes | yes |
 | Protocol, proposals, notebook, run records `lab/` | 1 to 2 MB per run set | yes | yes |
-| Docs and report `docs/` | small | yes | yes |
+| Docs, report, and plain-language summary `docs/` | small | yes | yes |
 | Scan results `results/` (tier 1, enriched) | 31 MB | no (ignored) | yes |
 | Raw API responses `data/raw/` | 179 MB | no (ignored) | yes, after the review in `lab/privacy-review-2026-11-18.md` is repeated on the final files |
 | Saved lab images `lab/tools/images/*.tar.gz` | a few hundred MB | no | yes, with their SHA-256 (they rebuild from the committed Dockerfiles, but the bytes prove what ran) |
@@ -39,11 +39,13 @@ hold, and the decisions that are the study owner's to make first.
 
 ## 3. Before tagging the release
 
-- T12 finished: coder B, the comparison, settled codes, `claims-analyze.py`
-  run, and the report section written.
-- Second report draft after reading the three model studies
-  (`docs/report-checklist.md` section 0), then every Missing item in the
-  checklist closed or explained.
+- Done 2026-11-19: T12 finished (coder B, the comparison, settled codes,
+  `claims-analyze.py` run, the report section written); the second report
+  draft after reading the three model studies, with the checklist's items
+  closed or explained.
+- Rescan all 24 reported images on 2026-12-18 and bring report section 4,
+  `lab/outreach/responses.md`, and the plain-language summary
+  (`docs/summary.md`) up to that date; take "(second draft)" off the title.
 - Every generated table regenerated from a clean checkout and diffed.
 - The privacy scan repeated on the final commit and the final Zenodo files.
 - `CITATION.cff`: version 1.0.0, `type: software` plus a dataset reference (or
@@ -56,6 +58,6 @@ hold, and the decisions that are the study owner's to make first.
 
 ## 4. Optional, each needs an OK
 
-- Re-run the 1.14 probes under QEMU v11.1.2 or later to confirm the upstream fix
-  (needs a second QEMU build on the workstation, or a VM).
+- Done 2026-11-19 in protocol 1.18 (E3): the 1.14 probes under QEMU v11.1.2,
+  built in a container; it traps CBZ and IT as the Zero W does.
 - Clear the Zero W's build cache from T6 (143.5 MB).

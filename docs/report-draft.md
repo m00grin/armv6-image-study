@@ -1,9 +1,10 @@
 # How many arm/v6 container images are quietly broken? (second draft)
 
-**Status:** second draft, 2026-11-19. Every number comes from a committed
-record, named next to it. Structure follows the three model studies in
+**Status:** second draft, 2026-11-19, updated 2026-11-23 (disclosure
+outcomes, protocol 1.20). Every number comes from a committed record, named
+next to it. Structure follows the three model studies in
 `docs/reporting-guides.md` section 2 (reading notes there). Checked against
-`docs/report-checklist.md`; links checked 2026-11-19.
+`docs/report-checklist.md`; links checked 2026-11-23.
 
 ## Abstract
 
@@ -20,7 +21,9 @@ and a CMake build of libwebp that lost its NEON check are two more. QEMU's
 ARMv6 model, the usual way to test, misses two classes of fault, and the real
 CPU can silently compute the wrong result. Images that crash are not more
 likely to claim ARMv6 support, if anything less (18.1% against 29.6%).
-Maintainers of 7 of 24 affected projects acted within two days of being told.
+Maintainers of 7 of 24 affected projects acted within two days of being told,
+and libwebp fixed its build two days after my report; the fix runs on the
+Zero W.
 
 ## 1. Introduction
 
@@ -289,7 +292,8 @@ exception. Its CMake build never defines `WEBP_HAVE_NEON_RTCD`, so on 32-bit
 ARM it always reports NEON. On the Zero W, Raspberry Pi OS Trixie's own
 `libwebp7` 1.5.0-0.1 is killed by SIGILL decoding lossy and lossless WebP, 10
 of 10; Bookworm's 1.2.4 decodes, and so does the Trixie build with the check
-forced off (T9, T10, `lab/webp/`).
+forced off (T9, T10, `lab/webp/`). Upstream fixed the CMake build after my
+report (section 4).
 
 #### 3.3.4 Copied platform lists
 
@@ -343,10 +347,10 @@ the Zero W to its maintainers (24 contacts, 2026-11-18;
 `lab/outreach/sent.jsonl`), with the cause and a suggested fix, and said this
 report would be published on 2026-12-18. Within two days 7 had acted
 (`lab/outreach/responses.md`): 5 fixed the build as suggested (go2rtc, two
-Storj projects, nginx-ui, certbot_dns_duckdns) and 2 dropped arm/v6 (vals-operator's release
-v0.13.0 no longer has it). The fixed
-go2rtc, nginx-ui, and certbot_dns_duckdns (v1.10.0) images were run on the
-Zero W and no longer fail (`lab/runs/2026-11-19-fixcheck-P4-*`,
+Storj projects, nginx-ui, certbot_dns_duckdns) and 2 dropped arm/v6
+(vals-operator's release v0.13.0 no longer has it). The fixed go2rtc,
+nginx-ui, and certbot_dns_duckdns (v1.10.0) images were run on the Zero W and
+no longer fail (`lab/runs/2026-11-19-fixcheck-P4-*`,
 `2026-11-23-fixcheck-P4-1`). The libwebp finding went to upstream,
 Raspberry Pi OS, and Debian (#1154426); upstream fixed CMake two days later
 (129bfbabbeab, 2026-11-20; not yet in a release). Built the way Raspberry Pi
@@ -355,8 +359,7 @@ where the commit before it is killed by SIGILL, 10 of 10, and it still uses
 NEON on the Zero 2 W (T13, protocol 1.20, `lab/webp/results-1.20.md`). The
 Go pattern went to Docker's documentation, where an outside contributor
 opened the suggested change (docker/docs#26675, not merged). The build-tool
-cause went to BuildKit with the tested change
-(moby/buildkit#7447) and the QEMU gap to binfmt (tonistiigi/binfmt#372), both
+cause went to BuildKit with the tested change (moby/buildkit#7447) and the QEMU gap to binfmt (tonistiigi/binfmt#372), both
 on 2026-11-19.
 
 The images are public, but a list of broken ones is new information, so no
