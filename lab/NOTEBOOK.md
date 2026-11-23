@@ -2361,3 +2361,12 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   numbers, Liberation Serif and Sans with DejaVu Sans Mono, all fonts
   embedded. The Markdown stays the source; PDFs are not committed. Report 11
   pages, summary 5, from c0f328a. Added to the release plan.
+- Summary audited section by section against the report after the user found
+  libwebp's Raspberry Pi OS and Debian side missing. Added: libwebp in
+  Raspberry Pi OS itself and the Debian build change; the 34 confirmed broken
+  images; 138 crashing under QEMU arm1176; clean images 46 of 46; Docker
+  Official Images 5 of 41; Docker's Go example; QEMU's CBZ and IT fix and that
+  binfmt's default lacks it; what developers can do (report section 5); limits
+  (runtime-neutral, other build tools untested, 26 mislabeled tags, my own
+  role). Three of my new statements went beyond the record and were corrected
+  before commit. Report section 4: reply status as of 2026-11-23 (0186410).
