@@ -1,0 +1,15 @@
+{
+ "run_id": "2026-11-23-fixcheck-P4-1",
+ "test": "T11",
+ "list": "fixcheck-list.json",
+ "protocol_version": "1.17",
+ "protocol_1_11": true,
+ "platform": "P4",
+ "images": 3,
+ "t1_limit_s": 60,
+ "t2_limit_s": 120,
+ "repeats": 5,
+ "start_image": 3,
+ "started_utc": "2026-11-23T04:54:10.351966Z",
+ "finished_utc": "2026-11-23T05:05:07.894465Z"
+}

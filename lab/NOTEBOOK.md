@@ -2329,3 +2329,11 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - Nothing else new: 27 GitHub reports (timelines), certbot's discussion,
   docker/docs#26675 (open), Debian #1154426, libwebp (newest tag v1.6.0). No
   other retest-list image rebuilt.
+- 04:52: certbot_dns_duckdns v1.10.0 added to `outreach/fixcheck-list.json`;
+  P2 run (`2026-11-23-fixcheck-P2-1`): T1 exit 1 5/5 (certbot's normal
+  no-command message), T2 exit 0 5/5. P4 predictions written from it and
+  committed (733838d) before the board run.
+- **`2026-11-23-fixcheck-P4-1`** (`t11.py --platform P4 --fixcheck --start 3`,
+  only the new image), ready state OK after 150 s of waiting for load:
+  T1 exit 1 5/5, T2 exit 0 5/5, no CPU fault. **Prediction met.** Before the
+  fix both were SIGSEGV on the Zero W. Report section 4 updated.

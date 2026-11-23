@@ -1,0 +1,4 @@
+2026-11-23T04:54:38Z   not ready (running, 0 containers, throttled=0x0, load 0.84, temp=35.8'C); waiting, checking every 30 s
+2026-11-23T04:57:39Z   ready after waiting 150 s
+2026-11-23T04:57:39Z   ready state OK: running, 0 containers, throttled=0x0, load 0.43, temp=35.8'C
+2026-11-23T05:05:07Z 3/3 fix ghcr.io/infinityofspace/certbot_dns_duckdns:v1.10.0@sha256:5: T1 error; T2 exit-0; free ['26144444416']

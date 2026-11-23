@@ -345,8 +345,9 @@ report would be published on 2026-12-18. Within two days 7 had acted
 (`lab/outreach/responses.md`): 5 fixed the build as suggested (go2rtc, two
 Storj projects, nginx-ui, certbot_dns_duckdns) and 2 dropped arm/v6 (vals-operator's release
 v0.13.0 no longer has it). The fixed
-go2rtc and nginx-ui images were run on the Zero W and no longer fail
-(`lab/runs/2026-11-19-fixcheck-P4-*`). The libwebp finding went to upstream,
+go2rtc, nginx-ui, and certbot_dns_duckdns (v1.10.0) images were run on the
+Zero W and no longer fail (`lab/runs/2026-11-19-fixcheck-P4-*`,
+`2026-11-23-fixcheck-P4-1`). The libwebp finding went to upstream,
 Raspberry Pi OS, and Debian (#1154426); upstream fixed CMake two days later
 (129bfbabbeab, 2026-11-20; not yet in a release). Built the way Raspberry Pi
 OS builds it, the fixed libwebp decodes both files on the Zero W, 10 of 10,
