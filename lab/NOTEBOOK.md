@@ -2355,3 +2355,9 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - New `docs/summary.md`, a plain-language summary for non-specialist readers,
   every statement checked against the report; linked from the README. To be
   updated with the report until release.
+- PDF renderings for private sharing: `lab/tools/make-pdf.py` in a pinned
+  container (`lab/tools/Dockerfile.pdf`, run with `--network none`): title page
+  (author, ORCID, commit, date, private-draft notice), running header, page
+  numbers, Liberation Serif and Sans with DejaVu Sans Mono, all fonts
+  embedded. The Markdown stays the source; PDFs are not committed. Report 11
+  pages, summary 5, from c0f328a. Added to the release plan.

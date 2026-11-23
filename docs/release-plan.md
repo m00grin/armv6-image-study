@@ -55,6 +55,9 @@ hold, and the decisions that are the study owner's to make first.
 - Remove the workstation package holds (notebook 2026-11-17 02:38) and record
   it.
 - A git tag for the exact commit the report cites.
+- PDFs of the report and the summary for the Zenodo record, from the tagged
+  commit with `lab/tools/make-pdf.py` (container `lab/tools/Dockerfile.pdf`,
+  pinned), without `--private`; the title page then gets the DOI.
 
 ## 4. Optional, each needs an OK
 
