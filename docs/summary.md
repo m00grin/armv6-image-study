@@ -17,9 +17,10 @@ run. Tested on the real hardware, an estimated one in eleven to one in four
 fails. At the center is one tool: QEMU, the simulator developers use to build
 and test these packages on ordinary computers. By default it pretends to be a
 newer chip. That one setting is the main way the wrong code gets in, and the
-reason testing never catches it. When I told the developers, 7 of 24 projects fixed
-or changed their packages within two days, and Google fixed a related bug in
-one of its own libraries.
+reason testing never catches it. When I told the developers, 7 of 24 projects
+fixed or changed their packages within two days. Google also fixed a related
+bug in one of its own libraries, a bug that crashes the Pi Zero's own
+operating system when it opens certain images.
 
 ## The background, in plain terms
 
@@ -106,10 +107,17 @@ Pi Zero, even though every automated test had passed.
   package four ways. Built in QEMU imitating a newer chip, the installer
   downloaded a ready-made component for the newer chip, and the result
   crashed on the Pi Zero W. Built in QEMU set to the older chip, or on the Pi
-  itself, it worked. Nothing else changed. Two smaller causes: a common
-  programming language (Go) that targets newer chips unless told otherwise,
-  and a widely used image library from Google (libwebp) whose safety check had
-  been accidentally removed from one build method.
+  itself, it worked. Nothing else changed. A second cause: a common
+  programming language (Go) targets newer chips unless told otherwise.
+- **The bug also reaches the Pi's own operating system.** libwebp, Google's
+  widely used library for WebP images, normally checks which chip it is on
+  before using faster, newer instructions. When Debian, the Linux
+  distribution Raspberry Pi OS is built from, switched to a different build
+  method for it, that check was silently left out. As a result, on the
+  current Raspberry Pi OS (Trixie), the system's own image library crashes
+  when it opens a WebP image on a Pi Zero W: 10 times out of 10 in my tests.
+  The previous release (Bookworm) works. This affects programs on the Pi that
+  use the system's library to open WebP images, not just containers.
 - **Even QEMU's careful mode is imperfect.** Its "older chip" mode differs
   from the real chip in two ways: it rejects some code that the real chip
   runs (and runs wrongly), and it accepts some code that the real chip
@@ -128,10 +136,13 @@ Pi Zero, even though every automated test had passed.
   projects acted: 5 fixed their build the way I suggested and 2 removed the
   older-chip label. I tested three of the fixed images on the Pi Zero W, and
   all three now work.
-- **Google fixed libwebp.** Two days after my report, a Google engineer fixed
-  the library's build. I built the fixed version and confirmed on the Pi Zero
-  W that it no longer crashes, while it still uses the faster instructions on
-  the newer chip of the Pi Zero 2 W.
+- **Google fixed libwebp.** I reported the bug to the libwebp project,
+  Raspberry Pi, and Debian. Two days later, a Google engineer fixed the
+  library's build. I built the fixed version and confirmed on the Pi Zero W
+  that it no longer crashes, while it still uses the faster instructions on
+  the newer chip of the Pi Zero 2 W. The fix still has to travel: into a
+  libwebp release, then into Debian, then into Raspberry Pi OS. Raspberry Pi
+  and Debian have not replied yet.
 - **Fixes at the source.** I proposed a change to BuildKit, the engine
   behind Docker's image builds, so that it asks QEMU for the right chip
   automatically. I built and tested that change: an image that used to
