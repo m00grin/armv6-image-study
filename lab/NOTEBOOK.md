@@ -2337,3 +2337,8 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   only the new image), ready state OK after 150 s of waiting for load:
   T1 exit 1 5/5, T2 exit 0 5/5, no CPU fault. **Prediction met.** Before the
   fix both were SIGSEGV on the Zero W. Report section 4 updated.
+- 05:08: the user posted the approved board result on certbot_dns_duckdns#224
+  (text identical to the draft). Removed from the retest list.
+- Clean-up check: no study containers or processes on the workstation; both
+  boards ready, no containers, no temporary folders, only the 5 study tool
+  images. README status and disclosure line updated (a4f8753).

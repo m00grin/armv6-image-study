@@ -1,4 +1,4 @@
-# Draft (not sent): reply on infinityofspace/certbot_dns_duckdns#224
+# Sent 2026-11-23 05:08 UTC (by the user): reply on infinityofspace/certbot_dns_duckdns#224
 
 Facts from `lab/runs/2026-11-23-fixcheck-P4-1` and `responses.md`. Send only
 after the user approves the exact text.
