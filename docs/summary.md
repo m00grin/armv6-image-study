@@ -90,9 +90,9 @@ to this study.
   3. a real Raspberry Pi Zero 2 W (a newer chip, as a comparison); and
   4. a real Raspberry Pi Zero W (the older chip, the "ground truth").
 - **Predictions written first.** Before every test, I wrote down what I
-  expected to happen and saved it with a timestamp. When a prediction was
-  wrong, I kept the result and explained it rather than rerunning until it
-  looked right. A lab notebook records every run, error, and correction.
+  expected to happen and saved it with a timestamp. When a prediction turned
+  out wrong, the result stays in the report with an explanation of why. A lab
+  notebook records every run, error, and correction.
 - **Responsible disclosure.** Before naming any broken image, I told its
   developers privately, with the cause and a suggested fix, and gave them 30
   days.

@@ -32,7 +32,7 @@ CSS = """
 }
 @page :first { @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
 body { font-family: "Liberation Serif", "DejaVu Serif", serif; font-size: 11pt; line-height: 1.42;
-       color: #111; hyphens: auto; }
+       color: #111; hyphens: manual; }
 .title-page { page-break-after: always; }
 .title-page .kind { font: 11pt "Liberation Sans"; letter-spacing: 0.08em; text-transform: uppercase;
                     color: #555; margin-top: 2.2in; }
@@ -49,7 +49,7 @@ h1 { font-size: 17pt; margin: 0 0 0.4em; }
 h2 { font-size: 13.5pt; margin: 1.3em 0 0.4em; border-bottom: 0.6pt solid #999; padding-bottom: 2px; }
 h3 { font-size: 11.5pt; margin: 1.1em 0 0.3em; }
 h4 { font-size: 10.8pt; font-style: italic; font-weight: normal; margin: 1em 0 0.3em; }
-p { margin: 0.45em 0; text-align: justify; }
+p { margin: 0.45em 0; text-align: left; }
 code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.6pt; hyphens: none;
        overflow-wrap: anywhere; }
 table { border-collapse: collapse; width: 100%; margin: 0.6em 0 0.9em; font-size: 9pt;
