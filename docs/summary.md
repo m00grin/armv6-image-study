@@ -42,8 +42,13 @@ without reporting any error.
 
 **QEMU, at the center of it all.** Developers rarely build or test on the
 real, slow, older hardware. Instead they use QEMU, a simulator that lets an
-ordinary computer imitate a Raspberry Pi's chip. QEMU plays two roles, and its
-default setting, which imitates a *newer* chip, undermines both:
+ordinary computer imitate a Raspberry Pi's chip. It is not a niche choice: it
+is the default, built-in way Docker builds images for other chips. Docker's
+documentation calls it "the easiest way to get started," and Docker Desktop
+uses it automatically, with no setup
+([Docker docs](https://docs.docker.com/build/building/multi-platform/)).
+QEMU plays two roles, and its default setting, which imitates a *newer* chip,
+undermines both:
 
 - **When building**, the software that assembles a package asks "what chip am
   I on?" QEMU answers "a newer one," so the package gets parts made for the
