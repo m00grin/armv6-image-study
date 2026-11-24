@@ -2522,3 +2522,9 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   account and pushed branch `fix-arm-v6` (commit d0626be477c7, no-reply
   author): the tested 1.22 change, identical to `fix-1.22.patch`, plus the
   changelog line. Pull request not opened yet (the user opens it).
+- 20:54 UTC: the user opened niccokunzmann/open-web-calendar#1279 from
+  `fix-arm-v6` (head d0626be477c7). CI: `ruff` fails with 70 CPY001
+  (missing copyright header) errors in Python files the pull request does not
+  touch; it fails the same way on `master` 092437db (2026-11-17). Python tests
+  and REUSE pass. The Docker build job runs only on `master` and tags, so CI
+  does not build the images for a pull request.
