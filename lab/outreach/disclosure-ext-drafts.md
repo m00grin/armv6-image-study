@@ -14,7 +14,7 @@ the user approves the exact text; the user posts by hand.
 
 | Image | Board (P4) T1 / T2 | Cause | Channel | Action |
 |---|---|---|---|---|
-| ncabatoff/process-exporter:latest | SIGILL / SIGILL | Go, no GOARM | GitHub issue | new issue |
+| ncabatoff/process-exporter:latest | SIGILL / SIGILL | Go, no GOARM | dormant: no commit since 2025-04, the owner has not answered issues since | not contacted |
 | promhippie/prometheus-hcloud-sd:2.36.0 | SIGILL / SIGILL | Go, no GOARM | GitHub issue | new issue |
 | promhippie/hcloud-exporter:latest | SIGILL / SIGILL | Go, no GOARM (rebuilt since, not rechecked) | GitHub issue (hcloud_exporter) | new issue |
 | ghcr.io/iyear/tdl:latest | SIGILL / SIGILL | Go, no GOARM | GitHub issue | new issue |
@@ -23,7 +23,7 @@ the user approves the exact text; the user posts by hand.
 | niccokunzmann/open-web-calendar:latest | runs / SIGSEGV | lxml armv7l wheel | GitHub issue | new issue |
 | d3fk/python_in_bottle:latest | exit 0 / SIGSEGV | charset-normalizer armv7l wheel (rebuilt since, not rechecked) | GitHub issue (Angatar/python_in_bottle) | new issue |
 | faucet/faucet:latest, faucet/gauge:latest | runs / SIGSEGV | charset-normalizer armv7l wheel | GitHub issue (faucetsdn/faucet) | one new issue |
-| billimek/prometheus-speedtest-exporter:latest | SIGILL / SIGILL | Dockerfile maps `armhf` to script_exporter's `armv7` binary; no ARMv6 release exists | GitHub issue | new issue |
+| billimek/prometheus-speedtest-exporter:latest | SIGILL / SIGILL | Dockerfile maps `armhf` to script_exporter's `armv7` binary; no ARMv6 release exists | dormant: no activity since 2024-09, four later issues unanswered | not contacted |
 | swarmpit/install:1.9 | exit 1 / SIGSEGV | 2020 build; its Docker binaries are ARMv7 | GitHub issue (swarmpit/installer) | new issue |
 | hashicorppreview/consul-enterprise:latest, hashicorp/nomad-autoscaler:0.4.4 | SIGILL / SIGILL | Go, GOARM=7 | none needed | covered by hashicorp/actions-docker-build#129 (same maintainers, same build, same fix); nomad-autoscaler's current releases have no 32-bit ARM |
 | certbot/dns-dnsimple:latest, certbot/dns-ovh:latest | SIGSEGV / SIGSEGV | charset-normalizer armv7l wheel | none needed | covered by certbot discussion #10831 (same maintainers, same `tools/docker` build, same fix) |
@@ -34,51 +34,19 @@ the user approves the exact text; the user posts by hand.
 | cyrilix/argocd:1.2.3 | SIGSEGV / SIGSEGV | whole Debian base is ARMv7 (842 files) | none: last pushed 2022; its likely source fork has issues turned off | not contacted |
 | trollin/docker:18.09.6 | exit 0 / SIGSEGV | ARMv7 Docker binaries | none: last pushed 2019, no public source found | not contacted |
 
-New issues: 11. Covered by an earlier report: 5 images (HashiCorp 2, certbot 2,
+New issues: 9. Covered by an earlier report: 5 images (HashiCorp 2, certbot 2,
 pi.alert 1; their names can go in a later follow-up). No public channel: 4.
-No longer needed: 1 (dropped arm/v6). Only the 11 issues below are to be sent. (22 images; faucet's and certbot's and HashiCorp's are two
+Dormant project, not contacted: 2. No longer needed: 1 (dropped arm/v6).
+Only the 9 issues below are to be sent.
+
+Checked 2026-11-23 for each: not archived, issues on, not moved (README), recent
+maintainer activity, and the issue template. iyear/tdl requires its bug form and
+garethgeorge/backrest has a bug template; those two drafts follow them. (22 images; faucet's and certbot's and HashiCorp's are two
 images each.)
 
 ---
 
 # Drafts: new issues
-
-## ncabatoff/process-exporter
-
-**Title:** `linux/arm/v6` image crashes on Raspberry Pi Zero W (ARMv6)
-
-> Hi! I'm running a study of container images published for `linux/arm/v6` (Raspberry Pi Zero,
-> Zero W, Pi 1), testing them on a real Pi Zero W.
->
-> **What's wrong**
->
->   - **`ncabatoff/process-exporter:latest`** (arm/v6 manifest `sha256:f66d34eca01968dfcc51bf29c549dd8e32c150fa8d5df2d141de1852a32f50a9`): `/bin/process-exporter` is a Go binary built with `GOARM=7` (ARMv7). On a Raspberry Pi Zero W, starting the image is killed by SIGILL (illegal instruction), and so is `/bin/process-exporter --version`, in 5 of 5 runs.
->
-> **Why**
->
-> Your Dockerfile builds with `GOARCH=$TARGETARCH` on `$BUILDPLATFORM` and no `GOARM`. Go cross-compiles for `arm` with `GOARM=7` (ARMv7) when `GOARM` is not set (see `go help environment`), so the `linux/arm/v6` image gets an ARMv7 binary. Under QEMU's default CPU (ARMv7) the same image runs, which is likely why CI doesn't catch it.
->
-> **How to fix**
->
-> Pass `GOARM` from the target variant in the build stage:
->
-> ```dockerfile
-> ARG TARGETVARIANT
-> RUN CGO_ENABLED=0 GOARCH=$TARGETARCH GOARM=${TARGETVARIANT#v} make build
-> ```
->
-> For `linux/arm/v6`, `TARGETVARIANT` is `v6`, so this gives `GOARM=6`; `linux/arm/v7` gets `GOARM=7`. Go reads `GOARM` only when `GOARCH=arm`, so the other platforms are unaffected.
->
-> Or, if no one needs ARMv6, drop `linux/arm/v6` from the platform list.
->
-> **How I tested, so you can check it**
->
->   - Board: Raspberry Pi Zero W Rev 1.1 (ARM1176JZF-S, ARMv6), Raspberry Pi OS 13 (trixie), kernel 6.18.60+rpt-rpi-v6, Docker 26.1.5; 5 runs each.
->   - `docker run --rm --init --network none --platform linux/arm/v6 ncabatoff/process-exporter@sha256:f66d34eca01968dfcc51bf29c549dd8e32c150fa8d5df2d141de1852a32f50a9`, and the same with `--entrypoint` for `/bin/process-exporter --version`.
->   - Without a Pi: on an x86 machine with QEMU binfmt, `/bin/process-exporter --version` run with `-e QEMU_CPU=arm1176` (QEMU's ARMv6 model) is killed by SIGILL.
->
-> I plan to publish the study on 2026-12-18, and it may name affected images; I'd like to say whether
-> this one is fixed by then. No reply is needed. I'm happy to test a new build on the board.
 
 ## promhippie/prometheus-hcloud-sd
 
@@ -158,42 +126,45 @@ images each.)
 > I plan to publish the study on 2026-12-18, and it may name affected images; I'd like to say whether
 > this one is fixed by then. No reply is needed. I'm happy to test a new build on the board.
 
-## iyear/tdl
+## iyear/tdl (uses the repository's required "Bug Report" form)
 
-**Title:** `linux/arm/v6` image crashes on Raspberry Pi Zero W (ARMv6)
+**Title:** `[Bug] linux/arm/v6 image crashes on Raspberry Pi Zero W (ARMv6)`
 
-> Hi! I'm running a study of container images published for `linux/arm/v6` (Raspberry Pi Zero,
-> Zero W, Pi 1), testing them on a real Pi Zero W.
+**Describe the bug**
+
+> Hi! I'm running a study of container images published for `linux/arm/v6` (Raspberry Pi Zero, Zero W, Pi 1), testing them on a real Pi Zero W. In `ghcr.io/iyear/tdl:latest` (arm/v6 manifest `sha256:b83a2b51962b3e35d595fa11b9a3a9ece902f2758057aad25f5db9780b01fb3b`), `/usr/bin/tdl` is a Go binary built with `GOARM=7` (ARMv7), which the Pi Zero's ARMv6 CPU cannot run.
 >
-> **What's wrong**
+> Cause: the Dockerfile follows Docker's cross-compilation guide, `GOOS=$TARGETOS GOARCH=$TARGETARCH go build` on `$BUILDPLATFORM`, with no `GOARM` (the guide's example doesn't set it either). Go cross-compiles for `arm` with `GOARM=7` when `GOARM` is not set (see `go help environment`). Under QEMU's default CPU (ARMv7) the same image runs, which is likely why CI doesn't catch it.
+
+**To Reproduce**
+
+> 1. On a Raspberry Pi Zero W: `docker run --rm --init --network none --platform linux/arm/v6 ghcr.io/iyear/tdl@sha256:b83a2b51962b3e35d595fa11b9a3a9ece902f2758057aad25f5db9780b01fb3b`, or the same with `--entrypoint /usr/bin/tdl` and `--version`.
+> 2. Both are killed by SIGILL (illegal instruction), 5 of 5 runs.
 >
->   - **`ghcr.io/iyear/tdl:latest`** (arm/v6 manifest `sha256:b83a2b51962b3e35d595fa11b9a3a9ece902f2758057aad25f5db9780b01fb3b`): `/usr/bin/tdl` is a Go binary built with `GOARM=7` (ARMv7). On a Raspberry Pi Zero W, starting the image is killed by SIGILL (illegal instruction), and so is `/usr/bin/tdl --version`, in 5 of 5 runs.
->
-> **Why**
->
-> Your Dockerfile follows Docker's cross-compilation guide: `GOOS=$TARGETOS GOARCH=$TARGETARCH go build` on `$BUILDPLATFORM`, with no `GOARM` (the guide's example doesn't set it either). Go cross-compiles for `arm` with `GOARM=7` (ARMv7) when `GOARM` is not set (see `go help environment`), so the `linux/arm/v6` image gets an ARMv7 binary. Under QEMU's default CPU (ARMv7) the same image runs, which is likely why CI doesn't catch it.
->
-> **How to fix**
->
-> Pass `GOARM` from the target variant in the build stage:
+> Without a Pi: on an x86 machine with QEMU binfmt, `/usr/bin/tdl --version` run with `-e QEMU_CPU=arm1176` (QEMU's ARMv6 model) is killed by SIGILL.
+
+**Expected behavior**
+
+> tdl runs on the boards the `linux/arm/v6` image is for. A fix: in the build stage,
 >
 > ```dockerfile
 > ARG TARGETVARIANT
-> RUN GOARM=${TARGETVARIANT#v} GOOS=${TARGETOS} GOARCH=${TARGETARCH} ...
+> RUN ... GOOS=$TARGETOS GOARCH=$TARGETARCH GOARM=${TARGETVARIANT#v} go build ...
 > ```
 >
-> For `linux/arm/v6`, `TARGETVARIANT` is `v6`, so this gives `GOARM=6`; `linux/arm/v7` gets `GOARM=7`. Go reads `GOARM` only when `GOARCH=arm`, so the other platforms are unaffected.
->
-> Or, if no one needs ARMv6, drop `linux/arm/v6` from the platform list.
->
-> **How I tested, so you can check it**
->
->   - Board: Raspberry Pi Zero W Rev 1.1 (ARM1176JZF-S, ARMv6), Raspberry Pi OS 13 (trixie), kernel 6.18.60+rpt-rpi-v6, Docker 26.1.5; 5 runs each.
->   - `docker run --rm --init --network none --platform linux/arm/v6 ghcr.io/iyear/tdl@sha256:b83a2b51962b3e35d595fa11b9a3a9ece902f2758057aad25f5db9780b01fb3b`, and the same with `--entrypoint` for `/usr/bin/tdl --version`.
->   - Without a Pi: on an x86 machine with QEMU binfmt, `/usr/bin/tdl --version` run with `-e QEMU_CPU=arm1176` (QEMU's ARMv6 model) is killed by SIGILL.
->
-> I plan to publish the study on 2026-12-18, and it may name affected images; I'd like to say whether
-> this one is fixed by then. No reply is needed. I'm happy to test a new build on the board.
+> For `linux/arm/v6` this gives `GOARM=6`; `linux/arm/v7` gets `GOARM=7`; other platforms are unaffected. Or, if no one needs ARMv6, drop `linux/arm/v6` from the platform list.
+
+**Version**
+
+> `ghcr.io/iyear/tdl:latest`, arm/v6 manifest `sha256:b83a2b51962b3e35d595fa11b9a3a9ece902f2758057aad25f5db9780b01fb3b` (unchanged as of 2026-11-23)
+
+**Which OS are you running tdl on?**
+
+> Linux: Raspberry Pi OS 13 (trixie) on a Raspberry Pi Zero W Rev 1.1 (ARM1176JZF-S, ARMv6), kernel 6.18.60+rpt-rpi-v6, Docker 26.1.5
+
+**Additional context**
+
+> I plan to publish the study on 2026-12-18, and it may name affected images; I'd like to say whether this one is fixed by then. No reply is needed. I'm happy to test a new build on the board.
 
 ## sentriz/wrtag
 
@@ -232,24 +203,26 @@ images each.)
 > I plan to publish the study on 2026-12-18, and it may name affected images; I'd like to say whether
 > this one is fixed by then. No reply is needed. I'm happy to test a new build on the board.
 
-## garethgeorge/backrest
+## garethgeorge/backrest (follows the repository's "Bug report" template)
 
-**Title:** `linux/arm/v6` image crashes on Raspberry Pi Zero W (ARMv6)
+**Title:** `linux/arm/v6` image: rclone crashes on Raspberry Pi Zero W (ARMv6)
 
-> Hi! I'm running a study of container images published for `linux/arm/v6` (Raspberry Pi Zero,
-> Zero W, Pi 1), testing them on a real Pi Zero W.
+> **Describe the bug**
 >
-> **What's wrong**
+> Hi! I'm running a study of container images published for `linux/arm/v6` (Raspberry Pi Zero, Zero W, Pi 1), testing them on a real Pi Zero W. In `garethgeorge/backrest:latest` (arm/v6 manifest `sha256:3882937371c8f3be1922af5b1c68eb8313f2efcbf11e0cd84a2c35dd90364f23`), `/usr/bin/rclone` is rclone's `arm-v7` release, a Go binary built with `GOARM=7` (ARMv7), which the Pi Zero's ARMv6 CPU cannot run. Backrest itself starts, so this shows up when rclone is used.
 >
->   - **`garethgeorge/backrest:latest`** (arm/v6 manifest `sha256:3882937371c8f3be1922af5b1c68eb8313f2efcbf11e0cd84a2c35dd90364f23`): `/usr/bin/rclone` is a Go binary built with `GOARM=7` (ARMv7), the `arm-v7` rclone release. On a Raspberry Pi Zero W, starting the image runs normally, but `/usr/bin/rclone --version` is killed by SIGILL (illegal instruction), in 5 of 5 runs, so it fails once that code is used.
+> Cause: `Dockerfile.alpine` runs `rclone selfupdate --stable` during the build. rclone's selfupdate checks the CPU it is running on and, if it can run ARMv7 code, downloads the `arm-v7` build (`cmd/selfupdate/selfupdate.go`). The arm/v6 build runs under QEMU, whose default CPU is ARMv7, so the self-update replaces Alpine's rclone with the ARMv7 one. Under QEMU's default CPU the same image runs, which is likely why CI doesn't catch it.
 >
-> **Why**
+> **To Reproduce**
 >
-> `Dockerfile.alpine` runs `rclone selfupdate --stable` during the build. rclone's selfupdate checks the CPU it is running on and, if it can run ARMv7 code, downloads the `arm-v7` build (`cmd/selfupdate/selfupdate.go`). The arm/v6 build runs under QEMU, whose default CPU is ARMv7, so it replaces Alpine's ARMv6 rclone with the ARMv7 one. backrest itself starts, so this shows up only when rclone is used. (#541 shows backrest has Pi Zero users.)
+> 1. On a Raspberry Pi Zero W: `docker run --rm --init --network none --platform linux/arm/v6 --entrypoint /usr/bin/rclone garethgeorge/backrest@sha256:3882937371c8f3be1922af5b1c68eb8313f2efcbf11e0cd84a2c35dd90364f23 --version`
+> 2. It is killed by SIGILL (illegal instruction), 5 of 5 runs. (Starting the image normally runs.)
 >
-> **How to fix**
+> Without a Pi: on an x86 machine with QEMU binfmt, the same command with `-e QEMU_CPU=arm1176` (QEMU's ARMv6 model) is killed by SIGILL.
 >
-> Skip the self-update on arm/v6 and keep Alpine's `rclone`, which is built for ARMv6:
+> **Expected behavior**
+>
+> rclone runs on the boards the `linux/arm/v6` image is for. A fix: skip the self-update on arm/v6 and keep Alpine's `rclone` package (Alpine's armhf packages target ARMv6):
 >
 > ```dockerfile
 > ARG TARGETVARIANT
@@ -257,16 +230,16 @@ images each.)
 >     if [ "$TARGETVARIANT" != "v6" ]; then rclone selfupdate --stable; fi
 > ```
 >
-> Or build the image with `QEMU_CPU=arm1176` set for the arm/v6 steps, so the self-update sees an ARMv6 CPU. Or, if no one needs ARMv6, drop `linux/arm/v6`.
+> Or run the arm/v6 build steps with `QEMU_CPU=arm1176`, so the self-update sees an ARMv6 CPU. Or, if no one needs ARMv6, drop `linux/arm/v6`.
 >
-> **How I tested, so you can check it**
+> **Platform Info**
 >
->   - Board: Raspberry Pi Zero W Rev 1.1 (ARM1176JZF-S, ARMv6), Raspberry Pi OS 13 (trixie), kernel 6.18.60+rpt-rpi-v6, Docker 26.1.5; 5 runs each.
->   - `docker run --rm --init --network none --platform linux/arm/v6 garethgeorge/backrest@sha256:3882937371c8f3be1922af5b1c68eb8313f2efcbf11e0cd84a2c35dd90364f23`, and the same with `--entrypoint` for `/usr/bin/rclone --version`.
->   - Without a Pi: on an x86 machine with QEMU binfmt, `/usr/bin/rclone --version` run with `-e QEMU_CPU=arm1176` (QEMU's ARMv6 model) is killed by SIGILL.
+> - OS and Architecture: Raspberry Pi OS 13 (trixie), Raspberry Pi Zero W Rev 1.1 (ARM1176JZF-S, ARMv6), kernel 6.18.60+rpt-rpi-v6, Docker 26.1.5
+> - Backrest Version: `garethgeorge/backrest:latest`, arm/v6 manifest above (unchanged as of 2026-11-23)
 >
-> I plan to publish the study on 2026-12-18, and it may name affected images; I'd like to say whether
-> this one is fixed by then. No reply is needed. I'm happy to test a new build on the board.
+> **Additional context**
+>
+> #541 shows Backrest has Pi Zero users. I plan to publish the study on 2026-12-18, and it may name affected images; I'd like to say whether this one is fixed by then. No reply is needed. I'm happy to test a new build on the board.
 
 ## niccokunzmann/open-web-calendar
 
@@ -367,34 +340,6 @@ images each.)
 >   - `docker run --rm --init --network none --platform linux/arm/v6 faucet/faucet@sha256:2c3aff4a91e1c3bff2c81c71036b57ca0e319ca86ed0a3ad67c0bdade1abfd98`, and the same with `--entrypoint` for `/usr/local/bin/python3 -c "import charset_normalizer.md"`.
 >   - `docker run --rm --init --network none --platform linux/arm/v6 faucet/gauge@sha256:dd21af6967561705a514fe543d2e3da264e899349bd7a6fbebd05476ae619c9f`, and the same with `--entrypoint` for `/usr/local/bin/python3 -c "import charset_normalizer.md"`.
 >   - Without a Pi: on an x86 machine with QEMU binfmt, `/usr/local/bin/python3 -c "import charset_normalizer.md"` run with `-e QEMU_CPU=arm1176` (QEMU's ARMv6 model) is killed by SIGILL.
->
-> I plan to publish the study on 2026-12-18, and it may name affected images; I'd like to say whether
-> this one is fixed by then. No reply is needed. I'm happy to test a new build on the board.
-
-## billimek/prometheus-speedtest-exporter
-
-**Title:** `linux/arm/v6` image crashes on Raspberry Pi Zero W (ARMv6)
-
-> Hi! I'm running a study of container images published for `linux/arm/v6` (Raspberry Pi Zero,
-> Zero W, Pi 1), testing them on a real Pi Zero W.
->
-> **What's wrong**
->
->   - **`billimek/prometheus-speedtest-exporter:latest`** (arm/v6 manifest `sha256:8fcd30be3ddf682bd8bc5bab1ad86a3b0068c15fe8cce0f831f18f8ae0683d34`): `/usr/local/bin/script_exporter` is the `script_exporter-linux-armv7` release binary (ARMv7). On a Raspberry Pi Zero W, starting the image is killed by SIGILL (illegal instruction), and so is `/usr/local/bin/script_exporter --version`, in 5 of 5 runs.
->
-> **Why**
->
-> On the arm/v6 image, Alpine's `apk --print-arch` is `armhf`, and the Dockerfile maps `armhf) _arch=armv7`, so it downloads script_exporter's ARMv7 build. script_exporter v2.20.1 publishes only `linux-armv7` and `linux-arm64` for ARM, so there is no ARMv6 binary to download.
->
-> **How to fix**
->
-> script_exporter has no ARMv6 release, so either build it from source with `GOARM=6` in a build stage, or drop `linux/arm/v6` from the platform list so Pi Zero users get a clear "no matching manifest" error instead of a crash.
->
-> **How I tested, so you can check it**
->
->   - Board: Raspberry Pi Zero W Rev 1.1 (ARM1176JZF-S, ARMv6), Raspberry Pi OS 13 (trixie), kernel 6.18.60+rpt-rpi-v6, Docker 26.1.5; 5 runs each.
->   - `docker run --rm --init --network none --platform linux/arm/v6 billimek/prometheus-speedtest-exporter@sha256:8fcd30be3ddf682bd8bc5bab1ad86a3b0068c15fe8cce0f831f18f8ae0683d34`, and the same with `--entrypoint` for `/usr/local/bin/script_exporter --version`.
->   - Without a Pi: on an x86 machine with QEMU binfmt, `/usr/local/bin/script_exporter --version` run with `-e QEMU_CPU=arm1176` (QEMU's ARMv6 model) is killed by SIGILL.
 >
 > I plan to publish the study on 2026-12-18, and it may name affected images; I'd like to say whether
 > this one is fixed by then. No reply is needed. I'm happy to test a new build on the board.

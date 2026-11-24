@@ -131,9 +131,9 @@ Every statement in `docs/summary.md` was matched to a checked report claim.
    names them and goes public at release. Decided 2026-11-23 by the author:
    disclose now, no redaction; names publish on 2026-12-18 as planned, about
    25 days after contact, and the report says so. Drafts for approval:
-   `lab/outreach/disclosure-ext-drafts.md` (11 new issues; 5 images are covered
-   by earlier reports to the same maintainers, 4 have no public channel, 1 no
-   longer has arm/v6).
+   `lab/outreach/disclosure-ext-drafts.md` (9 new issues; 5 images are covered
+   by earlier reports to the same maintainers, 4 have no public channel, 2 are
+   in dormant projects and not contacted, 1 no longer has arm/v6).
 
 ## 9. Not checked here
 

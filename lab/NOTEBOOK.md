@@ -2449,3 +2449,11 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   dropped arm/v6). backrest's cause found in rclone's source: `selfupdate`
   checks the running CPU, so under QEMU's default CPU it fetches `arm-v7`.
   Drafts in `lab/outreach/disclosure-ext-drafts.md`; nothing sent.
+- Second round narrowed with the user: only projects never contacted (the
+  HashiCorp, certbot, and pi.alert images are covered by earlier reports to
+  the same maintainers). Each remaining project checked 2026-11-23 for
+  archived status, moved notices, maintainer activity, templates, and
+  contributing rules: process-exporter (no commit since 2025-04, owner silent)
+  and billimek/prometheus-speedtest-exporter (nothing since 2024-09, later
+  issues unanswered) are dormant and not contacted; tdl's required bug form
+  and backrest's bug template are followed. 9 issues to send.
