@@ -13,9 +13,10 @@ against its source on 2026-11-17.
 
 I maintain ph-intercept, a self-hosted dashboard for Pi-hole, AdGuard Home, and
 Technitium [1]. Release 1.5.4 (2026-11-07) shipped a `linux/arm/v6` image whose
-MarkupSafe module was the ARMv7 build from a `musllinux_1_2_armv7l` wheel. On a
-Raspberry Pi Zero, Zero W, or Pi 1, that module crashes with "Illegal
-instruction". Release 1.5.5 fixed it by building MarkupSafe from source on arm/v6
+MarkupSafe module was the ARMv7 build from a `musllinux_1_2_armv7l` wheel,
+which a Raspberry Pi Zero, Zero W, or Pi 1 cannot run (on the Zero W, importing
+it kills Python with SIGSEGV; control C1). I found it by inspecting the image's
+compiled files, not from a crash. Release 1.5.5 fixed it by building MarkupSafe from source on arm/v6
 (`PIP_NO_BINARY=markupsafe` when `TARGETVARIANT=v6`) [2], [3].
 
 My CI never caught it, because the image was built and tested under QEMU, which

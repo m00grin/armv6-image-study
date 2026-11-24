@@ -36,7 +36,7 @@ then every generator run again:
 | 7 of 24 acted "within two days" | sent.jsonl, responses.md | **fixed**: certbot_dns_duckdns's fix commit was 48.7 h after the report and the issue closed at 49.4 h, so now "by 2026-11-20, two days after" |
 | libwebp fixed "two days after my report" | report 2026-11-19 02:05, commit 2026-11-20 22:20 (GitHub API) | **fixed**: about 44 hours, "within two days" |
 | ARM1176JZF-S is ARMv6KZ, no Thumb-2, NEON, VFPv2 | [13]; protocol §2 | ok |
-| ph-intercept 1.5.4 "crashed on a Pi Zero with 'Illegal instruction'" | C1 on P4 (`lab/runs/2026-11-17-P4-1`): T1 runs to the limit, T2 SIGSEGV (139) 5 of 5; commit [3] says "can hit illegal instructions" | **open**: the study's own board run shows SIGSEGV, not SIGILL; how the bug was first noticed is for the author to state |
+| ph-intercept 1.5.4 "crashed on a Pi Zero with 'Illegal instruction'" | C1 on P4 (`lab/runs/2026-11-17-P4-1`): T1 runs to the limit, T2 SIGSEGV (139) 5 of 5; commit [3] says "can hit illegal instructions" | **fixed**: the author found it by inspecting the image, not from a crash (2026-11-23); text now gives C1's SIGSEGV |
 | References [1] to [15] | links fetched 2026-11-23: all 200 (Stack Overflow refuses scripts; checked through its API); DOIs resolve, titles, authors, pages match | ok |
 | Related-work statements [8] to [12] | the sources themselves (Stack Overflow answer read in full) | ok |
 
@@ -111,7 +111,7 @@ Every statement in `docs/summary.md` was matched to a checked report claim.
 |---|---|
 | "I ran the same images, five times each, on" all four platforms | **fixed**: every flagged image ran on the two QEMU settings, a selected set on the boards |
 | "Within two days", "Two days later" | **fixed** as in the report |
-| ph-intercept "crashed ... with 'Illegal instruction'" | **open**, as in the report |
+| ph-intercept "crashed ... with 'Illegal instruction'" | **fixed**, as in the report |
 | All other numbers (1,685; a third; 99, 6%; 5 of 41; 138 of 541; 29 of 30; 34; 46 of 46; 95, 21, 9, 33; 10 of 10; 18% against about 30%; 7 of 24; three fixed images) | ok |
 
 ## 7. Other files touched
@@ -122,15 +122,15 @@ Every statement in `docs/summary.md` was matched to a checked report claim.
 
 ## 8. Open, for the author
 
-1. **How ph-intercept 1.5.4's bug was first noticed.** The text said it
-   "crashed on a Pi Zero with 'Illegal instruction'". The study's own board run
-   of that image (C1) shows SIGSEGV on import, and the 1.5.5 commit says only
-   that the module "can hit illegal instructions". Neutral wording is in
-   place until the author says how it was found.
+1. **How ph-intercept 1.5.4's bug was first noticed.** Resolved
+   2026-11-23: the author found it by a check of the image, not a crash.
+   Report, summary, and related-work.md now say so.
 2. **22 images confirmed broken by the extension (protocol 1.17) were never
    disclosed.** The extension ran 2026-11-19 to 20, after the 2026-11-18
    disclosure, whose scope was T11's 34. `lab/validation/t11ext-analysis.md`
-   names them and goes public at release. No decision is recorded.
+   names them and goes public at release. Decided 2026-11-23 by the author:
+   disclose now, no redaction; names publish on 2026-12-18 as planned, about
+   25 days after contact, and the report says so.
 
 ## 9. Not checked here
 

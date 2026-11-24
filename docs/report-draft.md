@@ -44,7 +44,8 @@ arm/v6 image whose MarkupSafe module came from a `musllinux_1_2_armv7l` wheel
 C1, `lab/runs/2026-11-17-P4-1`, 5 of 5). My CI (continuous integration, the
 automated builds and tests that run on every change) built and tested the
 image under QEMU, an emulator that runs ARM code on an ordinary x86-64
-computer. QEMU's default CPU accepts ARMv7 code, so I noticed nothing.
+computer. QEMU's default CPU accepts ARMv7 code, so the tests passed. I found
+the problem by inspecting the image's compiled files, not from a crash.
 
 Large studies of Docker Hub have measured vulnerabilities [4], storage and
 deduplication [5], and development practices [6]; Gkikopoulos et al. studied

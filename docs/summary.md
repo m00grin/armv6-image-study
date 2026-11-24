@@ -69,7 +69,8 @@ mode does not match the real chip exactly.
 I found this in my own project first. I maintain ph-intercept, an
 open-source dashboard for home network ad blockers such as Pi-hole. Its
 release 1.5.4 contained code the Pi Zero cannot run, even though every
-automated test had passed; release 1.5.5 fixed it. Working out why led
+automated test had passed. I caught it by inspecting the image's contents,
+not from a crash, and release 1.5.5 fixed it. Working out why led
 to this study.
 
 ## What I asked
