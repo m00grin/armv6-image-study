@@ -126,8 +126,9 @@ def classify_raw(rc, stopped):
     return {"stopped_at_limit": False, "exit_code": rc, "signal": sig}
 
 
-def docker_run(m, platform, ref, name, argv, limit, outdir, tag):
-    base = ["docker", "run", "--rm", "--init", "--name", name, "--network", "none", "--dns", "192.0.2.1", "--dns-search", ".", "--platform", "linux/arm/v6"]
+def docker_run(m, platform, ref, name, argv, limit, outdir, tag, docker_platform="linux/arm/v6"):
+    # docker_platform: only protocol 1.22's arm/v7 build passes another value.
+    base = ["docker", "run", "--rm", "--init", "--name", name, "--network", "none", "--dns", "192.0.2.1", "--dns-search", ".", "--platform", docker_platform]
     if platform["qemu_cpu"]:
         base += ["-e", f"QEMU_CPU={platform['qemu_cpu']}"]
     if argv:
