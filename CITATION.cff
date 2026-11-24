@@ -14,8 +14,8 @@ repository-code: "https://github.com/m00grin/armv6-image-study"
 abstract: >-
   A read-only scanner and dataset measuring how many container images that
   publish a linux/arm/v6 variant contain native code built for ARMv7 or newer,
-  which crashes with "Illegal instruction" on Raspberry Pi Zero, Zero W, and
-  Pi 1 hardware. The scanner reads ELF headers and ARM build attributes from
+  which the ARMv6 CPU of the Raspberry Pi Zero, Zero W, and Pi 1 cannot
+  run. The scanner reads ELF headers and ARM build attributes from
   registry layers without pulling or running images.
 keywords:
   - containers

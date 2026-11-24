@@ -31,6 +31,7 @@ hold, and the decisions that are the study owner's to make first.
 | Protocol, proposals, notebook, run records `lab/` | 1 to 2 MB per run set | yes | yes |
 | Docs, report, and plain-language summary `docs/` | small | yes | yes |
 | Scan results `results/` (tier 1, enriched) | 31 MB | no (ignored) | yes |
+| Image manifests `cache/manifests/` (needed by `analysis/analyze.py`'s re-push check; it stops without them) | 12 MB | no (ignored) | yes |
 | Raw API responses `data/raw/` | 179 MB | no (ignored) | yes, after the review in `lab/privacy-review-2026-11-18.md` is repeated on the final files |
 | Saved lab images `lab/tools/images/*.tar.gz` | a few hundred MB | no | yes, with their SHA-256 (they rebuild from the committed Dockerfiles, but the bytes prove what ran) |
 | Fetched README and Docker Hub texts `cache/claims/texts/` | small | **no** | **no**: other people's text; only hashes and URLs are published (protocol 1.12 section 3) |

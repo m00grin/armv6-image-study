@@ -3,9 +3,10 @@
 **How many `linux/arm/v6` container images are quietly broken?**
 
 Many multi-arch images publish a `linux/arm/v6` build for the Raspberry Pi Zero,
-Zero W, and Pi 1. Those images are usually built on x86 machines under QEMU,
-and QEMU tells the build it is running on an ARMv7 CPU. pip believes it and
-installs ARMv7 wheels. The image builds, CI passes, and the first time anyone runs
+Zero W, and Pi 1. Many are built on x86 machines. Go cross-compiles for ARMv7
+unless told otherwise, and QEMU, used to run the build's ARM steps, tells the
+build it is running on an ARMv7 CPU, so pip installs ARMv7 wheels. The image
+builds, CI passes, and the first time anyone runs
 it on real ARMv6 hardware, a compiled module crashes with "Illegal instruction",
 crashes with a segmentation fault, or, in some cases, runs and computes the wrong
 result without any error.
@@ -25,22 +26,23 @@ a check of libwebp's upstream fix on the boards (protocol 1.20).
 The report is in its second draft. Nothing here is final until the release on
 2026-12-18.
 
-- Static scan: 541 of 1,685 arm/v6 tags (32.1%) contain a runnable ARMv7 file
-  ([analysis](analysis/out/tier1-analysis.md)). That is an upper bound: many
-  are libraries that check the CPU at run time.
+- Static scan: 516 of 1,685 arm/v6 tags (30.6%) contain a runnable ARMv7
+  file, and 25 more are built for another architecture: 541 (32.1%) statically
+  broken ([analysis](analysis/out/tier1-analysis.md)). That mostly overcounts
+  failures: many are libraries that check the CPU at run time.
 - On a real Pi Zero W, 29 of 30 images that crash under QEMU's arm1176 model
   also crash, and 16 of 16 clean images run
   ([T11](lab/validation/t11-analysis.md)).
-- Two build defaults cause most crashes: Go built without `GOARM` (95 of the
-  138 tags that crash under QEMU arm1176) and ARMv7 Python wheels installed
-  under QEMU's default CPU (33) ([causes](analysis/out/causes.md),
+- Two patterns cause most crashes: Go built without `GOARM` (95 of the 138
+  tags that crash under QEMU arm1176) and ARMv7 Python wheels (33), the
+  pattern a build under QEMU's default CPU produces ([causes](analysis/out/causes.md),
   exploratory).
 - A controlled build shows the wheel cause: the same Dockerfile gives an ARMv7 wheel
   under QEMU's default CPU and an ARMv6 build under `QEMU_CPU=arm1176` or on
   the Pi itself ([T6](lab/build/t6-results-1.15.md)).
 - QEMU's arm1176 model differs from the real CPU in both directions
   ([report draft](docs/report-draft.md), section 3.2.4).
-- Disclosure: 24 maintainers contacted on 2026-11-18. Within two days, 7
+- Disclosure: 24 maintainers contacted on 2026-11-18. By 2026-11-20, 7
   projects acted: 5 fixed their build as suggested and 2 dropped
   `linux/arm/v6`; 3 fixed images run on the Zero W
   ([responses](lab/outreach/responses.md)). Upstream: libwebp fixed its CMake

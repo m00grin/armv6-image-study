@@ -1,7 +1,7 @@
 # libwebp NEON check: fixed anywhere yet? (checked 2026-11-17)
 
 **Update 2026-11-23:** fixed upstream. After the report (issue 587464232,
-2026-11-18), libwebp committed 129bfbabbeab on 2026-11-20, which defines
+2026-11-19 UTC), libwebp committed 129bfbabbeab on 2026-11-20, which defines
 `WEBP_HAVE_NEON_RTCD` in CMake when NEON needs `-mfpu=neon`. T13 (protocol
 1.20, [results-1.20.md](results-1.20.md)) confirmed it on the Zero W. Not yet
 in a release (newest tag v1.6.0); Debian #1154426 has no reply. The rest of

@@ -3,7 +3,7 @@
 **Status:** second draft, 2026-11-19, updated 2026-11-23 (disclosure
 outcomes, protocol 1.20, test table and definitions, causes, related
 work, and an availability statement). Every number comes from a committed record, named
-next to it. Structure follows the three model studies in
+next to it, or from the scan data released with the study. Structure follows the three model studies in
 `docs/reporting-guides.md` section 2 (reading notes there). Checked against
 `docs/report-checklist.md`; links checked 2026-11-23.
 
@@ -11,24 +11,25 @@ next to it. Structure follows the three model studies in
 
 Container images published for `linux/arm/v6` are meant for the Raspberry Pi
 Zero, Zero W, and Pi 1, whose ARM1176 CPU cannot run ARMv7 code. I scanned
-1,685 popular arm/v6 tags from Docker Hub, GHCR, and Quay and found ARMv7 code
-that can run in 541 (32.1%). On a real Pi Zero W, a validation set puts the
-share that actually fails at an estimated 8.9% to 26.8%; many of the ARMv7
-files are libraries that check the CPU first. Two build defaults account for
-most of the code that crashes (an exploratory count): Go cross-compiled
-without `GOARM`, which defaults to ARMv7 (95 of the 138 tags that crash under
-QEMU's ARMv6 model), and building under QEMU's default CPU, which reports
-ARMv7 and lets pip install ARMv7 wheels (33 of 138). In a controlled build,
-the same Dockerfile gives a broken image under QEMU's default CPU and a
-working one under its ARMv6 model, and BuildKit changed to request that model
-for arm/v6 builds produces an image that runs on the board. A CMake build of
-libwebp that lost its NEON check is a third cause. QEMU's default CPU also
-hides all of this in testing, its ARMv6 model misses two classes of fault, and
-the real CPU can silently compute the wrong result. Images that crash are not
-more likely to claim ARMv6 support, if anything less (18.1% against 29.6%).
-Maintainers of 7 of 24 affected projects acted within two days of being told,
-and libwebp fixed its build two days after my report; the fix runs on the Zero
-W.
+1,685 popular arm/v6 tags from Docker Hub, GHCR, and Quay. In 516 (30.6%) I
+found ARMv7 code that can run, and 25 more are built for another architecture
+altogether; together, 541 (32.1%) are statically broken. On a real Pi Zero W,
+a validation set puts the share that actually fails at 8.9% to 26.8% under two
+model scenarios; many of the ARMv7 files are libraries that check the CPU
+first. Two patterns account for most of the code that crashes (an exploratory
+count): Go binaries cross-compiled without `GOARM`, which defaults to ARMv7
+(95 of the 138 tags that crash under QEMU's ARMv6 model), and ARMv7 Python
+wheels (33 of 138), which pip installs when the build reports an ARMv7 CPU, as
+QEMU's default CPU does. In a controlled build, the same Dockerfile gives a
+broken image under QEMU's default CPU and a working one under its ARMv6 model,
+and BuildKit changed to request that model for arm/v6 builds produces an image
+that runs on the board. A CMake build of libwebp that lost its NEON check is a
+third cause. QEMU's default CPU also hides all of this in testing, its ARMv6
+model differs from the real CPU in two ways, and the real CPU can silently
+compute the wrong result. Images that crash are not more likely to claim ARMv6
+support, if anything less (18.1% against 29.6%). Maintainers of 7 of 24
+affected projects acted by 2026-11-20, two days after being told, and libwebp
+fixed its build within two days of my report; the fix runs on the Zero W.
 
 ## 1. Introduction
 
@@ -38,8 +39,9 @@ program is killed or, as section 3.2.4 shows, keeps going with a wrong result.
 
 I found this in my own project. Release 1.5.4 of ph-intercept shipped an
 arm/v6 image whose MarkupSafe module came from a `musllinux_1_2_armv7l` wheel
-(a prebuilt Python package for ARMv7), and it crashed on a Pi Zero with
-"Illegal instruction" [1], [2], [3]. My CI (continuous integration, the
+(a prebuilt Python package for ARMv7), which the Pi Zero cannot run [1], [2],
+[3]. On the Zero W, importing that module kills Python with SIGSEGV (control
+C1, `lab/runs/2026-11-17-P4-1`, 5 of 5). My CI (continuous integration, the
 automated builds and tests that run on every change) built and tested the
 image under QEMU, an emulator that runs ARM code on an ordinary x86-64
 computer. QEMU's default CPU accepts ARMv7 code, so I noticed nothing.
@@ -54,7 +56,8 @@ machine name the system reports [8], and a PyPI discussion notes how little
 that name says about what Raspberry Pi software needs [9]; piwheels publishes
 its Raspberry Pi wheels as `armv6l`, with exceptions built for newer Pis [10].
 A 2021 Stack Overflow question reports `armv7l` inside an arm/v6 container
-under QEMU; the answer gives `QEMU_CPU=arm1176` as the fix but expects no harm,
+under QEMU; the answer offers `QEMU_CPU=arm1176` for anyone who needs an ARMv6
+CPU but expects no harm,
 since ARMv6 software runs on an ARMv7 CPU [11]. The harm comes when a build
 reads that name. A 2018 Docker issue reports a Pi Zero pulling an image it
 could not run [12]. What is new here is a count across popular images,
@@ -75,9 +78,12 @@ controlled experiments on emulators and real boards, and a content analysis
 of project documentation. Mining fits RQ1 because the question is what the
 published images contain, which the images themselves answer without relying
 on what maintainers believe they ship. Every test was written into the
-protocol with its expected outcomes and committed before it ran. The protocol
+protocol with its expected outcomes and committed before it ran. A few
+analysis rules were set after seeing data (the T7 rerun rule in 1.10, T11's
+rule for images with an infrastructure failure on one side, the re-push rule, and
+1.13.1); the notebook records each. The protocol
 began at version 1.0 and grew by numbered amendments to 1.20
-(`lab/PROTOCOL.md`, one proposal each in `lab/proposals/`), so "protocol 1.17"
+(`lab/PROTOCOL.md`; most have a proposal in `lab/proposals/`), so "protocol 1.17"
 below means that amendment. The tests are T1 to T13 (2.4). Misses are kept and
 described, not rerun. The lab notebook (`lab/NOTEBOOK.md`) records every run, correction, and error. Times
 are UTC.
@@ -85,23 +91,25 @@ are UTC.
 ### 2.1 Data collection
 
 Docker Hub is the default registry; GHCR and Quay are the two other public
-registries that host many multi-platform images. Docker Hub and Quay were
-searched; GHCR has no search, so its images were found through the GitHub
+registries that host many multi-platform images. Docker Hub was searched and
+Quay's 1,000 most popular repositories listed; GHCR has no search, so its images were found through the GitHub
 workflows that push them. Other registries were left out.
 
 | Step | When (2026) | Result | Record |
 |---|---|---|---|
-| Candidates: 181 Docker Official Images, 146 Docker Hub searches, listings of 19,963 publishers, the 1,000 most popular Quay repositories, and 952 images pushed by GitHub workflows that name `linux/arm/v6` (code search, repositories with 50+ stars) | Nov 16 23:07 to Nov 17 01:20 | 561,179 candidates | `data/candidates.csv`, `candidates-github.csv` |
+| Candidates: 181 Docker Official Images, 146 Docker Hub searches, listings of 19,963 publishers, the 1,000 most popular Quay repositories, and 952 images pushed by GitHub workflows that name `linux/arm/v6` (code search, repositories with 50+ stars) | Nov 16 about 23:07 to Nov 17 01:20 | 561,179 candidates | `data/candidates.csv`, `data/candidates-github.csv` |
 | Selection: a `linux/arm/v6` entry in the index, and for Docker Hub at least 100,000 pulls (GHCR has no pull counts; GitHub rows use the star cutoff, Quay rows are kept) | Nov 17 01:22 to 02:56 | 1,496 repositories, 1,819 tags | `data/sample.csv` |
 | Freeze, tier 1: per repository `latest`, newest stable release, and the Alpine tag, pinned by digest; 105 rows under the pull cutoff (a parser bug, fixed) moved out | Nov 17 03:01 | 1,714 tags in 1,402 repositories | `data/tier1-sample.csv` |
 | Scan of every ELF file in each arm/v6 image, by registry API, never pulled into Docker | Nov 17 04:17 to 10:05 | 1,714 results; 29 excluded (6 `no-armv6`, 23 `single-platform`) | `analysis/out/tier1-analysis.md` §1 |
 
 Two acquisition problems were found and fixed during the scan, both recorded
 in the notebook (2026-11-17). Docker Hub's pull limit was handled by waiting,
-and for 3 tags by fetching through `mirror.gcr.io` with every object checked
-against its digest. Python's stream reader silently returned too few files from
-gzip layers with several members, so all 7,170 unique layers were audited and
-the affected images rescanned (scanner 0.3.0).
+and for 3 tags by fetching what it could through `mirror.gcr.io`, with every
+object checked against its digest. Python's stream reader can silently return too few files from
+gzip layers with several members (shown in `tests/test_multigzip.py`); in the
+scan it raised an error in one image. All 7,170 unique layers were audited: one
+layer, in one image, had several members, and that image was rescanned with
+the fix (scanner 0.3.0).
 
 "Tier 1" is the frozen sample above. Before its scan, the scanner was checked against a known answer: it
 flags ph-intercept 1.5.4's MarkupSafe module and finds 1.5.5 clean
@@ -114,7 +122,7 @@ flags ph-intercept 1.5.4's MarkupSafe module and finds 1.5.5 clean
 | Tags analyzed | 1,685 |
 | Repositories | 1,380 |
 | Docker Official Images / other Docker Hub / GHCR and Quay (tags) | 41 / 1,370 / 274 |
-| Tags with a GitHub source found | 315 |
+| Tags found through GitHub workflows | 315 |
 | Median pulls of the frozen repositories | 602,450 |
 | Repositories with 1M+ / 100M+ pulls (frozen) | 494 / 66 |
 
@@ -122,7 +130,7 @@ Sources: `analysis/out/tier1-analysis.md` §2, notebook 2026-11-17 03:01.
 
 ### 2.3 The measure
 
-The scanner (`armv6scan/`, 40 tests in `tests/`) reads the build attributes
+The scanner (`armv6scan/`, 29 tests in `tests/`) reads the build attributes
 that the compiler records in every ELF file (Linux executables and shared
 libraries), and Go's build information, and gives each file a verdict:
 `incompatible` (built for a CPU newer than ARMv6KZ, such as ARMv7, or Go with
@@ -137,7 +145,7 @@ for another architecture, or such files outnumber 32-bit ARM ones), and 105
 have bundled foreign files, reported but not counted. A tag is **statically
 broken** if a runnable file is incompatible or the image is mislabeled;
 **broken at start** if the entrypoint, its interpreter, or the loader is
-incompatible. Below, an incompatible file and a statically broken tag are
+incompatible, or the image is mislabeled (26 of the 99). Below, an incompatible file and a statically broken tag are
 called **flagged**. The rules and units were fixed in
 `docs/analysis-plan.md` before the scan finished. The measure's validity is
 tested in RQ2.
@@ -164,7 +172,7 @@ access), SIGBUS, or SIGTRAP (3.2.4). The tests:
 
 | Test | What it does | Protocol |
 |---|---|---|
-| T1 | Starts the image's own command (60 s limit) | 1.0 |
+| T1 | Starts the image's own command (30 s limit; 60 s in T7 and T11) | 1.0 |
 | T2 | Loads one flagged file directly: a Python import or `--version` (120 s) | 1.0, 1.1 |
 | T3 | Decodes AV1 video with libdav1d and checks the output against a reference | 1.4, 1.5 |
 | T4 | Traces which instructions of a file actually run, under QEMU | 1.5 |
@@ -216,13 +224,15 @@ From `analysis/out/tier1-analysis.md`:
 - By where the incompatible file came from, the largest group is distribution
   packages (`system`, 352 tags), mostly Alpine (269). Many of these are
   libraries that check the CPU at run time and use their ARMv7 code only when
-  the CPU has it, so "statically broken" is an upper bound on "fails". RQ2
-  measures the gap.
+  the CPU has it, so "statically broken" mostly overcounts "fails". RQ2
+  measures the gap. It can also miss: Raspberry Pi OS's crashing libwebp
+  (3.3.3) is a `mixed` file, and one clean control turned out to be an amd64
+  image the scanner did not class as mislabeled (3.2.2).
 - Python wheels: 512 incompatible wheel files carry the tag
   `musllinux_1_2_armv7l`; 42 distinct distributions are involved.
-- Sensitivity: without re-pushed copies (tags whose layers all appear in a
-  more-pulled tag of another owner) 31.8%; tags updated in the last 12
-  months 37.6%; without GitHub-sourced tags 30.8%.
+- Sensitivity: without re-pushed copies (tags with exactly the same arm/v6
+  layers as a more-pulled tag of another owner) 31.8%; tags updated in the
+  12 months before the freeze, where known (721), 37.6%; without GitHub-sourced tags 30.8%.
 
 ### 3.2 RQ2: does it fail?
 
@@ -247,19 +257,28 @@ scan (3.2.3) (`lab/validation/t11-analysis.md`, `t11ext-analysis.md`).
 | Agreement on CPU fault (SIGILL, SIGTRAP, SIGBUS, or SIGSEGV not seen on P1) | 55, 94.8% (85.9 to 98.2) | 53, 96.4% (87.7 to 99.0) |
 | Cohen's kappa | 0.895 | 0.926 |
 
+The comparison first registered (protocol 1.11) counted SIGILL only. The first
+board batch showed that real ARMv6 faults also arrive as SIGSEGV and others,
+so protocol 1.13 widened it to any CPU fault before T11 ran on the board. By
+the original rule, T11's agreement is 47 of 58 (81.0%, 69.1 to 89.1), kappa
+0.626, and 22 of the 30 images that crash under QEMU arm1176 get SIGILL on the
+board (`t11-analysis.md` section 2).
+
 - **Flagged files fail on the real CPU:** loaded directly (T2), 25 of 30 (83.3%,
   95% CI 66.4 to 92.7) give a CPU fault. In T11, 29 of 30 images that crash
   under QEMU arm1176 also crash on the board.
-- **Clean images do not:** 46 of 46 run without a CPU fault (100%, 92.3 to
-  100).
+- **Clean images do not:** 46 of 46 compared run without a CPU fault (100%,
+  92.3 to 100). One more clean control, `brimstone/blinktd`, could not be
+  compared: it is an amd64 image under an arm/v6 label that the scanner did not
+  catch.
 - No image had mixed outcomes over its 5 runs.
 - **Every disagreement is explained.** In the extension, two images could not
   start on the workstation at all (Docker refused them: "does not provide the
   specified platform") and crash on the board; among images that ran on both,
   P2 and P4 agree on every one. In T11: netalertx's `python3` carries file
   capabilities that the real kernel refuses under Docker's defaults and QEMU's
-  binfmt handler never applies; trilium-cn and mediatracker trap on the real
-  CPU at a CBZ that QEMU runs (3.2.4).
+  binfmt handler never applies; trilium-cn and mediatracker get SIGILL on the
+  real CPU at a CBZ that QEMU runs (3.2.4).
 - The pre-registered prediction "P4 equals P2 for every image" was therefore
   **not met** in either set, by 3 and 2 images.
 
@@ -267,12 +286,15 @@ scan (3.2.3) (`lab/validation/t11-analysis.md`, `t11ext-analysis.md`).
 
 Applying these rates to the scan (the share of flagged files that fail, 25
 of 30, and of clean images that run, 46 of 46; analysis plan section 5, made
-concrete in protocol 1.17; an estimate from a model, not a count): **8.9% to 26.8%** of the 1,685 tags,
-against the static 32.1%. The lower end counts only the 179 flagged tags whose
-flagged file can be loaded in one line; the upper end applies the same
-predictive value to all flagged tags. With the intervals' ends the range is
-7.1% to 35.0%. The width is the flagged code that loading one file cannot
-reach.
+concrete in protocol 1.17) gives two model scenarios, not a confidence
+interval: **8.9% to 26.8%** of the 1,685 tags fail, against the static 32.1%.
+The lower scenario applies the failure rate only to the 179 flagged tags whose
+flagged file can be loaded in one line, and counts the rest as working; the
+upper applies it to all 541 flagged tags. With the rate's interval ends the
+range is 7.1% to 35.0%. The width is the flagged code that loading one file
+cannot reach. The 26 mislabeled tags were left out of the pools as planned;
+if all of them fail (built for another architecture, they cannot run), the
+scenarios become 10.4% to 27.0% (exploratory).
 
 #### 3.2.4 Where QEMU arm1176 and the real ARM1176 differ
 
@@ -284,17 +306,21 @@ reach.
    runs the halves.
    - A one-instruction probe, `add.w r0, r0, #1` with r0 = 0, exits 1 on P1
      and P3, gives SIGILL on P2, and **exits 0 on P4**: the add never happened
-     and nothing reported an error (`lab/probes-1.13/`).
-   - In real images this turns QEMU's SIGILL into SIGSEGV on the board, as in
-     9 of the 23 images that fault on both in the extension. Fault registers
-     put two such crashes at the first instruction of `frame_dummy` (startup
-     code that GCC links into programs and libraries), in Thumb state
-     (`lab/runs/2026-11-18-faultdiag-P4-1`).
+     and nothing reported an error (`lab/probes-1.13/`; runs
+     `lab/runs/2026-11-18-probes113-*`).
+   - In real images, QEMU's SIGILL is often a SIGSEGV on the board: 9 of the
+     23 images that fault on both in the extension. These 9 were not diagnosed
+     one by one (exploratory). In two control images, fault registers from a
+     diagnostic run put the crash at the first instruction of `frame_dummy`
+     (startup code that GCC links into programs and libraries), in Thumb
+     state, exactly as this reading predicts
+     (`lab/runs/2026-11-18-faultdiag-P4-1`, not a result run).
 2. **QEMU runs 16-bit ARMv6T2 instructions that the real CPU traps.** CBZ,
    CBNZ, and IT are UNDEFINED in ARMv6 Thumb [13, A6.8], but QEMU 8.2.2 decodes
-   them anyway.
+   them anyway (CBZ and IT were probed; CBNZ shares CBZ's encoding and its
+   fix [14]).
    - Probes: CBZ and IT exit 1 on P1, P2, and P3, and give **SIGILL on P4**
-     (`lab/probes-1.14/`).
+     (`lab/probes-1.14/`; runs `lab/runs/2026-11-18-probes114-*`).
    - Fixed upstream in QEMU 11.0.5 and 11.1.2 [14], but not in 10.2.x, in
      `tonistiigi/binfmt:latest` (the image that installs QEMU for Docker
      builds; 10.2.3, the default of `docker/setup-qemu-action`, the standard
@@ -308,7 +334,7 @@ reach.
 
 ### 3.3 RQ3: how ARMv7 code gets in
 
-Two build causes account for most of the code that crashes
+Two patterns account for most of the code that crashes
 (`analysis/out/causes.md`; exploratory, since this split was not
 pre-registered):
 
@@ -318,10 +344,14 @@ pre-registered):
 | Crash in T7 (138) | 95 (69%) | 33 (24%) | 10 (7%) |
 
 No tag has both. "Other" is mostly distribution packages, many of which check
-the CPU at run time and do not crash (3.3.3). Of the 34 images confirmed
-broken on the Zero W, 21 are Go and 7 are Python wheels
-(`lab/outreach/disclosure-plan.md` section 5). Go is the most common cause;
-the wheels are the one QEMU's default CPU causes, shown next.
+the CPU at run time and do not crash (3.3.3), plus the 26 mislabeled tags. Of
+the 34 images confirmed broken on the Zero W that I reported (section 4), 21
+are Go and 7 are Python wheels (`lab/outreach/disclosure-plan.md` section 5);
+one of the 7, netalertx-dev, failed on the board for another reason (file
+capabilities, 3.2.2) before its ARMv7 code ran. All 33 wheel tags in T7 carry
+`armv7l` wheel tags, the pattern a build under QEMU's default CPU produces
+(3.3.1), but where each of these images was built was not checked; a native
+ARMv7 or 64-bit ARM build machine can report the same.
 
 #### 3.3.1 Building under QEMU's default CPU (T6)
 
@@ -343,7 +373,10 @@ B1 and B2 differ only in the CPU the build runs on: QEMU's default reports
 build.
 
 The fix can live in the build tool. Setting `QEMU_CPU=arm1176` for every step
-from its start (B5, protocol 1.18) gives B2's result. BuildKit changed to set it
+from its start (B5, protocol 1.18) gives B2's result: the source build, which
+runs on the Zero W 5 of 5. Its module's bytes differ from B2's, which my
+prediction missed: pip's source builds embed a random build path, so they are
+not byte for byte reproducible (`lab/emulation/results-1.18.md`). BuildKit changed to set it
 for `linux/arm/v6` steps (B7, protocol 1.19) builds the unchanged Dockerfile
 from source, and the image runs on the Zero W 5 of 5, where the same BuildKit
 without the change (B6) installs B1's wheel. Its arm/v7 and amd64 builds are
@@ -363,9 +396,11 @@ projects in section 4 fixed it that way.
 
 #### 3.3.3 A CPU check compiled out: libwebp
 
-Runtime CPU checks make most flagged libraries safe: libdav1d decodes AV1
-bit-exactly on P2, P3, and P4 (T3, 60 of 60 on P4), and a coverage trace shows
-none of its ARMv7-only instructions run under P2 (T4). libwebp is the
+Runtime CPU checks can make a flagged library safe. libdav1d, the one library
+tested this way, decodes AV1 bit-exactly on P2, P3, and P4 (T3, 60 of 60 on
+P4), and a coverage trace shows none of its ARMv7-only instructions run under
+P2 (T4); each trace covered only 20% to 24% of the library's code, so the rest
+was not exercised. libwebp is the
 exception. Its CMake build never defines `WEBP_HAVE_NEON_RTCD`, so on 32-bit
 ARM it always reports NEON. On the Zero W, Raspberry Pi OS Trixie's own
 `libwebp7` 1.5.0-0.1 is killed by SIGILL decoding lossy and lossless WebP, 10
@@ -382,8 +417,8 @@ of 37 owners (`lab/intent/t8-analysis.md`, exploratory).
 
 ### 3.4 RQ4: what the images claim (T12)
 
-For 345 repositories (117 whose images crash in T7, 117 flagged that do not,
-111 clean controls) the README and Docker Hub text were coded for an ARMv6
+For 345 repositories (117 whose images crash in T7, a random 117 of the 332
+flagged that do not, 111 clean controls) the README and Docker Hub text were coded for an ARMv6
 claim on a 4-level rubric (`lab/claims/CODING.md`): 3 names ARMv6 hardware (a
 Pi Zero or Pi 1, or "any" Raspberry Pi), 2 names the arm/v6 platform, 1 is
 vague (Raspberry Pi or 32-bit ARM in general), and 0 is no claim. A separate
@@ -393,8 +428,9 @@ to fail). Before discussion, coders A and B gave the same level to 37 of the
 weighted) and the same flag to 39 of 40 (`lab/claims/t12-agreement.md`). Four
 repositories differed in some field: two on level, one on the flag, and one
 both marked unreadable that coder A also gave a level. Each was settled by the
-rubric's wording, which matched coder A's reading; I deferred, and the result
-with my readings is reported as a check (`settled.csv`).
+rubric's wording (`settled.csv`). In the three where coder A gave a usable
+reading, the rubric matched it and I deferred; for the unreadable one, coder
+A's level was dropped. The result with my readings is given below as a check.
 
 | Group | Explicit claim (level 2 or 3) | No claim (level 0) |
 |---|---|---|
@@ -402,12 +438,17 @@ with my readings is reported as a check (`settled.csv`).
 | Flagged, no crash | 36 / 112, 32.1% (24.2 to 41.3) | 58.9% |
 | Clean controls | 27 / 101, 26.7% (19.1 to 36.1) | 61.4% |
 
-Crashing images are **less** likely to claim ARMv6 support than the rest:
-−11.5 points (95% CI −20.2 to −1.6); with coder B's readings, −12.4 (−21.2 to
-−2.5) (`lab/claims/t12-analysis.md`). Most broken images promise nothing; the
+Crashing images are less likely to claim ARMv6 support than the other two
+groups together: −11.5 points (95% CI −20.2 to −1.6)
+(`lab/claims/t12-analysis.md`); with coder B's readings, −12.4 (−21.2 to −2.5)
+(notebook, 2026-11-19). Against each group alone the difference is −14.0
+(−24.9 to −2.8) for flagged images that do not crash and −8.6 (−19.7 to +2.4)
+for clean controls, so against clean images alone it is not clear. Most broken images promise nothing; the
 platform is in the list, not in the documentation. T8's pre-registered rule
 (any arm/v7 build counts as intent) gave 73 of 117 "intended", a rule a copied
-list satisfies on its own; 18 of 117 (15%) name ARMv6 hardware or arm/v6.
+list satisfies on its own. By T8's automatic keyword match on the Docker Hub
+description and README, 18 of 117 (15%) name ARMv6 hardware or arm/v6; T12's two-coder
+reading of the same texts finds an explicit claim in 21 of 116.
 
 **Users who asked for it** (exploratory: I read T8's issue matches for the 24
 projects I contacted by hand; not a pre-registered test). One project shows
@@ -418,7 +459,8 @@ same day, and the user reported it running in production
 container would not start on a Pi Zero W (netalertx/NetAlertX#1648). Over 31
 comments the thread separated a capability error, which also appeared on
 x86-64, from a segmentation fault in `python3 -m server` that the maintainer
-could not reproduce on a Pi 4; the issue is still open. The segfault fits the
+could not reproduce on a Pi 4; the issue is still open, and the discussion
+moved to netalertx/NetAlertX#1694, where I reported the cause (section 4). The segfault fits the
 ARMv7 code in the image (32 compiled Python modules from `armv7l` wheels in
 the tag I tested), but I did not reproduce that user's crash. For the other 23
 projects I found no such report. That is not evidence of no users: a crash
@@ -427,19 +469,21 @@ pulls by architecture.
 
 ## 4. Disclosure
 
-Before naming any image, I reported each of the 34 images confirmed broken on
-the Zero W to its maintainers (24 contacts, 2026-11-18;
+Before naming any image in this report, I reported each of the 34 images that
+T11 had confirmed broken on the Zero W to its maintainers, in a public issue
+on their project (24 contacts, 2026-11-18;
 `lab/outreach/sent.jsonl`), with the cause and a suggested fix, and said this
-report would be published on 2026-12-18. Within two days 7 had acted
+report would be published on 2026-12-18. By 2026-11-20, 7 had acted
 (`lab/outreach/responses.md`): 5 fixed the build as suggested (go2rtc, two
 Storj projects, nginx-ui, certbot_dns_duckdns) and 2 dropped arm/v6
 (vals-operator's release v0.13.0 no longer has it). The fixed go2rtc,
 nginx-ui, and certbot_dns_duckdns (v1.10.0) images were run on the Zero W and
 no longer fail (`lab/runs/2026-11-19-fixcheck-P4-*`,
 `2026-11-23-fixcheck-P4-1`). The libwebp finding went to upstream,
-Raspberry Pi OS, and Debian (#1154426); upstream fixed CMake two days later
-(129bfbabbeab, 2026-11-20; not yet in a release). Built the way Raspberry Pi
-OS builds it, the fixed libwebp decodes both files on the Zero W, 10 of 10,
+Raspberry Pi OS, and Debian (#1154426); upstream fixed CMake about 44 hours later
+(129bfbabbeab, 2026-11-20; not yet in a release). Built with CMake inside
+Raspberry Pi OS Trixie (from libwebp's source, without Debian's packaging),
+the fixed libwebp decodes both files on the Zero W, 10 of 10,
 where the commit before it is killed by SIGILL, 10 of 10, and it still uses
 NEON on the Zero 2 W (T13, protocol 1.20, `lab/webp/results-1.20.md`). The
 Go pattern went to Docker's documentation, where an outside contributor
@@ -449,8 +493,8 @@ QEMU gap to binfmt (tonistiigi/binfmt#372), both on 2026-11-19. By 2026-11-23,
 Raspberry Pi OS, Debian, BuildKit, and binfmt had not replied, and 17 of the
 24 maintainers had not acted.
 
-The images are public, but a list of broken ones is new information, so no
-image is named in public before its maintainers were told and given 30 days.
+The images are public, but a list of broken ones is new information, so this
+report names no image before its maintainers were told and given 30 days.
 No maintainer was contacted without my explicit approval of the text. For
 RQ4, other people's README and Docker Hub texts are not republished; the data
 set holds only their URLs, SHA-256 hashes, and the codes (protocol 1.12 section 3).
@@ -463,7 +507,8 @@ set holds only their URLs, SHA-256 hashes, and the codes (protocol 1.12 section 
   source for arm/v6 (B3) or on the device; or drop `linux/arm/v6` if no one
   tests it.
 - **CI and tool providers:** one change in BuildKit, asking QEMU for an ARMv6
-  CPU on arm/v6 steps, would fix the wheel case for every project that rebuilds
+  CPU on arm/v6 steps, would fix the wheel case for every project that builds arm/v6 under
+  QEMU in BuildKit and rebuilds
   with it (3.3.1); binfmt images ship QEMU without the CBZ and IT fix; examples
   of multi-platform builds should set the variant. None of this repairs images
   already published.
@@ -489,8 +534,9 @@ set holds only their URLs, SHA-256 hashes, and the codes (protocol 1.12 section 
   2026-11-17, not all arm/v6 images; tags change after the freeze. T11 is a
   validation set, not a sample of the population. Mislabeled images (26 tags)
   are not tested under emulation. The images follow the OCI format, which
-  Podman, containerd, and Kubernetes run as Docker does, so the findings are
-  about the images, not one runtime; build tools other than BuildKit (for
+  Podman, containerd, and Kubernetes also run, so the findings should carry
+  over, but I ran them only with Docker, and one board result (netalertx's
+  file capabilities) depends on the runtime's settings; build tools other than BuildKit (for
   example Buildah) were not tested.
 - The board and emulator benchmarks in the repository are context, not
   findings, and are not reported here.
@@ -499,17 +545,18 @@ set holds only their URLs, SHA-256 hashes, and the codes (protocol 1.12 section 
 
 About a third of popular arm/v6 tags carry ARMv7 code, and on a real Pi Zero W
 an estimated one in eleven to one in four tags fails. Most of the code that
-crashes comes from two defaults: Go's ARMv7 default when cross-compiling, and
-QEMU's default CPU, which lets pip install ARMv7 wheels. QEMU, the usual
+crashes comes from Go's ARMv7 default when cross-compiling and from ARMv7
+Python wheels, which pip installs under QEMU's default CPU. QEMU, the usual
 safety net, hides both when it tests under its default CPU and is an imperfect
 check under its ARMv6 model. The fixes are small, a build variable or a CPU
-flag, and 7 of the 24 maintainers I told made them within two days of being
-shown the evidence.
+flag, and by two days after being told, 5 of the 24 maintainers had fixed
+their builds and 2 had dropped arm/v6.
 
 ## Availability, funding, and competing interests
 
-The code (MIT), data, and text (CC BY 4.0) are in the study's repository and
-are archived on Zenodo with this report (DOI added at publication). The study
+At publication, the code (MIT) and text (CC BY 4.0) go into the study's public
+repository, and the code, text, and data (CC BY 4.0), including the scan
+results the analysis needs, into a Zenodo record (DOI added then). The study
 had no outside funding: I paid for the hardware and the AI assistant myself.
 I maintain ph-intercept, whose bug started the study (section 6); I have no
 other competing interests.

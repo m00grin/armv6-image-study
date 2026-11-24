@@ -87,8 +87,10 @@ def layer_sets():
     for p in glob.glob(os.path.join(ROOT, "results", "tier1-enriched", "*.json")):
         d = json.load(open(p))
         mp = os.path.join(ROOT, "cache", "manifests", d["armv6_digest"].replace(":", "_") + ".json.gz")
-        if os.path.exists(mp):
-            sets[d["ref"]] = frozenset(l["digest"] for l in json.load(gzip.open(mp))["layers"])
+        if not os.path.exists(mp):
+            # Without the manifests the re-push check would silently remove nothing.
+            raise SystemExit(f"missing {mp}: the re-push check needs cache/manifests/ (released with the data)")
+        sets[d["ref"]] = frozenset(l["digest"] for l in json.load(gzip.open(mp))["layers"])
     return sets
 
 

@@ -2417,3 +2417,26 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   harm, which is the gap the report fills. References renumbered.
 - Added "Availability, funding, and competing interests": no outside funding
   (the user's words: they paid for hardware and the AI assistant).
+
+## 2026-11-23: claim audit (with an independent review)
+
+- At the user's request, after repeated read-throughs kept finding errors:
+  a claim-by-claim audit of the report and summary
+  (`docs/claim-audit.md`), plus a fresh AI session with no context from this
+  conversation, read-only, asked to find anything wrong. It reported 49
+  findings; I checked each against the records before changing anything.
+- Clean-clone regeneration: every generated output identical, except the
+  re-push row, which silently removed 0 tags when `cache/manifests/` (not in
+  git) was absent. `analysis/analyze.py` now stops instead; the release plan
+  ships the manifests (12 MB) with the data.
+- Main corrections: RQ1's headline (516 tags, 30.6%, have ARMv7 code; 541
+  includes 25 that are only mislabeled); the estimate is two model scenarios,
+  not bounds; the pre-registered SIGILL-only T11 comparison is now reported;
+  disclosure was by public issue, not private; the wheel cause is a pattern
+  that fits QEMU's default CPU, not shown per image; an error I introduced
+  earlier today in the re-push definition; "within two days" (one fix at
+  48.7 h); T1's limit (30 s); B5's missed prediction; post-data analysis
+  rules named. Full list with resolutions in the audit, section 10.
+- Open for the user: how ph-intercept 1.5.4's bug was first noticed (the
+  board shows SIGSEGV, not "Illegal instruction"); and 22 images the
+  extension confirmed broken were never disclosed.
