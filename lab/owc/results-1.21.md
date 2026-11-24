@@ -31,6 +31,8 @@ Why the misses (found after the runs):
   `cp313-abi3-linux_armv7l` (cryptography 45.0.6, from the cached layers); the
   tag does not say whether it came from piwheels or was built in the build,
   and that image was not run for this.
+  (Determined later, before protocol 1.22: both published arm images built
+  it from source and link it against musl; proposal 1.22, section 1.)
 
 Images removed from the Zero W and the workstation (`F/loaded-*.json`); the
 board had 0 other containers after the run.
