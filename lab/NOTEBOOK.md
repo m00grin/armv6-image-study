@@ -2387,3 +2387,9 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   separate disassembly step (protocol section 7). 2.3 now says so and defines
   each verdict as the code does. The summary's matching line ("which chip
   vocabulary it uses") now says "which chip it was built for". No number changes.
+- 3.4 (found while answering the user): "agreed on 37 of 39 levels" then "the
+  4 disagreements" read as a contradiction, and "coder B's readings kept" was
+  wrong (coder B deferred on all three real differences; B's readings are the
+  sensitivity check). Now: 37 of 39 on level, 39 of 40 on the disclaims flag,
+  and the four differing repositories named by kind (`t12-analysis.md`,
+  `settled.csv`). No number changes.

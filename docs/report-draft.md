@@ -345,12 +345,17 @@ of 37 owners (`lab/intent/t8-analysis.md`, exploratory).
 
 For 345 repositories (117 whose images crash in T7, 117 flagged that do not,
 111 clean controls) the README and Docker Hub text were coded for an ARMv6
-claim on a 4-level rubric (`lab/claims/CODING.md`): 3 names ARMv6 hardware
-(a Pi Zero or Pi 1, or "any" Raspberry Pi), 2 names the arm/v6 platform, 1 is
-vague (Raspberry Pi or 32-bit ARM in general), and 0 is no claim. Coders A and B agreed on
-37 of 39 levels (kappa 0.914; 0.946 weighted) before discussion
-(`lab/claims/t12-agreement.md`); the 4 disagreements were settled by the
-rubric's wording, with coder B's readings kept (`settled.csv`).
+claim on a 4-level rubric (`lab/claims/CODING.md`): 3 names ARMv6 hardware (a
+Pi Zero or Pi 1, or "any" Raspberry Pi), 2 names the arm/v6 platform, 1 is
+vague (Raspberry Pi or 32-bit ARM in general), and 0 is no claim. A separate
+flag records whether the text disclaims ARMv6 (unsupported, untested, or known
+to fail). Before discussion, coders A and B gave the same level to 37 of the
+39 repositories in my random 40 that both could read (kappa 0.914; 0.946
+weighted) and the same flag to 39 of 40 (`lab/claims/t12-agreement.md`). Four
+repositories differed in some field: two on level, one on the flag, and one
+both marked unreadable that coder A also gave a level. Each was settled by the
+rubric's wording, which matched coder A's reading; I deferred, and the result
+with my readings is reported as a check (`settled.csv`).
 
 | Group | Explicit claim (level 2 or 3) | No claim (level 0) |
 |---|---|---|
