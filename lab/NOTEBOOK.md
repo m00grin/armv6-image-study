@@ -2440,3 +2440,12 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - Open for the user: how ph-intercept 1.5.4's bug was first noticed (the
   board shows SIGSEGV, not "Illegal instruction"); and 22 images the
   extension confirmed broken were never disclosed.
+- Origin of the 1.5.4 bug (user, 2026-11-23): found by inspecting the image,
+  not from a crash. Report, summary, and related-work.md corrected.
+- Second disclosure round (user's decision: disclose now, no redaction):
+  facts for the 22 extension images gathered from `t11ext-analysis.md`, the
+  scan results, each project's build files, and current digests (2026-11-23:
+  hcloud-exporter and python_in_bottle rebuilt since, jaedle/cleanup-docker
+  dropped arm/v6). backrest's cause found in rclone's source: `selfupdate`
+  checks the running CPU, so under QEMU's default CPU it fetches `arm-v7`.
+  Drafts in `lab/outreach/disclosure-ext-drafts.md`; nothing sent.

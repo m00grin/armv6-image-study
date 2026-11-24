@@ -130,7 +130,9 @@ Every statement in `docs/summary.md` was matched to a checked report claim.
    disclosure, whose scope was T11's 34. `lab/validation/t11ext-analysis.md`
    names them and goes public at release. Decided 2026-11-23 by the author:
    disclose now, no redaction; names publish on 2026-12-18 as planned, about
-   25 days after contact, and the report says so.
+   25 days after contact, and the report says so. Drafts for approval:
+   `lab/outreach/disclosure-ext-drafts.md` (11 issues, 3 comments; 4 images
+   have no public channel, 1 no longer has arm/v6).
 
 ## 9. Not checked here
 
