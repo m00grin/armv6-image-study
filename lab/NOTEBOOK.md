@@ -2528,3 +2528,9 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   touch; it fails the same way on `master` 092437db (2026-11-17). Python tests
   and REUSE pass. The Docker build job runs only on `master` and tags, so CI
   does not build the images for a pull request.
+- 21:02 to 21:04 UTC: the user posted the certbot reply (under the
+  collaborator's comment; it says the study began with ph-intercept 1.5.4 and
+  corrects the fix to uv's `UV_NO_BINARY_PACKAGE`) and edited qd #646,
+  docker-crypto-miner #242, and swarmpit #15 with the corrected fixes. All
+  four checked identical to the drafts. open-web-calendar#1279 CI finished:
+  all tests and the docs build pass; only `ruff` fails, as on `master`.
