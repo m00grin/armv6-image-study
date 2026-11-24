@@ -79,8 +79,8 @@ to this study.
 
 - **A large scan.** I collected 1,685 popular image versions from the three
   main public registries (most have over 100,000 downloads) and wrote a tool
-  that reads every program inside each image and checks which chip vocabulary
-  it uses, without running anything.
+  that reads every program inside each image and checks which chip it was
+  built for, without running anything.
 - **Four ways of running each test.** To compare what developers see with
   what really happens, I ran the same images, five times each, on:
   1. QEMU in its default mode (imitating a newer chip), as most developers

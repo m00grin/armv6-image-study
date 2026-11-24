@@ -2370,3 +2370,20 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   (runtime-neutral, other build tools untested, 26 mislabeled tags, my own
   role). Three of my new statements went beyond the record and were corrected
   before commit. Report section 4: reply status as of 2026-11-23 (0186410).
+
+## 2026-11-23: report context pass
+
+- The user, reading the report, found that T3 to T13 and protocol numbers
+  appeared without definition. Read the report start to finish as a newcomer.
+- Added to section 2: how protocol versions work, and a table of T1 to T13
+  with what each does and the amendment that added it. Defined "tier 1",
+  "flagged", the crash signals, T7's clean controls, re-pushed copies, the
+  claim rubric's levels, the 3.2.3 rates, UNPREDICTABLE, `frame_dummy`,
+  binfmt, and `docker/setup-qemu-action`; "1.17 extension" now reads
+  "extension (protocol 1.17)".
+- Correction: section 2.3 said the scanner reads "the build attributes and the
+  instructions" of each file. It reads only build attributes and Go build info
+  (`armv6scan/elfarm.py` `armv6_verdict`); instructions are checked by the
+  separate disassembly step (protocol section 7). 2.3 now says so and defines
+  each verdict as the code does. The summary's matching line ("which chip
+  vocabulary it uses") now says "which chip it was built for". No number changes.

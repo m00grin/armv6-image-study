@@ -1,7 +1,7 @@
 # How many arm/v6 container images are quietly broken? (second draft)
 
 **Status:** second draft, 2026-11-19, updated 2026-11-23 (disclosure
-outcomes, protocol 1.20). Every number comes from a committed record, named
+outcomes, protocol 1.20, test table and definitions). Every number comes from a committed record, named
 next to it. Structure follows the three model studies in
 `docs/reporting-guides.md` section 2 (reading notes there). Checked against
 `docs/report-checklist.md`; links checked 2026-11-23.
@@ -12,7 +12,7 @@ Container images published for `linux/arm/v6` are meant for the Raspberry Pi
 Zero, Zero W, and Pi 1, whose ARM1176 CPU cannot run ARMv7 code. I scanned
 1,685 popular arm/v6 tags from Docker Hub, GHCR, and Quay and found ARMv7 code that can run in 541 (32.1%). On a real Pi Zero W,
 a validation set puts the share that actually fails at an estimated 8.9% to
-26.8%; many flagged files are libraries that check the CPU first. The main
+26.8%; many of the ARMv7 files are libraries that check the CPU first. The main
 cause is building under QEMU's default CPU, which is ARMv7: in a controlled
 build, the same Dockerfile gives a broken image under the default CPU and a
 working one under QEMU's ARMv6 model, and BuildKit changed to request that
@@ -31,11 +31,13 @@ The ARM1176JZF-S implements ARMv6KZ: no Thumb-2, no NEON, and VFPv2 only. An
 image labeled arm/v6 can still hold ARMv7 code, and when that code runs, the
 program is killed or, as section 3.2.4 shows, keeps going with a wrong result.
 
-I found this in my own project. Release 1.5.4 of ph-intercept shipped an arm/v6
-image whose MarkupSafe module came from a `musllinux_1_2_armv7l` wheel, and it
-crashed on a Pi Zero with "Illegal instruction" [1], [2], [3]. My CI built and
-tested the image under QEMU, whose default CPU accepts ARMv7 code, and noticed
-nothing.
+I found this in my own project. Release 1.5.4 of ph-intercept shipped an
+arm/v6 image whose MarkupSafe module came from a `musllinux_1_2_armv7l` wheel
+(a prebuilt Python package for ARMv7), and it crashed on a Pi Zero with
+"Illegal instruction" [1], [2], [3]. My CI (continuous integration, the
+automated builds and tests that run on every change) built and tested the
+image under QEMU, an emulator that runs ARM code on an ordinary x86-64
+computer. QEMU's default CPU accepts ARMv7 code, so I noticed nothing.
 
 Large studies of Docker Hub have measured vulnerabilities [4], storage and
 deduplication [5], and development practices [6]; Gkikopoulos et al. studied
@@ -53,10 +55,12 @@ The study combines repository mining (a static scan of published images),
 controlled experiments on emulators and real boards, and a content analysis
 of project documentation. Mining fits RQ1 because the question is what the
 published images contain, which the images themselves answer without relying
-on what maintainers believe they ship. Every test was written as a protocol amendment with
-its expected outcomes and committed before it ran (`lab/proposals/`; protocol
-1.20, `lab/PROTOCOL.md`). Misses are kept and described, not rerun. The lab
-notebook (`lab/NOTEBOOK.md`) records every run, correction, and error. Times
+on what maintainers believe they ship. Every test was written into the
+protocol with its expected outcomes and committed before it ran. The protocol
+began at version 1.0 and grew by numbered amendments to 1.20
+(`lab/PROTOCOL.md`, one proposal each in `lab/proposals/`), so "protocol 1.17"
+below means that amendment. The tests are T1 to T13 (2.4). Misses are kept and
+described, not rerun. The lab notebook (`lab/NOTEBOOK.md`) records every run, correction, and error. Times
 are UTC.
 
 ### 2.1 Data collection
@@ -80,7 +84,7 @@ against its digest. Python's stream reader silently returned too few files from
 gzip layers with several members, so all 7,170 unique layers were audited and
 the affected images rescanned (scanner 0.3.0).
 
-Before the tier 1 scan, the scanner was checked against a known answer: it
+"Tier 1" is the frozen sample above. Before its scan, the scanner was checked against a known answer: it
 flags ph-intercept 1.5.4's MarkupSafe module and finds 1.5.5 clean
 (`docs/pilot.md`).
 
@@ -100,15 +104,22 @@ Sources: `analysis/out/tier1-analysis.md` §2, notebook 2026-11-17 03:01.
 ### 2.3 The measure
 
 The scanner (`armv6scan/`, 40 tests in `tests/`) reads the build attributes
-and the instructions of every ELF file and gives each a verdict:
-`incompatible` (ARMv7, Thumb-2, NEON, or VFPv3 or later), `mixed`, `unknown`,
-or `compatible`. Only runnable files count (executables and shared objects,
-not firmware). Files for another architecture are handled apart
-(`docs/analysis-plan.md` section 4): 26 tags are mislabeled (entrypoint for another architecture, or
-such files outnumber 32-bit ARM ones), and 105 have
-bundled foreign files, reported but not counted. A tag is **statically broken** if a runnable file is
-incompatible or the image is mislabeled; **broken at start** if the entrypoint, its interpreter, or the
-loader is incompatible. The rules and units were fixed in
+that the compiler records in every ELF file (Linux executables and shared
+libraries), and Go's build information, and gives each file a verdict:
+`incompatible` (built for a CPU newer than ARMv6KZ, such as ARMv7, or Go with
+`GOARM=7`), `mixed` (built for ARMv6 but also marked as holding Thumb-2, NEON,
+or VFPv3 code, the pattern of code chosen at run time by a CPU check),
+`unknown` (no attributes to judge by), or `compatible`. The instructions
+themselves are checked separately, by disassembling incompatible files
+(`lab/PROTOCOL.md` section 7). Only runnable files count (executables and
+shared objects, not firmware). Files for another architecture are handled
+apart (`docs/analysis-plan.md` section 4): 26 tags are mislabeled (entrypoint
+for another architecture, or such files outnumber 32-bit ARM ones), and 105
+have bundled foreign files, reported but not counted. A tag is **statically
+broken** if a runnable file is incompatible or the image is mislabeled;
+**broken at start** if the entrypoint, its interpreter, or the loader is
+incompatible. Below, an incompatible file and a statically broken tag are
+called **flagged**. The rules and units were fixed in
 `docs/analysis-plan.md` before the scan finished. The measure's validity is
 tested in RQ2.
 
@@ -127,9 +138,29 @@ repositories.
 
 Every platform runs the same bytes: the arm/v6 manifest, pulled by digest.
 Containers run with `--network none`, one at a time on the boards, 5 runs per
-test, after ready-state checks (temperature, throttling, load). Two tests are
-used throughout: **T1** starts the image's own command (60 s limit) and **T2**
-loads one flagged file directly (a Python import or `--version`, 120 s).
+test, after ready-state checks (temperature, throttling, load). A program
+that hits an instruction its CPU lacks is stopped by a signal, usually SIGILL
+(illegal instruction); on the ARM1176 it can also be SIGSEGV (invalid memory
+access), SIGBUS, or SIGTRAP (3.2.4). The tests:
+
+| Test | What it does | Protocol |
+|---|---|---|
+| T1 | Starts the image's own command (60 s limit) | 1.0 |
+| T2 | Loads one flagged file directly: a Python import or `--version` (120 s) | 1.0, 1.1 |
+| T3 | Decodes AV1 video with libdav1d and checks the output against a reference | 1.4, 1.5 |
+| T4 | Traces which instructions of a file actually run, under QEMU | 1.5 |
+| T5 | Probes: tiny programs that each run one instruction | 1.5, 1.13, 1.14 |
+| T6 | The build experiment: one Dockerfile built four ways (3.3.1) | 1.5, 1.15 |
+| T7 | T1 under P1 and P2 for every flagged tag and 10% of clean ones | 1.6 |
+| T8 | Reads public build files and issues for intent to support ARMv6 | 1.7 |
+| T9 | Scans the Raspberry Pi OS Bookworm and Trixie images | 1.8 |
+| T10 | Decodes WebP with the libwebp of each OS, to test T9's finding | 1.9, 1.16 |
+| T11 | Validation set: 66 images from T7 on P4 and P2, extended at random in 1.17 | 1.11, 1.17 |
+| T12 | Two coders rate how clearly each repository claims ARMv6 support | 1.12 |
+| T13 | Runs libwebp's upstream fix and the commit before it on all four platforms | 1.20 |
+
+Amendments 1.18 and 1.19 test QEMU versions and a changed BuildKit, as
+builds B5 to B7 (3.3.1).
 
 ### 2.5 Statistics
 
@@ -163,13 +194,15 @@ From `analysis/out/tier1-analysis.md`:
 | GHCR and Quay (274) | 20, 7.3% (4.8 to 11.0) | 101, 36.9% (31.4 to 42.7) |
 | Repositories (1,380) | | 449, 32.5% (30.1 to 35.1) |
 
-- The largest origin is distribution packages (`system`, 352 tags), mostly
-  Alpine (269). Many of these are libraries that check the CPU at run time and
-  use their ARMv7 code only when the CPU has it, so "statically broken" is an
-  upper bound on "fails". RQ2 measures the gap.
+- By where the incompatible file came from, the largest group is distribution
+  packages (`system`, 352 tags), mostly Alpine (269). Many of these are
+  libraries that check the CPU at run time and use their ARMv7 code only when
+  the CPU has it, so "statically broken" is an upper bound on "fails". RQ2
+  measures the gap.
 - Python wheels: 512 incompatible wheel files carry the tag
   `musllinux_1_2_armv7l`; 42 distinct distributions are involved.
-- Sensitivity: without re-pushed copies 31.8%; tags updated in the last 12
+- Sensitivity: without re-pushed copies (tags whose layers all appear in a
+  more-pulled tag of another owner) 31.8%; tags updated in the last 12
   months 37.6%; without GitHub-sourced tags 30.8%.
 
 ### 3.2 RQ2: does it fail?
@@ -178,23 +211,24 @@ From `analysis/out/tier1-analysis.md`:
 
 Of the 541 statically broken tags, **138 crash with SIGILL at startup** in all
 5 runs under QEMU arm1176 and never under the default CPU, including 56 of the
-99 broken at start. None of the 114 clean controls did. The 26 mislabeled tags
-cannot be tested by emulation on an x86-64 host (`lab/runs/2026-11-17-sweep-1/`,
-`-sweep-2/`).
+99 broken at start. None of the 114 clean controls (a random 10% of clean
+tags) did. The 26 mislabeled tags cannot be tested by emulation on an x86-64
+host (`lab/runs/2026-11-17-sweep-1/`, `-sweep-2/`).
 
 #### 3.2.2 On the Zero W (T11 and its extension)
 
-T11 ran a stratified set of 66 images from T7 on the Zero W, and the 1.17
-extension a random 30 flagged images (each with a loadable flagged file) and
-30 clean ones (`lab/validation/t11-analysis.md`, `t11ext-analysis.md`).
+T11 ran a stratified set of 66 images from T7 on the Zero W. Its extension
+(protocol 1.17) added a random 30 flagged images (each with a flagged file T2
+can load) and 30 clean ones, so that the results could be applied to the whole
+scan (3.2.3) (`lab/validation/t11-analysis.md`, `t11ext-analysis.md`).
 
-| | T11 | 1.17 extension |
+| | T11 | Extension (1.17) |
 |---|---|---|
 | Images compared, P2 against P4 | 58 | 55 |
 | Agreement on CPU fault (SIGILL, SIGTRAP, SIGBUS, or SIGSEGV not seen on P1) | 55, 94.8% (85.9 to 98.2) | 53, 96.4% (87.7 to 99.0) |
 | Cohen's kappa | 0.895 | 0.926 |
 
-- **Flagged files fail on the real CPU:** loaded directly, 25 of 30 (83.3%,
+- **Flagged files fail on the real CPU:** loaded directly (T2), 25 of 30 (83.3%,
   95% CI 66.4 to 92.7) give a CPU fault. In T11, 29 of 30 images that crash
   under QEMU arm1176 also crash on the board.
 - **Clean images do not:** 46 of 46 run without a CPU fault (100%, 92.3 to
@@ -212,8 +246,9 @@ extension a random 30 flagged images (each with a loadable flagged file) and
 
 #### 3.2.3 How many tags actually fail
 
-Applying these predictive values to the scan (analysis plan section 5, made
-concrete in protocol 1.17, model-based): **8.9% to 26.8%** of the 1,685 tags,
+Applying these rates to the scan (the share of flagged files that fail, 25
+of 30, and of clean images that run, 46 of 46; analysis plan section 5, made
+concrete in protocol 1.17; an estimate from a model, not a count): **8.9% to 26.8%** of the 1,685 tags,
 against the static 32.1%. The lower end counts only the 179 flagged tags whose
 flagged file can be loaded in one line; the upper end applies the same
 predictive value to all flagged tags. With the intervals' ends the range is
@@ -224,24 +259,27 @@ reach.
 
 1. **QEMU traps Thumb-2 code that the real CPU runs, wrongly.** Before
    Thumb-2, Thumb BL is two 16-bit halves, and an unpaired half is
-   UNPREDICTABLE [8, A7.1.17]. Every 32-bit Thumb-2 instruction starts with a
-   halfword that looks like one. QEMU raises UNDEF; the ARM1176 runs the
-   halves.
+   UNPREDICTABLE [8, A7.1.17]: the architecture leaves the result to each
+   CPU. Every 32-bit Thumb-2 instruction starts with a halfword that looks
+   like one. QEMU treats it as undefined and stops the program; the ARM1176
+   runs the halves.
    - A one-instruction probe, `add.w r0, r0, #1` with r0 = 0, exits 1 on P1
      and P3, gives SIGILL on P2, and **exits 0 on P4**: the add never happened
      and nothing reported an error (`lab/probes-1.13/`).
    - In real images this turns QEMU's SIGILL into SIGSEGV on the board, as in
      9 of the 23 images that fault on both in the extension. Fault registers
-     put two such crashes at the first instruction of `frame_dummy`, in Thumb
-     state (`lab/runs/2026-11-18-faultdiag-P4-1`).
+     put two such crashes at the first instruction of `frame_dummy` (startup
+     code that GCC links into programs and libraries), in Thumb state
+     (`lab/runs/2026-11-18-faultdiag-P4-1`).
 2. **QEMU runs 16-bit ARMv6T2 instructions that the real CPU traps.** CBZ,
    CBNZ, and IT are UNDEFINED in ARMv6 Thumb [8, A6.8], but QEMU 8.2.2 decodes
    them anyway.
    - Probes: CBZ and IT exit 1 on P1, P2, and P3, and give **SIGILL on P4**
      (`lab/probes-1.14/`).
    - Fixed upstream in QEMU 11.0.5 and 11.1.2 [9], but not in 10.2.x, in
-     `tonistiigi/binfmt:latest` (10.2.3, the default of
-     `docker/setup-qemu-action`), or in Ubuntu 24.04's 8.2.2
+     `tonistiigi/binfmt:latest` (the image that installs QEMU for Docker
+     builds; 10.2.3, the default of `docker/setup-qemu-action`, the standard
+     GitHub Actions step for it), or in Ubuntu 24.04's 8.2.2
      (`lab/outreach/qemu-cbz-it-status.md`). Run directly under `arm1176`,
      binfmt's 10.2.3 and 11.0.2 run both, and upstream 11.1.2 traps both,
      as P4 does (protocol 1.18, `lab/emulation/results-1.18.md`).
@@ -254,7 +292,8 @@ reach.
 #### 3.3.1 Building under QEMU's default CPU (T6)
 
 One Dockerfile (`python:3.14-alpine` by digest, `pip install markupsafe==3.0.4`
-with both allowed files pinned by hash), built four ways
+with pip limited by hash to two files, the ARMv7 wheel and the source), built
+four ways
 (`lab/build/t6-results-1.15.md`):
 
 | Build | `uname -m` | pip installed | On the Zero W |
@@ -297,7 +336,7 @@ report (section 4).
 
 #### 3.3.4 Copied platform lists
 
-Of the 73 crashing repositories with a GitHub source, 39 build from a platform
+Of the 73 repositories that crash in T7 and have a GitHub source, 39 build from a platform
 list that at least 5 unrelated owners also use; the most common,
 `linux/amd64,linux/arm/v6,linux/arm/v7,linux/arm64`, appears in the build files
 of 37 owners (`lab/intent/t8-analysis.md`, exploratory).
@@ -306,7 +345,9 @@ of 37 owners (`lab/intent/t8-analysis.md`, exploratory).
 
 For 345 repositories (117 whose images crash in T7, 117 flagged that do not,
 111 clean controls) the README and Docker Hub text were coded for an ARMv6
-claim on a 4-level rubric (`lab/claims/CODING.md`). Coders A and B agreed on
+claim on a 4-level rubric (`lab/claims/CODING.md`): 3 names ARMv6 hardware
+(a Pi Zero or Pi 1, or "any" Raspberry Pi), 2 names the arm/v6 platform, 1 is
+vague (Raspberry Pi or 32-bit ARM in general), and 0 is no claim. Coders A and B agreed on
 37 of 39 levels (kappa 0.914; 0.946 weighted) before discussion
 (`lab/claims/t12-agreement.md`); the 4 disagreements were settled by the
 rubric's wording, with coder B's readings kept (`settled.csv`).
