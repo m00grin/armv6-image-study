@@ -5,7 +5,7 @@
 This is a short, non-technical companion to the full report
 ([report-draft.md](report-draft.md)). It explains what I studied, what I
 found, and why it matters, for readers who are not software engineers.
-Status: 2026-11-23. It will be updated with the report until the study is
+Status: 2026-11-24. It will be updated with the report until the study is
 published on 2026-12-18.
 
 ## The short version
@@ -175,9 +175,11 @@ to this study.
 - **A second round.** While checking every claim in the report, I found that 22
   more images confirmed broken by a later test had never been reported. On
   2026-11-24 I reported the ones with an active project to report to (10
-  images, 9 projects); the rest were already covered, could not be reached,
-  or no longer use the label. One project fixed its image the same morning,
-  and the fixed image works on the Pi Zero W.
+  images, 9 projects). Of the rest, 5 were covered by my earlier reports to
+  the same developers, 4 had no public way to report, 2 are in projects that
+  have been inactive for over a year, and 1 no longer uses the label. One
+  project fixed its image the same day, and the fixed image works on the Pi
+  Zero W.
 - **Google fixed libwebp.** I reported the bug to the libwebp project,
   Raspberry Pi, and Debian. Less than two days later, a Google engineer fixed the
   library's build. I built the fixed version and confirmed on the Pi Zero W

@@ -136,6 +136,20 @@ Every statement in `docs/summary.md` was matched to a checked report claim.
    in dormant projects and not contacted, 1 no longer has arm/v6). Posted
    2026-11-24 by the author; report section 4 and the summary updated.
 
+## 8b. Additions on 2026-11-24 (second round and python_in_bottle)
+
+| Claim (report section 4, summary, README) | Record | Status |
+|---|---|---|
+| Extension confirmed 22 more not yet reported | t11ext-analysis (25 faulting on P4) minus the 34 in disclosure-plan §5 | ok |
+| 10 images reported in 9 issues on 2026-11-24 | sent.jsonl (9 entries, 02:25:03 to 02:29:00Z); faucet's issue covers 2 images | ok |
+| About 24 days before publication | 2026-12-18 minus 2026-11-24 | ok |
+| Other 12: 5 covered, 4 no channel, 2 dormant, 1 dropped arm/v6 | disclosure-ext-drafts.md table, recounted | ok; **fixed**: "same build" did not fit pi.alert (deprecated, same cause) |
+| Six images not reported | 4 + 2 | ok |
+| python_in_bottle fixed the same day as suggested | issue #4: posted 02:28:31Z; PR #5 (charset-normalizer from source on ARMv6) merged 08:23Z | ok; "same morning" in the summary was ambiguous across time zones, now "same day" |
+| Fixed image runs on the Zero W, 5 of 5; both modules import | fixcheck-P4-1 (T1, T2 `cd`), fixcheck-P4-2 (`cd` and `md`), predictions committed first (5d8e9c5, bfbd73b) | ok; second run now cited |
+| Summary: the rest "could not be reached" | the 2 dormant projects were not contacted by choice | **fixed**: categories listed |
+| Upstream states (docs PR open; BuildKit, binfmt, Raspberry Pi no replies; libwebp newest release v1.6.0) | GitHub, 2026-11-24 | ok |
+
 ## 9. Not checked here
 
 - The contents of the raw API responses and scan results themselves (the

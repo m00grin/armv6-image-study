@@ -2479,3 +2479,8 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   two prediction notes first gave estimated "added" times (09:30Z, 10:10Z);
   replaced with the commit times (09:45:50Z, 09:54:06Z), both before their
   runs.
+- Claim check of today's additions (report section 4, summary, README),
+  logged in `docs/claim-audit.md` section 8b. Counts recomputed from the
+  records; three wording fixes (the "covered" group includes a deprecated
+  image, the second board run is now cited, and the summary's categories and
+  "same day"). Upstream states rechecked. No new PDFs (the user's call).

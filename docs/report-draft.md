@@ -1,8 +1,8 @@
 # How many arm/v6 container images are quietly broken? (second draft)
 
-**Status:** second draft, 2026-11-19, updated 2026-11-23 (disclosure
+**Status:** second draft, 2026-11-19, updated 2026-11-24 (disclosure
 outcomes, protocol 1.20, test table and definitions, causes, related
-work, and an availability statement). Every number comes from a committed record, named
+work, an availability statement, and the second disclosure round). Every number comes from a committed record, named
 next to it, or from the scan data released with the study. Structure follows the three model studies in
 `docs/reporting-guides.md` section 2 (reading notes there). Checked against
 `docs/report-checklist.md`; links checked 2026-11-23.
@@ -499,12 +499,13 @@ images broken on the Zero W. They had not been reported, which I found only in
 a claim audit on 2026-11-23 (`docs/claim-audit.md`). On 2026-11-24 I reported
 10 of them in 9 public issues, about 24 days before publication
 (`lab/outreach/disclosure-ext-drafts.md`). Of the other 12, 5 were covered by
-the first-round reports to the same maintainers (same build, same fix), 4 have
+the first-round reports to the same maintainers (the same build and fix, or,
+for one deprecated image, the same cause), 4 have
 no public channel (an archived repository, issues turned off, or no public
 source), 2 are in projects with no maintainer activity for over a year, and 1
 no longer publishes arm/v6. python_in_bottle's owner fixed its build the same
-day as suggested; the rebuilt image runs on the Zero W, 5 of 5
-(`lab/runs/2026-11-24-fixcheck-P4-1`).
+day (UTC) as suggested; on the Zero W the rebuilt image runs, and imports both
+formerly ARMv7 modules, 5 of 5 (`lab/runs/2026-11-24-fixcheck-P4-1`, `-P4-2`).
 
 The images are public, but a list of broken ones is new information, so this
 report names no first-round image before its maintainers were told and given
