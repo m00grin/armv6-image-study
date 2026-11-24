@@ -2460,3 +2460,7 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - 2026-11-24 02:25 to 02:29 UTC: the user posted the 9 second-round issues
   (URLs in `sent.jsonl`; bodies checked to arrive with their digests). Report
   section 4, the summary, README, and responses.md updated.
+- 2026-11-24 08:15 to 08:52 UTC: python_in_bottle (#4) fixed by the owner:
+  reproduced under QEMU arm1176, PR #5 and #6 merged 08:23, `latest` and
+  `gcc` rebuilt (arm/v6 `sha256:50f95d50ea0d5c2a410d222698e082607d4067396df8dae01a77e118e739e54c`).
+  The owner asks for a hardware test. Added to the retest list.
