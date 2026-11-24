@@ -25,8 +25,8 @@ the user approves the exact text; the user posts by hand.
 | faucet/faucet:latest, faucet/gauge:latest | runs / SIGSEGV | charset-normalizer armv7l wheel | GitHub issue (faucetsdn/faucet) | one new issue |
 | billimek/prometheus-speedtest-exporter:latest | SIGILL / SIGILL | Dockerfile maps `armhf` to script_exporter's `armv7` binary; no ARMv6 release exists | GitHub issue | new issue |
 | swarmpit/install:1.9 | exit 1 / SIGSEGV | 2020 build; its Docker binaries are ARMv7 | GitHub issue (swarmpit/installer) | new issue |
-| hashicorppreview/consul-enterprise:latest, hashicorp/nomad-autoscaler:0.4.4 | SIGILL / SIGILL | Go, GOARM=7 | hashicorp/actions-docker-build#129 | comment (nomad-autoscaler's current releases have no 32-bit ARM) |
-| certbot/dns-dnsimple:latest, certbot/dns-ovh:latest | SIGSEGV / SIGSEGV | charset-normalizer armv7l wheel | certbot discussion #10831 | comment |
+| hashicorppreview/consul-enterprise:latest, hashicorp/nomad-autoscaler:0.4.4 | SIGILL / SIGILL | Go, GOARM=7 | none needed | covered by hashicorp/actions-docker-build#129 (same maintainers, same build, same fix); nomad-autoscaler's current releases have no 32-bit ARM |
+| certbot/dns-dnsimple:latest, certbot/dns-ovh:latest | SIGSEGV / SIGSEGV | charset-normalizer armv7l wheel | none needed | covered by certbot discussion #10831 (same maintainers, same `tools/docker` build, same fix) |
 | jokobsk/pi.alert:latest | exit 100 / SIGSEGV | armv7l wheels (NetAlertX's older image) | none needed | deprecated ("Please migrate to NetAlertX", last updated 2025-02-08, source repo archived); the same maintainer already has the same cause in netalertx/NetAlertX#1694 |
 | jaedle/cleanup-docker:latest | runs / SIGSEGV | ARMv7 Docker binaries | none needed | `latest` no longer has arm/v6 (checked 2026-11-23) |
 | zoeyvid/cloudflared:latest | SIGILL / SIGILL | Go | none: ZoeyVid/cloudflared is archived | not contacted |
@@ -34,8 +34,9 @@ the user approves the exact text; the user posts by hand.
 | cyrilix/argocd:1.2.3 | SIGSEGV / SIGSEGV | whole Debian base is ARMv7 (842 files) | none: last pushed 2022; its likely source fork has issues turned off | not contacted |
 | trollin/docker:18.09.6 | exit 0 / SIGSEGV | ARMv7 Docker binaries | none: last pushed 2019, no public source found | not contacted |
 
-New issues: 11. Comments on existing threads: 2. No public channel: 4. No
-longer needed: 2 (one dropped arm/v6, one deprecated). (22 images; faucet's and certbot's and HashiCorp's are two
+New issues: 11. Covered by an earlier report: 5 images (HashiCorp 2, certbot 2,
+pi.alert 1; their names can go in a later follow-up). No public channel: 4.
+No longer needed: 1 (dropped arm/v6). Only the 11 issues below are to be sent. (22 images; faucet's and certbot's and HashiCorp's are two
 images each.)
 
 ---
@@ -425,31 +426,3 @@ images each.)
 >
 > I plan to publish the study on 2026-12-18, and it may name affected images; I'd like to say whether
 > this one is fixed by then. No reply is needed. I'm happy to test a new build on the board.
-
----
-
-# Drafts: comments on existing threads
-
-## hashicorp/actions-docker-build#129 (comment)
-
-> Two more HashiCorp images with the same cause turned up in a later round of
-> board tests, in case it's useful:
->
->   - **`hashicorppreview/consul-enterprise:latest`** (arm/v6 manifest `sha256:c5d6299aea25f4a36dd44b84ffee8df7b92cf41f806e96ac5045b2fb1680f69c`): `/bin/consul` is a Go binary built with `GOARM=7`. On the Pi Zero W, starting the image is killed by SIGILL, and so is `/bin/consul --version`, in 5 of 5 runs.
->   - **`hashicorp/nomad-autoscaler:0.4.4`** (arm/v6 manifest `sha256:23d51fc43d5ed565fd5d8ae18e51ad82c546488d705915dc8100b5e8066d09e9`): same result for `/bin/nomad-autoscaler`. This is an old tag; current releases (`latest`) publish only amd64 and arm64, so nothing to do unless older tags matter.
->
-> Same fix as above. No reply needed.
-
-## certbot/certbot discussion #10831 (comment)
-
-> Two more of the DNS plugin images have the same problem, from a later round
-> of board tests; they come from the same Dockerfile, so the fix above covers
-> them:
->
->   - **`certbot/dns-dnsimple:latest`** (arm/v6 manifest `sha256:b566008127ca9a663b521bc36df8a631f8af253dfeb7109de5deda4ab5886c3b`)
->   - **`certbot/dns-ovh:latest`** (arm/v6 manifest `sha256:163199c397a385226cde5b474e8b85b0f1ea29668492099b811a59bfbf88c963`)
->
-> On a Raspberry Pi Zero W, starting either image is killed by SIGSEGV, and so
-> is `python3 -c "import charset_normalizer.cd"`, in 5 of 5 runs (the
-> `charset_normalizer` modules come from `musllinux_1_2_armv7l` wheels). No
-> reply needed.
