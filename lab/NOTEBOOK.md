@@ -2518,3 +2518,7 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   min). No piwheels, no glibc-linked files, no ARMv7 code in G6. H, T2, and
   T3 ok 5/5 on P2 and the Zero W (G6) and on P1 and the Zero 2 W (G7):
   **every prediction met.** Images removed from all machines.
+- 2026-11-24: with the user's OK, forked open-web-calendar to the study
+  account and pushed branch `fix-arm-v6` (commit d0626be477c7, no-reply
+  author): the tested 1.22 change, identical to `fix-1.22.patch`, plus the
+  changelog line. Pull request not opened yet (the user opens it).
