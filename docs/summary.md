@@ -176,7 +176,8 @@ to this study.
   more images confirmed broken by a later test had never been reported. On
   2026-11-24 I reported the ones with an active project to report to (10
   images, 9 projects); the rest were already covered, could not be reached,
-  or no longer use the label.
+  or no longer use the label. One project fixed its image the same morning,
+  and the fixed image works on the Pi Zero W.
 - **Google fixed libwebp.** I reported the bug to the libwebp project,
   Raspberry Pi, and Debian. Less than two days later, a Google engineer fixed the
   library's build. I built the fixed version and confirmed on the Pi Zero W

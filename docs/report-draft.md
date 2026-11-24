@@ -502,7 +502,9 @@ a claim audit on 2026-11-23 (`docs/claim-audit.md`). On 2026-11-24 I reported
 the first-round reports to the same maintainers (same build, same fix), 4 have
 no public channel (an archived repository, issues turned off, or no public
 source), 2 are in projects with no maintainer activity for over a year, and 1
-no longer publishes arm/v6.
+no longer publishes arm/v6. python_in_bottle's owner fixed its build the same
+day as suggested; the rebuilt image runs on the Zero W, 5 of 5
+(`lab/runs/2026-11-24-fixcheck-P4-1`).
 
 The images are public, but a list of broken ones is new information, so this
 report names no first-round image before its maintainers were told and given
