@@ -1,0 +1,28 @@
+{
+ "build": "G7",
+ "protocol_version": "1.22",
+ "image": "armv6study-owc:g7",
+ "platform": "linux/arm/v7",
+ "repo": "https://github.com/niccokunzmann/open-web-calendar",
+ "commit": "092437dbfa3df532c624f59f518d7739db124279",
+ "harness_commit": "fd3d428",
+ "docker_version": "29.10.0",
+ "buildx_version": "github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25",
+ "base": "python:3.14-alpine",
+ "base_digest_before": "sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67",
+ "checked_out": "092437dbfa3df532c624f59f518d7739db124279",
+ "dockerfile_sha256": "b82748dd06aa2d6c647af63619126f72031290ad61f5b49a0e16477adf61d5ba",
+ "started_utc": "2026-11-24T19:27:02.048838Z",
+ "wall_s": 1125.3,
+ "exit_code": 0,
+ "finished_utc": "2026-11-24T19:45:47.319724Z",
+ "context_removed": true,
+ "base_digest_after": "sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67",
+ "image_id": "sha256:0ddf127a510b11d170e76568c34b5b0283257c0651cee1e95ae3b9a8fd89aa6d",
+ "image_tar_sha256": "169a62cb3f67a4405e10e21262f48b59ae6d311ac5a707b2df6d0dd9c66070a7",
+ "image_ids": [
+  "sha256:0ddf127a510b11d170e76568c34b5b0283257c0651cee1e95ae3b9a8fd89aa6d",
+  "sha256:53dd0aabb79a7afb0165915004a9ec8bd689027d715379ca5f91bbadc991f887",
+  "sha256:bf3ebba0d2f4265d425eb239db7872c717393c1d3e2d56b4c970f48d1010e3cb"
+ ]
+}

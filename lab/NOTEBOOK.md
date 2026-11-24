@@ -2506,3 +2506,15 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   change (1.21's plus piwheels removed), built for amd64 (test check), arm/v6,
   and arm/v7, and run on P1 to P4 and the workstation. Draft 5544610, approved
   by the user ("Approve 1.22") before any build.
+- 18:08 UTC: a certbot collaborator asked on discussion #10831 what the study
+  is for and whether the crash belongs to charset-normalizer. Answering it
+  showed the post's fix was wrong (certbot installs with uv). Every posted
+  fix was then checked against its project's build files
+  (`outreach/fix-audit-2026-11-24.md`): 4 wrong (certbot, qd,
+  docker-crypto-miner, swarmpit), 1 incomplete (open-web-calendar), none
+  corrected yet.
+- 19:23 to 20:32 UTC: protocol 1.22 run (`lab/owc/results-1.22.md`). GX
+  checked the tests (all ok), then G6 and G7 built in parallel (39 and 19
+  min). No piwheels, no glibc-linked files, no ARMv7 code in G6. H, T2, and
+  T3 ok 5/5 on P2 and the Zero W (G6) and on P1 and the Zero 2 W (G7):
+  **every prediction met.** Images removed from all machines.

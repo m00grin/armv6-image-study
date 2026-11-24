@@ -1,0 +1,1622 @@
+{
+ "test": "A",
+ "protocol_version": "1.22",
+ "image": "armv6study-owc:gx",
+ "checked_utc": "2026-11-24T19:24:19.241224Z",
+ "counts": {
+  "wrong-arch": 133
+ },
+ "dist_wheel_tags": {
+  "PySocks-1.7.1": [
+   "py3-none-any"
+  ],
+  "annotated_doc-0.0.7": [
+   "py3-none-any"
+  ],
+  "attrs-26.1.0": [
+   "py3-none-any"
+  ],
+  "bcrypt-5.0.0": [
+   "cp39-abi3-musllinux_1_2_x86_64"
+  ],
+  "beautifulsoup4-4.14.3": [
+   "py3-none-any"
+  ],
+  "blinker-1.9.0": [
+   "py3-none-any"
+  ],
+  "caldav-1.5.0": [
+   "py3-none-any"
+  ],
+  "cattrs-25.2.0": [
+   "py3-none-any"
+  ],
+  "certifi-2026.4.22": [
+   "py3-none-any"
+  ],
+  "cffi-2.0.0": [
+   "cp314-cp314-musllinux_1_2_x86_64"
+  ],
+  "charset_normalizer-3.4.9": [
+   "cp314-cp314-musllinux_1_2_x86_64"
+  ],
+  "click-8.4.2": [
+   "py3-none-any"
+  ],
+  "cryptography-48.0.1": [
+   "cp311-abi3-musllinux_1_2_x86_64"
+  ],
+  "flask-3.1.3": [
+   "py3-none-any"
+  ],
+  "flask_allowed_hosts-1.2.0": [
+   "py3-none-any"
+  ],
+  "gunicorn-25.3.0": [
+   "py3-none-any"
+  ],
+  "icalendar-7.1.0": [
+   "py3-none-any"
+  ],
+  "icalendar_compatibility-0.1.4": [
+   "py3-none-any"
+  ],
+  "idna-3.15": [
+   "py3-none-any"
+  ],
+  "itsdangerous-2.2.0": [
+   "py3-none-any"
+  ],
+  "jinja2-3.1.6": [
+   "py3-none-any"
+  ],
+  "lxml-6.1.1": [
+   "cp314-cp314-musllinux_1_2_x86_64"
+  ],
+  "lxml_html_clean-0.4.5": [
+   "py3-none-any"
+  ],
+  "markdown_it_py-4.2.0": [
+   "py3-none-any"
+  ],
+  "markupsafe-3.0.3": [
+   "cp314-cp314-musllinux_1_2_x86_64"
+  ],
+  "mdurl-0.1.2": [
+   "py3-none-any"
+  ],
+  "mergecal-0.5.0": [
+   "py3-none-any"
+  ],
+  "packaging-26.2": [
+   "py3-none-any"
+  ],
+  "pip-26.3": [
+   "py3-none-any"
+  ],
+  "platformdirs-4.9.6": [
+   "py3-none-any"
+  ],
+  "pycparser-3.0": [
+   "py3-none-any"
+  ],
+  "pygments-2.20.0": [
+   "py3-none-any"
+  ],
+  "python_dateutil-2.9.0.post0": [
+   "py2-none-any",
+   "py3-none-any"
+  ],
+  "pytz-2026.1.post1": [
+   "py2-none-any",
+   "py3-none-any"
+  ],
+  "pyyaml-6.0.3": [
+   "cp314-cp314-musllinux_1_2_x86_64"
+  ],
+  "recurring_ical_events-3.8.2": [
+   "py3-none-any"
+  ],
+  "requests-2.33.1": [
+   "py3-none-any"
+  ],
+  "requests_cache-1.3.2": [
+   "py3-none-any"
+  ],
+  "rich-15.0.0": [
+   "py3-none-any"
+  ],
+  "shellingham-1.5.4": [
+   "py2-none-any",
+   "py3-none-any"
+  ],
+  "six-1.17.0": [
+   "py2-none-any",
+   "py3-none-any"
+  ],
+  "soupsieve-2.8.4": [
+   "py3-none-any"
+  ],
+  "typer-0.25.1": [
+   "py3-none-any"
+  ],
+  "typing_extensions-4.13.2": [
+   "py3-none-any"
+  ],
+  "tzdata-2026.2": [
+   "py2-none-any",
+   "py3-none-any"
+  ],
+  "url_normalize-3.0.0": [
+   "py3-none-any"
+  ],
+  "urllib3-2.4.0": [
+   "py3-none-any"
+  ],
+  "vobject-0.9.9": [
+   "py2-none-any",
+   "py3-none-any"
+  ],
+  "werkzeug-3.1.8": [
+   "py3-none-any"
+  ],
+  "x_wr_timezone-2.0.1": [
+   "py3-none-any"
+  ]
+ },
+ "not_compatible": [
+  {
+   "path": "bin/busybox",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "lib/ld-musl-x86_64.so.1",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "sbin/apk",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/bin/c_rehash",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/bin/getconf",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/bin/getent",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/bin/iconv",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/bin/openssl",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/bin/scanelf",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/bin/ssl_client",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/bin/xsltproc",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/lib/engines-3/afalg.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/lib/engines-3/capi.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/lib/engines-3/loader_attic.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/lib/engines-3/padlock.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/lib/libapk.so.3.0.0",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/lib/libbz2.so.1.0.8",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/lib/libcrypto.so.3",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/lib/libexslt.so.0.8.24",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/lib/libffi.so.8.5.1",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/lib/libgdbm.so.6.0.0",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/lib/libgdbm_compat.so.4.0.0",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/lib/liblzma.so.5.8.4",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/lib/libncursesw.so.6.6",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/lib/libpanelw.so.6.6",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/lib/libreadline.so.8.3",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/lib/libsqlite3.so.3.53.4",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/lib/libssl.so.3",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/lib/libuuid.so.1.3.0",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/lib/libxml2.so.2.13.9",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/lib/libxslt.so.1.1.43",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/lib/libz.so.1.4",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/lib/libzstd.so.1.5.7",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/lib/ossl-modules/legacy.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/bin/python3.14",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/libpython3.14.so.1.0",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/libpython3.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/config-3.14-x86_64-linux-musl/python.o",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_asyncio.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_bisect.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_blake2.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_codecs_cn.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_codecs_hk.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_codecs_iso2022.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_codecs_jp.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_codecs_kr.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_codecs_tw.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_csv.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_ctypes.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_ctypes_test.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_curses.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_curses_panel.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_dbm.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_decimal.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_elementtree.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_gdbm.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_heapq.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_hmac.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_interpchannels.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_interpqueues.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_interpreters.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_json.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_lsprof.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_md5.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_multibytecodec.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_multiprocessing.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_pickle.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_posixshmem.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_posixsubprocess.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_queue.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_random.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_remote_debugging.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_sha1.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_sha2.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_sha3.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_socket.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_sqlite3.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_ssl.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_statistics.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_struct.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_testbuffer.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_testcapi.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_testclinic.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_testclinic_limited.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_testimportmultiple.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_testinternalcapi.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_testlimitedcapi.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_testmultiphase.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_testsinglephase.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_tkinter.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_uuid.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_xxtestfuzz.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_zoneinfo.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/array.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/binascii.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/cmath.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/fcntl.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/grp.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/math.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/mmap.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/pyexpat.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/readline.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/resource.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/select.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/syslog.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/termios.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/unicodedata.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/xxlimited.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/xxlimited_35.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/xxsubtype.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/lib-dynload/zlib.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  },
+  {
+   "path": "usr/local/lib/python3.14/site-packages/_cffi_backend.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": "cffi-2.0.0",
+   "wheel_tags": [
+    "cp314-cp314-musllinux_1_2_x86_64"
+   ]
+  },
+  {
+   "path": "usr/local/lib/python3.14/site-packages/ada92cb5d92a588d1b93__mypyc.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": "charset_normalizer-3.4.9",
+   "wheel_tags": [
+    "cp314-cp314-musllinux_1_2_x86_64"
+   ]
+  },
+  {
+   "path": "usr/local/lib/python3.14/site-packages/bcrypt.libs/libgcc_s-0cd532bd.so.1",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": "bcrypt-5.0.0",
+   "wheel_tags": [
+    "cp39-abi3-musllinux_1_2_x86_64"
+   ]
+  },
+  {
+   "path": "usr/local/lib/python3.14/site-packages/bcrypt/_bcrypt.abi3.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": "bcrypt-5.0.0",
+   "wheel_tags": [
+    "cp39-abi3-musllinux_1_2_x86_64"
+   ]
+  },
+  {
+   "path": "usr/local/lib/python3.14/site-packages/charset_normalizer/cd.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": "charset_normalizer-3.4.9",
+   "wheel_tags": [
+    "cp314-cp314-musllinux_1_2_x86_64"
+   ]
+  },
+  {
+   "path": "usr/local/lib/python3.14/site-packages/charset_normalizer/md.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": "charset_normalizer-3.4.9",
+   "wheel_tags": [
+    "cp314-cp314-musllinux_1_2_x86_64"
+   ]
+  },
+  {
+   "path": "usr/local/lib/python3.14/site-packages/cryptography.libs/libgcc_s-0cd532bd.so.1",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": "cryptography-48.0.1",
+   "wheel_tags": [
+    "cp311-abi3-musllinux_1_2_x86_64"
+   ]
+  },
+  {
+   "path": "usr/local/lib/python3.14/site-packages/cryptography/hazmat/bindings/_rust.abi3.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": "cryptography-48.0.1",
+   "wheel_tags": [
+    "cp311-abi3-musllinux_1_2_x86_64"
+   ]
+  },
+  {
+   "path": "usr/local/lib/python3.14/site-packages/lxml/_elementpath.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": "lxml-6.1.1",
+   "wheel_tags": [
+    "cp314-cp314-musllinux_1_2_x86_64"
+   ]
+  },
+  {
+   "path": "usr/local/lib/python3.14/site-packages/lxml/builder.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": "lxml-6.1.1",
+   "wheel_tags": [
+    "cp314-cp314-musllinux_1_2_x86_64"
+   ]
+  },
+  {
+   "path": "usr/local/lib/python3.14/site-packages/lxml/etree.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": "lxml-6.1.1",
+   "wheel_tags": [
+    "cp314-cp314-musllinux_1_2_x86_64"
+   ]
+  },
+  {
+   "path": "usr/local/lib/python3.14/site-packages/lxml/html/_difflib.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": "lxml-6.1.1",
+   "wheel_tags": [
+    "cp314-cp314-musllinux_1_2_x86_64"
+   ]
+  },
+  {
+   "path": "usr/local/lib/python3.14/site-packages/lxml/html/diff.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": "lxml-6.1.1",
+   "wheel_tags": [
+    "cp314-cp314-musllinux_1_2_x86_64"
+   ]
+  },
+  {
+   "path": "usr/local/lib/python3.14/site-packages/lxml/objectify.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": "lxml-6.1.1",
+   "wheel_tags": [
+    "cp314-cp314-musllinux_1_2_x86_64"
+   ]
+  },
+  {
+   "path": "usr/local/lib/python3.14/site-packages/lxml/sax.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": "lxml-6.1.1",
+   "wheel_tags": [
+    "cp314-cp314-musllinux_1_2_x86_64"
+   ]
+  },
+  {
+   "path": "usr/local/lib/python3.14/site-packages/markupsafe/_speedups.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": "markupsafe-3.0.3",
+   "wheel_tags": [
+    "cp314-cp314-musllinux_1_2_x86_64"
+   ]
+  },
+  {
+   "path": "usr/local/lib/python3.14/site-packages/yaml/_yaml.cpython-314-x86_64-linux-musl.so",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": "pyyaml-6.0.3",
+   "wheel_tags": [
+    "cp314-cp314-musllinux_1_2_x86_64"
+   ]
+  },
+  {
+   "path": "usr/sbin/update-ca-certificates",
+   "verdict": "wrong-arch",
+   "reasons": [
+    "machine=x86_64 class=64"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  }
+ ],
+ "elf_files": 133,
+ "installed_platform_not_built_here": {
+  "bcrypt-5.0.0": [
+   "cp39-abi3-musllinux_1_2_x86_64"
+  ],
+  "cffi-2.0.0": [
+   "cp314-cp314-musllinux_1_2_x86_64"
+  ],
+  "charset_normalizer-3.4.9": [
+   "cp314-cp314-musllinux_1_2_x86_64"
+  ],
+  "cryptography-48.0.1": [
+   "cp311-abi3-musllinux_1_2_x86_64"
+  ],
+  "lxml-6.1.1": [
+   "cp314-cp314-musllinux_1_2_x86_64"
+  ],
+  "markupsafe-3.0.3": [
+   "cp314-cp314-musllinux_1_2_x86_64"
+  ],
+  "pyyaml-6.0.3": [
+   "cp314-cp314-musllinux_1_2_x86_64"
+  ]
+ },
+ "wheels_created_in_build": [],
+ "wheels_downloaded": [
+  "PySocks-1.7.1-py3-none-any.whl",
+  "annotated_doc-0.0.7-py3-none-any.whl",
+  "attrs-26.1.0-py3-none-any.whl",
+  "bcrypt-5.0.0-cp39-abi3-musllinux_1_2_x86_64.whl",
+  "beautifulsoup4-4.14.3-py3-none-any.whl",
+  "blinker-1.9.0-py3-none-any.whl",
+  "caldav-1.5.0-py3-none-any.whl",
+  "cattrs-25.2.0-py3-none-any.whl",
+  "certifi-2026.4.22-py3-none-any.whl",
+  "cffi-2.0.0-cp314-cp314-musllinux_1_2_x86_64.whl",
+  "charset_normalizer-3.4.9-cp314-cp314-musllinux_1_2_x86_64.whl",
+  "click-8.4.2-py3-none-any.whl",
+  "cryptography-48.0.1-cp311-abi3-musllinux_1_2_x86_64.whl",
+  "flask-3.1.3-py3-none-any.whl",
+  "flask_allowed_hosts-1.2.0-py3-none-any.whl",
+  "gunicorn-25.3.0-py3-none-any.whl",
+  "icalendar-7.1.0-py3-none-any.whl",
+  "icalendar_compatibility-0.1.4-py3-none-any.whl",
+  "idna-3.15-py3-none-any.whl",
+  "itsdangerous-2.2.0-py3-none-any.whl",
+  "jinja2-3.1.6-py3-none-any.whl",
+  "lxml-6.1.1-cp314-cp314-musllinux_1_2_x86_64.whl",
+  "lxml_html_clean-0.4.5-py3-none-any.whl",
+  "markdown_it_py-4.2.0-py3-none-any.whl",
+  "markupsafe-3.0.3-cp314-cp314-musllinux_1_2_x86_64.whl",
+  "mdurl-0.1.2-py3-none-any.whl",
+  "mergecal-0.5.0-py3-none-any.whl",
+  "packaging-26.2-py3-none-any.whl",
+  "pip-26.3-py3-none-any.whl",
+  "platformdirs-4.9.6-py3-none-any.whl",
+  "pycparser-3.0-py3-none-any.whl",
+  "pygments-2.20.0-py3-none-any.whl",
+  "python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+  "pytz-2026.1.post1-py2.py3-none-any.whl",
+  "pyyaml-6.0.3-cp314-cp314-musllinux_1_2_x86_64.whl",
+  "recurring_ical_events-3.8.2-py3-none-any.whl",
+  "requests-2.33.1-py3-none-any.whl",
+  "requests_cache-1.3.2-py3-none-any.whl",
+  "rich-15.0.0-py3-none-any.whl",
+  "shellingham-1.5.4-py2.py3-none-any.whl",
+  "six-1.17.0-py2.py3-none-any.whl",
+  "soupsieve-2.8.4-py3-none-any.whl",
+  "typer-0.25.1-py3-none-any.whl",
+  "typing_extensions-4.13.2-py3-none-any.whl",
+  "tzdata-2026.2-py2.py3-none-any.whl",
+  "url_normalize-3.0.0-py3-none-any.whl",
+  "urllib3-2.4.0-py3-none-any.whl",
+  "vobject-0.9.9-py2.py3-none-any.whl",
+  "werkzeug-3.1.8-py3-none-any.whl",
+  "x_wr_timezone-2.0.1-py3-none-any.whl"
+ ],
+ "platform_wheels_downloaded": [
+  "bcrypt-5.0.0-cp39-abi3-musllinux_1_2_x86_64.whl",
+  "cffi-2.0.0-cp314-cp314-musllinux_1_2_x86_64.whl",
+  "charset_normalizer-3.4.9-cp314-cp314-musllinux_1_2_x86_64.whl",
+  "cryptography-48.0.1-cp311-abi3-musllinux_1_2_x86_64.whl",
+  "lxml-6.1.1-cp314-cp314-musllinux_1_2_x86_64.whl",
+  "markupsafe-3.0.3-cp314-cp314-musllinux_1_2_x86_64.whl",
+  "pyyaml-6.0.3-cp314-cp314-musllinux_1_2_x86_64.whl"
+ ],
+ "piwheels_in_log": 0,
+ "glibc_linked": [],
+ "elf_files_checked": 133
+}

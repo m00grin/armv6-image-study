@@ -1,0 +1,397 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.47kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.14-alpine
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 437B done
+#3 DONE 0.0s
+
+#4 [ 1/12] FROM docker.io/library/python:3.14-alpine@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67
+#4 resolve docker.io/library/python:3.14-alpine@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67 0.0s done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 9.22MB 0.1s done
+#5 DONE 0.2s
+
+#4 [ 1/12] FROM docker.io/library/python:3.14-alpine@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67
+#4 sha256:5da6ff3e4107418584b9156e8469d812884f9ff3c9f1dbcb3d4b79ff7ce798d0 249B / 249B 0.1s done
+#4 sha256:eb9d00dab5cb6a79ffd6193e5f542d01cf6cc3b5c0b67af50eb6b07449cb5ef3 0B / 12.79MB 0.2s
+#4 sha256:105784b70e7299cc8f503a69f6621c0b354354e51f028fbc5d56d3220d057bc7 412.38kB / 412.38kB 0.2s done
+#4 sha256:eb9d00dab5cb6a79ffd6193e5f542d01cf6cc3b5c0b67af50eb6b07449cb5ef3 12.79MB / 12.79MB 0.3s done
+#4 extracting sha256:105784b70e7299cc8f503a69f6621c0b354354e51f028fbc5d56d3220d057bc7 0.1s done
+#4 DONE 0.5s
+
+#4 [ 1/12] FROM docker.io/library/python:3.14-alpine@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67
+#4 extracting sha256:eb9d00dab5cb6a79ffd6193e5f542d01cf6cc3b5c0b67af50eb6b07449cb5ef3
+#4 extracting sha256:eb9d00dab5cb6a79ffd6193e5f542d01cf6cc3b5c0b67af50eb6b07449cb5ef3 0.3s done
+#4 DONE 0.8s
+
+#4 [ 1/12] FROM docker.io/library/python:3.14-alpine@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67
+#4 extracting sha256:5da6ff3e4107418584b9156e8469d812884f9ff3c9f1dbcb3d4b79ff7ce798d0 0.0s done
+#4 DONE 0.8s
+
+#6 [ 2/12] COPY LICENSE .
+#6 DONE 0.1s
+
+#7 [ 3/12] COPY LICENSES .
+#7 DONE 0.1s
+
+#8 [ 4/12] COPY REUSE.toml .
+#8 DONE 0.1s
+
+#9 [ 5/12] RUN mkdir /app
+#9 DONE 0.2s
+
+#10 [ 6/12] WORKDIR /app
+#10 DONE 0.1s
+
+#11 [ 7/12] COPY docker/start-service.sh .
+#11 DONE 0.1s
+
+#12 [ 8/12] COPY docker/constraints.txt .
+#12 DONE 0.1s
+
+#13 [ 9/12] COPY requirements/base.txt requirements.txt
+#13 DONE 0.1s
+
+#14 [10/12] COPY pyproject.toml .
+#14 DONE 0.1s
+
+#15 [11/12] RUN apk add --no-cache cargo gcc libc-dev libffi libffi-dev libxml2 libxml2-dev libxslt  && apk add --no-cache libxslt-dev openssl openssl-dev python3-dev rust  && pip install --upgrade --no-cache-dir pip  && if [ "v7" = "v6" ]; then export PIP_NO_BINARY=lxml,charset-normalizer; fi  && pip install --upgrade --no-cache-dir -r requirements.txt  && apk del libxslt-dev libxml2-dev gcc libc-dev python3-dev libffi-dev openssl-dev rust cargo
+#15 1.697 ( 1/35) Upgrading libffi (3.5.2-r1 -> 3.8.1-r0)
+#15 1.709 ( 2/35) Upgrading zlib (1.3.2-r1 -> 1.4-r0)
+#15 1.718 ( 3/35) Installing jansson (2.15.0-r0)
+#15 1.730 ( 4/35) Installing libstdc++ (15.2.0-r5)
+#15 1.778 ( 5/35) Installing binutils (2.45.1-r1)
+#15 1.944 ( 6/35) Installing libgcc-static (15.2.0-r5)
+#15 1.956 ( 7/35) Installing libgomp (15.2.0-r5)
+#15 1.971 ( 8/35) Installing libatomic (15.2.0-r5)
+#15 1.983 ( 9/35) Installing gmp (6.3.0-r4)
+#15 1.998 (10/35) Installing isl26 (0.26-r2)
+#15 2.038 (11/35) Installing mpfr4 (4.2.2-r0)
+#15 2.066 (12/35) Installing mpc1 (1.3.1-r1)
+#15 2.090 (13/35) Installing gcc (15.2.0-r5)
+#15 4.043 (14/35) Installing musl-dev (1.2.6-r3)
+#15 4.215 (15/35) Installing libxml2 (2.13.9-r3)
+#15 4.246 (16/35) Installing llvm22-libs (22.1.3-r1)
+#15 7.076 (17/35) Installing rust (1.96.1-r0)
+#15 10.14 (18/35) Installing brotli-libs (1.2.1-r0)
+#15 10.16 (19/35) Installing c-ares (1.34.9-r0)
+#15 10.17 (20/35) Installing libunistring (1.4.2-r0)
+#15 10.21 (21/35) Installing libidn2 (2.3.8-r0)
+#15 10.23 (22/35) Installing nghttp2-libs (1.70.0-r0)
+#15 10.24 (23/35) Installing libpsl (0.21.5-r3)
+#15 10.25 (24/35) Installing libcurl (8.23.0-r0)
+#15 10.27 (25/35) Installing libssh2 (1.11.1-r4)
+#15 10.28 (26/35) Installing cargo (1.96.1-r0)
+#15 10.66 (27/35) Installing linux-headers (7.0.0-r1)
+#15 10.92 (28/35) Installing pkgconf (2.5.1-r0)
+#15 10.93 (29/35) Installing libffi-dev (3.8.1-r0)
+#15 10.94 (30/35) Installing zlib-dev (1.4-r0)
+#15 10.95 (31/35) Installing xz (5.8.4-r0)
+#15 10.96 (32/35) Installing xz-dev (5.8.4-r0)
+#15 10.98 (33/35) Installing libxml2-utils (2.13.9-r3)
+#15 10.98 (34/35) Installing libxml2-dev (2.13.9-r3)
+#15 11.01 (35/35) Installing libxslt (1.1.43-r4)
+#15 11.02 Executing busybox-1.37.0-r31.trigger
+#15 11.09 OK: 428.3 MiB in 64 packages
+#15 12.71 ( 1/13) Upgrading libcrypto3 (3.5.9-r0 -> 3.5.9-r1)
+#15 12.81 ( 2/13) Upgrading libssl3 (3.5.9-r0 -> 3.5.9-r1)
+#15 12.83 ( 3/13) Installing libxslt-dev (1.1.43-r4)
+#15 12.85 ( 4/13) Installing openssl (3.5.9-r1)
+#15 12.87 ( 5/13) Installing openssl-dev (3.5.9-r1)
+#15 12.93 ( 6/13) Installing libexpat (2.10.0-r0)
+#15 12.94 ( 7/13) Installing mpdecimal (4.0.1-r0)
+#15 12.95 ( 8/13) Installing python3 (3.14.10-r2)
+#15 13.45 ( 9/13) Installing python3-ndbm (3.14.10-r3)
+#15 13.45 (10/13) Installing python3-pycache-pyc0 (3.14.10-r2)
+#15 13.78 (11/13) Installing pyc (3.14.10-r2)
+#15 13.78 (12/13) Installing python3-pyc (3.14.10-r2)
+#15 13.78 (13/13) Installing python3-dev (3.14.10-r2)
+#15 15.92 Executing busybox-1.37.0-r31.trigger
+#15 15.97 Executing ca-certificates-20261020-r0.trigger
+#15 16.26 OK: 555.6 MiB in 75 packages
+#15 36.89 Requirement already satisfied: pip in /usr/local/lib/python3.14/site-packages (26.2.2)
+#15 37.52 Collecting pip
+#15 37.73   Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+#15 37.79 Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+#15 37.96    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 69.4 MB/s  0:00:00
+#15 39.35 Installing collected packages: pip
+#15 39.35   Attempting uninstall: pip
+#15 39.38     Found existing installation: pip 26.2.2
+#15 39.74     Uninstalling pip-26.2.2:
+#15 40.54       Successfully uninstalled pip-26.2.2
+#15 55.12 Successfully installed pip-26.3
+#15 55.12 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#15 59.90 Collecting attrs==26.1.0 (from -r requirements.txt (line 8))
+#15 60.11   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+#15 60.54 Collecting bcrypt==5.0.0 (from -r requirements.txt (line 12))
+#15 60.57   Downloading bcrypt-5.0.0.tar.gz (25 kB)
+#15 60.68   Installing build dependencies: started
+#15 68.66   Installing build dependencies: finished with status 'done'
+#15 68.66   Getting requirements to build wheel: started
+#15 75.86   Getting requirements to build wheel: finished with status 'done'
+#15 75.87   Preparing metadata (pyproject.toml): started
+#15 78.04   Preparing metadata (pyproject.toml): finished with status 'done'
+#15 78.14 Collecting beautifulsoup4==4.14.3 (from -r requirements.txt (line 14))
+#15 78.16   Downloading beautifulsoup4-4.14.3-py3-none-any.whl.metadata (3.8 kB)
+#15 78.21 Collecting blinker==1.9.0 (from -r requirements.txt (line 16))
+#15 78.22   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#15 78.33 Collecting caldav==1.5.0 (from -r requirements.txt (line 18))
+#15 78.35   Downloading caldav-1.5.0-py3-none-any.whl.metadata (2.8 kB)
+#15 78.44 Collecting cattrs==25.2.0 (from -r requirements.txt (line 20))
+#15 78.46   Downloading cattrs-25.2.0-py3-none-any.whl.metadata (8.4 kB)
+#15 78.58 Collecting certifi==2026.4.22 (from -r requirements.txt (line 22))
+#15 78.59   Downloading certifi-2026.4.22-py3-none-any.whl.metadata (2.5 kB)
+#15 79.92 Collecting cffi==2.0.0 (from -r requirements.txt (line 24))
+#15 79.94   Downloading cffi-2.0.0.tar.gz (523 kB)
+#15 80.46   Installing build dependencies: started
+#15 85.91   Installing build dependencies: finished with status 'done'
+#15 85.92   Getting requirements to build wheel: started
+#15 94.05   Getting requirements to build wheel: finished with status 'done'
+#15 94.06   Preparing metadata (pyproject.toml): started
+#15 97.75   Preparing metadata (pyproject.toml): finished with status 'done'
+#15 99.42 Collecting charset-normalizer==3.4.9 (from -r requirements.txt (line 26))
+#15 99.53   Downloading charset_normalizer-3.4.9-cp314-cp314-musllinux_1_2_armv7l.whl.metadata (41 kB)
+#15 99.66 Collecting click==8.4.2 (from -r requirements.txt (line 28))
+#15 99.70   Downloading click-8.4.2-py3-none-any.whl.metadata (2.6 kB)
+#15 102.0 Collecting cryptography==48.0.1 (from -r requirements.txt (line 33))
+#15 102.0   Downloading cryptography-48.0.1.tar.gz (832 kB)
+#15 102.1      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 833.0/833.0 kB 50.5 MB/s  0:00:00
+#15 103.0   Installing build dependencies: started
+#15 180.6   Installing build dependencies: still running...
+#15 182.3   Installing build dependencies: finished with status 'done'
+#15 182.3   Getting requirements to build wheel: started
+#15 183.2   Getting requirements to build wheel: finished with status 'done'
+#15 183.3   Preparing metadata (pyproject.toml): started
+#15 191.4   Preparing metadata (pyproject.toml): finished with status 'done'
+#15 191.5 Collecting flask==3.1.3 (from -r requirements.txt (line 35))
+#15 191.5   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+#15 191.6 Collecting flask-allowed-hosts==1.2.0 (from -r requirements.txt (line 39))
+#15 191.6   Downloading flask_allowed_hosts-1.2.0-py3-none-any.whl.metadata (5.5 kB)
+#15 191.7 Collecting gunicorn==25.3.0 (from -r requirements.txt (line 41))
+#15 191.7   Downloading gunicorn-25.3.0-py3-none-any.whl.metadata (5.5 kB)
+#15 191.9 Collecting icalendar==7.1.0 (from -r requirements.txt (line 43))
+#15 191.9   Downloading icalendar-7.1.0-py3-none-any.whl.metadata (6.9 kB)
+#15 191.9 Collecting icalendar-compatibility==0.1.4 (from -r requirements.txt (line 51))
+#15 192.0   Downloading icalendar_compatibility-0.1.4-py3-none-any.whl.metadata (22 kB)
+#15 192.1 Collecting idna==3.15 (from -r requirements.txt (line 53))
+#15 192.1   Downloading idna-3.15-py3-none-any.whl.metadata (7.7 kB)
+#15 192.1 Collecting itsdangerous==2.2.0 (from -r requirements.txt (line 57))
+#15 192.1   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#15 192.2 Collecting jinja2==3.1.6 (from -r requirements.txt (line 59))
+#15 192.2   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#15 195.4 Collecting lxml==6.1.1 (from -r requirements.txt (line 61))
+#15 195.5   Downloading lxml-6.1.1-cp314-cp314-musllinux_1_2_armv7l.whl.metadata (3.5 kB)
+#15 195.6 Collecting lxml-html-clean==0.4.5 (from -r requirements.txt (line 66))
+#15 195.6   Downloading lxml_html_clean-0.4.5-py3-none-any.whl.metadata (2.4 kB)
+#15 195.7 Collecting markdown-it-py==4.2.0 (from -r requirements.txt (line 68))
+#15 195.7   Downloading markdown_it_py-4.2.0-py3-none-any.whl.metadata (7.4 kB)
+#15 196.4 Collecting markupsafe==3.0.3 (from -r requirements.txt (line 70))
+#15 196.4   Downloading markupsafe-3.0.3.tar.gz (80 kB)
+#15 196.5   Installing build dependencies: started
+#15 201.9   Installing build dependencies: finished with status 'done'
+#15 201.9   Getting requirements to build wheel: started
+#15 208.3   Getting requirements to build wheel: finished with status 'done'
+#15 208.3   Preparing metadata (pyproject.toml): started
+#15 210.4   Preparing metadata (pyproject.toml): finished with status 'done'
+#15 210.5 Collecting mdurl==0.1.2 (from -r requirements.txt (line 75))
+#15 210.5   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+#15 210.6 Collecting mergecal==0.5.0 (from -r requirements.txt (line 77))
+#15 210.6   Downloading mergecal-0.5.0-py3-none-any.whl.metadata (5.6 kB)
+#15 210.7 Collecting packaging==26.2 (from -r requirements.txt (line 79))
+#15 210.7   Downloading packaging-26.2-py3-none-any.whl.metadata (3.5 kB)
+#15 210.8 Collecting platformdirs==4.9.6 (from -r requirements.txt (line 81))
+#15 210.9   Downloading platformdirs-4.9.6-py3-none-any.whl.metadata (4.7 kB)
+#15 210.9 Collecting pycparser==3.0 (from -r requirements.txt (line 83))
+#15 210.9   Downloading pycparser-3.0-py3-none-any.whl.metadata (8.2 kB)
+#15 211.0 Collecting pygments==2.20.0 (from -r requirements.txt (line 85))
+#15 211.1   Downloading pygments-2.20.0-py3-none-any.whl.metadata (2.5 kB)
+#15 211.1 Collecting pysocks==1.7.1 (from -r requirements.txt (line 87))
+#15 211.1   Downloading PySocks-1.7.1-py3-none-any.whl.metadata (13 kB)
+#15 211.2 Collecting python-dateutil==2.9.0.post0 (from -r requirements.txt (line 89))
+#15 211.2   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+#15 211.6 Collecting pytz==2026.1.post1 (from -r requirements.txt (line 94))
+#15 211.6   Downloading pytz-2026.1.post1-py2.py3-none-any.whl.metadata (22 kB)
+#15 212.0 Collecting pyyaml==6.0.3 (from -r requirements.txt (line 96))
+#15 212.1   Downloading pyyaml-6.0.3.tar.gz (130 kB)
+#15 213.4   Installing build dependencies: started
+#15 223.6   Installing build dependencies: finished with status 'done'
+#15 223.6   Getting requirements to build wheel: started
+#15 250.7   Getting requirements to build wheel: finished with status 'done'
+#15 250.7   Preparing metadata (pyproject.toml): started
+#15 253.6   Preparing metadata (pyproject.toml): finished with status 'done'
+#15 253.7 Collecting recurring-ical-events==3.8.2 (from -r requirements.txt (line 98))
+#15 253.7   Downloading recurring_ical_events-3.8.2-py3-none-any.whl.metadata (4.5 kB)
+#15 253.9 Collecting requests==2.33.1 (from requests[socks]==2.33.1->-r requirements.txt (line 102))
+#15 253.9   Downloading requests-2.33.1-py3-none-any.whl.metadata (4.8 kB)
+#15 254.1 Collecting requests-cache==1.3.2 (from -r requirements.txt (line 107))
+#15 254.1   Downloading requests_cache-1.3.2-py3-none-any.whl.metadata (9.4 kB)
+#15 254.4 Collecting rich==15.0.0 (from -r requirements.txt (line 109))
+#15 254.4   Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+#15 254.5 Collecting shellingham==1.5.4 (from -r requirements.txt (line 113))
+#15 254.5   Downloading shellingham-1.5.4-py2.py3-none-any.whl.metadata (3.5 kB)
+#15 254.5 Collecting six==1.17.0 (from -r requirements.txt (line 115))
+#15 254.5   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+#15 254.6 Collecting soupsieve==2.8.4 (from -r requirements.txt (line 119))
+#15 254.7   Downloading soupsieve-2.8.4-py3-none-any.whl.metadata (4.6 kB)
+#15 254.8 Collecting typer==0.25.1 (from -r requirements.txt (line 121))
+#15 254.8   Downloading typer-0.25.1-py3-none-any.whl.metadata (15 kB)
+#15 254.9 Collecting typing-extensions==4.13.2 (from -r requirements.txt (line 123))
+#15 254.9   Downloading typing_extensions-4.13.2-py3-none-any.whl.metadata (3.0 kB)
+#15 255.0 Collecting tzdata==2026.2 (from -r requirements.txt (line 127))
+#15 255.1   Downloading tzdata-2026.2-py2.py3-none-any.whl.metadata (1.4 kB)
+#15 255.1 Collecting url-normalize==3.0.0 (from -r requirements.txt (line 132))
+#15 255.1   Downloading url_normalize-3.0.0-py3-none-any.whl.metadata (7.5 kB)
+#15 255.3 Collecting urllib3==2.4.0 (from -r requirements.txt (line 134))
+#15 255.3   Downloading urllib3-2.4.0-py3-none-any.whl.metadata (6.5 kB)
+#15 255.4 Collecting vobject==0.9.9 (from -r requirements.txt (line 138))
+#15 255.4   Downloading vobject-0.9.9-py2.py3-none-any.whl.metadata (1.8 kB)
+#15 255.5 Collecting werkzeug==3.1.8 (from -r requirements.txt (line 140))
+#15 255.5   Downloading werkzeug-3.1.8-py3-none-any.whl.metadata (4.0 kB)
+#15 255.6 Collecting x-wr-timezone==2.0.1 (from -r requirements.txt (line 142))
+#15 255.6   Downloading x_wr_timezone-2.0.1-py3-none-any.whl.metadata (10 kB)
+#15 255.9 Collecting annotated-doc>=0.0.2 (from typer==0.25.1->-r requirements.txt (line 121))
+#15 255.9   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#15 256.2 Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#15 256.2 Downloading beautifulsoup4-4.14.3-py3-none-any.whl (107 kB)
+#15 256.2 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#15 256.3 Downloading caldav-1.5.0-py3-none-any.whl (86 kB)
+#15 256.3 Downloading cattrs-25.2.0-py3-none-any.whl (70 kB)
+#15 256.3 Downloading certifi-2026.4.22-py3-none-any.whl (135 kB)
+#15 256.3 Downloading charset_normalizer-3.4.9-cp314-cp314-musllinux_1_2_armv7l.whl (207 kB)
+#15 256.3 Downloading click-8.4.2-py3-none-any.whl (119 kB)
+#15 256.3 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+#15 256.4 Downloading flask_allowed_hosts-1.2.0-py3-none-any.whl (7.8 kB)
+#15 256.4 Downloading gunicorn-25.3.0-py3-none-any.whl (208 kB)
+#15 256.4 Downloading icalendar-7.1.0-py3-none-any.whl (471 kB)
+#15 256.4 Downloading icalendar_compatibility-0.1.4-py3-none-any.whl (43 kB)
+#15 256.4 Downloading idna-3.15-py3-none-any.whl (72 kB)
+#15 256.4 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#15 256.5 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#15 256.5 Downloading lxml-6.1.1-cp314-cp314-musllinux_1_2_armv7l.whl (4.7 MB)
+#15 256.6    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 83.3 MB/s  0:00:00
+#15 256.6 Downloading lxml_html_clean-0.4.5-py3-none-any.whl (14 kB)
+#15 256.6 Downloading markdown_it_py-4.2.0-py3-none-any.whl (91 kB)
+#15 256.6 Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+#15 256.6 Downloading mergecal-0.5.0-py3-none-any.whl (17 kB)
+#15 256.6 Downloading typer-0.25.1-py3-none-any.whl (58 kB)
+#15 256.6 Downloading packaging-26.2-py3-none-any.whl (100 kB)
+#15 256.7 Downloading platformdirs-4.9.6-py3-none-any.whl (21 kB)
+#15 256.7 Downloading pycparser-3.0-py3-none-any.whl (48 kB)
+#15 256.7 Downloading pygments-2.20.0-py3-none-any.whl (1.2 MB)
+#15 256.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 84.2 MB/s  0:00:00
+#15 256.7 Downloading PySocks-1.7.1-py3-none-any.whl (16 kB)
+#15 256.7 Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+#15 256.8 Downloading pytz-2026.1.post1-py2.py3-none-any.whl (510 kB)
+#15 256.8 Downloading recurring_ical_events-3.8.2-py3-none-any.whl (241 kB)
+#15 256.8 Downloading x_wr_timezone-2.0.1-py3-none-any.whl (11 kB)
+#15 256.8 Downloading requests-2.33.1-py3-none-any.whl (64 kB)
+#15 256.8 Downloading urllib3-2.4.0-py3-none-any.whl (128 kB)
+#15 256.9 Downloading requests_cache-1.3.2-py3-none-any.whl (70 kB)
+#15 256.9 Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+#15 256.9 Downloading shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+#15 256.9 Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#15 256.9 Downloading soupsieve-2.8.4-py3-none-any.whl (37 kB)
+#15 256.9 Downloading typing_extensions-4.13.2-py3-none-any.whl (45 kB)
+#15 256.9 Downloading tzdata-2026.2-py2.py3-none-any.whl (349 kB)
+#15 257.0 Downloading url_normalize-3.0.0-py3-none-any.whl (16 kB)
+#15 257.0 Downloading vobject-0.9.9-py2.py3-none-any.whl (47 kB)
+#15 257.0 Downloading werkzeug-3.1.8-py3-none-any.whl (226 kB)
+#15 257.0 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#15 258.3 Building wheels for collected packages: bcrypt, cffi, cryptography, markupsafe, pyyaml
+#15 258.3   Building wheel for bcrypt (pyproject.toml): started
+#15 330.1   Building wheel for bcrypt (pyproject.toml): still running...
+#15 420.8   Building wheel for bcrypt (pyproject.toml): still running...
+#15 472.9   Building wheel for bcrypt (pyproject.toml): finished with status 'done'
+#15 472.9   Created wheel for bcrypt: filename=bcrypt-5.0.0-cp314-cp314-linux_armv7l.whl size=256617 sha256=8dc5c69729c661b30e0496eb207bffa1629b281291f41cea0a5a04fee0bb76c2
+#15 472.9   Stored in directory: /tmp/pip-ephem-wheel-cache-30vflkf8/wheels/12/ff/ba/fd520015331d11df9dfe57234f946e25fd7a86b6ef88ba8bf8
+#15 472.9   Building wheel for cffi (pyproject.toml): started
+#15 522.7   Building wheel for cffi (pyproject.toml): finished with status 'done'
+#15 522.8   Created wheel for cffi: filename=cffi-2.0.0-cp314-cp314-linux_armv7l.whl size=472887 sha256=18a8331c56ac3af11228447f5403bbefb9497927b2e84c817fd8acb764e4b5a1
+#15 522.8   Stored in directory: /tmp/pip-ephem-wheel-cache-30vflkf8/wheels/0e/2a/66/5c25de4415d8a23adef828929edc0af2935a79e66fbe720c90
+#15 522.8   Building wheel for cryptography (pyproject.toml): started
+#15 614.9   Building wheel for cryptography (pyproject.toml): still running...
+#15 677.2   Building wheel for cryptography (pyproject.toml): still running...
+#15 763.3   Building wheel for cryptography (pyproject.toml): still running...
+#15 1048.7   Building wheel for cryptography (pyproject.toml): still running...
+#15 1049.9   Building wheel for cryptography (pyproject.toml): finished with status 'done'
+#15 1050.0   Created wheel for cryptography: filename=cryptography-48.0.1-cp314-abi3-linux_armv7l.whl size=1971392 sha256=de263eb5fcf96602a59880de5bd502ed17638ca0f104bd78ec7cd113b3ca1511
+#15 1050.0   Stored in directory: /tmp/pip-ephem-wheel-cache-30vflkf8/wheels/e3/fa/e9/094a432bbf662bb893214edfeb7d78a9c9746e895b695c3982
+#15 1050.0   Building wheel for markupsafe (pyproject.toml): started
+#15 1060.1   Building wheel for markupsafe (pyproject.toml): finished with status 'done'
+#15 1060.1   Created wheel for markupsafe: filename=markupsafe-3.0.3-cp314-cp314-linux_armv7l.whl size=22062 sha256=4337c1ce3e775d2ec6a95b63c38a3766345348d7b09d6c736f343333c5e3d6cf
+#15 1060.1   Stored in directory: /tmp/pip-ephem-wheel-cache-30vflkf8/wheels/59/98/64/49aa38bd164ca08148b53713f16e0625a783374a14974c4040
+#15 1060.2   Building wheel for pyyaml (pyproject.toml): started
+#15 1066.5   Building wheel for pyyaml (pyproject.toml): finished with status 'done'
+#15 1066.6   Created wheel for pyyaml: filename=pyyaml-6.0.3-cp314-cp314-linux_armv7l.whl size=45464 sha256=0f5b1a8d24410baba44d10c3650f13651716cf6fea9833bf6d467dc1db288bdd
+#15 1066.6   Stored in directory: /tmp/pip-ephem-wheel-cache-30vflkf8/wheels/5c/15/7e/fe0ae6dcc91614d09e03950315089c18fc7cb20913d1334f2b
+#15 1066.6 Successfully built bcrypt cffi cryptography markupsafe pyyaml
+#15 1067.7 Installing collected packages: pytz, urllib3, tzdata, typing-extensions, soupsieve, six, shellingham, pyyaml, pysocks, pygments, pycparser, platformdirs, packaging, mdurl, markupsafe, lxml, itsdangerous, idna, click, charset-normalizer, certifi, blinker, bcrypt, attrs, annotated-doc, werkzeug, url-normalize, requests, python-dateutil, markdown-it-py, lxml-html-clean, jinja2, gunicorn, cffi, cattrs, beautifulsoup4, vobject, rich, requests-cache, icalendar, flask, cryptography, x-wr-timezone, typer, icalendar-compatibility, flask-allowed-hosts, recurring-ical-events, mergecal, caldav
+#15 1114.9 
+#15 1115.0 Successfully installed annotated-doc-0.0.7 attrs-26.1.0 bcrypt-5.0.0 beautifulsoup4-4.14.3 blinker-1.9.0 caldav-1.5.0 cattrs-25.2.0 certifi-2026.4.22 cffi-2.0.0 charset-normalizer-3.4.9 click-8.4.2 cryptography-48.0.1 flask-3.1.3 flask-allowed-hosts-1.2.0 gunicorn-25.3.0 icalendar-7.1.0 icalendar-compatibility-0.1.4 idna-3.15 itsdangerous-2.2.0 jinja2-3.1.6 lxml-6.1.1 lxml-html-clean-0.4.5 markdown-it-py-4.2.0 markupsafe-3.0.3 mdurl-0.1.2 mergecal-0.5.0 packaging-26.2 platformdirs-4.9.6 pycparser-3.0 pygments-2.20.0 pysocks-1.7.1 python-dateutil-2.9.0.post0 pytz-2026.1.post1 pyyaml-6.0.3 recurring-ical-events-3.8.2 requests-2.33.1 requests-cache-1.3.2 rich-15.0.0 shellingham-1.5.4 six-1.17.0 soupsieve-2.8.4 typer-0.25.1 typing-extensions-4.13.2 tzdata-2026.2 url-normalize-3.0.0 urllib3-2.4.0 vobject-0.9.9 werkzeug-3.1.8 x-wr-timezone-2.0.1
+#15 1115.0 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#15 1117.7 ( 1/41) Purging cargo (1.96.1-r0)
+#15 1117.7 ( 2/41) Purging rust (1.96.1-r0)
+#15 1117.7 ( 3/41) Purging gcc (15.2.0-r5)
+#15 1117.7 ( 4/41) Purging binutils (2.45.1-r1)
+#15 1117.7 ( 5/41) Purging libgcc-static (15.2.0-r5)
+#15 1117.7 ( 6/41) Purging libatomic (15.2.0-r5)
+#15 1117.7 ( 7/41) Purging libgomp (15.2.0-r5)
+#15 1117.7 ( 8/41) Purging musl-dev (1.2.6-r3)
+#15 1117.7 ( 9/41) Purging isl26 (0.26-r2)
+#15 1117.7 (10/41) Purging jansson (2.15.0-r0)
+#15 1117.7 (11/41) Purging libcurl (8.23.0-r0)
+#15 1117.7 (12/41) Purging libffi-dev (3.8.1-r0)
+#15 1117.7 (13/41) Purging linux-headers (7.0.0-r1)
+#15 1117.8 (14/41) Purging libpsl (0.21.5-r3)
+#15 1117.8 (15/41) Purging libssh2 (1.11.1-r4)
+#15 1117.8 (16/41) Purging libxslt-dev (1.1.43-r4)
+#15 1117.8 (17/41) Purging llvm22-libs (22.1.3-r1)
+#15 1117.8 (18/41) Purging mpc1 (1.3.1-r1)
+#15 1117.8 (19/41) Purging mpfr4 (4.2.2-r0)
+#15 1117.8 (20/41) Purging nghttp2-libs (1.70.0-r0)
+#15 1117.8 (21/41) Purging openssl-dev (3.5.9-r1)
+#15 1117.8 (22/41) Purging python3-dev (3.14.10-r2)
+#15 1117.8 (23/41) Purging python3-ndbm (3.14.10-r3)
+#15 1117.8 (24/41) Purging python3-pyc (3.14.10-r2)
+#15 1117.8 (25/41) Purging python3-pycache-pyc0 (3.14.10-r2)
+#15 1117.8 (26/41) Purging pyc (3.14.10-r2)
+#15 1117.8 (27/41) Purging python3 (3.14.10-r2)
+#15 1117.8 (28/41) Purging brotli-libs (1.2.1-r0)
+#15 1117.8 (29/41) Purging c-ares (1.34.9-r0)
+#15 1117.8 (30/41) Purging gmp (6.3.0-r4)
+#15 1117.8 (31/41) Purging libexpat (2.10.0-r0)
+#15 1117.8 (32/41) Purging libidn2 (2.3.8-r0)
+#15 1117.8 (33/41) Purging mpdecimal (4.0.1-r0)
+#15 1117.8 (34/41) Purging libstdc++ (15.2.0-r5)
+#15 1117.8 (35/41) Purging libunistring (1.4.2-r0)
+#15 1117.8 (36/41) Purging libxml2-dev (2.13.9-r3)
+#15 1117.8 (37/41) Purging libxml2-utils (2.13.9-r3)
+#15 1117.8 (38/41) Purging zlib-dev (1.4-r0)
+#15 1117.8 (39/41) Purging xz-dev (5.8.4-r0)
+#15 1117.8 (40/41) Purging xz (5.8.4-r0)
+#15 1117.8 (41/41) Purging pkgconf (2.5.1-r0)
+#15 1117.8 Executing busybox-1.37.0-r31.trigger
+#15 1117.9 OK: 9946 KiB in 34 packages
+#15 DONE 1118.0s
+
+#16 [12/12] COPY open_web_calendar open_web_calendar
+#16 DONE 0.3s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 4.4s done
+#17 exporting manifest sha256:53dd0aabb79a7afb0165915004a9ec8bd689027d715379ca5f91bbadc991f887 0.0s done
+#17 exporting config sha256:bf3ebba0d2f4265d425eb239db7872c717393c1d3e2d56b4c970f48d1010e3cb 0.0s done
+#17 exporting attestation manifest sha256:c8962112a2c1b3572db351ee174c9f0a1eb6be46442aafb0f03664baa8695df4 0.0s done
+#17 exporting manifest list sha256:0ddf127a510b11d170e76568c34b5b0283257c0651cee1e95ae3b9a8fd89aa6d
+#17 exporting manifest list sha256:0ddf127a510b11d170e76568c34b5b0283257c0651cee1e95ae3b9a8fd89aa6d 0.0s done
+#17 naming to docker.io/library/armv6study-owc:g7 done
+#17 DONE 4.6s

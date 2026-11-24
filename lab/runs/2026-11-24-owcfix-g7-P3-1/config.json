@@ -1,0 +1,45 @@
+{
+ "run_id": "2026-11-24-owcfix-g7-P3-1",
+ "test": "T14",
+ "protocol_version": "1.22",
+ "build": "G7",
+ "platform": "P3",
+ "docker_platform": "linux/arm/v7",
+ "image": "armv6study-owc:g7",
+ "image_id": "sha256:bf3ebba0d2f4265d425eb239db7872c717393c1d3e2d56b4c970f48d1010e3cb",
+ "repeats": 5,
+ "tests": [
+  {
+   "test": "H",
+   "argv": [
+    "/bin/sh",
+    "-c",
+    "WORKERS=1 sh start-service.sh >/tmp/server.log 2>&1 & i=0; while [ $i -lt 280 ]; do if wget -q -O /tmp/index.html http://127.0.0.1:80/ && [ -s /tmp/index.html ]; then echo ok; exit 0; fi; i=$((i+1)); sleep 2; done; cat /tmp/server.log >&2; exit 1"
+   ],
+   "limit_s": 600,
+   "expected_stdout": "ok"
+  },
+  {
+   "test": "T2",
+   "argv": [
+    "/usr/local/bin/python3",
+    "-c",
+    "import charset_normalizer.cd, charset_normalizer.md, lxml._elementpath, lxml.builder, lxml.etree, lxml.html._difflib, lxml.html.diff, lxml.objectify, lxml.sax; from lxml import etree; print(etree.tostring(etree.fromstring('<a>x</a>')).decode())"
+   ],
+   "limit_s": 120,
+   "expected_stdout": "<a>x</a>"
+  },
+  {
+   "test": "T3",
+   "argv": [
+    "/usr/local/bin/python3",
+    "-c",
+    "import open_web_calendar.app"
+   ],
+   "limit_s": 300,
+   "expected_stdout": null
+  }
+ ],
+ "started_utc": "2026-11-24T20:28:44.901932Z",
+ "finished_utc": "2026-11-24T20:32:06.583774Z"
+}

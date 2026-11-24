@@ -1,0 +1,240 @@
+{
+ "test": "A",
+ "protocol_version": "1.22",
+ "image": "armv6study-owc:g6",
+ "checked_utc": "2026-11-24T20:06:03.383440Z",
+ "counts": {
+  "compatible": 127,
+  "mixed": 1
+ },
+ "dist_wheel_tags": {
+  "PySocks-1.7.1": [
+   "py3-none-any"
+  ],
+  "annotated_doc-0.0.7": [
+   "py3-none-any"
+  ],
+  "attrs-26.1.0": [
+   "py3-none-any"
+  ],
+  "bcrypt-5.0.0": [
+   "cp314-cp314-linux_armv7l"
+  ],
+  "beautifulsoup4-4.14.3": [
+   "py3-none-any"
+  ],
+  "blinker-1.9.0": [
+   "py3-none-any"
+  ],
+  "caldav-1.5.0": [
+   "py3-none-any"
+  ],
+  "cattrs-25.2.0": [
+   "py3-none-any"
+  ],
+  "certifi-2026.4.22": [
+   "py3-none-any"
+  ],
+  "cffi-2.0.0": [
+   "cp314-cp314-linux_armv7l"
+  ],
+  "charset_normalizer-3.4.9": [
+   "py3-none-any"
+  ],
+  "click-8.4.2": [
+   "py3-none-any"
+  ],
+  "cryptography-48.0.1": [
+   "cp314-abi3-linux_armv7l"
+  ],
+  "flask-3.1.3": [
+   "py3-none-any"
+  ],
+  "flask_allowed_hosts-1.2.0": [
+   "py3-none-any"
+  ],
+  "gunicorn-25.3.0": [
+   "py3-none-any"
+  ],
+  "icalendar-7.1.0": [
+   "py3-none-any"
+  ],
+  "icalendar_compatibility-0.1.4": [
+   "py3-none-any"
+  ],
+  "idna-3.15": [
+   "py3-none-any"
+  ],
+  "itsdangerous-2.2.0": [
+   "py3-none-any"
+  ],
+  "jinja2-3.1.6": [
+   "py3-none-any"
+  ],
+  "lxml-6.1.1": [
+   "cp314-cp314-linux_armv7l"
+  ],
+  "lxml_html_clean-0.4.5": [
+   "py3-none-any"
+  ],
+  "markdown_it_py-4.2.0": [
+   "py3-none-any"
+  ],
+  "markupsafe-3.0.3": [
+   "cp314-cp314-linux_armv7l"
+  ],
+  "mdurl-0.1.2": [
+   "py3-none-any"
+  ],
+  "mergecal-0.5.0": [
+   "py3-none-any"
+  ],
+  "packaging-26.2": [
+   "py3-none-any"
+  ],
+  "pip-26.3": [
+   "py3-none-any"
+  ],
+  "platformdirs-4.9.6": [
+   "py3-none-any"
+  ],
+  "pycparser-3.0": [
+   "py3-none-any"
+  ],
+  "pygments-2.20.0": [
+   "py3-none-any"
+  ],
+  "python_dateutil-2.9.0.post0": [
+   "py2-none-any",
+   "py3-none-any"
+  ],
+  "pytz-2026.1.post1": [
+   "py2-none-any",
+   "py3-none-any"
+  ],
+  "pyyaml-6.0.3": [
+   "cp314-cp314-linux_armv7l"
+  ],
+  "recurring_ical_events-3.8.2": [
+   "py3-none-any"
+  ],
+  "requests-2.33.1": [
+   "py3-none-any"
+  ],
+  "requests_cache-1.3.2": [
+   "py3-none-any"
+  ],
+  "rich-15.0.0": [
+   "py3-none-any"
+  ],
+  "shellingham-1.5.4": [
+   "py2-none-any",
+   "py3-none-any"
+  ],
+  "six-1.17.0": [
+   "py2-none-any",
+   "py3-none-any"
+  ],
+  "soupsieve-2.8.4": [
+   "py3-none-any"
+  ],
+  "typer-0.25.1": [
+   "py3-none-any"
+  ],
+  "typing_extensions-4.13.2": [
+   "py3-none-any"
+  ],
+  "tzdata-2026.2": [
+   "py2-none-any",
+   "py3-none-any"
+  ],
+  "url_normalize-3.0.0": [
+   "py3-none-any"
+  ],
+  "urllib3-2.4.0": [
+   "py3-none-any"
+  ],
+  "vobject-0.9.9": [
+   "py2-none-any",
+   "py3-none-any"
+  ],
+  "werkzeug-3.1.8": [
+   "py3-none-any"
+  ],
+  "x_wr_timezone-2.0.1": [
+   "py3-none-any"
+  ]
+ },
+ "not_compatible": [
+  {
+   "path": "lib/ld-musl-armhf.so.1",
+   "verdict": "mixed",
+   "reasons": [
+    "Thumb-2"
+   ],
+   "cpu_arch": null,
+   "wheel": null,
+   "wheel_tags": null
+  }
+ ],
+ "elf_files": 128,
+ "installed_platform_not_built_here": {},
+ "wheels_created_in_build": [
+  "bcrypt-5.0.0-cp314-cp314-linux_armv7l.whl",
+  "cffi-2.0.0-cp314-cp314-linux_armv7l.whl",
+  "charset_normalizer-3.4.9-py3-none-any.whl",
+  "cryptography-48.0.1-cp314-abi3-linux_armv7l.whl",
+  "lxml-6.1.1-cp314-cp314-linux_armv7l.whl",
+  "markupsafe-3.0.3-cp314-cp314-linux_armv7l.whl",
+  "pyyaml-6.0.3-cp314-cp314-linux_armv7l.whl"
+ ],
+ "wheels_downloaded": [
+  "PySocks-1.7.1-py3-none-any.whl",
+  "annotated_doc-0.0.7-py3-none-any.whl",
+  "attrs-26.1.0-py3-none-any.whl",
+  "beautifulsoup4-4.14.3-py3-none-any.whl",
+  "blinker-1.9.0-py3-none-any.whl",
+  "caldav-1.5.0-py3-none-any.whl",
+  "cattrs-25.2.0-py3-none-any.whl",
+  "certifi-2026.4.22-py3-none-any.whl",
+  "click-8.4.2-py3-none-any.whl",
+  "flask-3.1.3-py3-none-any.whl",
+  "flask_allowed_hosts-1.2.0-py3-none-any.whl",
+  "gunicorn-25.3.0-py3-none-any.whl",
+  "icalendar-7.1.0-py3-none-any.whl",
+  "icalendar_compatibility-0.1.4-py3-none-any.whl",
+  "idna-3.15-py3-none-any.whl",
+  "itsdangerous-2.2.0-py3-none-any.whl",
+  "jinja2-3.1.6-py3-none-any.whl",
+  "lxml_html_clean-0.4.5-py3-none-any.whl",
+  "markdown_it_py-4.2.0-py3-none-any.whl",
+  "mdurl-0.1.2-py3-none-any.whl",
+  "mergecal-0.5.0-py3-none-any.whl",
+  "packaging-26.2-py3-none-any.whl",
+  "pip-26.3-py3-none-any.whl",
+  "platformdirs-4.9.6-py3-none-any.whl",
+  "pycparser-3.0-py3-none-any.whl",
+  "pygments-2.20.0-py3-none-any.whl",
+  "python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+  "pytz-2026.1.post1-py2.py3-none-any.whl",
+  "recurring_ical_events-3.8.2-py3-none-any.whl",
+  "requests-2.33.1-py3-none-any.whl",
+  "requests_cache-1.3.2-py3-none-any.whl",
+  "rich-15.0.0-py3-none-any.whl",
+  "shellingham-1.5.4-py2.py3-none-any.whl",
+  "six-1.17.0-py2.py3-none-any.whl",
+  "soupsieve-2.8.4-py3-none-any.whl",
+  "typer-0.25.1-py3-none-any.whl",
+  "typing_extensions-4.13.2-py3-none-any.whl",
+  "tzdata-2026.2-py2.py3-none-any.whl",
+  "url_normalize-3.0.0-py3-none-any.whl",
+  "urllib3-2.4.0-py3-none-any.whl",
+  "vobject-0.9.9-py2.py3-none-any.whl",
+  "werkzeug-3.1.8-py3-none-any.whl",
+  "x_wr_timezone-2.0.1-py3-none-any.whl"
+ ],
+ "platform_wheels_downloaded": [],
+ "piwheels_in_log": 0,
+ "glibc_linked": [],
+ "elf_files_checked": 128
+}
