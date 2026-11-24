@@ -1,6 +1,6 @@
 # Proposal for protocol 1.22: the open-web-calendar fix, with piwheels removed (T14)
 
-**Status: draft, not approved.**
+**Status: approved 2026-11-24 as protocol 1.22** (approval in chat: "Approve 1.22"; draft 5544610).
 
 1.21 showed that building lxml and charset-normalizer from source on arm/v6
 works on the Zero W (T2 5 of 5), but the app on the project's current `master`

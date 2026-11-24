@@ -1,6 +1,6 @@
 # Test protocol
 
-**Version 1.21, 2026-11-24.** 1.0 (approved) plus: 1.1 set the T2 time limit
+**Version 1.22, 2026-11-24.** 1.0 (approved) plus: 1.1 set the T2 time limit
 (section 5) and which ready-state checks apply to the workstation (section 4); 1.2
 runs every container with `--init` (section 5), both before any run; 1.3 adopts the
 disassembly and benchmark tools in
@@ -67,8 +67,11 @@ and B7), from [proposals/buildkit-1.19.md](proposals/buildkit-1.19.md), and
 both on emulation and both boards (T13), from
 [proposals/webpfix-1.20.md](proposals/webpfix-1.20.md), and 1.21 builds a
 proposed fix for open-web-calendar and runs it on emulation and the Zero W
-(T14), from [proposals/owcfix-1.21.md](proposals/owcfix-1.21.md), each approved
-before any run.
+(T14), from [proposals/owcfix-1.21.md](proposals/owcfix-1.21.md), and 1.22
+builds that fix with piwheels removed for arm/v6, arm/v7, and amd64 and runs it
+on emulation and both boards (T14), from
+[proposals/owcfix-1.22.md](proposals/owcfix-1.22.md), each approved before any
+run.
 
 This protocol checks the scanner's static verdicts by running the flagged code, on
 real ARMv6 and ARMv8 boards and under emulation, and measures each run. Every run

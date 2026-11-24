@@ -2502,3 +2502,7 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   "no wheel tagged armv7l" was also wrong (wheels built from source get that
   tag under QEMU). P4's T1 "running" only means the workers had not finished
   booting at 60 s. Images removed from both machines.
+- Protocol 1.22 (`proposals/owcfix-1.22.md`, T14): the pull request's full
+  change (1.21's plus piwheels removed), built for amd64 (test check), arm/v6,
+  and arm/v7, and run on P1 to P4 and the workstation. Draft 5544610, approved
+  by the user ("Approve 1.22") before any build.
