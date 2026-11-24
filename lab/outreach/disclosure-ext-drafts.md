@@ -27,15 +27,15 @@ the user approves the exact text; the user posts by hand.
 | swarmpit/install:1.9 | exit 1 / SIGSEGV | 2020 build; its Docker binaries are ARMv7 | GitHub issue (swarmpit/installer) | new issue |
 | hashicorppreview/consul-enterprise:latest, hashicorp/nomad-autoscaler:0.4.4 | SIGILL / SIGILL | Go, GOARM=7 | hashicorp/actions-docker-build#129 | comment (nomad-autoscaler's current releases have no 32-bit ARM) |
 | certbot/dns-dnsimple:latest, certbot/dns-ovh:latest | SIGSEGV / SIGSEGV | charset-normalizer armv7l wheel | certbot discussion #10831 | comment |
-| jokobsk/pi.alert:latest | exit 100 / SIGSEGV | armv7l wheels (NetAlertX's older image) | netalertx/NetAlertX#1694 | comment |
+| jokobsk/pi.alert:latest | exit 100 / SIGSEGV | armv7l wheels (NetAlertX's older image) | none needed | deprecated ("Please migrate to NetAlertX", last updated 2025-02-08, source repo archived); the same maintainer already has the same cause in netalertx/NetAlertX#1694 |
 | jaedle/cleanup-docker:latest | runs / SIGSEGV | ARMv7 Docker binaries | none needed | `latest` no longer has arm/v6 (checked 2026-11-23) |
 | zoeyvid/cloudflared:latest | SIGILL / SIGILL | Go | none: ZoeyVid/cloudflared is archived | not contacted |
 | snowdreamtech/unigo:0.5.0-alpine | exit 0 / SIGILL | Go | none: snowdreamtech/UniGo has issues turned off | not contacted |
 | cyrilix/argocd:1.2.3 | SIGSEGV / SIGSEGV | whole Debian base is ARMv7 (842 files) | none: last pushed 2022; its likely source fork has issues turned off | not contacted |
 | trollin/docker:18.09.6 | exit 0 / SIGSEGV | ARMv7 Docker binaries | none: last pushed 2019, no public source found | not contacted |
 
-New issues: 11. Comments on existing threads: 3. No public channel: 4. No
-longer needed: 1. (22 images; faucet's and certbot's and HashiCorp's are two
+New issues: 11. Comments on existing threads: 2. No public channel: 4. No
+longer needed: 2 (one dropped arm/v6, one deprecated). (22 images; faucet's and certbot's and HashiCorp's are two
 images each.)
 
 ---
@@ -453,12 +453,3 @@ images each.)
 > is `python3 -c "import charset_normalizer.cd"`, in 5 of 5 runs (the
 > `charset_normalizer` modules come from `musllinux_1_2_armv7l` wheels). No
 > reply needed.
-
-## netalertx/NetAlertX#1694 (comment)
-
-> A small addition to my comment above: the older `jokobsk/pi.alert:latest`
-> image (arm/v6 manifest `sha256:c142bc2489070de718291154bc47884951cc9efc3857d7d27c0be2cb71609e78`)
-> has the same problem. Its `aiohttp`, `propcache`, and `yarl` modules come from
-> `musllinux_1_2_armv7l` wheels; on a Pi Zero W, `python3 -c "import aiohttp._http_parser"`
-> is killed by SIGSEGV in 5 of 5 runs. In case anyone still runs it on a Pi Zero,
-> the fix is the same as for NetAlertX. No reply needed.
