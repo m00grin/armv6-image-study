@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import open_web_calendar.app
+  File "/app/open_web_calendar/__init__.py", line 13, in <module>
+    from .app import app, main
+  File "/app/open_web_calendar/app.py", line 34, in <module>
+    from open_web_calendar.convert.calendar import ConvertToCalendars
+  File "/app/open_web_calendar/convert/__init__.py", line 6, in <module>
+    from .events import ConvertToEvents
+  File "/app/open_web_calendar/convert/events.py", line 18, in <module>
+    from .base import ConversionStrategy
+  File "/app/open_web_calendar/convert/base.py", line 27, in <module>
+    from open_web_calendar.encryption import EmptyFernetStore, FernetStore
+  File "/app/open_web_calendar/encryption.py", line 18, in <module>
+    from cryptography.fernet import Fernet, MultiFernet
+  File "/usr/local/lib/python3.14/site-packages/cryptography/fernet.py", line 15, in <module>
+    from cryptography.exceptions import InvalidSignature
+  File "/usr/local/lib/python3.14/site-packages/cryptography/exceptions.py", line 9, in <module>
+    from cryptography.hazmat.bindings._rust import exceptions as rust_exceptions
+ImportError: Error loading shared library ld-linux-armhf.so.3: No such file or directory (needed by /usr/local/lib/python3.14/site-packages/cryptography/hazmat/bindings/_rust.abi3.so)

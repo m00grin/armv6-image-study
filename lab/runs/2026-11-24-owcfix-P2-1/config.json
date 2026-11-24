@@ -1,0 +1,39 @@
+{
+ "run_id": "2026-11-24-owcfix-P2-1",
+ "test": "T14",
+ "protocol_version": "1.21",
+ "platform": "P2",
+ "image": "armv6study-owc:f",
+ "image_id": "sha256:bfa2d000f2ca50551d7f825b8aaeb0becc8a9f9dc802258d60879007b22fd310",
+ "repeats": 5,
+ "tests": [
+  {
+   "test": "T1",
+   "argv": null,
+   "limit_s": 60,
+   "expected_stdout": null
+  },
+  {
+   "test": "T2",
+   "argv": [
+    "/usr/local/bin/python3",
+    "-c",
+    "import charset_normalizer.cd, charset_normalizer.md, lxml._elementpath, lxml.builder, lxml.etree, lxml.html._difflib, lxml.html.diff, lxml.objectify, lxml.sax; from lxml import etree; print(etree.tostring(etree.fromstring('<a>x</a>')).decode())"
+   ],
+   "limit_s": 120,
+   "expected_stdout": "<a>x</a>"
+  },
+  {
+   "test": "T3",
+   "argv": [
+    "/usr/local/bin/python3",
+    "-c",
+    "import open_web_calendar.app"
+   ],
+   "limit_s": 120,
+   "expected_stdout": null
+  }
+ ],
+ "started_utc": "2026-11-24T17:24:29.855289Z",
+ "finished_utc": "2026-11-24T17:26:26.648705Z"
+}

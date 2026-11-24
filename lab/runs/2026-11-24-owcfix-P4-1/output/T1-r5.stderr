@@ -1,0 +1,8 @@
+[2026-11-24 17:34:03 +0000] [9] [INFO] Starting gunicorn 25.3.0
+[2026-11-24 17:34:03 +0000] [9] [INFO] Listening at: http://0.0.0.0:80 (9)
+[2026-11-24 17:34:03 +0000] [9] [INFO] Using worker: sync
+[2026-11-24 17:34:03 +0000] [10] [INFO] Booting worker with pid: 10
+[2026-11-24 17:34:03 +0000] [11] [INFO] Booting worker with pid: 11
+[2026-11-24 17:34:03 +0000] [12] [INFO] Booting worker with pid: 12
+[2026-11-24 17:34:03 +0000] [13] [INFO] Booting worker with pid: 13
+[2026-11-24 17:34:26 +0000] [9] [INFO] Control socket listening at /root/.gunicorn/gunicorn.ctl
