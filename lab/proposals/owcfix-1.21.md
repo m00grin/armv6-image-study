@@ -1,6 +1,6 @@
 # Proposal for protocol 1.21: a fix for open-web-calendar, built and run (T14)
 
-**Status: draft, not approved.**
+**Status: approved 2026-11-24 as protocol 1.21** (approval in chat: "Approve 1.21"; draft a90351c).
 
 open-web-calendar's owner invited a pull request for the fix in issue
 niccokunzmann/open-web-calendar#1277 (reply 2026-11-24 12:25 UTC). Before one is

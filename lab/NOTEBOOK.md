@@ -2487,3 +2487,9 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - 10:02 UTC: the user posted the approved board result on
   python_in_bottle#4 (text identical to the draft). Removed from the retest
   list.
+- 12:25 UTC: open-web-calendar's owner replied on #1277: keeps arm/v6 on
+  purpose and invites a pull request. Their `master` is now Python 3.14, where
+  both lxml and charset-normalizer have `musllinux_1_2_armv7l` wheels.
+- Protocol 1.21 (`proposals/owcfix-1.21.md`, T14): the proposed fix built as
+  their CI builds it, a static check, and T1 to T3 on P2 and P4. Draft
+  a90351c, approved by the user ("Approve 1.21") before any run.
