@@ -1,4 +1,4 @@
-# Draft: reply on Angatar/python_in_bottle#4 (not sent)
+# Sent 2026-11-24 10:02 UTC (by the user): reply on Angatar/python_in_bottle#4
 
 Facts from `lab/runs/2026-11-24-fixcheck-P4-1` and `-P4-2`, the extension run
 (protocol 1.17), and the static scan in `cache/fixcheck/`. Send only after the

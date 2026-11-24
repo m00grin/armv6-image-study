@@ -2484,3 +2484,6 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   records; three wording fixes (the "covered" group includes a deprecated
   image, the second board run is now cited, and the summary's categories and
   "same day"). Upstream states rechecked. No new PDFs (the user's call).
+- 10:02 UTC: the user posted the approved board result on
+  python_in_bottle#4 (text identical to the draft). Removed from the retest
+  list.
