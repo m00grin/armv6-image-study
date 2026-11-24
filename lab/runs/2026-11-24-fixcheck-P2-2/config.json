@@ -1,0 +1,15 @@
+{
+ "run_id": "2026-11-24-fixcheck-P2-2",
+ "test": "T11",
+ "list": "fixcheck-list.json",
+ "protocol_version": "1.17",
+ "protocol_1_11": true,
+ "platform": "P2",
+ "images": 5,
+ "t1_limit_s": 60,
+ "t2_limit_s": 120,
+ "repeats": 5,
+ "start_image": 5,
+ "started_utc": "2026-11-24T09:54:09.494135Z",
+ "finished_utc": "2026-11-24T09:54:19.422987Z"
+}

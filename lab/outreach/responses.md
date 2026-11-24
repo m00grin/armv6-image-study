@@ -61,6 +61,6 @@ and texts in `disclosure-ext-drafts.md`.
 | sentriz/wrtag | #263 | ghcr.io/sentriz/wrtag:latest |
 | garethgeorge/backrest | #1450 | backrest:latest (rclone) |
 | niccokunzmann/open-web-calendar | #1277 | open-web-calendar:latest |
-| Angatar/python_in_bottle | #4 | d3fk/python_in_bottle:latest. **Fixed** by the owner 2026-11-24: reproduced under QEMU arm1176 (08:15), PR #5 merged 08:23 (`PIP_NO_BINARY` charset-normalizer on ARMv6, commit 23c821ffeaed) and #6 for the `gcc` tag; `latest` rebuilt 08:37, arm/v6 `sha256:50f95d50f…`; owner asks for a hardware test. **Board check passed 2026-11-24** (`lab/runs/2026-11-24-fixcheck-P4-1`): T1 exit 0 5/5, T2 exit 0 5/5, prediction met; static scan clean. Reply drafted (`python-in-bottle-reply-draft.md`) |
+| Angatar/python_in_bottle | #4 | d3fk/python_in_bottle:latest. **Fixed** by the owner 2026-11-24: reproduced under QEMU arm1176 (08:15), PR #5 merged 08:23 (`PIP_NO_BINARY` charset-normalizer on ARMv6, commit 23c821ffeaed) and #6 for the `gcc` tag; `latest` rebuilt 08:37, arm/v6 `sha256:50f95d50f…`; owner asks for a hardware test. **Board check passed 2026-11-24** (`lab/runs/2026-11-24-fixcheck-P4-1`): T1 exit 0 5/5, T2 exit 0 5/5, prediction met; static scan clean. The owner's suggested check (`cd` and `md` imported) on the published image, `-P4-2`: exit 0 5/5, prediction met. Reply drafted (`python-in-bottle-reply-draft.md`) |
 | faucetsdn/faucet | #4887 | faucet/faucet:latest, faucet/gauge:latest |
 | swarmpit/installer | #15 | swarmpit/install:1.9 |

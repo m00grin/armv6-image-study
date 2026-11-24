@@ -94,7 +94,7 @@
     "exit-0"
    ],
    "expected_p4": "exit-0",
-   "expected_note": "Added 2026-11-24T09:30Z, before any run of this image. Before the fix (extension, 2026-11-19, arm/v6 sha256:c6a4396942dd...): P2 T1 exit 0, T2 SIGILL; P4 T1 exit 0, T2 SIGSEGV, 5/5. Owner's fix: PR #5 (23c821ffeaed), charset-normalizer from source on ARMv6. Static scan of this digest: clean (0 incompatible, before 2; no compiled charset_normalizer file). Predictions are set from a P2 run (QEMU arm1176) before the board run. Expected on P4: T1 exit-0 and T2 exit-0, 5 of 5 each. Any CPU fault (SIGILL, SIGSEGV, SIGBUS, SIGTRAP) is a miss.",
+   "expected_note": "Added 2026-11-24, committed 09:45:50Z (5d8e9c5), before any run of this image. Before the fix (extension, 2026-11-19, arm/v6 sha256:c6a4396942dd...): P2 T1 exit 0, T2 SIGILL; P4 T1 exit 0, T2 SIGSEGV, 5/5. Owner's fix: PR #5 (23c821ffeaed), charset-normalizer from source on ARMv6. Static scan of this digest: clean (0 incompatible, before 2; no compiled charset_normalizer file). Predictions are set from a P2 run (QEMU arm1176) before the board run. Expected on P4: T1 exit-0 and T2 exit-0, 5 of 5 each. Any CPU fault (SIGILL, SIGSEGV, SIGBUS, SIGTRAP) is a miss.",
    "t2": {
     "file": "charset_normalizer.cd (module; the static scan finds no compiled charset_normalizer file)",
     "argv": [
@@ -120,7 +120,7 @@
     "exit-0"
    ],
    "expected_p4": "exit-0",
-   "expected_note": "Added 2026-11-24T10:10Z, before any run of this entry: the owner's suggested check (#4), importing both formerly ARMv7 modules, on the published image (not a local build of the PR commit). Same digest as entry 4. Expected on P2 and P4: T1 exit-0 and T2 exit-0, 5 of 5 each. Any CPU fault is a miss.",
+   "expected_note": "Added 2026-11-24, committed 09:54:06Z (bfbd73b), before any run of this entry: the owner's suggested check (#4), importing both formerly ARMv7 modules, on the published image (not a local build of the PR commit). Same digest as entry 4. Expected on P2 and P4: T1 exit-0 and T2 exit-0, 5 of 5 each. Any CPU fault is a miss.",
    "t2": {
     "file": "charset_normalizer.cd and charset_normalizer.md (modules)",
     "argv": [
