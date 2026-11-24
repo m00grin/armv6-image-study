@@ -353,7 +353,7 @@ images each.)
 >
 > **What's wrong**
 >
->   - **`swarmpit/install:1.9`** (arm/v6 manifest `sha256:ac871392a8298df6fb5782199253e70e6c6d58461e60639ca6e20678c7f1707b`): `/usr/local/bin/containerd` is built for ARMv7, one of 5 such files (`containerd`, `ctr`, `docker-init`, and others). On a Raspberry Pi Zero W, starting the image exits normally (exit 1), but `/usr/local/bin/containerd --version` is killed by SIGSEGV (segmentation fault), in 5 of 5 runs, so it fails once that code is used.
+>   - **`swarmpit/install:1.9`** (arm/v6 manifest `sha256:ac871392a8298df6fb5782199253e70e6c6d58461e60639ca6e20678c7f1707b`): `/usr/local/bin/containerd` is built for ARMv7, one of 5 such files (`containerd`, `ctr`, `docker-init`, and others). On a Raspberry Pi Zero W, starting the image exits with code 1, as it does under QEMU, but `/usr/local/bin/containerd --version` is killed by SIGSEGV (segmentation fault), in 5 of 5 runs, so it fails once that code is used.
 >
 > **Why**
 >
