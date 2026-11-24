@@ -1,7 +1,8 @@
 # How many arm/v6 container images are quietly broken? (second draft)
 
 **Status:** second draft, 2026-11-19, updated 2026-11-23 (disclosure
-outcomes, protocol 1.20, test table and definitions). Every number comes from a committed record, named
+outcomes, protocol 1.20, test table and definitions, causes, related
+work, and an availability statement). Every number comes from a committed record, named
 next to it. Structure follows the three model studies in
 `docs/reporting-guides.md` section 2 (reading notes there). Checked against
 `docs/report-checklist.md`; links checked 2026-11-23.
@@ -10,20 +11,24 @@ next to it. Structure follows the three model studies in
 
 Container images published for `linux/arm/v6` are meant for the Raspberry Pi
 Zero, Zero W, and Pi 1, whose ARM1176 CPU cannot run ARMv7 code. I scanned
-1,685 popular arm/v6 tags from Docker Hub, GHCR, and Quay and found ARMv7 code that can run in 541 (32.1%). On a real Pi Zero W,
-a validation set puts the share that actually fails at an estimated 8.9% to
-26.8%; many of the ARMv7 files are libraries that check the CPU first. The main
-cause is building under QEMU's default CPU, which is ARMv7: in a controlled
-build, the same Dockerfile gives a broken image under the default CPU and a
-working one under QEMU's ARMv6 model, and BuildKit changed to request that
-model for arm/v6 builds produces an image that runs on the board. Go cross-compilation without `GOARM`
-and a CMake build of libwebp that lost its NEON check are two more. QEMU's
-ARMv6 model, the usual way to test, misses two classes of fault, and the real
-CPU can silently compute the wrong result. Images that crash are not more
-likely to claim ARMv6 support, if anything less (18.1% against 29.6%).
+1,685 popular arm/v6 tags from Docker Hub, GHCR, and Quay and found ARMv7 code
+that can run in 541 (32.1%). On a real Pi Zero W, a validation set puts the
+share that actually fails at an estimated 8.9% to 26.8%; many of the ARMv7
+files are libraries that check the CPU first. Two build defaults account for
+most of the code that crashes (an exploratory count): Go cross-compiled
+without `GOARM`, which defaults to ARMv7 (95 of the 138 tags that crash under
+QEMU's ARMv6 model), and building under QEMU's default CPU, which reports
+ARMv7 and lets pip install ARMv7 wheels (33 of 138). In a controlled build,
+the same Dockerfile gives a broken image under QEMU's default CPU and a
+working one under its ARMv6 model, and BuildKit changed to request that model
+for arm/v6 builds produces an image that runs on the board. A CMake build of
+libwebp that lost its NEON check is a third cause. QEMU's default CPU also
+hides all of this in testing, its ARMv6 model misses two classes of fault, and
+the real CPU can silently compute the wrong result. Images that crash are not
+more likely to claim ARMv6 support, if anything less (18.1% against 29.6%).
 Maintainers of 7 of 24 affected projects acted within two days of being told,
-and libwebp fixed its build two days after my report; the fix runs on the
-Zero W.
+and libwebp fixed its build two days after my report; the fix runs on the Zero
+W.
 
 ## 1. Introduction
 
@@ -42,7 +47,21 @@ computer. QEMU's default CPU accepts ARMv7 code, so I noticed nothing.
 Large studies of Docker Hub have measured vulnerabilities [4], storage and
 deduplication [5], and development practices [6]; Gkikopoulos et al. studied
 images' dependence on special hardware [7]. None looks at whether an image
-can run on the CPU its platform label names. This study asks:
+can run on the CPU its platform label names.
+
+Pieces of the problem are known. Python's musllinux wheel tags follow the
+machine name the system reports [8], and a PyPI discussion notes how little
+that name says about what Raspberry Pi software needs [9]; piwheels publishes
+its Raspberry Pi wheels as `armv6l`, with exceptions built for newer Pis [10].
+A 2021 Stack Overflow question reports `armv7l` inside an arm/v6 container
+under QEMU; the answer gives `QEMU_CPU=arm1176` as the fix but expects no harm,
+since ARMv6 software runs on an ARMv7 CPU [11]. The harm comes when a build
+reads that name. A 2018 Docker issue reports a Pi Zero pulling an image it
+could not run [12]. What is new here is a count across popular images,
+validation on a real ARMv6 CPU, a controlled build that isolates a cause, and
+the ways QEMU's ARMv6 model differs from the real CPU.
+
+This study asks:
 
 - **RQ1:** How many arm/v6 images contain ARMv7 code? (static scan)
 - **RQ2:** Does that code fail, under emulation and on a real ARMv6 CPU?
@@ -259,7 +278,7 @@ reach.
 
 1. **QEMU traps Thumb-2 code that the real CPU runs, wrongly.** Before
    Thumb-2, Thumb BL is two 16-bit halves, and an unpaired half is
-   UNPREDICTABLE [8, A7.1.17]: the architecture leaves the result to each
+   UNPREDICTABLE [13, A7.1.17]: the architecture leaves the result to each
    CPU. Every 32-bit Thumb-2 instruction starts with a halfword that looks
    like one. QEMU treats it as undefined and stops the program; the ARM1176
    runs the halves.
@@ -272,11 +291,11 @@ reach.
      code that GCC links into programs and libraries), in Thumb state
      (`lab/runs/2026-11-18-faultdiag-P4-1`).
 2. **QEMU runs 16-bit ARMv6T2 instructions that the real CPU traps.** CBZ,
-   CBNZ, and IT are UNDEFINED in ARMv6 Thumb [8, A6.8], but QEMU 8.2.2 decodes
+   CBNZ, and IT are UNDEFINED in ARMv6 Thumb [13, A6.8], but QEMU 8.2.2 decodes
    them anyway.
    - Probes: CBZ and IT exit 1 on P1, P2, and P3, and give **SIGILL on P4**
      (`lab/probes-1.14/`).
-   - Fixed upstream in QEMU 11.0.5 and 11.1.2 [9], but not in 10.2.x, in
+   - Fixed upstream in QEMU 11.0.5 and 11.1.2 [14], but not in 10.2.x, in
      `tonistiigi/binfmt:latest` (the image that installs QEMU for Docker
      builds; 10.2.3, the default of `docker/setup-qemu-action`, the standard
      GitHub Actions step for it), or in Ubuntu 24.04's 8.2.2
@@ -288,6 +307,21 @@ reach.
    all (`lab/sweep/secondary-1.14.md`).
 
 ### 3.3 RQ3: how ARMv7 code gets in
+
+Two build causes account for most of the code that crashes
+(`analysis/out/causes.md`; exploratory, since this split was not
+pre-registered):
+
+| Tags | Go with `GOARM=7` | ARMv7 Python wheel | Other |
+|---|---|---|---|
+| Statically broken (541) | 106 (20%) | 60 (11%) | 375 (69%) |
+| Crash in T7 (138) | 95 (69%) | 33 (24%) | 10 (7%) |
+
+No tag has both. "Other" is mostly distribution packages, many of which check
+the CPU at run time and do not crash (3.3.3). Of the 34 images confirmed
+broken on the Zero W, 21 are Go and 7 are Python wheels
+(`lab/outreach/disclosure-plan.md` section 5). Go is the most common cause;
+the wheels are the one QEMU's default CPU causes, shown next.
 
 #### 3.3.1 Building under QEMU's default CPU (T6)
 
@@ -318,9 +352,14 @@ unchanged, and a Dockerfile's own `QEMU_CPU` still wins
 
 #### 3.3.2 Go cross-compiled without `GOARM`
 
-When Go cross-compiles for `arm` without `GOARM`, it defaults to ARMv7 [10].
-Nine unrelated projects confirmed broken on the board build this way, the
-pattern of Docker's own multi-platform example (reported as docker/docs#26674).
+When Go cross-compiles for `arm` without `GOARM`, it defaults to ARMv7 [15].
+No emulator is involved: the build runs at full speed on the build machine
+and writes ARMv7 code into the arm/v6 image. Docker's own multi-platform
+example passes `GOOS` and `GOARCH` from the target platform but not `GOARM`
+(reported as docker/docs#26674), and 9 of the projects I contacted build in
+exactly that way (notebook, 2026-11-18). Passing
+`GOARM=${TARGETVARIANT#v}`, or `GOARM=6`, fixes it; go2rtc and the two Storj
+projects in section 4 fixed it that way.
 
 #### 3.3.3 A CPU check compiled out: libwebp
 
@@ -459,11 +498,21 @@ set holds only their URLs, SHA-256 hashes, and the codes (protocol 1.12 section 
 ## 7. Conclusion
 
 About a third of popular arm/v6 tags carry ARMv7 code, and on a real Pi Zero W
-an estimated one in eleven to one in four tags fails. The usual safety net,
-QEMU, is the main cause when it builds under its default CPU and an imperfect
-check when it tests under its ARMv6 model. The fixes are small, a build
-variable or a CPU flag, and maintainers made them within two days of being shown
-the evidence.
+an estimated one in eleven to one in four tags fails. Most of the code that
+crashes comes from two defaults: Go's ARMv7 default when cross-compiling, and
+QEMU's default CPU, which lets pip install ARMv7 wheels. QEMU, the usual
+safety net, hides both when it tests under its default CPU and is an imperfect
+check under its ARMv6 model. The fixes are small, a build variable or a CPU
+flag, and 7 of the 24 maintainers I told made them within two days of being
+shown the evidence.
+
+## Availability, funding, and competing interests
+
+The code (MIT), data, and text (CC BY 4.0) are in the study's repository and
+are archived on Zenodo with this report (DOI added at publication). The study
+had no outside funding: I paid for the hardware and the AI assistant myself.
+I maintain ph-intercept, whose bug started the study (section 6); I have no
+other competing interests.
 
 ## Acknowledgments
 
@@ -502,15 +551,34 @@ heterogeneous hardware support in Docker images," in *Distributed Applications a
 Interoperable Systems (DAIS 2021)*, Lecture Notes in Computer Science, Springer,
 2021, pp. 125-142, doi: 10.1007/978-3-030-78198-9_9. Preprint: arXiv:2105.02606.
 
-[8] ARM Ltd., *ARM Architecture Reference Manual*, ARM DDI 0100I, Jul. 2005,
+[8] T. Chung, "PEP 656: Platform tag for Linux distributions using musl," Python
+Enhancement Proposals, 2021. [Online]. Available: https://peps.python.org/pep-0656/
+(accessed Nov. 23, 2026).
+
+[9] "Why does warehouse allow linux_armv6l and linux_armv7l wheels?," pypi/warehouse
+issue 3668, GitHub, 2018. [Online]. Available:
+https://github.com/pypi/warehouse/issues/3668 (accessed Nov. 23, 2026).
+
+[10] piwheels, "FAQ." [Online]. Available: https://www.piwheels.org/faq.html
+(accessed Nov. 23, 2026).
+
+[11] "Docker buildx mulitarch armv6," Stack Overflow, question 66116587, 2021.
+[Online]. Available: https://stackoverflow.com/questions/66116587 (accessed Nov.
+23, 2026).
+
+[12] "ARMv6 machine pulls v7 image from manifest list," moby/moby issue 37647,
+GitHub, 2018. [Online]. Available: https://github.com/moby/moby/issues/37647
+(accessed Nov. 23, 2026).
+
+[13] ARM Ltd., *ARM Architecture Reference Manual*, ARM DDI 0100I, Jul. 2005,
 secs. A6.8 and A7.1.17.
 
-[9] P. Maydell, "target/arm: Make CBZ/CBNZ UNDEF before v6T2" and
+[14] P. Maydell, "target/arm: Make CBZ/CBNZ UNDEF before v6T2" and
 "target/arm: Make IT insn undef when not present," QEMU commits c05e01a88581
 and 50d6757147db, Aug. 2026; released in QEMU v11.0.5 and v11.1.2. [Online].
 Available: https://github.com/qemu/qemu/commit/c05e01a885811f85c291ffa8513cb1d159b8c8b8
 and https://github.com/qemu/qemu/commit/50d6757147dbc74b1b904535afaf986f72e942ae
 (accessed Nov. 19, 2026).
 
-[10] The Go Authors, "Command go: Environment variables," GOARM. [Online].
+[15] The Go Authors, "Command go: Environment variables," GOARM. [Online].
 Available: https://pkg.go.dev/cmd/go (accessed Nov. 19, 2026).

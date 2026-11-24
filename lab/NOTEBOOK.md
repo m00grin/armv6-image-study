@@ -2393,3 +2393,27 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   sensitivity check). Now: 37 of 39 on level, 39 of 40 on the disclaims flag,
   and the four differing repositories named by kind (`t12-analysis.md`,
   `settled.csv`). No number changes.
+
+## 2026-11-23: causes, related work, statement (after the user's full read)
+
+- Checking the "main cause" claim against the data: the report called
+  building under QEMU's default CPU the main cause, but by count Go built with
+  GOARM=7 is the most common. New script `analysis/causes.py` (reuses
+  analyze.py's loader, file filter, and T7 rule; totals match 541 and 138)
+  writes `analysis/out/causes.md`: statically broken tags Go 106, wheel 60,
+  both 0, other 375; T7 crashes Go 95, wheel 33, other 10. Exploratory, not
+  pre-registered. Of the 34 board-confirmed images, 21 are Go and 7 wheels
+  (disclosure-plan.md section 5). A first ad hoc count gave 140 crashes
+  because it read every enriched file instead of analyze.py's set; the
+  script gives 138.
+- Report: abstract, new table at the top of 3.3, 3.3.2 (adds the record and
+  the fix; nginx-ui's fix was an s6-overlay mapping, so only go2rtc and the
+  two Storj projects are named as GOARM fixes), conclusion; summary's short
+  version, QEMU section, and findings; README bullet.
+- Related work: intro paragraph with five sources from docs/related-work.md
+  (PEP 656, warehouse#3668, piwheels FAQ, Stack Overflow 66116587, moby#37647),
+  links checked 2026-11-23 (Stack Overflow through its API; the page refuses
+  scripts). The Stack Overflow answer gives QEMU_CPU=arm1176 but expects no
+  harm, which is the gap the report fills. References renumbered.
+- Added "Availability, funding, and competing interests": no outside funding
+  (the user's words: they paid for hardware and the AI assistant).

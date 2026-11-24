@@ -14,10 +14,12 @@ Software for small, older Raspberry Pi computers is often packaged in a way
 that cannot run on them. I checked 1,685 popular software packages labeled for
 these computers and found that about a third contain code the computer cannot
 run. Tested on the real hardware, an estimated one in eleven to one in four
-fails. At the center is one tool: QEMU, the simulator developers use to build
-and test these packages on ordinary computers. By default it pretends to be a
-newer chip. That one setting is the main way the wrong code gets in, and the
-reason testing never catches it. When I told the developers, 7 of 24 projects
+fails. Most of the broken code comes from two default settings. Go, a popular
+programming language, builds for the newer chip unless told otherwise. And
+QEMU, the simulator developers use to build and test these packages on
+ordinary computers, pretends by default to be a newer chip, which lets newer
+parts in. That same QEMU setting is why testing never catches either problem.
+When I told the developers, 7 of 24 projects
 fixed or changed their packages within two days. Google also fixed a related
 bug in one of its own libraries, a bug that crashes the Pi Zero's own
 operating system when it opens certain images.
@@ -51,14 +53,15 @@ uses it automatically, with no setup
 QEMU plays two roles, and its default setting, which imitates a *newer* chip,
 undermines both:
 
-- **When building**, the software that assembles a package asks "what chip am
-  I on?" QEMU answers "a newer one," so the package gets parts made for the
-  newer chip.
+- **When building**, some software that assembles a package (Python's
+  installer, for example) asks "what chip am I on?" QEMU answers "a newer
+  one," so the package gets parts made for the newer chip.
 - **When testing**, QEMU runs those parts without complaint, because it is
   imitating a chip that understands them. The image passes, gets published,
   and only fails when someone runs it on the real device.
 
-So the same tool that puts the wrong code in also hides it. QEMU can be told
+So the same tool that puts some of the wrong code in also hides all of it,
+including the code that gets in another way (below). QEMU can be told
 to imitate the older chip instead, which helps a lot, but as I found, even that
 mode does not match the real chip exactly.
 
@@ -111,15 +114,18 @@ to this study.
   Zero W. In all, I confirmed 34 broken images on the real hardware.
 - **The scan does not cry wolf.** All 46 images that my scan found clean ran
   without a chip error on the Pi Zero W.
-- **The main cause is QEMU's default setting.** I built the same simple
+- **The most common cause is a Go default.** The programming language Go
+  builds for newer chips unless told otherwise, with no simulator involved.
+  Of the 138 images that crashed in QEMU set to the older chip, 95 trace to
+  this, and so do 21 of the 34 I confirmed on the Pi Zero W. The
+  multi-platform example in Docker's own documentation does not set it, and
+  9 of the projects I contacted build exactly that way.
+- **The other main cause is QEMU's default setting.** It accounts for most of
+  the rest (33 of the 138), through Python packages. I built the same simple
   package four ways. Built in QEMU imitating a newer chip, the installer
   downloaded a ready-made component for the newer chip, and the result
   crashed on the Pi Zero W. Built in QEMU set to the older chip, or on the Pi
   itself, it worked. Nothing else changed.
-- **A second cause is in Docker's own example.** The programming language Go
-  builds for newer chips unless told otherwise, and the multi-platform example
-  in Docker's documentation does not tell it. Nine unrelated broken projects
-  I confirmed on the board build this way.
 - **The bug also reaches the Pi's own operating system.** libwebp, Google's
   widely used library for WebP images, normally checks which chip it is on
   before using faster, newer instructions. When Debian, the Linux
@@ -160,7 +166,7 @@ to this study.
 - **Fixes at the source.** I proposed a change to BuildKit, the engine
   behind Docker's image builds, so that it asks QEMU for the right chip
   automatically. I built and tested that change: an image that used to
-  crash now works on the Pi Zero W. If adopted, it would fix the main cause for
+  crash now works on the Pi Zero W. If adopted, it would fix the QEMU cause for
   every project at once, rather than one by one. I also asked the project
   that packages QEMU for automated testing to ship QEMU's newer fix, and an
   outside contributor has proposed the fix I suggested to Docker's official

@@ -31,7 +31,11 @@ The report is in its second draft. Nothing here is final until the release on
 - On a real Pi Zero W, 29 of 30 images that crash under QEMU's arm1176 model
   also crash, and 16 of 16 clean images run
   ([T11](lab/validation/t11-analysis.md)).
-- A controlled build shows the cause: the same Dockerfile gives an ARMv7 wheel
+- Two build defaults cause most crashes: Go built without `GOARM` (95 of the
+  138 tags that crash under QEMU arm1176) and ARMv7 Python wheels installed
+  under QEMU's default CPU (33) ([causes](analysis/out/causes.md),
+  exploratory).
+- A controlled build shows the wheel cause: the same Dockerfile gives an ARMv7 wheel
   under QEMU's default CPU and an ARMv6 build under `QEMU_CPU=arm1176` or on
   the Pi itself ([T6](lab/build/t6-results-1.15.md)).
 - QEMU's arm1176 model differs from the real CPU in both directions
