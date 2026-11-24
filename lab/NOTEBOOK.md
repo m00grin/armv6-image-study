@@ -2457,3 +2457,6 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   and billimek/prometheus-speedtest-exporter (nothing since 2024-09, later
   issues unanswered) are dormant and not contacted; tdl's required bug form
   and backrest's bug template are followed. 9 issues to send.
+- 2026-11-24 02:25 to 02:29 UTC: the user posted the 9 second-round issues
+  (URLs in `sent.jsonl`; bodies checked to arrive with their digests). Report
+  section 4, the summary, README, and responses.md updated.

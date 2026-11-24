@@ -133,7 +133,8 @@ Every statement in `docs/summary.md` was matched to a checked report claim.
    25 days after contact, and the report says so. Drafts for approval:
    `lab/outreach/disclosure-ext-drafts.md` (9 new issues; 5 images are covered
    by earlier reports to the same maintainers, 4 have no public channel, 2 are
-   in dormant projects and not contacted, 1 no longer has arm/v6).
+   in dormant projects and not contacted, 1 no longer has arm/v6). Posted
+   2026-11-24 by the author; report section 4 and the summary updated.
 
 ## 9. Not checked here
 

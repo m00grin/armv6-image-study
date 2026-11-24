@@ -494,8 +494,20 @@ QEMU gap to binfmt (tonistiigi/binfmt#372), both on 2026-11-19. By 2026-11-23,
 Raspberry Pi OS, Debian, BuildKit, and binfmt had not replied, and 17 of the
 24 maintainers had not acted.
 
+The extension (protocol 1.17), run after these contacts, confirmed 22 more
+images broken on the Zero W. They had not been reported, which I found only in
+a claim audit on 2026-11-23 (`docs/claim-audit.md`). On 2026-11-24 I reported
+10 of them in 9 public issues, about 24 days before publication
+(`lab/outreach/disclosure-ext-drafts.md`). Of the other 12, 5 were covered by
+the first-round reports to the same maintainers (same build, same fix), 4 have
+no public channel (an archived repository, issues turned off, or no public
+source), 2 are in projects with no maintainer activity for over a year, and 1
+no longer publishes arm/v6.
+
 The images are public, but a list of broken ones is new information, so this
-report names no image before its maintainers were told and given 30 days.
+report names no first-round image before its maintainers were told and given
+30 days. The second round had about 24 days, and six images could not be, or
+were not, reported (above).
 No maintainer was contacted without my explicit approval of the text. For
 RQ4, other people's README and Docker Hub texts are not republished; the data
 set holds only their URLs, SHA-256 hashes, and the codes (protocol 1.12 section 3).

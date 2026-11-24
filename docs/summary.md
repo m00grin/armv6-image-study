@@ -101,9 +101,10 @@ to this study.
   out wrong, the result stays in the report with an explanation of why. A
   few analysis rules were set after seeing data; the notebook records them,
   along with every run, error, and correction.
-- **Responsible disclosure.** Before naming any broken image in the report,
-  I told its developers directly, in a public issue on their project, with
-  the cause and a suggested fix, and gave them 30 days.
+- **Responsible disclosure.** Before naming broken images, I told their
+  developers directly, in a public issue on their project, with the cause and
+  a suggested fix. The first group had 30 days before publication; a second
+  group, which I had missed at first, had about 24.
 
 ## What I found
 
@@ -119,8 +120,7 @@ to this study.
   scenarios, not a measured count). In QEMU set
   to the older chip, 138 of the 541 crashed at startup every time. Of 30 images
   that crashed in QEMU set to the older chip, 29 also crashed on the real Pi
-  Zero W. These 34 confirmed broken images are the ones I reported to their
-  developers.
+  Zero W. A later, random check confirmed 22 more on the real hardware.
 - **The scan rarely misses.** All 46 images marked clean that I could compare
   on the Pi Zero W ran without a chip error. One more marked clean turned out
   to be built for a PC chip, which the scan did not catch. False alarms are
@@ -167,11 +167,16 @@ to this study.
 
 ## What has happened since
 
-- **Projects fixed their images.** I reported all 34 confirmed broken images
-  to their developers (24 contacts). By two days later, 7 of the 24 projects
+- **Projects fixed their images.** I reported the first 34 confirmed broken
+  images to their developers (24 contacts). By two days later, 7 of the 24 projects
   acted: 5 fixed their build the way I suggested and 2 removed the
   older-chip label. I tested three of the fixed images on the Pi Zero W, and
   all three now work.
+- **A second round.** While checking every claim in the report, I found that 22
+  more images confirmed broken by a later test had never been reported. On
+  2026-11-24 I reported the ones with an active project to report to (10
+  images, 9 projects); the rest were already covered, could not be reached,
+  or no longer use the label.
 - **Google fixed libwebp.** I reported the bug to the libwebp project,
   Raspberry Pi, and Debian. Less than two days later, a Google engineer fixed the
   library's build. I built the fixed version and confirmed on the Pi Zero W

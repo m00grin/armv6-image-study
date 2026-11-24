@@ -9,8 +9,9 @@ Decided by the user 2026-11-23: disclose now, no redaction; names publish on
 
 Facts per image: `lab/validation/t11ext-analysis.md` (P2 and P4 outcomes),
 the scan results (flagged files and causes), each project's build files (read
-2026-11-23), and the current arm/v6 digest (checked 2026-11-23). Not sent until
-the user approves the exact text; the user posts by hand.
+2026-11-23), and the current arm/v6 digest (checked 2026-11-23). Posted by the user on
+2026-11-24 02:25 to 02:29 UTC (URLs in `sent.jsonl`); faucet's title says
+"images" and swarmpit's names the `1.9` tag.
 
 | Image | Board (P4) T1 / T2 | Cause | Channel | Action |
 |---|---|---|---|---|

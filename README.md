@@ -42,7 +42,8 @@ The report is in its second draft. Nothing here is final until the release on
   the Pi itself ([T6](lab/build/t6-results-1.15.md)).
 - QEMU's arm1176 model differs from the real CPU in both directions
   ([report draft](docs/report-draft.md), section 3.2.4).
-- Disclosure: 24 maintainers contacted on 2026-11-18. By 2026-11-20, 7
+- Disclosure: 24 maintainers contacted on 2026-11-18, and 9 more projects on
+  2026-11-24 for images a later test confirmed. By 2026-11-20, 7 of the first 24
   projects acted: 5 fixed their build as suggested and 2 dropped
   `linux/arm/v6`; 3 fixed images run on the Zero W
   ([responses](lab/outreach/responses.md)). Upstream: libwebp fixed its CMake

@@ -46,3 +46,20 @@ Everything else (the 17 with no reply) is rescanned with all 24 on 2026-12-18.
 | Docker docs | docker/docs#26674 | PR docker/docs#26675 opened 2026-11-19 04:20 by an outside contributor (author association NONE), "Fixes #26674": adds `ARG TARGETVARIANT` and `GOARM=${TARGETVARIANT#v}` to the Go examples in `build/building/multi-platform.md` and `build/bake/targets.md`, as the issue suggested; label `area/build`, review requested from a docs maintainer, CI passing, not merged (checked 2026-11-20 10:05). The pattern builds with Go 1.27.4 for amd64, arm64, arm64/v8, arm/v6 (`GOARM` 6), arm/v7 (7), and 386 (checked 2026-11-20 in an offline container; not a protocol run) |
 | BuildKit | moby/buildkit#7447 (sent 2026-11-19 10:23; tested patch, protocol 1.19) | none yet |
 | binfmt | tonistiigi/binfmt#372 (sent 2026-11-19 10:23; QEMU CBZ/IT fix, two routes) | none yet |
+
+## Second round (posted 2026-11-24 by the user)
+
+Images the extension (protocol 1.17) confirmed after the first round; plan
+and texts in `disclosure-ext-drafts.md`. No replies yet.
+
+| Repository | Issue | Images |
+|---|---|---|
+| promhippie/prometheus-hcloud-sd | #695 | prometheus-hcloud-sd:2.36.0 |
+| promhippie/hcloud_exporter | #598 | hcloud-exporter:latest |
+| iyear/tdl | #1429 | ghcr.io/iyear/tdl:latest |
+| sentriz/wrtag | #263 | ghcr.io/sentriz/wrtag:latest |
+| garethgeorge/backrest | #1450 | backrest:latest (rclone) |
+| niccokunzmann/open-web-calendar | #1277 | open-web-calendar:latest |
+| Angatar/python_in_bottle | #4 | d3fk/python_in_bottle:latest |
+| faucetsdn/faucet | #4887 | faucet/faucet:latest, faucet/gauge:latest |
+| swarmpit/installer | #15 | swarmpit/install:1.9 |
