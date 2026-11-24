@@ -104,6 +104,32 @@
     ],
     "kind": "import"
    }
+  },
+  {
+   "group": "fix",
+   "stratum": null,
+   "ref": "d3fk/python_in_bottle:latest@sha256:4e8c4e27b6537fae5e69d61928f0069d80e33300c9a1b4832e9e9e9871f24070",
+   "registry": "registry-1.docker.io",
+   "repository": "d3fk/python_in_bottle",
+   "armv6_digest": "sha256:50f95d50ea0d5c2a410d222698e082607d4067396df8dae01a77e118e739e54c",
+   "t7_p2": [
+    "exit-0",
+    "exit-0",
+    "exit-0",
+    "exit-0",
+    "exit-0"
+   ],
+   "expected_p4": "exit-0",
+   "expected_note": "Added 2026-11-24T10:10Z, before any run of this entry: the owner's suggested check (#4), importing both formerly ARMv7 modules, on the published image (not a local build of the PR commit). Same digest as entry 4. Expected on P2 and P4: T1 exit-0 and T2 exit-0, 5 of 5 each. Any CPU fault is a miss.",
+   "t2": {
+    "file": "charset_normalizer.cd and charset_normalizer.md (modules)",
+    "argv": [
+     "/usr/local/bin/python3",
+     "-c",
+     "import charset_normalizer.cd; import charset_normalizer.md"
+    ],
+    "kind": "import"
+   }
   }
  ]
 }
