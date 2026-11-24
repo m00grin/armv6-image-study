@@ -19,6 +19,7 @@ issue only after the user approves the text. Drops need only a platform check.
 | sabnzbd_exporter #35 | `msroest/sabnzbd_exporter:latest` | PR #36 (drop) | no | platforms: no arm/v6 |
 | docker/docs #26674 | PR docker/docs#26675 | not merged | no | note the merge |
 | libwebp 587464232 | a libwebp release with 129bfbabbeab, then Debian #1154426 | 129bfbabbeab | no | note the release (fix tested on the board: T13) |
+| NetAlertX #1694 (thread moved from #1648) | a reply, or build changes for arm/v6 | not fixed (checked 2026-11-23) | no; we offered a board test | 2026-12-02: if still silent, the user decides on a short follow-up offering a PR |
 
 Everything else (the 17 with no reply) is rescanned with all 24 on 2026-12-18.
 
