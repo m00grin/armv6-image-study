@@ -78,6 +78,32 @@
     ],
     "kind": "import"
    }
+  },
+  {
+   "group": "fix",
+   "stratum": null,
+   "ref": "d3fk/python_in_bottle:latest@sha256:4e8c4e27b6537fae5e69d61928f0069d80e33300c9a1b4832e9e9e9871f24070",
+   "registry": "registry-1.docker.io",
+   "repository": "d3fk/python_in_bottle",
+   "armv6_digest": "sha256:50f95d50ea0d5c2a410d222698e082607d4067396df8dae01a77e118e739e54c",
+   "t7_p2": [
+    "exit-0",
+    "exit-0",
+    "exit-0",
+    "exit-0",
+    "exit-0"
+   ],
+   "expected_p4": "exit-0",
+   "expected_note": "Added 2026-11-24T09:30Z, before any run of this image. Before the fix (extension, 2026-11-19, arm/v6 sha256:c6a4396942dd...): P2 T1 exit 0, T2 SIGILL; P4 T1 exit 0, T2 SIGSEGV, 5/5. Owner's fix: PR #5 (23c821ffeaed), charset-normalizer from source on ARMv6. Static scan of this digest: clean (0 incompatible, before 2; no compiled charset_normalizer file). Predictions are set from a P2 run (QEMU arm1176) before the board run. Expected on P4: T1 exit-0 and T2 exit-0, 5 of 5 each. Any CPU fault (SIGILL, SIGSEGV, SIGBUS, SIGTRAP) is a miss.",
+   "t2": {
+    "file": "charset_normalizer.cd (module; the static scan finds no compiled charset_normalizer file)",
+    "argv": [
+     "/usr/local/bin/python3",
+     "-c",
+     "import charset_normalizer.cd"
+    ],
+    "kind": "import"
+   }
   }
  ]
 }
