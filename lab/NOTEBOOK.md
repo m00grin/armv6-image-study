@@ -2493,7 +2493,7 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - Protocol 1.21 (`proposals/owcfix-1.21.md`, T14): the proposed fix built as
   their CI builds it, a static check, and T1 to T3 on P2 and P4. Draft
   a90351c, approved by the user ("Approve 1.21") before any run.
-- 16:21 to 17:40 UTC: protocol 1.21 run (`lab/owc/results-1.21.md`). Build F
+- 16:45 to 17:38 UTC: protocol 1.21 run (`lab/owc/results-1.21.md`). Build F
   exit 0 (38 min; lxml from source). Static check: no ARMv7 code. T2 (lxml
   and charset-normalizer) ok 5/5 on P2 and on the Zero W: **the change works
   for its purpose.** T3 and P2's T1 failed 5/5 for another reason: pip took
