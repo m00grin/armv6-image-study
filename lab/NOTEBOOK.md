@@ -2464,3 +2464,10 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   reproduced under QEMU arm1176, PR #5 and #6 merged 08:23, `latest` and
   `gcc` rebuilt (arm/v6 `sha256:50f95d50ea0d5c2a410d222698e082607d4067396df8dae01a77e118e739e54c`).
   The owner asks for a hardware test. Added to the retest list.
+- 09:30 to 09:50 UTC: fix check of python_in_bottle's rebuilt `latest`
+  (arm/v6 `sha256:50f95d50ea0d...`), approved by the user ("Yes, run it").
+  Static scan clean (0 incompatible, before 2). Predictions committed first
+  (5d8e9c5). `2026-11-24-fixcheck-P2-1`: T1 exit 0 5/5, T2 exit 0 5/5.
+  `2026-11-24-fixcheck-P4-1`, ready after 60 s: T1 exit 0 5/5, T2 exit 0 5/5,
+  no CPU fault. **Prediction met.** Before the fix, P4 T2 was SIGSEGV 5/5.
+  Image removed from the board (0 containers). Reply drafted, not sent.

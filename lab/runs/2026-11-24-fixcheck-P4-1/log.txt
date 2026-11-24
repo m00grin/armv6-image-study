@@ -1,0 +1,4 @@
+2026-11-24T09:46:54Z   not ready (running, 0 containers, throttled=0x0, load 0.63, temp=35.8'C); waiting, checking every 30 s
+2026-11-24T09:48:05Z   ready after waiting 60 s
+2026-11-24T09:48:05Z   ready state OK: running, 0 containers, throttled=0x0, load 0.45, temp=34.7'C
+2026-11-24T09:50:36Z 4/4 fix d3fk/python_in_bottle:latest@sha256:4e8c4e27b6537fae5e69d619: T1 exit-0; T2 exit-0; free ['26144432128']
