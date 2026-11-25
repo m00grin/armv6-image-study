@@ -2568,3 +2568,11 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   6 snapshot errors; the real Zero W's snapshot is unchanged (1,121 lines, no
   replacements); 40 tests pass. Only output text changes, so no protocol
   change. webp.py and webpfix.py (finished T10 runs) keep their own ssh calls.
+- 20:27 UTC: Docker Hub anonymous limit back to 100 of 100; board ready.
+  `2026-11-25-fixcheck-P4-3` (Zero W), 20:28 to 20:38 UTC: hcloud-exporter
+  T1 exit 1 5/5 ("Missing required hcloud.token"), T2 exit 0 5/5
+  (`version ebc3511`); prometheus-hcloud-sd T1 exit 1 5/5 ("Missing any
+  credentials"), T2 exit 0 5/5 (`version e4a1fd0`); 5.6 to 11.5 s per run;
+  no CPU fault. **Prediction met.** Before the fix both were SIGILL 5/5 on
+  the Zero W. Images removed (0 containers, 0 promhippie images,
+  throttled=0x0). Replies drafted, not sent.
