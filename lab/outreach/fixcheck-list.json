@@ -130,6 +130,56 @@
     ],
     "kind": "import"
    }
+  },
+  {
+   "group": "fix",
+   "stratum": null,
+   "ref": "promhippie/hcloud-exporter:latest@sha256:abd19b1e4c65d0c73b57d158bf4f1eff0437d89847e197af45370d0197b64640",
+   "registry": "registry-1.docker.io",
+   "repository": "promhippie/hcloud-exporter",
+   "armv6_digest": "sha256:e5dbf30b92e7f6bea13fed1766fb9a38e8bdaf863645deac21f931f4ae64f6b2",
+   "t7_p2": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "expected_p4": "error",
+   "expected_note": "Added 2026-11-25, written 2026-11-25T16:47Z before any run of this image. Before the fix (latest, extension 2026-11-18, arm/v6 sha256:7dd41af71ae7...): P1 T1 error 5/5; P2 and P4 T1 and T2 SIGILL 5/5. Owner's fix: commit ebc3511, GOARM=${TARGETVARIANT#v} passed to the Go build. Static scan of this digest 2026-11-25 16:45 UTC: clean (0 incompatible, 1 mixed: musl's loader; before, the binary was incompatible). Expected on P2 and P4: T1 error (the exporter exits without its Hetzner Cloud token, as the old image did on P1), T2 exit-0 (prints its version), 5 of 5 each. Any CPU fault (SIGILL, SIGSEGV, SIGBUS, SIGTRAP) is a miss.",
+   "t2": {
+    "file": "/usr/bin/hcloud_exporter",
+    "argv": [
+     "/usr/bin/hcloud_exporter",
+     "--version"
+    ],
+    "kind": "version"
+   }
+  },
+  {
+   "group": "fix",
+   "stratum": null,
+   "ref": "promhippie/prometheus-hcloud-sd:latest@sha256:2a150f1138e2c4035f8ba2e4c78c9dae9c5ade55a263c1120d1bd3805f2a3673",
+   "registry": "registry-1.docker.io",
+   "repository": "promhippie/prometheus-hcloud-sd",
+   "armv6_digest": "sha256:693af7ed6d131302c96c636b560c7441efd81f5324590f3e9674878998ddd9bb",
+   "t7_p2": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "expected_p4": "error",
+   "expected_note": "Added 2026-11-25, written 2026-11-25T16:47Z before any run of this image. Before the fix (2.36.0, extension 2026-11-18, arm/v6 sha256:cc82b51e418e...): P1 T1 error 5/5; P2 and P4 T1 and T2 SIGILL 5/5. Owner's fix: commit e4a1fd0, GOARM=${TARGETVARIANT#v} passed to the Go build. Static scan of this digest 2026-11-25 16:45 UTC: clean (0 incompatible, 1 mixed: musl's loader; before, the binary was incompatible). Expected on P2 and P4: T1 error (the exporter exits without its Hetzner Cloud token, as the old image did on P1), T2 exit-0 (prints its version), 5 of 5 each. Any CPU fault (SIGILL, SIGSEGV, SIGBUS, SIGTRAP) is a miss.",
+   "t2": {
+    "file": "/usr/bin/prometheus-hcloud-sd",
+    "argv": [
+     "/usr/bin/prometheus-hcloud-sd",
+     "--version"
+    ],
+    "kind": "version"
+   }
   }
  ]
 }
