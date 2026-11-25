@@ -73,11 +73,23 @@ def utc():
     return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
 
 
+def redact_target(text, target):
+    """Replace a board's SSH target (user@host and host) with <board>, so an ssh error such as
+    "connect to host ... : No route to host" never writes the board's address into a record."""
+    if not text or not target:
+        return text
+    host = target.rsplit("@", 1)[-1]
+    return text.replace(target, "<board>").replace(host, "<board>")
+
+
 class Machine:
-    """Runs commands locally or on a board over SSH."""
+    """Runs commands locally or on a board over SSH. Output from a board has its address redacted."""
 
     def __init__(self, ssh):
         self.ssh = ssh
+
+    def redact(self, text):
+        return redact_target(text, self.ssh)
 
     def cmd(self, argv):
         if not self.ssh:
@@ -85,8 +97,11 @@ class Machine:
         return ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", self.ssh, shlex.join(argv)]
 
     def run(self, argv, timeout=None, stdin=None):
-        return subprocess.run(self.cmd(argv), capture_output=True, text=True, timeout=timeout,
-                              input=stdin)
+        r = subprocess.run(self.cmd(argv), capture_output=True, text=True, timeout=timeout,
+                           input=stdin)
+        if self.ssh:
+            r.stdout, r.stderr = self.redact(r.stdout), self.redact(r.stderr)
+        return r
 
 
 def snapshot(m, platform):
@@ -146,6 +161,7 @@ def docker_run(m, platform, ref, name, argv, limit, outdir, tag, docker_platform
         out = (e.stdout or b"").decode("utf-8", "replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
         err = (e.stderr or b"").decode("utf-8", "replace") if isinstance(e.stderr, bytes) else (e.stderr or "")
         rc = None
+        out, err = m.redact(out), m.redact(err)
     wall = time.monotonic() - t0
     if stopped:
         m.run(["docker", "stop", "-t", "2", name], timeout=60)

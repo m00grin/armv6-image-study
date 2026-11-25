@@ -70,8 +70,11 @@ class Log:
 
 
 def ssh(target, cmd, timeout=60):
-    return subprocess.run(["ssh", "-n", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", target, cmd],
-                          capture_output=True, text=True, timeout=timeout)
+    from run import redact_target  # board address never reaches a log or record
+    r = subprocess.run(["ssh", "-n", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", target, cmd],
+                       capture_output=True, text=True, timeout=timeout)
+    r.stdout, r.stderr = redact_target(r.stdout, target), redact_target(r.stderr, target)
+    return r
 
 
 def ready_board(target):

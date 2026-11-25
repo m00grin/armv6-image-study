@@ -2562,4 +2562,9 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   change to the predictions, ad2f775), then draft replies to #598 and #695.
 - Harness note: `snapshot()` saves ssh's error text, which names the board's
   address when it is unreachable; the 16:48 snapshots were redacted before
-  push. A harness fix is proposed, not made.
+  push. Fixed at the user's request ("yes"): `Machine.run` (run.py) and
+  `batch.ssh` replace the board's SSH target with `<board>` in all output.
+  Tested: an unreachable TEST-NET host gives `connect to host <board>` in all
+  6 snapshot errors; the real Zero W's snapshot is unchanged (1,121 lines, no
+  replacements); 40 tests pass. Only output text changes, so no protocol
+  change. webp.py and webpfix.py (finished T10 runs) keep their own ssh calls.
