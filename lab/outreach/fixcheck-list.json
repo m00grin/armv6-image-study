@@ -180,6 +180,57 @@
     ],
     "kind": "version"
    }
+  },
+  {
+   "group": "fix",
+   "stratum": null,
+   "ref": "faucet/faucet:latest@sha256:34c5d8c1ce207de37abc7e4d9b1b60e020d43524d85e80449c637a7867e5ea32",
+   "registry": "registry-1.docker.io",
+   "repository": "faucet/faucet",
+   "armv6_digest": "sha256:2c3aff4a91e1c3bff2c81c71036b57ca0e319ca86ed0a3ad67c0bdade1abfd98",
+   "t7_p2": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "expected_p4": "running",
+   "expected_note": "Added 2026-11-25, written 2026-11-25T23:53Z before any run of these entries. Not a fix check: faucet#4887 was closed by a maintainer saying charset_normalizer (via requests, via an optional oslo.config feature) is not reachable when faucet runs as intended. But faucet's own CLI `fctl` is in the image (/usr/local/bin/fctl, `from faucet.fctl import main`; faucet/fctl.py line 29 `import requests`; requests 2.32.5 and charset_normalizer 3.4.4 in the image). Same arm/v6 digest as the extension run (rescanned 2026-11-25: unchanged, 2 incompatible charset_normalizer modules). Before (extension 2026-11-18): T1 running 5/5 on P2 and P4; `import charset_normalizer.md` SIGILL 5/5 on P2, exit 139 (SIGSEGV) 5/5 on P4. Expected: T1 running 5/5 on P2 and P4; T2 `fctl --help` crashes like `import charset_normalizer.md` (P2 SIGILL, P4 SIGSEGV), 5 of 5. Exit 0 or a non-CPU error means the prediction is missed (fctl does not reach the module).",
+   "t2": {
+    "file": "/usr/local/bin/fctl (imports requests, which imports charset_normalizer)",
+    "argv": [
+     "/usr/local/bin/fctl",
+     "--help"
+    ],
+    "kind": "exit"
+   }
+  },
+  {
+   "group": "fix",
+   "stratum": null,
+   "ref": "faucet/faucet:latest@sha256:34c5d8c1ce207de37abc7e4d9b1b60e020d43524d85e80449c637a7867e5ea32",
+   "registry": "registry-1.docker.io",
+   "repository": "faucet/faucet",
+   "armv6_digest": "sha256:2c3aff4a91e1c3bff2c81c71036b57ca0e319ca86ed0a3ad67c0bdade1abfd98",
+   "t7_p2": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "expected_p4": "running",
+   "expected_note": "Added 2026-11-25, written 2026-11-25T23:53Z before any run of these entries. Not a fix check: faucet#4887 was closed by a maintainer saying charset_normalizer (via requests, via an optional oslo.config feature) is not reachable when faucet runs as intended. But faucet's own CLI `fctl` is in the image (/usr/local/bin/fctl, `from faucet.fctl import main`; faucet/fctl.py line 29 `import requests`; requests 2.32.5 and charset_normalizer 3.4.4 in the image). Same arm/v6 digest as the extension run (rescanned 2026-11-25: unchanged, 2 incompatible charset_normalizer modules). Before (extension 2026-11-18): T1 running 5/5 on P2 and P4; `import charset_normalizer.md` SIGILL 5/5 on P2, exit 139 (SIGSEGV) 5/5 on P4. Expected: T1 running 5/5 on P2 and P4; T2 `import requests` crashes the same way (P2 SIGILL, P4 SIGSEGV), 5 of 5. Exit 0 means the prediction is missed.",
+   "t2": {
+    "file": "requests (module; imports charset_normalizer)",
+    "argv": [
+     "/usr/local/bin/python3",
+     "-c",
+     "import requests"
+    ],
+    "kind": "import"
+   }
   }
  ]
 }
