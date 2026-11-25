@@ -1,0 +1,4 @@
+2026-11-25T16:47:33Z   ready state OK: load 0.26, 25.1 GiB available
+2026-11-25T16:47:40Z 6/7 fix promhippie/hcloud-exporter:latest@sha256:abd19b1e4c65d0c73b5: T1 error; T2 exit-0; free ['884911525888']
+2026-11-25T16:47:40Z   ready state OK: load 0.48, 25.1 GiB available
+2026-11-25T16:47:47Z 7/7 fix promhippie/prometheus-hcloud-sd:latest@sha256:2a150f1138e2c4: T1 error; T2 exit-0; free ['884911439872']

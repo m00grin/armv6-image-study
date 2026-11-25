@@ -2541,3 +2541,13 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   the Zero W. 16:45 UTC static scans of both rebuilt `latest` images: clean
   (0 incompatible, 1 mixed: musl's loader; before, the binary was
   incompatible). Board check not run (needs the user's yes).
+- 16:47 UTC: fix check of both rebuilt promhippie `latest` images, approved
+  by the user ("Yes, run it"). Predictions committed first (ad2f775).
+  `2026-11-25-fixcheck-P2-1` (QEMU arm1176): hcloud-exporter T1 exit 1 5/5
+  ("Missing required hcloud.token"), T2 exit 0 5/5 (`version ebc3511`);
+  prometheus-hcloud-sd T1 exit 1 5/5 ("Missing any credentials"), T2 exit 0
+  5/5 (`version e4a1fd0`). **Prediction met on P2.** Before the fix both
+  were SIGILL on P2 and P4.
+- 16:48 UTC: `2026-11-25-fixcheck-P4-1` stopped at the ready check before
+  any run: the Zero W was not reachable (ssh "No route to host", ping 100%
+  loss). Nothing ran on the board. Waiting for the board to be back.

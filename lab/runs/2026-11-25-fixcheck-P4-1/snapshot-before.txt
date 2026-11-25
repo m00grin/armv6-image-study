@@ -1,0 +1,23 @@
+
+## cat /proc/loadavg
+ssh: connect to host <board> port 22: No route to host
+
+## free -b
+ssh: connect to host <board> port 22: No route to host
+
+## df -B1 /
+ssh: connect to host <board> port 22: No route to host
+
+## uptime
+ssh: connect to host <board> port 22: No route to host
+
+## docker ps --filter name=armv6test --format {{.Names}} {{.Status}}
+ssh: connect to host <board> port 22: No route to host
+
+## sh -c echo other running containers: $(docker ps -q | wc -l)
+ssh: connect to host <board> port 22: No route to host
+## vcgencmd get_throttled
+## vcgencmd measure_temp
+## vcgencmd measure_clock arm
+## vcgencmd measure_volts core
+## systemctl is-system-running
