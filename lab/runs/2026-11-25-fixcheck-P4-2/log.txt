@@ -1,0 +1,8 @@
+2026-11-25T17:04:57Z   not ready (running, 0 containers, throttled=0x0, load 2.15, temp=40.6'C); waiting, checking every 30 s
+2026-11-25T17:09:06Z   ready after waiting 210 s
+2026-11-25T17:09:06Z   ready state OK: running, 0 containers, throttled=0x0, load 0.41, temp=36.9'C
+2026-11-25T17:09:12Z 6/7 promhippie/hcloud-exporter:latest@sha256:abd19b1e4c65d0c73b57d158bf4f1: pull failed
+2026-11-25T17:09:14Z   not ready (running, 0 containers, throttled=0x0, load 0.66, temp=37.4'C); waiting, checking every 30 s
+2026-11-25T17:11:01Z   ready after waiting 90 s
+2026-11-25T17:11:01Z   ready state OK: running, 0 containers, throttled=0x0, load 0.49, temp=37.4'C
+2026-11-25T17:11:05Z 7/7 promhippie/prometheus-hcloud-sd:latest@sha256:2a150f1138e2c4035f8ba2e4: pull failed

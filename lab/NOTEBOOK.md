@@ -2551,3 +2551,15 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - 16:48 UTC: `2026-11-25-fixcheck-P4-1` stopped at the ready check before
   any run: the Zero W was not reachable (ssh "No route to host", ping 100%
   loss). Nothing ran on the board. Waiting for the board to be back.
+- 17:04 UTC: the Zero W was back after the user restarted it (same OS,
+  kernel, and Docker as the last run). `2026-11-25-fixcheck-P4-2`: ready
+  after waiting for load, but both pulls failed: Docker Hub's anonymous pull
+  limit for the network's address was used up (100 per hour, 0 left; the
+  board pulls anonymously; mirror.gcr.io also answered 429). Nothing ran;
+  board left with 0 containers. A wait-and-retry job saw 0 left from 17:12
+  to 17:32 UTC and was stopped at the user's request. **Pending:** rerun
+  `t11.py --platform P4 --fixcheck --start 6` once the limit allows (no
+  change to the predictions, ad2f775), then draft replies to #598 and #695.
+- Harness note: `snapshot()` saves ssh's error text, which names the board's
+  address when it is unreachable; the 16:48 snapshots were redacted before
+  push. A harness fix is proposed, not made.
