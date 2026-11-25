@@ -2534,3 +2534,10 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   docker-crypto-miner #242, and swarmpit #15 with the corrected fixes. All
   four checked identical to the drafts. open-web-calendar#1279 CI finished:
   all tests and the docs build pass; only `ruff` fails, as on `master`.
+- 2026-11-25 13:14 UTC: promhippie fixed both second-round reports (owner
+  tboerger): hcloud_exporter ebc3511 and prometheus-hcloud-sd e4a1fd0 pass
+  `GOARM=${TARGETVARIANT#v}` to the build; `latest` rebuilt; #598 and #695
+  closed; next release 2026-11-30. The owner asks for a retry of `latest` on
+  the Zero W. 16:45 UTC static scans of both rebuilt `latest` images: clean
+  (0 incompatible, 1 mixed: musl's loader; before, the binary was
+  incompatible). Board check not run (needs the user's yes).
