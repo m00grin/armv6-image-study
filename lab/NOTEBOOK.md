@@ -2576,3 +2576,17 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   no CPU fault. **Prediction met.** Before the fix both were SIGILL 5/5 on
   the Zero W. Images removed (0 containers, 0 promhippie images,
   throttled=0x0). Replies drafted, not sent.
+- 2026-11-25 21:05 UTC: faucet#4887 closed by maintainer gizmoguy:
+  charset_normalizer comes from `requests`, via an optional `oslo.config`
+  feature of `os-ken` that faucet doesn't use, so "not actually reachable"
+  when faucet runs as intended. Image unchanged (arm/v6 `sha256:2c3aff4a…`,
+  rescan: same 2 incompatible modules). But faucet's own CLI `fctl` ships in
+  the image (`/usr/local/bin/fctl`; `faucet/fctl.py` line 29
+  `import requests`). Check approved by the user ("Yes, test it");
+  predictions committed first (c6ebd38). `2026-11-25-fixcheck-P2-2`: T1
+  running 10/10; `fctl --help` SIGILL 5/5; `import requests` SIGILL 5/5.
+  `2026-11-26-fixcheck-P4-1` (Zero W, 00:06 to 00:32 UTC): T1 running 10/10;
+  `fctl --help` exit 139 (SIGSEGV) 5/5; `import requests` exit 139 5/5.
+  **Prediction met.** So the daemon doesn't reach it, but `fctl` does.
+  Board left with 0 containers, 0 faucet images. Reply drafted
+  (`faucet-reply-draft.md`), not sent.

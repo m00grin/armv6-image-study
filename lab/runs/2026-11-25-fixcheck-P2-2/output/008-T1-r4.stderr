@@ -1,0 +1,8 @@
+1 RLock(s) were not greened, to fix this error make sure you run eventlet.monkey_patch() before importing any other modules.
+loading app faucet.faucet
+loading app os_ken.controller.ofp_handler
+instantiating app None of DPSet
+creating context dpset
+instantiating app faucet.faucet of Faucet
+instantiating app os_ken.controller.ofp_handler of OFPHandler
+(7) wsgi starting up on http://0.0.0.0:9302

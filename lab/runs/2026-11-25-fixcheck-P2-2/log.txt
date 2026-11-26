@@ -1,0 +1,4 @@
+2026-11-25T23:53:15Z   ready state OK: load 1.16, 26.0 GiB available
+2026-11-25T23:58:54Z 8/9 fix faucet/faucet:latest@sha256:34c5d8c1ce207de37abc7e4d9b1b60e0: T1 running; T2 crash-sigill; free ['859358515200']
+2026-11-25T23:58:54Z   ready state OK: load 0.79, 25.8 GiB available
+2026-11-26T00:04:28Z 9/9 fix faucet/faucet:latest@sha256:34c5d8c1ce207de37abc7e4d9b1b60e0: T1 running; T2 crash-sigill; free ['859360915456']
