@@ -1,6 +1,6 @@
-# Draft reply: faucetsdn/faucet#4887 (to gizmoguy, 2026-11-25 21:05 UTC)
+# Sent 2026-11-26 00:39 UTC (by the user): reply on faucetsdn/faucet#4887 (to gizmoguy)
 
-Not sent. Facts: `lab/runs/2026-11-25-fixcheck-P2-2` (QEMU arm1176) and
+Facts: `lab/runs/2026-11-25-fixcheck-P2-2` (QEMU arm1176) and
 `2026-11-26-fixcheck-P4-1` (Zero W), predictions committed first (c6ebd38);
 image `faucet/faucet@sha256:2c3aff4a91e1…` (arm/v6, unchanged since the
 report, rescanned 2026-11-25). `setup.cfg` (`fctl = faucet.fctl:main`),

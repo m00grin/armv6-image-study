@@ -2590,3 +2590,6 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   **Prediction met.** So the daemon doesn't reach it, but `fctl` does.
   Board left with 0 containers, 0 faucet images. Reply drafted
   (`faucet-reply-draft.md`), not sent.
+- The user posted the two promhippie board-result replies (23:52 UTC) and
+  the faucet `fctl` reply (2026-11-26 00:39 UTC); all three checked
+  identical to the drafts (the promhippie ones differ only in line wraps).

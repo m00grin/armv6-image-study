@@ -1,6 +1,6 @@
-# Draft replies: promhippie/hcloud_exporter#598 and promhippie/prometheus-hcloud-sd#695
+# Sent 2026-11-25 23:52 UTC (by the user): replies on promhippie/hcloud_exporter#598 and promhippie/prometheus-hcloud-sd#695
 
-Not sent. Facts from `lab/runs/2026-11-25-fixcheck-P4-3` (Zero W), `-P2-1`
+Facts from `lab/runs/2026-11-25-fixcheck-P4-3` (Zero W), `-P2-1`
 (QEMU arm1176), the extension runs (2026-11-18, before), and the static scans
 of 2026-11-25 16:45 UTC. Only `latest` was tested, not a release tag. Send only
 after the user approves the exact text.
