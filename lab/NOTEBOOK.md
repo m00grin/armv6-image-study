@@ -2593,3 +2593,11 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - The user posted the two promhippie board-result replies (23:52 UTC) and
   the faucet `fctl` reply (2026-11-26 00:39 UTC); all three checked
   identical to the drafts (the promhippie ones differ only in line wraps).
+- 2026-11-26 16:55 UTC: wrtag#263 fixed by the owner (e8d39780383a, GOARM
+  from TARGETVARIANT, the suggested fix), closed, "thanks!". Docker images
+  are published only by a release (`release.yaml`, `build-docker` needs
+  `release_created`); release PR #245 (0.35.0) is still open, so `latest` is
+  unchanged (rescan: same arm/v6 digest, same 7 incompatible files). Added to
+  the retest list. Note for the retest: 4 of the 7 are Alpine libraries
+  (libdav1d, libtheora, libtheoradec, libtheoraenc), not from wrtag's build;
+  libdav1d's ARMv7 code is behind runtime checks (T3, T4); libtheora is untested.
