@@ -2601,3 +2601,10 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   the retest list. Note for the retest: 4 of the 7 are Alpine libraries
   (libdav1d, libtheora, libtheoradec, libtheoraenc), not from wrtag's build;
   libdav1d's ARMv7 code is behind runtime checks (T3, T4); libtheora is untested.
+- 2026-11-26 22:26 UTC: faucet#4887, gizmoguy: `fctl` is "an internal
+  undocumented testing script" end users aren't expected to run. Checked:
+  faucet's docs never name `fctl` (code search hits in `docs/` are `ofctl`
+  only); it is used by `tests/` and `clib/`. Correction: in chat on
+  2026-11-25 I told the user `fctl` was documented in faucet's docs, which
+  was not checked and is wrong; the posted reply did not say it. Outcome: not
+  fixed, by design; the daemons don't reach the ARMv7 module. No reply needed.
