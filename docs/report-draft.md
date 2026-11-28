@@ -485,6 +485,9 @@ no longer fail (`lab/runs/2026-11-19-fixcheck-P4-*`,
 owner fixed its build another way (pip runs under `QEMU_CPU=arm1176` on arm/v6,
 plus a CI check for `armv7l` wheels), and the rebuilt image runs on the Zero W
 and imports the formerly ARMv7 packages, 5 of 5 (`2026-11-28-fixcheck-P4-1`).
+A ninth, gonic, closed its report the same day; it had fixed its build as
+suggested on 2026-11-26, and its `nightly` image runs on the Zero W, 5 of 5
+(`2026-11-28-fixcheck-P4-2`; `latest` waits for its next release).
 The libwebp finding went to upstream,
 Raspberry Pi OS, and Debian (#1154426); upstream fixed CMake about 44 hours later
 (129bfbabbeab, 2026-11-20; not yet in a release). Built with CMake inside
@@ -496,7 +499,7 @@ Go pattern went to Docker's documentation, where an outside contributor
 opened the suggested change (docker/docs#26675, not merged). The build-tool
 cause went to BuildKit with the tested change (moby/buildkit#7447) and the
 QEMU gap to binfmt (tonistiigi/binfmt#372), both on 2026-11-19. By 2026-11-28,
-Raspberry Pi OS, Debian, BuildKit, and binfmt had not replied, and 16 of the
+Raspberry Pi OS, Debian, BuildKit, and binfmt had not replied, and 15 of the
 24 maintainers had not acted.
 
 On 2026-11-24 a certbot collaborator's question showed that my suggested fix

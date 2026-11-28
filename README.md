@@ -45,9 +45,9 @@ The report is in its second draft. Nothing here is final until the release on
 - QEMU's arm1176 model differs from the real CPU in both directions
   ([report draft](docs/report-draft.md), section 3.2.4).
 - Disclosure: 24 maintainers contacted on 2026-11-18, and 9 more projects on
-  2026-11-24 for images a later test confirmed. By 2026-11-28, 8 of the first 24
-  projects acted (6 fixed their build, 2 dropped `linux/arm/v6`) and 4 of the
-  9 second-round projects fixed theirs; 7 fixed images run on the Zero W
+  2026-11-24 for images a later test confirmed. By 2026-11-28, 9 of the first 24
+  projects acted (7 fixed their build, 2 dropped `linux/arm/v6`) and 4 of the
+  9 second-round projects fixed theirs; 8 fixed images run on the Zero W
   ([responses](lab/outreach/responses.md)). 4 of 39 suggested fixes were
   wrong and were corrected in public
   ([fix audit](lab/outreach/fix-audit-2026-11-24.md)). Upstream: libwebp fixed its CMake
