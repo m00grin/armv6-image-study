@@ -2646,3 +2646,6 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   5/5 (`v0.23.0`). `2026-11-28-fixcheck-P4-2` (Zero W): the same, 5/5 each,
   no CPU fault. **Prediction met.** Before the fix both were SIGILL 5/5.
   Board left with 0 containers, 0 gonic images. Reply drafted, not sent.
+- 20:09 UTC: the user posted the gonic board result (edited: the last
+  sentence no longer mentions `latest` and the next release). The draft file
+  now holds the posted text, checked identical.
