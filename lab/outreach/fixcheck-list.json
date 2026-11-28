@@ -257,6 +257,31 @@
     ],
     "kind": "import"
    }
+  },
+  {
+   "group": "fix",
+   "stratum": null,
+   "ref": "ghcr.io/sentriz/gonic:nightly@sha256:ba485ebc51d25fad4907688c62111b63f74ffd66f3fb20f90de4c294e0fb7b21",
+   "registry": "ghcr.io",
+   "repository": "sentriz/gonic",
+   "armv6_digest": "sha256:8a1639dbe4fd3b8cfc24abeac76e57ff05829556cea5f68e530f245129869e21",
+   "t7_p2": [
+    "error",
+    "error",
+    "error",
+    "error",
+    "error"
+   ],
+   "expected_p4": "error",
+   "expected_note": "Added 2026-11-28, written 2026-11-28T19:56Z before any run of this image, at the user's request (\"Check nightly now\"). Before the fix (T11, `latest`, arm/v6 sha256:b36a65ebbd11...): P1 T1 error (exit 1) 5/5; P2 and P4 T1 and T2 (`gonic --version`) SIGILL 5/5. Owner's fix: commit 565dc073a533 (2026-11-26), GOARM=${TARGETVARIANT#v}. This is `nightly` (built daily from master, 2026-11-28 00:04 UTC), pinned by digest, not a release. Static scan 2026-11-28 19:54 UTC: `gonic` compatible; 4 incompatible left, all Alpine libraries (libdav1d, three libtheora). Expected on P2 and P4: T1 error (gonic exits with its own error message, as the old image did on P1), T2 exit-0 (prints its version), 5 of 5 each. Any CPU fault (SIGILL, SIGSEGV, SIGBUS, SIGTRAP) is a miss.",
+   "t2": {
+    "file": "/usr/local/bin/gonic",
+    "argv": [
+     "/usr/local/bin/gonic",
+     "--version"
+    ],
+    "kind": "version"
+   }
   }
  ]
 }
