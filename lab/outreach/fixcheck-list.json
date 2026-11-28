@@ -231,6 +231,32 @@
     ],
     "kind": "import"
    }
+  },
+  {
+   "group": "fix",
+   "stratum": null,
+   "ref": "kmb32123/youtube-dl-server:latest@sha256:4c81c31716b20ae1f2be99361b402222a9d7894ac3a71cc955114c3f8a8fdf92",
+   "registry": "registry-1.docker.io",
+   "repository": "kmb32123/youtube-dl-server",
+   "armv6_digest": "sha256:9e04b6e1361a6ab2bf4e5217dbf778c7ac5ff896dfc36aa739ef2cd0669fff62",
+   "t7_p2": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "expected_p4": "running",
+   "expected_note": "Added 2026-11-28, written 2026-11-28T08:09Z before any run of this image. Before the fix (T11, arm/v6 sha256:d4f1c67f0167...): P1 T1 running 5/5; P2 T1 and T2 (`import charset_normalizer.cd`) SIGILL 5/5; P4 T1 and T2 exit 139 (SIGSEGV) 5/5. Owner's fix: PR #429 (f6d224663612), `QEMU_CPU=arm1176` for the pip step on v6. Static scan of this digest 2026-11-28 08:07 UTC: no compiled charset_normalizer, markupsafe, or websockets module at all (pure-Python builds); 4 incompatible files left, all Alpine libraries (libdav1d, libtheora, libtheoradec, libtheoraenc), as before. Expected on P2 and P4: T1 running (the server stays up to the 60 s limit, as the old image did on P1), T2 exit-0, 5 of 5 each. Any CPU fault (SIGILL, SIGSEGV, SIGBUS, SIGTRAP) is a miss.",
+   "t2": {
+    "file": "charset_normalizer, markupsafe, websockets (modules, now pure Python)",
+    "argv": [
+     "/usr/local/bin/python3",
+     "-c",
+     "import charset_normalizer.cd, charset_normalizer.md, markupsafe, websockets"
+    ],
+    "kind": "import"
+   }
   }
  ]
 }
