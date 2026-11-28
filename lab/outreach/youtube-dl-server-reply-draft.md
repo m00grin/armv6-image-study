@@ -6,13 +6,13 @@ predictions committed first (263b0af); the T11 runs (before); static scans of
 
 ---
 
-Thanks for the fix, and for the CI check! I tested the rebuilt `latest` from Docker Hub on the Pi Zero W (arm/v6 manifest `sha256:9e04b6e1361a`), 5 runs each:
+Thanks for the fix, and for the CI check! I tested the rebuilt `latest` on the Pi Zero W (arm/v6 `sha256:9e04b6e1361a`), 5 runs each:
 
-| Test | before (`sha256:d4f1c67f0167`) | after (`sha256:9e04b6e1361a`) |
+| Test | before (`sha256:d4f1c67f0167`) | after |
 |---|---|---|
-| The image's default command | SIGSEGV | starts ("Application startup complete", `/healthz` returns 200) and is still running at 60 s |
-| Importing the fixed packages | `import charset_normalizer.cd`: SIGSEGV | `import charset_normalizer.cd, charset_normalizer.md, markupsafe, websockets`: exit 0 |
+| Default command | SIGSEGV | starts, `/healthz` returns 200, still running at 60 s |
+| `import charset_normalizer.cd, charset_normalizer.md, markupsafe, websockets` | SIGSEGV (`cd` alone) | exit 0 |
 
-A static scan of the new arm/v6 image finds none of the four ARMv7 modules anymore; those three packages are now pure Python in it. All good on real ARMv6 hardware.
+A static scan finds none of the four ARMv7 modules anymore. All good on real ARMv6 hardware.
 
-One correction to my report: I wrote that the module was "one of 8 such files". Of those 8 files, 4 came from wheels, as your PR says. The other 4 are Alpine's own `libdav1d` and `libtheora` libraries, which my scan still flags in the new image. They come from Alpine's packages, not your build. libdav1d checks the CPU at run time, and in my tests Alpine's libdav1d (from another image) decodes correctly on the Zero W. I haven't tested libtheora.
+One correction to my report: of the "8 such files", only 4 came from wheels, as your PR says. The other 4 are Alpine's `libdav1d` and `libtheora` libraries, which are still flagged but don't come from your build. libdav1d checks the CPU at run time, and Alpine's build decoded correctly on the Zero W in my tests; libtheora I haven't tested.
