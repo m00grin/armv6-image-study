@@ -2633,3 +2633,9 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   websockets`), no CPU fault. **Prediction met.** Before the fix, P4 T1 and
   T2 were SIGSEGV 5/5. Board left with 0 containers, 0 youtube-dl-server
   images. Reply drafted, not sent.
+- 2026-11-28 19:49 UTC: gonic#758 closed by the owner ("thank you, fixed").
+  The fix (565dc073a533, GOARM from TARGETVARIANT, as suggested) went in on
+  2026-11-26, the same day as wrtag's. Rescan: `nightly` (arm/v6
+  `sha256:8a1639dbe4fd`) no longer flags `gonic`, only the same 4 Alpine
+  libraries; `latest` is the old release, unchanged. Added to the retest
+  list. Board check not run.
