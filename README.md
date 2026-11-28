@@ -18,11 +18,13 @@ emulation and on a real Raspberry Pi Zero W, and the write-up.
 New to the topic? Start with the [plain-language summary](docs/summary.md).
 The full write-up is the [report draft](docs/report-draft.md).
 
-## Status (2026-11-24)
+## Status (2026-11-28)
 
 All tests are done, including the validation extension (protocol 1.17), the
 claim coding (T12), checks of a build-tool fix (protocols 1.18 and 1.19), and
-a check of libwebp's upstream fix on the boards (protocol 1.20).
+a check of libwebp's upstream fix on the boards (protocol 1.20), and a
+fix for open-web-calendar built and run on the boards (protocols 1.21 and
+1.22).
 The report is in its second draft. Nothing here is final until the release on
 2026-12-18.
 
@@ -43,10 +45,12 @@ The report is in its second draft. Nothing here is final until the release on
 - QEMU's arm1176 model differs from the real CPU in both directions
   ([report draft](docs/report-draft.md), section 3.2.4).
 - Disclosure: 24 maintainers contacted on 2026-11-18, and 9 more projects on
-  2026-11-24 for images a later test confirmed. By 2026-11-20, 7 of the first 24
-  projects acted: 5 fixed their build as suggested and 2 dropped
-  `linux/arm/v6`; 3 fixed images run on the Zero W
-  ([responses](lab/outreach/responses.md)). Upstream: libwebp fixed its CMake
+  2026-11-24 for images a later test confirmed. By 2026-11-28, 8 of the first 24
+  projects acted (6 fixed their build, 2 dropped `linux/arm/v6`) and 4 of the
+  9 second-round projects fixed theirs; 7 fixed images run on the Zero W
+  ([responses](lab/outreach/responses.md)). 4 of 39 suggested fixes were
+  wrong and were corrected in public
+  ([fix audit](lab/outreach/fix-audit-2026-11-24.md)). Upstream: libwebp fixed its CMake
   build (the fix runs on the Zero W, [T13](lab/webp/results-1.20.md)); reports
   also went to Raspberry Pi OS, Debian (#1154426), Docker's docs (an outside
   contributor opened the fix, docker/docs#26675), and the build tools:

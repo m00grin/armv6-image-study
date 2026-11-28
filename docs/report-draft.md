@@ -2,7 +2,8 @@
 
 **Status:** second draft, 2026-11-19, updated 2026-11-24 (disclosure
 outcomes, protocol 1.20, test table and definitions, causes, related
-work, an availability statement, and the second disclosure round). Every number comes from a committed record, named
+work, an availability statement, and the second disclosure round) and
+2026-11-28 (disclosure outcomes to that date and the audit of posted fixes). Every number comes from a committed record, named
 next to it, or from the scan data released with the study. Structure follows the three model studies in
 `docs/reporting-guides.md` section 2 (reading notes there). Checked against
 `docs/report-checklist.md`; links checked 2026-11-23.
@@ -480,7 +481,11 @@ Storj projects, nginx-ui, certbot_dns_duckdns) and 2 dropped arm/v6
 (vals-operator's release v0.13.0 no longer has it). The fixed go2rtc,
 nginx-ui, and certbot_dns_duckdns (v1.10.0) images were run on the Zero W and
 no longer fail (`lab/runs/2026-11-19-fixcheck-P4-*`,
-`2026-11-23-fixcheck-P4-1`). The libwebp finding went to upstream,
+`2026-11-23-fixcheck-P4-1`). On 2026-11-28 an eighth acted: youtube-dl-server's
+owner fixed its build another way (pip runs under `QEMU_CPU=arm1176` on arm/v6,
+plus a CI check for `armv7l` wheels), and the rebuilt image runs on the Zero W
+and imports the formerly ARMv7 packages, 5 of 5 (`2026-11-28-fixcheck-P4-1`).
+The libwebp finding went to upstream,
 Raspberry Pi OS, and Debian (#1154426); upstream fixed CMake about 44 hours later
 (129bfbabbeab, 2026-11-20; not yet in a release). Built with CMake inside
 Raspberry Pi OS Trixie (from libwebp's source, without Debian's packaging),
@@ -490,9 +495,20 @@ NEON on the Zero 2 W (T13, protocol 1.20, `lab/webp/results-1.20.md`). The
 Go pattern went to Docker's documentation, where an outside contributor
 opened the suggested change (docker/docs#26675, not merged). The build-tool
 cause went to BuildKit with the tested change (moby/buildkit#7447) and the
-QEMU gap to binfmt (tonistiigi/binfmt#372), both on 2026-11-19. By 2026-11-23,
-Raspberry Pi OS, Debian, BuildKit, and binfmt had not replied, and 17 of the
+QEMU gap to binfmt (tonistiigi/binfmt#372), both on 2026-11-19. By 2026-11-28,
+Raspberry Pi OS, Debian, BuildKit, and binfmt had not replied, and 16 of the
 24 maintainers had not acted.
+
+On 2026-11-24 a certbot collaborator's question showed that my suggested fix
+for certbot was wrong: its build installs with uv, not pip, so `PIP_NO_BINARY`
+does nothing there. I then checked every posted fix against the project's own
+build files (`lab/outreach/fix-audit-2026-11-24.md`). Four of 39 were wrong
+(certbot and qd install with uv; docker-crypto-miner's suggested
+`ARM_TARGET=6` would build x86 code in the pinned xmrig; swarmpit's pinned
+`docker:25.0.5` base is itself broken on arm/v6), and one was incomplete
+(open-web-calendar, below). I corrected all four in public the same day: a
+reply on certbot's discussion and edits, marked as edits, to the other three
+issues, none of which had comments.
 
 The extension (protocol 1.17), run after these contacts, confirmed 22 more
 images broken on the Zero W. They had not been reported, which I found only in
@@ -506,6 +522,18 @@ source), 2 are in projects with no maintainer activity for over a year, and 1
 no longer publishes arm/v6. python_in_bottle's owner fixed its build the same
 day (UTC) as suggested; on the Zero W the rebuilt image runs, and imports both
 formerly ARMv7 modules, 5 of 5 (`lab/runs/2026-11-24-fixcheck-P4-1`, `-P4-2`).
+By 2026-11-28, four of the 9 projects had fixed their builds as suggested.
+Both promhippie images, rebuilt the next day, run on the Zero W, 5 of 5
+(`2026-11-25-fixcheck-P4-3`); wrtag's fix waits for its next release, which
+is when it publishes images. open-web-calendar's owner asked for a pull
+request; I built and tested the fix on the Zero W and the Zero 2 W (protocol
+1.22, `lab/owc/results-1.22.md`; it also removes piwheels, whose glibc wheel
+would have broken the next arm/v6 build) and opened it (niccokunzmann/open-web-calendar#1279,
+not merged). a faucet maintainer answered that the faucet and gauge daemons
+never load the ARMv7 module; on the Zero W the daemon runs, and only
+`fctl`, an internal testing script, is killed by SIGSEGV
+(`2026-11-26-fixcheck-P4-1`), so it stays as is. tdl, backrest, and
+swarmpit had not replied.
 
 The images are public, but a list of broken ones is new information, so this
 report names no first-round image before its maintainers were told and given

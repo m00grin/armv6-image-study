@@ -1,8 +1,8 @@
-# Draft reply: manbearwiz/youtube-dl-server#424 (after PR #429)
+# Sent 2026-11-28 08:36 UTC (by the user): reply on manbearwiz/youtube-dl-server#424
 
-Not sent. Facts: `lab/runs/2026-11-28-fixcheck-P2-1` and `-P4-1`,
+Facts: `lab/runs/2026-11-28-fixcheck-P2-1` and `-P4-1`,
 predictions committed first (263b0af); the T11 runs (before); static scans of
-2026-11-28 08:07 UTC. Send only after the user approves the exact text.
+2026-11-28 08:07 UTC.
 
 ---
 

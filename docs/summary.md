@@ -168,18 +168,26 @@ to this study.
 ## What has happened since
 
 - **Projects fixed their images.** I reported the first 34 confirmed broken
-  images to their developers (24 contacts). By two days later, 7 of the 24 projects
+  images to their developers (24 contacts). Within two days, 7 of the 24 projects
   acted: 5 fixed their build the way I suggested and 2 removed the
-  older-chip label. I tested three of the fixed images on the Pi Zero W, and
-  all three now work.
+  older-chip label. An eighth fixed its build another way ten days later. I
+  tested four of the fixed images on the Pi Zero W, and all four now work.
 - **A second round.** While checking every claim in the report, I found that 22
   more images confirmed broken by a later test had never been reported. On
   2026-11-24 I reported the ones with an active project to report to (10
   images, 9 projects). Of the rest, 5 were covered by my earlier reports to
   the same developers, 4 had no public way to report, 2 are in projects that
-  have been inactive for over a year, and 1 no longer uses the label. One
-  project fixed its image the same day, and the fixed image works on the Pi
-  Zero W.
+  have been inactive for over a year, and 1 no longer uses the label. Within
+  a week, 4 of those 9 projects fixed their build the way I suggested, and
+  the three rebuilt images I could test work on the Pi Zero W. Another owner
+  asked for the fix as a pull request; I built and tested it on both Pis and
+  sent it. One project showed that its main program never loads the broken
+  file; only an internal testing tool does.
+- **I corrected my own mistakes.** A developer's question showed that the fix I
+  had suggested to certbot could not work, because its build uses a different
+  installer. I then checked every fix I had posted against each project's
+  build files: 4 of 39 were wrong. I corrected all four in public the same
+  day.
 - **Google fixed libwebp.** I reported the bug to the libwebp project,
   Raspberry Pi, and Debian. Less than two days later, a Google engineer fixed the
   library's build. I built the fixed version and confirmed on the Pi Zero W
