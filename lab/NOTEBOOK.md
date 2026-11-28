@@ -2608,3 +2608,19 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   2026-11-25 I told the user `fctl` was documented in faucet's docs, which
   was not checked and is wrong; the posted reply did not say it. Outcome: not
   fixed, by design; the daemons don't reach the ARMv7 module. No reply needed.
+- 2026-11-28: youtube-dl-server#424 fixed by the owner (PR #429, merged
+  07:52 UTC): `QEMU_CPU=arm1176` exported for the pip step on v6 (not the
+  `PIP_NO_BINARY` we suggested), plus a CI check for `armv7l` wheels.
+  Rescan of the rebuilt `latest` (arm/v6 `sha256:9e04b6e1361a`): the 4 wheel
+  modules are gone; the 4 remaining incompatible files are Alpine libraries
+  (libdav1d, libtheora, libtheoradec, libtheoraenc). Correction: our issue
+  said the flagged module was "one of 8 such files"; of the 8 incompatible
+  files, 4 came from wheels and 4 were those Alpine libraries. The owner's PR
+  states it correctly (four). Board check not run.
+- go2rtc#2698 closed by the owner 2026-11-28 ("Fixed in master"). `latest`
+  is still the old release (rescan: `go2rtc` incompatible); `master`
+  (arm/v6 `sha256:af1c2290de97`) has only the same 4 Alpine libraries. Stays
+  on the retest list for the next release.
+- The same 4 Alpine libraries show in go2rtc, youtube-dl-server, and wrtag.
+  libdav1d's ARMv7 code is behind runtime checks (T3, T4); libtheora has not
+  been tested.
