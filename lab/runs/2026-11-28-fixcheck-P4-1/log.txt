@@ -1,0 +1,4 @@
+2026-11-28T08:15:16Z   not ready (running, 0 containers, throttled=0x0, load 0.68, temp=33.6'C); waiting, checking every 30 s
+2026-11-28T08:18:50Z   ready after waiting 180 s
+2026-11-28T08:18:50Z   ready state OK: running, 0 containers, throttled=0x0, load 0.48, temp=33.6'C
+2026-11-28T08:28:36Z 10/10 fix kmb32123/youtube-dl-server:latest@sha256:4c81c31716b20ae1f2b: T1 running; T2 exit-0; free ['26144296960']

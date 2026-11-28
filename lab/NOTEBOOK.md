@@ -2624,3 +2624,12 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - The same 4 Alpine libraries show in go2rtc, youtube-dl-server, and wrtag.
   libdav1d's ARMv7 code is behind runtime checks (T3, T4); libtheora has not
   been tested.
+- 08:09 to 08:29 UTC: fix check of youtube-dl-server's rebuilt `latest`,
+  approved by the user ("Yes, run it"); predictions committed first
+  (263b0af). `2026-11-28-fixcheck-P2-1`: T1 running 5/5, T2 exit 0 5/5.
+  `2026-11-28-fixcheck-P4-1` (Zero W): T1 running 5/5 (each run logged
+  "Application startup complete" and a `/healthz` 200), T2 exit 0 5/5
+  (`import charset_normalizer.cd, charset_normalizer.md, markupsafe,
+  websockets`), no CPU fault. **Prediction met.** Before the fix, P4 T1 and
+  T2 were SIGSEGV 5/5. Board left with 0 containers, 0 youtube-dl-server
+  images. Reply drafted, not sent.

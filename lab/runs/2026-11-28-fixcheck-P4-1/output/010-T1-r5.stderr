@@ -1,0 +1,6 @@
+/usr/local/lib/python3.15/site-packages/starlette/config.py:62: UserWarning: Config file '.env' not found.
+  warnings.warn(f"Config file '{env_file}' not found.")
+INFO:     Started server process [8]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)

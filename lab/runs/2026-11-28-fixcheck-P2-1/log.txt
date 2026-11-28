@@ -1,0 +1,2 @@
+2026-11-28T08:09:21Z   ready state OK: load 0.87, 26.5 GiB available
+2026-11-28T08:14:34Z 10/10 fix kmb32123/youtube-dl-server:latest@sha256:4c81c31716b20ae1f2b: T1 running; T2 exit-0; free ['883651260416']
