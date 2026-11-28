@@ -2639,3 +2639,10 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   `sha256:8a1639dbe4fd`) no longer flags `gonic`, only the same 4 Alpine
   libraries; `latest` is the old release, unchanged. Added to the retest
   list. Board check not run.
+- 19:56 to 20:08 UTC: fix check of gonic's `nightly` (arm/v6
+  `sha256:8a1639dbe4fd`), at the user's request ("Check nightly now");
+  predictions committed first (c08dfe9). `2026-11-28-fixcheck-P2-2`: T1
+  exit 1 5/5 ("checking playlist directory: path does not exist"), T2 exit 0
+  5/5 (`v0.23.0`). `2026-11-28-fixcheck-P4-2` (Zero W): the same, 5/5 each,
+  no CPU fault. **Prediction met.** Before the fix both were SIGILL 5/5.
+  Board left with 0 containers, 0 gonic images. Reply drafted, not sent.

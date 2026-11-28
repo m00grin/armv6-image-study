@@ -1,0 +1,2 @@
+2026-11-28T19:56:15Z   ready state OK: load 1.56, 23.6 GiB available
+2026-11-28T19:56:26Z 11/11 fix ghcr.io/sentriz/gonic:nightly@sha256:ba485ebc51d25fad4907688: T1 error; T2 exit-0; free ['714141323264']

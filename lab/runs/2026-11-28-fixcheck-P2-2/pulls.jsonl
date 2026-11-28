@@ -1,0 +1,1 @@
+{"ref": "ghcr.io/sentriz/gonic:nightly@sha256:ba485ebc51d25fad4907688c62111b63f74ffd66f3fb20f90de4c294e0fb7b21", "pulled_as": "ghcr.io/sentriz/gonic@sha256:8a1639dbe4fd3b8cfc24abeac76e57ff05829556cea5f68e530f245129869e21", "source": "ghcr.io", "exit_code": 0, "wall_s": 6.2, "stderr": "", "end_utc": "2026-11-28T19:56:21.270497Z"}
