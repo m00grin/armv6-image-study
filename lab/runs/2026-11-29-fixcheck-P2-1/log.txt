@@ -1,0 +1,2 @@
+2026-11-29T21:08:51Z   ready state OK: load 0.45, 24.7 GiB available
+2026-11-29T21:13:58Z 12/12 fix alexxit/go2rtc:latest@sha256:1908d097d1747e52abc5d17b337869d: T1 running; T2 exit-0; free ['712059039744']

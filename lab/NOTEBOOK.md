@@ -2669,3 +2669,12 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   GOAMD64=${TARGETVARIANT}` (with the `v`). Their main builds publish `edge`;
   the reported `latest` and `alpine` tags change only on a release. Added
   both to the retest list.
+- 21:08 to 21:25 UTC: fix check of go2rtc `latest` = v1.10.0 (arm/v6
+  `sha256:3ca3dbee8701`), at the user's request ("Yes, run it"); predictions
+  committed first (48f0c1c; the note text was repaired before any run after a
+  shell quoting slip, the prediction fields were unchanged).
+  `2026-11-29-fixcheck-P2-1` and `-P4-1` (Zero W): T1 running 5/5 (API on
+  :1984 and RTSP on :8554 listening), T2 `go2rtc version 1.10.0 (e220416)
+  linux/arm` 5/5, no CPU fault. **Prediction met.** Board left with 0
+  containers, 0 go2rtc images. Removed from the retest list. Docs updated:
+  11 of the first 24 acted (9 fixed, 2 dropped), 13 not acted.

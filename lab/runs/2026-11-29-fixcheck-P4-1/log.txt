@@ -1,0 +1,4 @@
+2026-11-29T21:14:34Z   not ready (running, 0 containers, throttled=0x0, load 0.90, temp=32.0'C); waiting, checking every 30 s
+2026-11-29T21:16:21Z   ready after waiting 90 s
+2026-11-29T21:16:21Z   ready state OK: running, 0 containers, throttled=0x0, load 0.43, temp=32.0'C
+2026-11-29T21:24:38Z 12/12 fix alexxit/go2rtc:latest@sha256:1908d097d1747e52abc5d17b337869d: T1 running; T2 exit-0; free ['26144251904']

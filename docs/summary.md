@@ -170,8 +170,8 @@ to this study.
 - **Projects fixed their images.** I reported the first 34 confirmed broken
   images to their developers (24 contacts). Within two days, 7 of the 24 projects
   acted: 5 fixed their build the way I suggested and 2 removed the
-  older-chip label. Within ten days, two more fixed their builds. I tested
-  five of the fixed images on the Pi Zero W, and all five now work.
+  older-chip label. Within eleven days, four more fixed their builds. I
+  tested five of the fixed images on the Pi Zero W, and all five now work.
 - **A second round.** While checking every claim in the report, I found that 22
   more images confirmed broken by a later test had never been reported. On
   2026-11-24 I reported the ones with an active project to report to (10
