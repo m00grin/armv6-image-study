@@ -282,6 +282,31 @@
     ],
     "kind": "version"
    }
+  },
+  {
+   "group": "fix",
+   "stratum": null,
+   "ref": "alexxit/go2rtc:latest@sha256:1908d097d1747e52abc5d17b337869d8bc7c3929938b7d26606550b23287752f",
+   "registry": "registry-1.docker.io",
+   "repository": "alexxit/go2rtc",
+   "armv6_digest": "sha256:3ca3dbee8701ee90fc4d4cb972ed84fccc03b940323ba096a127b7ff84b56ef6",
+   "t7_p2": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "expected_p4": "running",
+   "expected_note": "Added 2026-11-29, written 2026-11-29T21:08Z before any run of this image, at the user's request. `latest` = v1.10.0, the first release with the fix (9c63677). Before (T11, old `latest`): P2 and P4 T1 and T2 SIGILL 5/5. `:master` with the fix passed on P4 on 2026-11-19 (`2026-11-19-fixcheck-P4-*`: T1 running, T2 exit 0). Static scan 2026-11-29: `go2rtc` compatible; 4 incompatible left, all Alpine libraries (libdav1d, three libtheora). Expected on P2 and P4: T1 running (the server stays up to the 60 s limit), T2 exit-0 (prints its version), 5 of 5 each. Any CPU fault (SIGILL, SIGSEGV, SIGBUS, SIGTRAP) is a miss. Note text repaired before any run (a shell quoting slip had dropped the backquoted names).",
+   "t2": {
+    "file": "/usr/local/bin/go2rtc",
+    "argv": [
+     "/usr/local/bin/go2rtc",
+     "--version"
+    ],
+    "kind": "version"
+   }
   }
  ]
 }
