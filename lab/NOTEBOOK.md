@@ -2657,3 +2657,5 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   (records `GOAMD64=2`, keeps the runtime POPCNT check); only `v2` gives v2
   code. Cross-setting both variables built fine. Reply drafted, not sent.
   PR #26675 still open, not merged.
+- 19:50 UTC: the user posted the GOAMD64 reply on docker/docs#26674 (opening
+  words changed); the draft file holds the posted text, checked identical.
