@@ -18,7 +18,7 @@ emulation and on a real Raspberry Pi Zero W, and the write-up.
 New to the topic? Start with the [plain-language summary](docs/summary.md).
 The full write-up is the [report draft](docs/report-draft.md).
 
-## Status (2026-11-28)
+## Status (2026-11-29)
 
 All tests are done, including the validation extension (protocol 1.17), the
 claim coding (T12), checks of a build-tool fix (protocols 1.18 and 1.19), and

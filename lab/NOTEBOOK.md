@@ -2678,3 +2678,10 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   linux/arm` 5/5, no CPU fault. **Prediction met.** Board left with 0
   containers, 0 go2rtc images. Removed from the retest list. Docs updated:
   11 of the first 24 acted (9 fixed, 2 dropped), 13 not acted.
+- 2026-11-29 docs check: report section 4, abstract, summary, and README
+  agree with `responses.md` (first round 11 of 24 acted: 9 fixed, 2 dropped;
+  second round 4 of 9 fixed; 8 fixed images confirmed on the Zero W). Fixed a
+  lowercase sentence start, two stale dates, the abstract count, and the
+  retest note ("12 first-round projects with no reply"); added the GOAMD64
+  check to the docker/docs sentence. Storj `gateway` and `linksharing`
+  `latest` rescanned: still the old builds.

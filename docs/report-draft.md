@@ -3,7 +3,7 @@
 **Status:** second draft, 2026-11-19, updated 2026-11-24 (disclosure
 outcomes, protocol 1.20, test table and definitions, causes, related
 work, an availability statement, and the second disclosure round) and
-2026-11-28 (disclosure outcomes to that date and the audit of posted fixes). Every number comes from a committed record, named
+2026-11-29 (disclosure outcomes to that date and the audit of posted fixes). Every number comes from a committed record, named
 next to it, or from the scan data released with the study. Structure follows the three model studies in
 `docs/reporting-guides.md` section 2 (reading notes there). Checked against
 `docs/report-checklist.md`; links checked 2026-11-23.
@@ -29,8 +29,8 @@ third cause. QEMU's default CPU also hides all of this in testing, its ARMv6
 model differs from the real CPU in two ways, and the real CPU can silently
 compute the wrong result. Images that crash are not more likely to claim ARMv6
 support, if anything less (18.1% against 29.6%). Maintainers of 7 of 24
-affected projects acted by 2026-11-20, two days after being told, and libwebp
-fixed its build within two days of my report; the fix runs on the Zero W.
+affected projects acted within two days of being told (11 by 2026-11-29),
+and libwebp fixed its build within two days of my report; the fix runs on the Zero W.
 
 ## 1. Introduction
 
@@ -499,7 +499,10 @@ the fixed libwebp decodes both files on the Zero W, 10 of 10,
 where the commit before it is killed by SIGILL, 10 of 10, and it still uses
 NEON on the Zero 2 W (T13, protocol 1.20, `lab/webp/results-1.20.md`). The
 Go pattern went to Docker's documentation, where an outside contributor
-opened the suggested change (docker/docs#26675, not merged). The build-tool
+opened the suggested change (docker/docs#26675, not merged); when a
+maintainer of other affected projects asked about the amd64 equivalent, I
+checked that `GOAMD64` needs the `v` (`${TARGETVARIANT}`, not
+`${TARGETVARIANT#v}`, which builds silently as v1; `lab/outreach/goamd64-check/`). The build-tool
 cause went to BuildKit with the tested change (moby/buildkit#7447) and the
 QEMU gap to binfmt (tonistiigi/binfmt#372), both on 2026-11-19. By 2026-11-29,
 Raspberry Pi OS, Debian, BuildKit, and binfmt had not replied, and 13 of the
@@ -528,14 +531,14 @@ source), 2 are in projects with no maintainer activity for over a year, and 1
 no longer publishes arm/v6. python_in_bottle's owner fixed its build the same
 day (UTC) as suggested; on the Zero W the rebuilt image runs, and imports both
 formerly ARMv7 modules, 5 of 5 (`lab/runs/2026-11-24-fixcheck-P4-1`, `-P4-2`).
-By 2026-11-28, four of the 9 projects had fixed their builds as suggested.
+By 2026-11-29, four of the 9 projects had fixed their builds as suggested.
 Both promhippie images, rebuilt the next day, run on the Zero W, 5 of 5
 (`2026-11-25-fixcheck-P4-3`); wrtag's fix waits for its next release, which
 is when it publishes images. open-web-calendar's owner asked for a pull
 request; I built and tested the fix on the Zero W and the Zero 2 W (protocol
 1.22, `lab/owc/results-1.22.md`; it also removes piwheels, whose glibc wheel
 would have broken the next arm/v6 build) and opened it (niccokunzmann/open-web-calendar#1279,
-not merged). a faucet maintainer answered that the faucet and gauge daemons
+not merged). A faucet maintainer answered that the faucet and gauge daemons
 never load the ARMv7 module; on the Zero W the daemon runs, and only
 `fctl`, an internal testing script, is killed by SIGSEGV
 (`2026-11-26-fixcheck-P4-1`), so it stays as is. tdl, backrest, and
