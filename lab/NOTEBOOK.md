@@ -2649,3 +2649,11 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - 20:09 UTC: the user posted the gonic board result (edited: the last
   sentence no longer mentions `latest` and the next release). The draft file
   now holds the posted text, checked identical.
+- 2026-11-29: docker/docs#26674: sudo-bmitch (regclient and olareg's
+  maintainer; author association CONTRIBUTOR here) asked whether `GOAMD64`
+  should be added too; the PR author (kamrullab) offered
+  `GOAMD64=${TARGETVARIANT#v}`. Checked with go1.27.4 in the local golang
+  image (`lab/outreach/goamd64-check/`): `GOAMD64=2` builds silently as v1
+  (records `GOAMD64=2`, keeps the runtime POPCNT check); only `v2` gives v2
+  code. Cross-setting both variables built fine. Reply drafted, not sent.
+  PR #26675 still open, not merged.
