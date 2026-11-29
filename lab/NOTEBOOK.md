@@ -2659,3 +2659,13 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   PR #26675 still open, not merged.
 - 19:50 UTC: the user posted the GOAMD64 reply on docker/docs#26674 (opening
   words changed); the draft file holds the posted text, checked identical.
+- 2026-11-29 20:46 UTC: go2rtc released v1.10.0 (owner comment on #2698).
+  Rescan: `latest` = `1.10.0` (index `sha256:1908d097d174`, arm/v6
+  `sha256:3ca3dbee8701`): `go2rtc` compatible; only the 4 Alpine libraries
+  are flagged. Board check of `latest` not run.
+- 20:56 and 21:04 UTC: sudo-bmitch fixed regclient#1149 (PR #1156) and
+  olareg#276 (PR #279) and closed both, an hour after our GOAMD64 reply on
+  docker/docs#26674. Both set `GOARM=${TARGETVARIANT#v}
+  GOAMD64=${TARGETVARIANT}` (with the `v`). Their main builds publish `edge`;
+  the reported `latest` and `alpine` tags change only on a release. Added
+  both to the retest list.
