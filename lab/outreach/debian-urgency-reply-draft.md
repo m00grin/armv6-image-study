@@ -1,6 +1,6 @@
-# Draft reply: Debian #1154426 (to Jeff Breidenbach, "Acknowledged. How urgent is this?", 2026-11-30)
+# Sent 2026-11-30 (by the user, by hand, Reply all): reply on Debian #1154426 (to Jeff Breidenbach)
 
-Not sent. Send by hand from the mail client with Reply all (keeps
+Sent by hand from the mail client with Reply all (keeps
 1154426@bugs.debian.org), never through the Gmail connector. Facts:
 `libwebp-report-draft.md` (the report), `lab/webp/upstream-status.md`
 (versions; Raspbian Trixie carries the same 1.5.0-0.1), T10 runs

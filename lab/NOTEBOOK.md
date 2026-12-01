@@ -2690,3 +2690,7 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   screenshot). Checked: newest upstream tag still v1.6.0 (129bfbabbeab not
   released); raspberrypi/trixie-feedback#122 open, no replies. Reply drafted
   for the user to send by hand (`debian-urgency-reply-draft.md`), not sent.
+- 2026-11-30: the user sent the Debian urgency reply by hand (Reply all, so
+  it goes to the bug too); text as in `debian-urgency-reply-draft.md`
+  (checked claim by claim; upstream commit link resolves). Not yet in the
+  bug log at 2026-12-01T02:24:29Z (the BTS can take a while).
