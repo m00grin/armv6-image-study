@@ -17,12 +17,10 @@ Softened two claims: "anything ... hits it" (only WebPDecodeRGBA tested) and
 
 ---
 
-Thanks! Not an emergency, I'd say.
+Thanks! Not urgent for Debian itself, I'd say. There it needs an ARMv7 CPU without NEON (the Pi Zero is ARMv6, so it isn't one), and I haven't tested one.
 
-On Debian itself it needs an ARMv7 CPU without NEON (armhf needs ARMv7, so the Pi Zero isn't one), and I haven't tested one, so I can't say how many users that is.
+The bigger impact is Raspberry Pi OS, which rebuilds your source package for ARMv6 (its Trixie has 1.5.0-0.1 too). On a Pi Zero W, WebPDecodeRGBA is killed by SIGILL on both a lossy and a lossless file, 10 of 10, and the Pi Zero and Pi 1 have the same CPU.
 
-The bigger impact is downstream. Raspberry Pi OS rebuilds Debian's source package for ARMv6 (its Trixie also has 1.5.0-0.1), and there WebPDecodeRGBA is killed by SIGILL on a Pi Zero W, on both a lossy and a lossless file, 10 of 10. The Pi Zero and Pi 1 have the same CPU, so I'd expect any program on those boards that decodes WebP with libwebp to crash the same way.
+Upstream fixed it in 129bfbabbeab (2026-11-20), not in a release yet. I built that commit with CMake in a Raspberry Pi OS Trixie environment: it decodes both files on the Zero W, 10 of 10, where the commit before it crashes, and still uses NEON on a Zero 2 W. I haven't built it as a Debian package.
 
-Upstream fixed it in commit 129bfbabbeab (2026-11-20), which is not in a release yet (the newest is v1.6.0). Built with CMake in a Raspberry Pi OS Trixie environment, that commit decodes both files correctly on the Zero W, 10 of 10, where the commit before it crashes, and it still uses NEON on a Zero 2 W. I haven't built it as a Debian package or on top of 1.5.0 or 1.6.0.
-
-So picking up that commit, or the next upstream release, would fix it, and a fix in trixie would also reach Raspberry Pi OS Trixie users through their rebuild. When and how is your call, of course.
+So picking up that commit or the next release would fix it, and a trixie update would reach Raspberry Pi OS Trixie users too. Your call on timing, of course.
