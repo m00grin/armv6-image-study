@@ -2685,3 +2685,8 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   retest note ("12 first-round projects with no reply"); added the GOAMD64
   check to the docker/docs sentence. Storj `gateway` and `linksharing`
   `latest` rescanned: still the old builds.
+- 2026-11-30: Debian #1154426, the libwebp maintainer (Jeff Breidenbach)
+  acknowledged and asked how urgent it is (user's mail, shown as a
+  screenshot). Checked: newest upstream tag still v1.6.0 (129bfbabbeab not
+  released); raspberrypi/trixie-feedback#122 open, no replies. Reply drafted
+  for the user to send by hand (`debian-urgency-reply-draft.md`), not sent.
