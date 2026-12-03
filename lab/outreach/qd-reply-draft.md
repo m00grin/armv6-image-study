@@ -1,4 +1,4 @@
-# Draft (not sent): reply on qd-today/qd#646 (to a76yyyy)
+# Sent 2026-12-03 07:16 UTC (by the user, by hand): reply on qd-today/qd#646 (to a76yyyy)
 
 Facts: `lab/runs/2026-12-03-fixcheck-P2-1` and `-P4-1` (predictions
 committed first, 4c98849), `2026-12-03-qdstart-P2-1` and `-P4-1` (plan and

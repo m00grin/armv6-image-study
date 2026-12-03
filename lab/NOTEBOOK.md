@@ -2733,3 +2733,6 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   (start line about 30 s in on P2, about 145 s on the Zero W; `GET /` 200;
   still running 60 s later), no CPU fault. **Prediction met.** Board left
   with 0 containers, the image removed. Report sentence updated.
+- 07:16 UTC: the user posted the board result on qd#646
+  (issuecomment-7370792717); text identical to `lab/outreach/qd-reply-draft.md`
+  (checked). Waiting on a release and `latest` (retest list).
