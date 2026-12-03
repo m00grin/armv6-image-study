@@ -2694,3 +2694,15 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   it goes to the bug too); text as in `debian-urgency-reply-draft.md`
   (checked claim by claim; upstream commit link resolves). Not yet in the
   bug log at 2026-12-01T02:24:29Z (the BTS can take a while).
+- 2026-12-03 00:18 UTC: qd#646, a76yyyy (member, the image's maintainer):
+  reproduced and fixed; asks for a Zero W retest of `dev` before cutting a
+  release and moving `latest`. Fix: qd 98c0cc71c3a6 (`QEMU_CPU=arm1176` for
+  the uv step and `--no-binary :all: --only-binary pycurl` on v6) and
+  pycurl-docker 3240adb8086d (pycurl wheel tagged `musllinux_1_2_armv6l`).
+  Rescan 00:22 UTC: `dev` (arm/v6 `sha256:8e61b1e42945`) clean, 0
+  incompatible (before 13), with compiled modules for aiohttp, frozenlist,
+  markupsafe, multidict, propcache, yarl, and pycurl; charset_normalizer has
+  no compiled module. `qdtoday/qd` and `a76yyyy/qiandao` serve the same
+  index digests; `latest` unchanged. Board-check predictions written as
+  fix-check entry 13 before any run. Board check not run yet.
+- 2026-12-03: the Debian urgency reply is now in the #1154426 bug log.
