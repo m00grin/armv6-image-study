@@ -2711,7 +2711,8 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   (4c98849, 00:24:57 UTC). The note's written-at time read "00:40Z", an
   estimate; corrected in 7987bd1 after the P2 run, prediction fields
   unchanged. `2026-12-03-fixcheck-P2-1`: T1 running 5/5 ("Http Server
-  started on 0.0.0.0:80" about 5 s in), T2 exit 0 5/5. `-P4-1` (Zero W,
+  started on 0.0.0.0:80" 27 to 29 s in; first written as "about 5 s", a
+  misreading of the gap between two log lines, corrected 2026-12-03), T2 exit 0 5/5. `-P4-1` (Zero W,
   ready after 210 s): T1 running 5/5, T2 exit 0 5/5 (about 20 s each), no
   CPU fault. **Prediction met.** On the Zero W, T1's log shows only the two
   startup warnings within 60 s, no "Http Server started"; the old image

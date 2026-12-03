@@ -1,0 +1,16 @@
+{
+ "run_id": "2026-12-03-qdstart-P2-1",
+ "test": "qd startup check",
+ "plan": "lab/outreach/qdstart-plan.md",
+ "platform": "P2",
+ "ref": "qdtoday/qd:dev@sha256:ca89094f1f5b41da6b493e1b2e31d211aebb19d0b9fe8c64b774ee8fe3829710",
+ "armv6_digest": "sha256:8e61b1e42945b051958b87eea3130cca0951acb0dc9d48c43748537d882b4325",
+ "start_limit_s": 300,
+ "hold_s": 60,
+ "poll_s": 5,
+ "repeats": 5,
+ "started_utc": "2026-12-03T00:57:10.538944Z",
+ "pulled_as": "mirror.gcr.io/qdtoday/qd@sha256:8e61b1e42945b051958b87eea3130cca0951acb0dc9d48c43748537d882b4325",
+ "preexisting": false,
+ "finished_utc": "2026-12-03T01:04:54.613054Z"
+}
