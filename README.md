@@ -18,7 +18,7 @@ emulation and on a real Raspberry Pi Zero W, and the write-up.
 New to the topic? Start with the [plain-language summary](docs/summary.md).
 The full write-up is the [report draft](docs/report-draft.md).
 
-## Status (2026-11-29)
+## Status (2026-12-03)
 
 All tests are done, including the validation extension (protocol 1.17), the
 claim coding (T12), checks of a build-tool fix (protocols 1.18 and 1.19), and
@@ -45,9 +45,9 @@ The report is in its second draft. Nothing here is final until the release on
 - QEMU's arm1176 model differs from the real CPU in both directions
   ([report draft](docs/report-draft.md), section 3.2.4).
 - Disclosure: 24 maintainers contacted on 2026-11-18, and 9 more projects on
-  2026-11-24 for images a later test confirmed. By 2026-11-29, 11 of the first 24
-  projects acted (9 fixed their build, 2 dropped `linux/arm/v6`) and 4 of the
-  9 second-round projects fixed theirs; 8 fixed images run on the Zero W
+  2026-11-24 for images a later test confirmed. By 2026-12-03, 12 of the first 24
+  projects acted (10 fixed their build, 2 dropped `linux/arm/v6`) and 4 of the
+  9 second-round projects fixed theirs; 9 fixed images run on the Zero W
   ([responses](lab/outreach/responses.md)). 4 of 39 suggested fixes were
   wrong and were corrected in public
   ([fix audit](lab/outreach/fix-audit-2026-11-24.md)). Upstream: libwebp fixed its CMake

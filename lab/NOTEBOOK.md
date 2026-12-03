@@ -2719,3 +2719,9 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   60 s, not that the server finished starting. charset-normalizer 3.5.2's
   sdist builds pure Python unless `CHARSET_NORMALIZER_USE_CYTHON=1`
   (checked in its `setup.py` and `_build_hook/backend.py`).
+- 2026-12-03 docs: report (status, abstract, section 4), summary, and README
+  updated for qd (first round 12 of 24 acted: 10 fixed, 2 dropped; 9 fixed
+  images run on the Zero W). Checked: raspberrypi/trixie-feedback#122,
+  moby/buildkit#7447, tonistiigi/binfmt#372 open with no comments.
+  docker/docs#26675 still not merged; its GOAMD64 commits (2026-11-29 17:57
+  and 18:02, before our reply) use `${TARGETVARIANT#v}`, unchanged since.

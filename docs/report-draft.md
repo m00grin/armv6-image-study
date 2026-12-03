@@ -3,7 +3,7 @@
 **Status:** second draft, 2026-11-19, updated 2026-11-24 (disclosure
 outcomes, protocol 1.20, test table and definitions, causes, related
 work, an availability statement, and the second disclosure round) and
-2026-11-29 (disclosure outcomes to that date and the audit of posted fixes). Every number comes from a committed record, named
+2026-11-29 (disclosure outcomes to that date and the audit of posted fixes), and 2026-12-03 (qd). Every number comes from a committed record, named
 next to it, or from the scan data released with the study. Structure follows the three model studies in
 `docs/reporting-guides.md` section 2 (reading notes there). Checked against
 `docs/report-checklist.md`; links checked 2026-11-23.
@@ -29,7 +29,7 @@ third cause. QEMU's default CPU also hides all of this in testing, its ARMv6
 model differs from the real CPU in two ways, and the real CPU can silently
 compute the wrong result. Images that crash are not more likely to claim ARMv6
 support, if anything less (18.1% against 29.6%). Maintainers of 7 of 24
-affected projects acted within two days of being told (11 by 2026-11-29),
+affected projects acted within two days of being told (12 by 2026-12-03),
 and libwebp fixed its build within two days of my report; the fix runs on the Zero W.
 
 ## 1. Introduction
@@ -490,7 +490,11 @@ suggested on 2026-11-26, and its `nightly` image runs on the Zero W, 5 of 5
 (`2026-11-28-fixcheck-P4-2`; `latest` waits for its next release). On
 2026-11-29 regclient and olareg fixed theirs (also setting `GOAMD64` from the
 variant), and go2rtc's first release with the fix, v1.10.0, runs on the Zero W,
-5 of 5 (`2026-11-29-fixcheck-P4-1`).
+5 of 5 (`2026-11-29-fixcheck-P4-1`). On 2026-12-02 qd's maintainer fixed its
+build another way (uv runs under `QEMU_CPU=arm1176` on arm/v6 and builds the
+packages from source) and the next day asked for a board test of its `dev`
+image before a release: on the Zero W it imports the formerly ARMv7 modules and runs 60 s
+without a crash, 5 of 5 (`2026-12-03-fixcheck-P4-1`).
 The libwebp finding went to upstream,
 Raspberry Pi OS, and Debian (#1154426); upstream fixed CMake about 44 hours later
 (129bfbabbeab, 2026-11-20; not yet in a release). Built with CMake inside
@@ -504,9 +508,10 @@ maintainer of other affected projects asked about the amd64 equivalent, I
 checked that `GOAMD64` needs the `v` (`${TARGETVARIANT}`, not
 `${TARGETVARIANT#v}`, which builds silently as v1; `lab/outreach/goamd64-check/`). The build-tool
 cause went to BuildKit with the tested change (moby/buildkit#7447) and the
-QEMU gap to binfmt (tonistiigi/binfmt#372), both on 2026-11-19. By 2026-11-29,
-Raspberry Pi OS, Debian, BuildKit, and binfmt had not replied, and 13 of the
-24 maintainers had not acted.
+QEMU gap to binfmt (tonistiigi/binfmt#372), both on 2026-11-19. By 2026-12-03,
+Raspberry Pi OS, BuildKit, and binfmt had not replied, Debian's maintainer had
+asked how urgent the bug is (I answered on 2026-11-30), and 12 of the 24
+maintainers had not acted.
 
 On 2026-11-24 a certbot collaborator's question showed that my suggested fix
 for certbot was wrong: its build installs with uv, not pip, so `PIP_NO_BINARY`
