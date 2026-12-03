@@ -2706,3 +2706,16 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   index digests; `latest` unchanged. Board-check predictions written as
   fix-check entry 13 before any run. Board check not run yet.
 - 2026-12-03: the Debian urgency reply is now in the #1154426 bug log.
+- 00:33 to 00:53 UTC: fix check of qd `dev` (arm/v6 `sha256:8e61b1e42945`),
+  at the user's request ("Yes, run it"); predictions committed first
+  (4c98849, 00:24:57 UTC). The note's written-at time read "00:40Z", an
+  estimate; corrected in 7987bd1 after the P2 run, prediction fields
+  unchanged. `2026-12-03-fixcheck-P2-1`: T1 running 5/5 ("Http Server
+  started on 0.0.0.0:80" about 5 s in), T2 exit 0 5/5. `-P4-1` (Zero W,
+  ready after 210 s): T1 running 5/5, T2 exit 0 5/5 (about 20 s each), no
+  CPU fault. **Prediction met.** On the Zero W, T1's log shows only the two
+  startup warnings within 60 s, no "Http Server started"; the old image
+  crashed at about 45 s with the same two lines. So T1 shows no crash in
+  60 s, not that the server finished starting. charset-normalizer 3.5.2's
+  sdist builds pure Python unless `CHARSET_NORMALIZER_USE_CYTHON=1`
+  (checked in its `setup.py` and `_build_hook/backend.py`).
