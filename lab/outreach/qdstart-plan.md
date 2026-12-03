@@ -28,3 +28,16 @@ part of pass or fail: the start line within about 15 s on P2 (it came about
 5 s in during the fix check) and between 60 and 300 s on P4; an HTTP status of
 200 after redirects. A miss is any CPU fault (SIGILL, SIGSEGV, SIGBUS,
 SIGTRAP), `not-started-in-limit`, or no HTTP response.
+
+## Results (added after the runs)
+
+`2026-12-03-qdstart-P2-1` (00:57 to 01:05 UTC) and `2026-12-03-qdstart-P4-1`
+(Zero W, 01:05 to 01:48 UTC). **Prediction met on both: `started-serving`
+5 of 5**, no CPU fault. Start line at 30.4 to 30.5 s on P2 and 144.6 to 146.1 s
+on P4 (from the `docker run -d` call, polled every 5 s); `GET /` returned 200
+(15,336 bytes) in every run, logged by the server at about 0.45 s on P2 and
+2.2 to 2.4 s on P4; every container was still running 60 s later. The side
+expectation of "about 15 s" on P2 was wrong: it came from my misreading of the
+fix check's log (the start line there also came 27 to 29 s in). The only
+warnings were the image's own (no ddddocr module, no Redis on localhost, the
+two `[QD]` configuration notices), the same on both platforms.

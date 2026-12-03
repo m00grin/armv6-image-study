@@ -2726,3 +2726,10 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   moby/buildkit#7447, tonistiigi/binfmt#372 open with no comments.
   docker/docs#26675 still not merged; its GOAMD64 commits (2026-11-29 17:57
   and 18:02, before our reply) use `${TARGETVARIANT#v}`, unchanged since.
+- 00:57 to 01:48 UTC: qd `dev` startup check at the user's request ("run the
+  tests properly"), plan and predictions committed first (be311f5,
+  `lab/outreach/qdstart-plan.md`, `lab/harness/qdstart.py`).
+  `2026-12-03-qdstart-P2-1` and `-P4-1`: `started-serving` 5/5 each
+  (start line about 30 s in on P2, about 145 s on the Zero W; `GET /` 200;
+  still running 60 s later), no CPU fault. **Prediction met.** Board left
+  with 0 containers, the image removed. Report sentence updated.

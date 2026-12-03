@@ -493,8 +493,9 @@ variant), and go2rtc's first release with the fix, v1.10.0, runs on the Zero W,
 5 of 5 (`2026-11-29-fixcheck-P4-1`). On 2026-12-02 qd's maintainer fixed its
 build another way (uv runs under `QEMU_CPU=arm1176` on arm/v6 and builds the
 packages from source) and the next day asked for a board test of its `dev`
-image before a release: on the Zero W it imports the formerly ARMv7 modules and runs 60 s
-without a crash, 5 of 5 (`2026-12-03-fixcheck-P4-1`).
+image before a release: on the Zero W it imports the formerly ARMv7 modules, 5 of 5
+(`2026-12-03-fixcheck-P4-1`), and its web server starts in about 2.5 minutes
+and answers requests, 5 of 5 (`2026-12-03-qdstart-P4-1`).
 The libwebp finding went to upstream,
 Raspberry Pi OS, and Debian (#1154426); upstream fixed CMake about 44 hours later
 (129bfbabbeab, 2026-11-20; not yet in a release). Built with CMake inside
