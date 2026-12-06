@@ -3,7 +3,7 @@
 **Status:** second draft, 2026-11-19, updated 2026-11-24 (disclosure
 outcomes, protocol 1.20, test table and definitions, causes, related
 work, an availability statement, and the second disclosure round),
-2026-11-29 (disclosure outcomes to that date and the audit of posted fixes), 2026-12-03 (qd), and 2026-12-06 (qd's release). Every number comes from a committed record, named
+2026-11-29 (disclosure outcomes to that date and the audit of posted fixes), 2026-12-03 (qd), and 2026-12-06 (qd's release, backrest). Every number comes from a committed record, named
 next to it, or from the scan data released with the study. Structure follows the three model studies in
 `docs/reporting-guides.md` section 2 (reading notes there). Checked against
 `docs/report-checklist.md`; links checked 2026-11-23.
@@ -542,15 +542,18 @@ formerly ARMv7 modules, 5 of 5 (`lab/runs/2026-11-24-fixcheck-P4-1`, `-P4-2`).
 By 2026-11-29, four of the 9 projects had fixed their builds as suggested.
 Both promhippie images, rebuilt the next day, run on the Zero W, 5 of 5
 (`2026-11-25-fixcheck-P4-3`); wrtag's fix waits for its next release, which
-is when it publishes images. open-web-calendar's owner asked for a pull
+is when it publishes images. On 2026-12-06 backrest fixed its build as
+suggested (commit 791eba732652: arm/v6 keeps Alpine's rclone, built with
+`GOARM=6`); it publishes images only on a release, so `latest` is unchanged.
+open-web-calendar's owner asked for a pull
 request; I built and tested the fix on the Zero W and the Zero 2 W (protocol
 1.22, `lab/owc/results-1.22.md`; it also removes piwheels, whose glibc wheel
 would have broken the next arm/v6 build) and opened it (niccokunzmann/open-web-calendar#1279,
 not merged). A faucet maintainer answered that the faucet and gauge daemons
 never load the ARMv7 module; on the Zero W the daemon runs, and only
 `fctl`, an internal testing script, is killed by SIGSEGV
-(`2026-11-26-fixcheck-P4-1`), so it stays as is. tdl, backrest, and
-swarmpit had not replied.
+(`2026-11-26-fixcheck-P4-1`), so it stays as is. tdl and swarmpit had not
+replied.
 
 The images are public, but a list of broken ones is new information, so this
 report names no first-round image before its maintainers were told and given

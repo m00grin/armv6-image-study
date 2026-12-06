@@ -2763,3 +2763,11 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - 08:26 UTC: the user posted the release result on qd#646
   (issuecomment-7454380617); text identical to
   `lab/outreach/qd-release-reply-draft.md` (checked). qd is done.
+- 20:11 UTC: backrest#1450 closed as completed by the owner, no comment;
+  commit 791eba732652 on main is the suggested fix (skip `rclone selfupdate`
+  when `TARGETVARIANT` is v6). Images are pushed only on a tagged release
+  (last v1.14.1, 2026-07-12), so `latest` is unchanged; added to the retest
+  list. Check under QEMU arm1176 (workstation, not a board run): Alpine
+  3.25.0's `rclone-1.76.0-r0` for arm/v6 runs, build info `GOARM=6`
+  (`armv6scan.elfarm`): compatible. Second round: 5 of 9 fixed. Report,
+  summary, and README updated.

@@ -178,8 +178,8 @@ to this study.
   images, 9 projects). Of the rest, 5 were covered by my earlier reports to
   the same developers, 4 had no public way to report, 2 are in projects that
   have been inactive for over a year, and 1 no longer uses the label. Within
-  a week, 4 of those 9 projects fixed their build the way I suggested, and
-  the three rebuilt images I could test work on the Pi Zero W. Another owner
+  a week, 4 of those 9 projects fixed their build the way I suggested, a
+  fifth did after 12 days, and the three rebuilt images I could test work on the Pi Zero W. Another owner
   asked for the fix as a pull request; I built and tested it on both Pis and
   sent it. One project showed that its main program never loads the broken
   file; only an internal testing tool does.
