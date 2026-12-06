@@ -2736,3 +2736,19 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - 07:16 UTC: the user posted the board result on qd#646
   (issuecomment-7370792717); text identical to `lab/outreach/qd-reply-draft.md`
   (checked). Waiting on a release and `latest` (retest list).
+
+## 2026-12-06 (UTC)
+
+- 06:07 UTC (edited 06:14): qd#646, a76yyyy: released tag `20261206`
+  (release 05:52, commit 7ab6275e8959), `latest` moved to it; says all 67
+  native modules report `Tag_CPU_arch: v6KZ`; asks for the 5-run Zero W check
+  on `20261206`; issue closed as completed. Checked: `qdtoday/qd:20261206`,
+  `:latest`, and `a76yyyy/qiandao` `latest` and `20261206` all serve index
+  `sha256:f86f4df576cf`, arm/v6 `sha256:8d69556081a0`. That is a new build,
+  not the tested `dev` arm/v6 `sha256:8e61b1e42945`: five commits since
+  (15 dependency upgrades, cryptography declared, pycurl 2.0.6, a startup
+  re-exec into `.venv`). Static scan: clean, 0 incompatible, 240 ELF files,
+  all `v6KZ` (the musl loader `mixed`, as in every Alpine image). In
+  site-packages 90 ELF files, all `v6KZ`: 67 modules plus 23 bundled
+  libraries (`cryptography.libs` 3, `pycurl.libs` 20), so the maintainer's
+  67 matches. Board check of `20261206` not run.
