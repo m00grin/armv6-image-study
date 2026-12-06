@@ -2,8 +2,8 @@
 
 **Status:** second draft, 2026-11-19, updated 2026-11-24 (disclosure
 outcomes, protocol 1.20, test table and definitions, causes, related
-work, an availability statement, and the second disclosure round) and
-2026-11-29 (disclosure outcomes to that date and the audit of posted fixes), and 2026-12-03 (qd). Every number comes from a committed record, named
+work, an availability statement, and the second disclosure round),
+2026-11-29 (disclosure outcomes to that date and the audit of posted fixes), 2026-12-03 (qd), and 2026-12-06 (qd's release). Every number comes from a committed record, named
 next to it, or from the scan data released with the study. Structure follows the three model studies in
 `docs/reporting-guides.md` section 2 (reading notes there). Checked against
 `docs/report-checklist.md`; links checked 2026-11-23.
@@ -495,7 +495,9 @@ build another way (uv runs under `QEMU_CPU=arm1176` on arm/v6 and builds the
 packages from source) and the next day asked for a board test of its `dev`
 image before a release: on the Zero W it imports the formerly ARMv7 modules, 5 of 5
 (`2026-12-03-fixcheck-P4-1`), and its web server starts in about 2.5 minutes
-and answers requests, 5 of 5 (`2026-12-03-qdstart-P4-1`).
+and answers requests, 5 of 5 (`2026-12-03-qdstart-P4-1`). Its release,
+`20261206` (`latest`), passed the same checks on 2026-12-06, 5 of 5
+(`2026-12-06-fixcheck-P4-1`, `2026-12-06-qdstart-P4-1`).
 The libwebp finding went to upstream,
 Raspberry Pi OS, and Debian (#1154426); upstream fixed CMake about 44 hours later
 (129bfbabbeab, 2026-11-20; not yet in a release). Built with CMake inside

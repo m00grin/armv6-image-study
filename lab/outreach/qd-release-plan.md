@@ -30,3 +30,17 @@ startup re-exec into `.venv` and new dependencies); `GET /` returns 200.
 
 A miss is any CPU fault (SIGILL, SIGSEGV, SIGBUS, SIGTRAP), a T2 exit other than
 0, `not-started-in-limit`, or no HTTP response.
+
+## Results (added after the runs)
+
+`2026-12-06-fixcheck-P2-1` (07:05 to 07:11 UTC), `2026-12-06-qdstart-P2-1`
+(07:11 to 07:19), `2026-12-06-fixcheck-P4-1` (Zero W, 07:19 to 07:35), and
+`2026-12-06-qdstart-P4-1` (Zero W, 07:35 to 08:19). **All predictions met:**
+T1 `running` and T2 `exit-0`, 5 of 5 on each platform; `started-serving` 5 of 5
+on each, no CPU fault. T2 printed the same pycurl version and the same three
+hash and cipher results on both platforms as in the amd64 syntax check. Start
+line at 30.4 to 30.5 s on P2 and 144.8 to 146.5 s on P4 (inside the side
+expectations); `GET /` returned 200 (15,336 bytes) in every run; every
+container was still running 60 s later. The only warnings were the image's own
+(no ddddocr module, no Redis on localhost), as with `dev`. The Zero W was left
+with 0 containers and the image removed.

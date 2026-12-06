@@ -1,0 +1,17 @@
+{
+ "run_id": "2026-12-06-qdstart-P4-1",
+ "test": "qd startup check",
+ "plan": "lab/outreach/qd-release-plan.md",
+ "entry": 14,
+ "platform": "P4",
+ "ref": "qdtoday/qd:20261206@sha256:f86f4df576cfecb3cd8f857b90973e8baa9638cf2439b7796722f74e682bca3b",
+ "armv6_digest": "sha256:8d69556081a0956c08f16f61381868b7e977af46a758606392eca54ca99118d7",
+ "start_limit_s": 300,
+ "hold_s": 60,
+ "poll_s": 5,
+ "repeats": 5,
+ "started_utc": "2026-12-06T07:35:36.318987Z",
+ "pulled_as": "qdtoday/qd@sha256:8d69556081a0956c08f16f61381868b7e977af46a758606392eca54ca99118d7",
+ "preexisting": false,
+ "finished_utc": "2026-12-06T08:19:28.213297Z"
+}

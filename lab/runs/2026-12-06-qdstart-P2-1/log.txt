@@ -1,0 +1,12 @@
+2026-12-06T07:11:22Z pull from mirror.gcr.io: exit 1
+2026-12-06T07:11:25Z pull from registry-1.docker.io: exit 0
+2026-12-06T07:11:25Z   ready state OK: load 1.41, 22.3 GiB available
+2026-12-06T07:12:57Z run 1: started-serving; started_s 30.5; probe HTTP 200 http://127.0.0.1:80/ 15336; after hold {'running': True, 'exit_code': 0, 'oom_killed': False}
+2026-12-06T07:12:57Z   ready state OK: load 0.66, 22.3 GiB available
+2026-12-06T07:14:28Z run 2: started-serving; started_s 30.4; probe HTTP 200 http://127.0.0.1:80/ 15336; after hold {'running': True, 'exit_code': 0, 'oom_killed': False}
+2026-12-06T07:14:28Z   ready state OK: load 0.59, 22.3 GiB available
+2026-12-06T07:16:00Z run 3: started-serving; started_s 30.4; probe HTTP 200 http://127.0.0.1:80/ 15336; after hold {'running': True, 'exit_code': 0, 'oom_killed': False}
+2026-12-06T07:16:00Z   ready state OK: load 0.55, 22.2 GiB available
+2026-12-06T07:17:32Z run 4: started-serving; started_s 30.4; probe HTTP 200 http://127.0.0.1:80/ 15336; after hold {'running': True, 'exit_code': 0, 'oom_killed': False}
+2026-12-06T07:17:32Z   ready state OK: load 0.40, 22.4 GiB available
+2026-12-06T07:19:04Z run 5: started-serving; started_s 30.4; probe HTTP 200 http://127.0.0.1:80/ 15336; after hold {'running': True, 'exit_code': 0, 'oom_killed': False}

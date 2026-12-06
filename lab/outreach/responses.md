@@ -22,10 +22,10 @@ issue only after the user approves the text. Drops need only a platform check.
 | sabnzbd_exporter #35 | `msroest/sabnzbd_exporter:latest` | PR #36 (drop) | no | platforms: no arm/v6 |
 | docker/docs #26674 | PR docker/docs#26675 | not merged | no | note the merge |
 | libwebp 587464232 | a libwebp release with 129bfbabbeab, then Debian #1154426 | 129bfbabbeab | no | note the release (fix tested on the board: T13) |
-| qd #646 | `qdtoday/qd:20261206` = `latest` (index `sha256:f86f4df576cf`, arm/v6 `sha256:8d69556081a0`; same digests on `a76yyyy/qiandao`); a new build, not the tested `dev` digest: 5 more commits (15 dependency upgrades, cryptography added, pycurl 2.0.6, a startup change) | 98c0cc71c3a6, pycurl-docker 3240adb8086d, release 7ab6275e8959 | static 2026-12-06: clean, 0 incompatible; 90 ELF files in site-packages (67 modules plus 23 in `cryptography.libs` and `pycurl.libs`), all `v6KZ` | board check of `20261206` (asked for), not run yet |
+| qd #646 | `qdtoday/qd:20261206` = `latest` (index `sha256:f86f4df576cf`, arm/v6 `sha256:8d69556081a0`; same digests on `a76yyyy/qiandao`); a new build, not the tested `dev` digest: 5 more commits (15 dependency upgrades, cryptography added, pycurl 2.0.6, a startup change) | 98c0cc71c3a6, pycurl-docker 3240adb8086d, release 7ab6275e8959 | yes, `20261206` on the Zero W | Done 2026-12-06. Static: clean, 0 incompatible; 90 ELF files in site-packages (67 modules plus 23 in `cryptography.libs` and `pycurl.libs`), all `v6KZ`. Board (`qd-release-plan.md`, predictions committed first, 68386f8): `2026-12-06-fixcheck-P2-1`, `-P4-1`: T1 running 5/5, T2 (14 packages' modules, cryptography and pycryptodome exercised) exit 0 5/5; `2026-12-06-qdstart-P2-1`, `-P4-1`: started-serving 5/5 (start line 30.4 to 30.5 s on P2, 144.8 to 146.5 s on the Zero W; `GET /` 200). Prediction met. Result not posted yet |
 | NetAlertX #1694 (thread moved from #1648) | a reply, or build changes for arm/v6 | not fixed (checked 2026-11-23) | no; we offered a board test | 2026-12-02: if still silent, the user decides on a short follow-up offering a PR |
 
-Everything else (the 11 first-round projects with no reply, checked 2026-11-29; qd replied 2026-12-03) is rescanned with all 24 on 2026-12-18.
+Everything else (the 11 first-round projects with no reply, checked 2026-11-29; qd replied 2026-12-03 and released 2026-12-06) is rescanned with all 24 on 2026-12-18.
 
 ## Responses
 

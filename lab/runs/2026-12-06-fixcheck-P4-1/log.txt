@@ -1,0 +1,4 @@
+2026-12-06T07:19:44Z   not ready (running, 0 containers, throttled=0x0, load 0.71, temp=37.9'C); waiting, checking every 30 s
+2026-12-06T07:23:53Z   ready after waiting 210 s
+2026-12-06T07:23:53Z   ready state OK: running, 0 containers, throttled=0x0, load 0.43, temp=36.9'C
+2026-12-06T07:35:09Z 14/14 fix qdtoday/qd:20261206@sha256:f86f4df576cfecb3cd8f857b90973e8ba: T1 running; T2 exit-0; free ['26143653888']

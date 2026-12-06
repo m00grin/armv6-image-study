@@ -1,0 +1,6 @@
+[W 261206 15:10:00 QD.Web.Util util:33] Import DdddOCR module falied: "No module named 'ddddocr'". 
+    Tips: This warning message is only for prompting, it will not affect running of QD framework.
+[W 261206 15:10:05 QD.RedisDB redisdb:37] Connect Redis falied: "Error 111 connecting to localhost:6379. Connection refused.". 
+    Tips: This warning message is only for prompting, it will not affect running of QD framework. 
+[I 261206 15:10:06 QD.Worker worker:339] Queue Worker start...
+[I 261206 15:10:06 QD.Run run:119] Http Server started on 0.0.0.0:80

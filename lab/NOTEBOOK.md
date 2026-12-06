@@ -2752,3 +2752,11 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   site-packages 90 ELF files, all `v6KZ`: 67 modules plus 23 bundled
   libraries (`cryptography.libs` 3, `pycurl.libs` 20), so the maintainer's
   67 matches. Board check of `20261206` not run.
+- 07:04 to 08:19 UTC: board check of qd `20261206` (the user's yes), plan,
+  predictions, and fix-check entry 14 committed first (68386f8, 07:04:56;
+  `lab/outreach/qd-release-plan.md`; `qdstart.py` gained `--entry`). The T2
+  command was checked once on this index's amd64 image before the plan, for
+  module names only. `2026-12-06-fixcheck-P2-1`, `-P4-1`: T1 running 5/5, T2
+  exit-0 5/5. `2026-12-06-qdstart-P2-1`, `-P4-1`: started-serving 5/5 (start
+  about 30 s on P2, about 145 s on the Zero W; `GET /` 200; still running 60 s
+  later). **Prediction met.** Board left with 0 containers, image removed.
