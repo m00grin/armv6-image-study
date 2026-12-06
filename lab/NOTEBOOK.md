@@ -2760,3 +2760,6 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   exit-0 5/5. `2026-12-06-qdstart-P2-1`, `-P4-1`: started-serving 5/5 (start
   about 30 s on P2, about 145 s on the Zero W; `GET /` 200; still running 60 s
   later). **Prediction met.** Board left with 0 containers, image removed.
+- 08:26 UTC: the user posted the release result on qd#646
+  (issuecomment-7454380617); text identical to
+  `lab/outreach/qd-release-reply-draft.md` (checked). qd is done.

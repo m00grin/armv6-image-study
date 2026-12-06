@@ -1,4 +1,4 @@
-# Draft (not sent): reply on qd-today/qd#646 (to a76yyyy), release `20261206`
+# Sent 2026-12-06 08:26 UTC (by the user, by hand): reply on qd-today/qd#646 (to a76yyyy), release `20261206`
 
 Facts: `lab/runs/2026-12-06-fixcheck-P2-1`, `-P4-1`, `2026-12-06-qdstart-P2-1`,
 `-P4-1` (plan and predictions committed first, 68386f8, `qd-release-plan.md`);
