@@ -3,8 +3,10 @@
 2026-12-03 after the 60 s T1 ended before the server had logged its start on
 the Zero W. Plan and predictions: lab/outreach/qdstart-plan.md, committed
 before any run.
+From 2026-12-06 also entry 14, the release `20261206` (plan:
+lab/outreach/qd-release-plan.md, committed before any run).
 
-    python3 -I lab/harness/qdstart.py --platform P2
+    python3 -I lab/harness/qdstart.py --platform P2 [--entry 14]
     python3 -I lab/harness/qdstart.py --platform P4 --ssh <target>   (target from batch.boards())
 
 Per run (5 runs): the ready check, then the image's own command with the same
@@ -31,7 +33,7 @@ from run import LAB, PLATFORMS, Machine, snapshot, utc  # noqa: E402
 import batch  # noqa: E402
 from t11 import FIX_LIST, pull_ref  # noqa: E402
 
-ENTRY = 13
+PLANS = {13: "lab/outreach/qdstart-plan.md", 14: "lab/outreach/qd-release-plan.md"}
 START_LIMIT_S, HOLD_S, POLL_S, REPEATS = 300, 60, 5, 5
 MARK = "Http Server started"
 PY = "/usr/src/app/.venv/bin/python3"
@@ -112,12 +114,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--platform", required=True, choices=["P2", "P4"])
     ap.add_argument("--ssh")
+    ap.add_argument("--entry", type=int, default=13, choices=sorted(PLANS), help="fix-check list entry (13: dev, 14: release 20261206)")
     a = ap.parse_args()
     plat = PLATFORMS[a.platform]
     if plat["remote"] != bool(a.ssh):
         ap.error("--ssh is required for P4 and not allowed for P2")
     m = Machine(a.ssh)
-    row = json.load(open(FIX_LIST))["images"][ENTRY - 1]
+    row = json.load(open(FIX_LIST))["images"][a.entry - 1]
     assert row["repository"] == "qdtoday/qd", row["ref"]
     day = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     n = 1
@@ -126,7 +129,7 @@ def main():
     rdir = os.path.join(LAB, "runs", f"{day}-qdstart-{a.platform}-{n}")
     odir = os.path.join(rdir, "output")
     os.makedirs(odir)
-    cfg = {"run_id": os.path.basename(rdir), "test": "qd startup check", "plan": "lab/outreach/qdstart-plan.md",
+    cfg = {"run_id": os.path.basename(rdir), "test": "qd startup check", "plan": PLANS[a.entry], "entry": a.entry,
            "platform": a.platform, "ref": row["ref"], "armv6_digest": row["armv6_digest"],
            "start_limit_s": START_LIMIT_S, "hold_s": HOLD_S, "poll_s": POLL_S, "repeats": REPEATS, "started_utc": utc()}
     open(os.path.join(rdir, "snapshot-before.txt"), "w").write(snapshot(m, plat))

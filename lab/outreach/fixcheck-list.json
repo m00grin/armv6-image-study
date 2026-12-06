@@ -333,6 +333,32 @@
     ],
     "kind": "import"
    }
+  },
+  {
+   "group": "fix",
+   "stratum": null,
+   "ref": "qdtoday/qd:20261206@sha256:f86f4df576cfecb3cd8f857b90973e8baa9638cf2439b7796722f74e682bca3b",
+   "registry": "registry-1.docker.io",
+   "repository": "qdtoday/qd",
+   "armv6_digest": "sha256:8d69556081a0956c08f16f61381868b7e977af46a758606392eca54ca99118d7",
+   "t7_p2": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "expected_p4": "running",
+   "t2": {
+    "file": "/usr/src/app/.venv/lib/python3.14/site-packages: the compiled modules of 14 packages (aiohttp, frozenlist, markupsafe, multidict, propcache, yarl, greenlet, sqlalchemy, tornado, wrapt, _cffi_backend, pycurl, cryptography, pycryptodome)",
+    "argv": [
+     "/usr/src/app/.venv/bin/python3",
+     "-c",
+     "import aiohttp._http_parser, aiohttp._http_writer, aiohttp._websocket.mask, aiohttp._websocket.reader_c, frozenlist._frozenlist, markupsafe._speedups, multidict._multidict, propcache._helpers_c, yarl._quoting_c, greenlet._greenlet, sqlalchemy.cimmutabledict, sqlalchemy.cprocessors, sqlalchemy.cresultproxy, tornado.speedups, wrapt._wrappers, _cffi_backend, pycurl\nimport cryptography.hazmat.bindings._rust\nfrom cryptography.hazmat.primitives import hashes\nh = hashes.Hash(hashes.SHA256()); h.update(b\"armv6\"); d1 = h.finalize().hex()[:16]\nfrom Crypto.Cipher import AES\nfrom Crypto.Hash import SHA256\nd2 = AES.new(b\"k\" * 16, AES.MODE_ECB).encrypt(b\"x\" * 16).hex()[:16]\nprint(pycurl.version, d1, d2, SHA256.new(b\"armv6\").hexdigest()[:16])"
+    ],
+    "kind": "import"
+   },
+   "expected_note": "Added 2026-12-06, written before any run of this image. The owner released tag `20261206`, moved `latest` to it, and asked for the 5-run Zero W check on this tag (qd#646 comment 7452764961). `qdtoday/qd:20261206`, `:latest`, and `a76yyyy/qiandao` `latest` and `20261206` serve this index. A new build, not entry 13's `dev` digest: five commits since (15 dependency upgrades, cryptography declared, pycurl 2.0.6, a startup re-exec into `.venv`). Static scan 2026-12-06: clean, 0 incompatible, every ELF file `v6KZ` (90 in site-packages: 67 modules, 23 bundled libraries). T2 imports the compiled modules (test-only modules left out), then hashes with cryptography (its bundled OpenSSL) and encrypts and hashes with pycryptodome (its modules load through cffi or ctypes, not import), and prints pycurl's version and the three results. Checked once on this index's amd64 image before the plan, only for module names and syntax: exit 0. Expected on P2 and P4: T1 running (no crash within the 60 s limit), T2 exit-0, 5 of 5 each. Any CPU fault (SIGILL, SIGSEGV, SIGBUS, SIGTRAP) is a miss."
   }
  ]
 }
