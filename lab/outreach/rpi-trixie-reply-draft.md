@@ -10,6 +10,6 @@ the Zero 2 W. Claims checked 2026-12-08 against these records.
 
 ---
 
-Thanks for confirming! That fits: the configure/make build adds a run-time NEON check, CMake doesn't.
+Thanks for confirming! That fits: on armhf the configure/make build adds a run-time NEON check, CMake doesn't.
 
 For the maintainers: libwebp fixed the CMake build upstream in https://github.com/webmproject/libwebp/commit/129bfbabbeabd361b7dc88cafaa73660c05d847a (not released yet). Built in Trixie, it decodes on the Zero W (10 of 10, the commit before it: SIGILL) and still uses NEON on a Zero 2 W.
