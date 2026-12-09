@@ -2771,3 +2771,12 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   3.25.0's `rclone-1.76.0-r0` for arm/v6 runs, build info `GOARM=6`
   (`armv6scan.elfarm`): compatible. Second round: 5 of 9 fixed. Report,
   summary, and README updated.
+
+## 2026-12-08 (UTC)
+
+- 21:15 UTC: trixie-feedback#122, jumaka (association NONE, not Raspberry Pi
+  staff): had reproduced the crash before finding the issue; libwebp rebuilt
+  with configure/make on a Pi Zero W, no SIGILL. Consistent with the cause
+  (autotools sets `WEBP_HAVE_NEON_RTCD`). Still no reply from Raspberry Pi;
+  libwebp has no release with the fix (newest tag v1.6.0). Report sentence
+  added.

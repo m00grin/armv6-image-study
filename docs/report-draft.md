@@ -504,7 +504,10 @@ Raspberry Pi OS, and Debian (#1154426); upstream fixed CMake about 44 hours late
 Raspberry Pi OS Trixie (from libwebp's source, without Debian's packaging),
 the fixed libwebp decodes both files on the Zero W, 10 of 10,
 where the commit before it is killed by SIGILL, 10 of 10, and it still uses
-NEON on the Zero 2 W (T13, protocol 1.20, `lab/webp/results-1.20.md`). The
+NEON on the Zero 2 W (T13, protocol 1.20, `lab/webp/results-1.20.md`). On
+2026-12-08 another Zero W user wrote on the Raspberry Pi OS issue that they
+had hit the same crash, and that libwebp built from source with autotools
+does not crash. The
 Go pattern went to Docker's documentation, where an outside contributor
 opened the suggested change (docker/docs#26675, not merged); when a
 maintainer of other affected projects asked about the amd64 equivalent, I
