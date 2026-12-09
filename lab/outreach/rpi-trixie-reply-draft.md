@@ -10,6 +10,6 @@ the Zero 2 W. Claims checked 2026-12-08 against these records.
 
 ---
 
-Thanks for confirming on your Zero W! That matches the cause: on armhf the configure/make build adds a run-time NEON check, and the CMake build doesn't.
+Thanks for confirming! That fits: the configure/make build adds a run-time NEON check, CMake doesn't.
 
-Update for the Raspberry Pi maintainers: libwebp fixed its CMake build upstream in https://github.com/webmproject/libwebp/commit/129bfbabbeabd361b7dc88cafaa73660c05d847a (not in a release yet; v1.6.0 is still the newest). I built it with CMake in Raspberry Pi OS Trixie and tested it, 10 runs each: on the Zero W it decodes both test files (the commit before it: SIGILL, 10 of 10), and on a Zero 2 W it still uses NEON.
+For the maintainers: libwebp fixed the CMake build upstream in https://github.com/webmproject/libwebp/commit/129bfbabbeabd361b7dc88cafaa73660c05d847a (not released yet). Built in Trixie, it decodes on the Zero W (10 of 10, the commit before it: SIGILL) and still uses NEON on a Zero 2 W.
