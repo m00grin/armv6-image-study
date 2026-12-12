@@ -1,4 +1,4 @@
-# Draft (not sent): reply on docker/docs#26674 (to kamrullab)
+# Sent 2026-12-12 11:00 UTC (by the user, by hand): reply on docker/docs#26674 (to kamrullab)
 
 Facts: PR #26675 head e931ad40a7a3 (diff checked 2026-12-12);
 `goamd64-check/README.md`, "The combined line (2026-12-12)".

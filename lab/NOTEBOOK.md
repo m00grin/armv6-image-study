@@ -2792,3 +2792,6 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   e931ad40a7a3) and explains the `v`. Diff checked. The combined line built
   offline for every platform variant (`goamd64-check/README.md`). Not merged,
   review required. Report sentence updated.
+- 11:00 UTC: the user posted the combined-line results on docker/docs#26674
+  (issuecomment-7650370755); text identical to
+  `lab/outreach/docker-docs-final-reply-draft.md` (checked).
