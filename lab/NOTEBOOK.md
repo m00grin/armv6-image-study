@@ -2795,3 +2795,17 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - 11:00 UTC: the user posted the combined-line results on docker/docs#26674
   (issuecomment-7650370755); text identical to
   `lab/outreach/docker-docs-final-reply-draft.md` (checked).
+- Sweep of all 39 threads (activity since 2026-11-29), Debian, libwebp, and
+  the retest list. New and not yet recorded: backrest released v1.15.0
+  (2026-12-10) and v1.15.1 (2026-12-11, with the fix); regclient v0.12.0
+  (2026-12-03, with the fix). Both `latest` images scan clean, every Go
+  binary `GOARM=6`; board not run. justinhohner/photoframe#23 (2026-12-05)
+  cross-referenced trixie-feedback#122: an independent project hit the
+  libwebp SIGILL on a Pi Zero W (Pillow, Raspbian's libwebp 1.5.0-0.1) and
+  fixed it by rebuilding libwebp with run-time NEON detection (PR #27,
+  2026-12-06). Debian #1154426: no message since our 2026-11-30 answer;
+  libwebp still 1.5.0-0.1 in Trixie, 1.6.0-0.1 newest. libwebp: no release
+  after v1.6.0. BuildKit #7447, binfmt #372, certbot #10831, NetAlertX
+  #1694, open-web-calendar #1279, tdl, swarmpit, and the first-round
+  projects with no reply: no new activity. gonic, wrtag, olareg, and both
+  storj images unchanged.
