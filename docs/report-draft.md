@@ -512,7 +512,8 @@ Go pattern went to Docker's documentation, where an outside contributor
 opened the suggested change (docker/docs#26675, not merged); when a
 maintainer of other affected projects asked about the amd64 equivalent, I
 checked that `GOAMD64` needs the `v` (`${TARGETVARIANT}`, not
-`${TARGETVARIANT#v}`, which builds silently as v1; `lab/outreach/goamd64-check/`). The build-tool
+`${TARGETVARIANT#v}`, which builds silently as v1; `lab/outreach/goamd64-check/`),
+and on 2026-12-12 the pull request was changed to it. The build-tool
 cause went to BuildKit with the tested change (moby/buildkit#7447) and the
 QEMU gap to binfmt (tonistiigi/binfmt#372), both on 2026-11-19. By 2026-12-03,
 Raspberry Pi OS, BuildKit, and binfmt had not replied, Debian's maintainer had

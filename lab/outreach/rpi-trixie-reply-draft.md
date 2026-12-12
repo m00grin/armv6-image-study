@@ -1,4 +1,4 @@
-# Draft (not sent): reply on raspberrypi/trixie-feedback#122 (to jumaka)
+# Sent 2026-12-09 05:15 UTC (by the user, by hand): reply on raspberrypi/trixie-feedback#122 (to jumaka)
 
 Facts: comment 7531500675 (2026-12-08 21:15 UTC); upstream commit
 129bfbabbeab (2026-11-20 22:21 UTC, "Enable runtime NEON detection in CMake
@@ -10,6 +10,6 @@ the Zero 2 W. Claims checked 2026-12-08 against these records.
 
 ---
 
-Thanks for confirming! That fits: on armhf the configure/make build adds a run-time NEON check, CMake doesn't.
+Thanks for confirming 👍  That fits: on armhf the configure/make build adds a run-time NEON check, CMake doesn't.
 
 For the maintainers: libwebp fixed the CMake build upstream in https://github.com/webmproject/libwebp/commit/129bfbabbeabd361b7dc88cafaa73660c05d847a (not released yet). Built in Trixie, it decodes on the Zero W (10 of 10, the commit before it: SIGILL) and still uses NEON on a Zero 2 W.

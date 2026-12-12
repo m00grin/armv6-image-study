@@ -16,3 +16,16 @@ directly.
 
 Also built without error: `GOARCH=arm GOARM=6` with `GOAMD64=6` or `v6`
 (only `GOARM=6` recorded), and `GOARCH=amd64` with `GOARM=2`.
+
+## The combined line (2026-12-12)
+
+For docker/docs#26675 after its author changed to `GOAMD64=${TARGETVARIANT}`.
+Same image, `--network none`, `CGO_ENABLED=0 GOOS=linux GOARCH=<arch>
+GOARM=${TARGETVARIANT#v} GOAMD64=${TARGETVARIANT} go build`:
+
+| GOARCH / TARGETVARIANT | build | `go version -m` records |
+|---|---|---|
+| amd64 / (none), v2, v3, v4 | ok | `GOAMD64=v1`, `v2`, `v3`, `v4` |
+| arm64 / (none), v8 | ok | neither variable |
+| arm / v6, v7 | ok | `GOARM=6`, `GOARM=7` |
+| 386 / (none) | ok | `GO386=sse2` only |

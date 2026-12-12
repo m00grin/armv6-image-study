@@ -2780,3 +2780,15 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   (autotools sets `WEBP_HAVE_NEON_RTCD`). Still no reply from Raspberry Pi;
   libwebp has no release with the fix (newest tag v1.6.0). Report sentence
   added.
+
+## 2026-12-12 (UTC)
+
+- The user's trixie-feedback#122 reply was posted 2026-12-09 05:15 UTC
+  (issuecomment-7541178108); text as drafted except the opener ("Thanks for
+  confirming 👍"); the draft file now holds the posted text. No Raspberry Pi
+  reply.
+- 10:09 UTC: docker/docs#26674, kamrullab (the PR author) agreed; PR #26675
+  now uses `GOAMD64=${TARGETVARIANT}` in both examples (44ee2cf13c90,
+  e931ad40a7a3) and explains the `v`. Diff checked. The combined line built
+  offline for every platform variant (`goamd64-check/README.md`). Not merged,
+  review required. Report sentence updated.
