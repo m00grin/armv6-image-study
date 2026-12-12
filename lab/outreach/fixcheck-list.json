@@ -359,6 +359,56 @@
     "kind": "import"
    },
    "expected_note": "Added 2026-12-06, written before any run of this image. The owner released tag `20261206`, moved `latest` to it, and asked for the 5-run Zero W check on this tag (qd#646 comment 7452764961). `qdtoday/qd:20261206`, `:latest`, and `a76yyyy/qiandao` `latest` and `20261206` serve this index. A new build, not entry 13's `dev` digest: five commits since (15 dependency upgrades, cryptography declared, pycurl 2.0.6, a startup re-exec into `.venv`). Static scan 2026-12-06: clean, 0 incompatible, every ELF file `v6KZ` (90 in site-packages: 67 modules, 23 bundled libraries). T2 imports the compiled modules (test-only modules left out), then hashes with cryptography (its bundled OpenSSL) and encrypts and hashes with pycryptodome (its modules load through cffi or ctypes, not import), and prints pycurl's version and the three results. Checked once on this index's amd64 image before the plan, only for module names and syntax: exit 0. Expected on P2 and P4: T1 running (no crash within the 60 s limit), T2 exit-0, 5 of 5 each. Any CPU fault (SIGILL, SIGSEGV, SIGBUS, SIGTRAP) is a miss."
+  },
+  {
+   "group": "fix",
+   "stratum": null,
+   "ref": "regclient/regsync:latest@sha256:f6d4b781d5159161958524d5212cb216ed802e66349ef6d616883f4d50414753",
+   "registry": "registry-1.docker.io",
+   "repository": "regclient/regsync",
+   "armv6_digest": "sha256:8453025c4da762cdc25ae23931ab49b69a9eff1971748e0ecfc4124332ea2914",
+   "t7_p2": [
+    "exit-0",
+    "exit-0",
+    "exit-0",
+    "exit-0",
+    "exit-0"
+   ],
+   "expected_p4": "exit-0",
+   "t2": {
+    "file": "/regsync",
+    "argv": [
+     "/regsync",
+     "version"
+    ],
+    "kind": "version"
+   },
+   "expected_note": "Written 2026-12-12, before any run of this image; the user said to run it. Commands checked once on the amd64 image of the same index before the plan, only for what they do: the default command (no arguments) prints help and exits 0; `/regsync version` prints the build info, exit 0. Release v0.12.0 (2026-12-03) contains the fix eac82bc5e0cf (regclient#1149). Before (T11 entry 11, `regsync:latest` arm/v6 sha256:35f2d01cbd53): T1 crash-sigill 5/5 on P2 and P4. Static scan 2026-12-12: clean, the one ELF `regsync` built with `GOARM=6`. Expected on P2 and P4: T1 exit-0, T2 exit-0, 5 of 5 each. Any CPU fault (SIGILL, SIGSEGV, SIGBUS, SIGTRAP) is a miss."
+  },
+  {
+   "group": "fix",
+   "stratum": null,
+   "ref": "garethgeorge/backrest:latest@sha256:6336dc6ec7d0daf4a2256235b1191e548d2d4d93bbd038e92fbb912822a37e5d",
+   "registry": "registry-1.docker.io",
+   "repository": "garethgeorge/backrest",
+   "armv6_digest": "sha256:10d43c4bfa27f45276f05f176bacefcce8ad84bc7cb24ba47e9d17e043106f3b",
+   "t7_p2": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "expected_p4": "running",
+   "t2": {
+    "file": "/usr/bin/rclone",
+    "argv": [
+     "/usr/bin/rclone",
+     "--version"
+    ],
+    "kind": "version"
+   },
+   "expected_note": "Written 2026-12-12, before any run of this image; the user said to run it. Commands checked once on the amd64 image of the same index before the plan, only for what they do: `rclone --version` exit 0. Release v1.15.1 (2026-12-11) contains the fix 791eba732652 (backrest#1450: no `rclone selfupdate` on arm/v6, so Alpine's rclone stays). Before (T11 ext entry 7, arm/v6 sha256:3882937371c8): T1 running, T2 (`rclone --version`) SIGILL 5/5 on P4. Static scan 2026-12-12: clean, every Go binary `GOARM=6`. Expected on P2 and P4: T1 running (the server stays up to the 60 s limit), T2 exit-0, 5 of 5 each. Any CPU fault is a miss."
   }
  ]
 }
