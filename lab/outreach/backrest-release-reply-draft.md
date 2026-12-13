@@ -16,4 +16,4 @@ Thanks for the fix! I tested `garethgeorge/backrest:v1.15.1` (`latest`, arm/v6 `
 | `rclone --version` | SIGILL | works (Alpine's rclone, "ARMv6 compatible") |
 | Default command | runs | runs |
 
-A static scan finds no ARMv7 code in the image anymore; every Go binary (backrest, restic, rclone, docker) is built for ARMv6.
+A static scan finds no file built for ARMv7 in the image anymore; every Go binary (backrest, restic, rclone, docker) is built for ARMv6.
