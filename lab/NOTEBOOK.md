@@ -2820,3 +2820,8 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - The user chose to post only the backrest result; no comment on
   regclient#1149 (its draft removed).
 - The user then chose to post both; regclient#1149 draft restored unchanged.
+- 00:25 UTC: the user posted the backrest result on backrest#1450
+  (issuecomment-7662782207); text identical to
+  `lab/outreach/backrest-release-reply-draft.md` (checked). No regclient
+  comment after all (closed two weeks earlier; the user's choice); draft
+  removed.

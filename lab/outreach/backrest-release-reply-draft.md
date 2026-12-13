@@ -1,4 +1,4 @@
-# Draft (not sent): reply on garethgeorge/backrest#1450 (to garethgeorge)
+# Sent 2026-12-13 00:25 UTC (by the user, by hand): reply on garethgeorge/backrest#1450 (to garethgeorge)
 
 Facts: fix-check entry 16; `lab/runs/2026-12-12-fixcheck-P2-1`,
 `2026-12-13-fixcheck-P4-1` (predictions committed first, 4353841); static
