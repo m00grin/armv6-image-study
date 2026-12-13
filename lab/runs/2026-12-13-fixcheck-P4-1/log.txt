@@ -1,0 +1,8 @@
+2026-12-13T00:00:53Z   not ready (running, 0 containers, throttled=0x0, load 0.52, temp=39.5'C); waiting, checking every 30 s
+2026-12-13T00:03:15Z   ready after waiting 120 s
+2026-12-13T00:03:15Z   ready state OK: running, 0 containers, throttled=0x0, load 0.42, temp=39.0'C
+2026-12-13T00:04:41Z 15/16 fix regclient/regsync:latest@sha256:f6d4b781d5159161958524d5212c: T1 exit-0; T2 exit-0; free ['26143227904']
+2026-12-13T00:04:42Z   not ready (running, 0 containers, throttled=0x0, load 1.98, temp=43.3'C); waiting, checking every 30 s
+2026-12-13T00:10:38Z   ready after waiting 300 s
+2026-12-13T00:10:38Z   ready state OK: running, 0 containers, throttled=0x0, load 0.37, temp=40.1'C
+2026-12-13T00:20:05Z 16/16 fix garethgeorge/backrest:latest@sha256:6336dc6ec7d0daf4a2256235: T1 running; T2 exit-0; free ['26143174656']

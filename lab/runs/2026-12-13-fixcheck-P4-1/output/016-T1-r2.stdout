@@ -1,0 +1,25 @@
+2026-12-13T00:15:07.635Z	[34mINFO[0m	backrest starting	{"version": "1.15.1", "commit": "528cd166e7529e32f0d82f5c1882160c52d2a082", "log_dir": "/data/processlogs"}
+2026-12-13T00:15:07.845Z	[34mINFO[0m	restic binary "/bin/restic" in $PATH matches required version 0.20.0, it will be used for backrest commands
+2026-12-13T00:15:08.076Z	[34mINFO[0m	applying oplog sqlite schema migration from storage schema 0 to 6
+2026-12-13T00:15:08.174Z	[34mINFO[0m	oplog applying data migration	{"migration_no": 0}
+2026-12-13T00:15:08.182Z	[34mINFO[0m	oplog applying data migration	{"migration_no": 1}
+2026-12-13T00:15:08.197Z	[34mINFO[0m	oplog applying data migration	{"migration_no": 2}
+2026-12-13T00:15:08.213Z	[34mINFO[0m	oplog applying data migration	{"migration_no": 3}
+2026-12-13T00:15:08.233Z	[34mINFO[0m	oplog applying data migration	{"migration_no": 4}
+2026-12-13T00:15:08.244Z	[34mINFO[0m	oplog applying data migration	{"migration_no": 5}
+2026-12-13T00:15:08.256Z	[34mINFO[0m	oplog applying data migration	{"migration_no": 6}
+2026-12-13T00:15:08.564Z	[34mINFO[0m	scrubbing operation log for incomplete operations
+2026-12-13T00:15:08.587Z	[34mINFO[0m	scrubbed operation log for incomplete operations	{"duration": "22.242997ms", "incomplete_ops": 0, "incomplete_repos": 0, "deleted_ops": 0}
+2026-12-13T00:15:08.597Z	[34mINFO[0m	scheduling default tasks, waiting for task queue reset.
+2026-12-13T00:15:08.601Z	[34mINFO[0m	reset task queue, scheduling new task set	{"timezone": "UTC"}
+2026-12-13T00:15:08.602Z	[34mINFO[0m	scheduled task	{"task": "collect garbage", "runAt": "2026-12-13T00:15:09Z"}
+2026-12-13T00:15:08.604Z	[34mINFO[0m	orchestrator created
+2026-12-13T00:15:08.710Z	[34mINFO[0m	generating new auth secret
+2026-12-13T00:15:08.720Z	[34mINFO[0m	starting orchestrator loop
+2026-12-13T00:15:08.723Z	[34mINFO[0m	syncmanager applying new config, starting sync goroutines
+2026-12-13T00:15:08.774Z	[34mINFO[0m	syncmanager no known host peers declared, sync client exiting early
+2026-12-13T00:15:08.792Z	[34mINFO[0m	starting web server	{"addr": "0.0.0.0:9898"}
+2026-12-13T00:15:09.603Z	[34mINFO[0m	running task	{"task": "collect garbage", "runAt": "2026-12-13T00:15:09Z"}
+2026-12-13T00:15:09.629Z	[34mINFO[0m	collecting garbage operations	{"operations_removed": 0, "removed_by_age": 0, "removed_by_limit": 0, "removed_by_snapshot_forgotten": 0, "removed_by_type": {}, "removed_by_unknown_peer_keyid": 0}
+2026-12-13T00:15:09.639Z	[34mINFO[0m	collecting garbage logs	{"logs_removed": 0}
+2026-12-13T00:15:09.647Z	[34mINFO[0m	scheduled task	{"task": "collect garbage", "runAt": "2026-12-14T00:15:09Z"}

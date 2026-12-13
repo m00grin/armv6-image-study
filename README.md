@@ -47,7 +47,7 @@ The report is in its second draft. Nothing here is final until the release on
 - Disclosure: 24 maintainers contacted on 2026-11-18, and 9 more projects on
   2026-11-24 for images a later test confirmed. By 2026-12-03, 12 of the first 24
   projects acted (10 fixed their build, 2 dropped `linux/arm/v6`) and 4 of the
-  9 second-round projects fixed theirs (5 by 2026-12-06); 9 fixed images run on the Zero W
+  9 second-round projects fixed theirs (5 by 2026-12-06); 11 fixed images run on the Zero W (by 2026-12-13)
   ([responses](lab/outreach/responses.md)). 4 of 39 suggested fixes were
   wrong and were corrected in public
   ([fix audit](lab/outreach/fix-audit-2026-11-24.md)). Upstream: libwebp fixed its CMake

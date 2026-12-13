@@ -1,0 +1,8 @@
+rclone v1.76.0-DEV
+- os/version: alpine 3.25.0
+- os/kernel: 7.0.0-44-generic (armv6l)
+- os/type: linux
+- os/arch: arm (ARMv6 compatible)
+- go/version: go1.27.4
+- go/linking: dynamic
+- go/tags: none

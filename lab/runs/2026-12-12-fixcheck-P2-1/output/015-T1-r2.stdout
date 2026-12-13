@@ -1,0 +1,21 @@
+Utility for mirroring docker repositories
+More details at <https://github.com/regclient/regclient>
+
+Usage:
+  regsync [command]
+
+Available Commands:
+  check       processes each sync command once but skip actual copy
+  completion  Generate the autocompletion script for the specified shell
+  config      Show the config
+  help        Help about any command
+  once        processes each sync command once, ignoring cron schedule
+  server      run the regsync server
+  version     Show the version
+
+Flags:
+  -h, --help[=true|false]    help for regsync
+      --logopt stringArray   Log options
+  -v, --verbosity string     Log level (trace, debug, info, warn, error) (default "INFO")
+
+Use "regsync [command] --help" for more information about a command.

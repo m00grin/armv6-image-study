@@ -1,0 +1,8 @@
+VCSTag:     v0.12.0
+VCSRef:     8456fdb494a62ede3e352a80ee554a88925cea0c-dirty
+VCSCommit:  8456fdb494a62ede3e352a80ee554a88925cea0c
+VCSState:   dirty
+VCSDate:    2026-12-03T22:07:08Z
+Platform:   linux/arm
+GoVer:      go1.27.4
+GoCompiler: gc

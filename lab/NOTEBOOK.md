@@ -2809,3 +2809,11 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   #1694, open-web-calendar #1279, tdl, swarmpit, and the first-round
   projects with no reply: no new activity. gonic, wrtag, olareg, and both
   storj images unchanged.
+- 23:54 (2026-12-12) to 00:20 UTC: board check of regsync v0.12.0 and
+  backrest v1.15.1 (the user's yes), fix-check entries 15 and 16 committed
+  first (4353841, 23:54:39). Commands checked once on the amd64 images
+  before, for behavior only. `2026-12-12-fixcheck-P2-1`,
+  `2026-12-13-fixcheck-P4-1`: regsync T1 exit-0 and T2 exit-0, backrest T1
+  running and T2 (`rclone --version`) exit-0, 5/5 each on both platforms.
+  **Predictions met.** Zero W left with 0 containers. Fixed images confirmed
+  on the Zero W: 11 projects. Report, summary, and README updated.
