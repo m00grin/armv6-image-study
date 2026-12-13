@@ -2819,3 +2819,4 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   on the Zero W: 11 projects. Report, summary, and README updated.
 - The user chose to post only the backrest result; no comment on
   regclient#1149 (its draft removed).
+- The user then chose to post both; regclient#1149 draft restored unchanged.
