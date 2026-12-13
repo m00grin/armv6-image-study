@@ -2817,3 +2817,5 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   running and T2 (`rclone --version`) exit-0, 5/5 each on both platforms.
   **Predictions met.** Zero W left with 0 containers. Fixed images confirmed
   on the Zero W: 11 projects. Report, summary, and README updated.
+- The user chose to post only the backrest result; no comment on
+  regclient#1149 (its draft removed).
