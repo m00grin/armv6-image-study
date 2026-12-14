@@ -2825,3 +2825,10 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   `lab/outreach/backrest-release-reply-draft.md` (checked). No regclient
   comment after all (closed two weeks earlier; the user's choice); draft
   removed.
+
+## 2026-12-14 (UTC)
+
+- Sweep since 2026-12-12 11:00 UTC: no new activity on any of the 40
+  threads; Debian #1154426 still 4 messages, Trixie libwebp 1.5.0-0.1;
+  libwebp no release after v1.6.0; storj x2, gonic, olareg, wrtag images
+  unchanged (no new releases).
