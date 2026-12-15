@@ -13,7 +13,7 @@ Thank you, that means a lot! I tested `develop-arm` (arm/v6 `sha256:3f2ac8a2d8c8
 
 | Test | `latest` (before) | `develop-arm` |
 |---|---|---|
-| Default command | SIGSEGV | runs; Gunicorn listening about 56 s after start |
+| Default command | SIGSEGV | runs; Gunicorn listening about 56 s after start (4 of 5 runs; the first, cold start took longer than my 60 s window, without crashing) |
 | Compiled modules | SIGSEGV (`charset_normalizer`) | all import (markupsafe, Pillow, setproctitle, zstandard, pycryptodome); a Pillow JPEG save and load, zstd, and AES give the same results as on amd64 |
 
 A static scan finds no file built for ARMv7 anymore, and charset-normalizer now runs as pure Python. The smoke test under `arm1176` in CI is a great addition. Looking forward to the release!
