@@ -1,0 +1,4 @@
+Starting ownfoil
+[2026-12-15 23:08:17.318] [92mINFO[0m (run) Starting initialization of Ownfoil...
+[2026-12-15 23:08:17.944] [92mINFO[0m (store) Created empty titles.db, pending the next titledb import.
+[2026-12-15 23:08:18.760] [92mINFO[0m (db) Database created and stamped to the latest migration version.

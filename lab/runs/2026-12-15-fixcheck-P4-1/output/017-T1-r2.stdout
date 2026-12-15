@@ -1,0 +1,17 @@
+Starting ownfoil
+[2026-12-15 23:09:21.906] [92mINFO[0m (run) Starting initialization of Ownfoil...
+[2026-12-15 23:09:22.521] [92mINFO[0m (store) Created empty titles.db, pending the next titledb import.
+[2026-12-15 23:09:23.330] [92mINFO[0m (db) Database created and stamped to the latest migration version.
+[2026-12-15 23:09:24.246] [92mINFO[0m (run) Initialization done, starting Gunicorn server...
+[2026-12-15 23:09:24.706] [92mINFO[0m (app) Initializing File Watcher...
+[2026-12-15 23:09:25.071] [94mDEBUG[0m (settings) Keys file /app/config/keys.txt does not exist.
+[2026-12-15 23:09:25.080] [94mDEBUG[0m (file_watcher) Watching /app/config/settings.yaml for changes.
+[2026-12-15 23:09:25.093] [94mDEBUG[0m (file_watcher) Successfully started observers.
+[2026-12-15 23:09:25.096] [94mDEBUG[0m (settings) Reading configuration file.
+[2026-12-15 23:09:25.311] [94mDEBUG[0m (settings) Keys file /app/config/keys.txt does not exist.
+[2026-12-15 23:09:25.318] [94mDEBUG[0m (settings) Reading configuration file.
+[2026-12-15 23:09:25.332] [92mINFO[0m (discovery) LAN discovery listening on UDP port 8465.
+[2026-12-15 23:09:25.541] [93mWARNING[0m (file_watcher) Directory /games does not exist, not added to watchdog.
+[2026-12-15 23:09:25.654] [93mWARNING[0m (db) Library /games is unavailable, keeping its files until it is back.
+[2026-12-15 23:09:25.733] [94mDEBUG[0m (settings) Keys file /app/config/keys.txt does not exist.
+[2026-12-15 23:09:25.812] [94mDEBUG[0m (tasks) Enqueued task 'Startup' (id=1)

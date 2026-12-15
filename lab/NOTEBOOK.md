@@ -2842,3 +2842,12 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   next release. Static scan of `develop-arm` (index `sha256:66ea14ba5778`):
   clean, all 56 site-packages ELF files `v6KZ`; charset_normalizer pure
   Python. First round: 13 of 24 acted. Board not run.
+- 22:53 to 23:14 UTC: board check of ownfoil `develop-arm` (the user's yes),
+  fix-check entry 17 committed first (6e08798, 22:53:32; commands checked
+  once on the amd64 image before, for behavior only).
+  `2026-12-15-fixcheck-P2-1`, `-P4-1`: T1 running 5/5, T2 exit-0 5/5 on both,
+  T2 output identical to amd64. **Prediction met.** On the Zero W, gunicorn
+  logged "Listening at" 55.0 to 56.3 s after start in runs 2 to 5; run 1
+  (first, cold) had not reached it at 60 s. Zero W left with 0 containers.
+  First round: 13 of 24 acted (11 fixed, 2 dropped); 12 fixed projects run
+  on the Zero W. Report, summary, README updated.

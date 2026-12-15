@@ -1,0 +1,4 @@
+2026-12-15T22:59:39Z   not ready (running, 0 containers, throttled=0x0, load 1.17, temp=37.9'C); waiting, checking every 30 s
+2026-12-15T23:04:24Z   ready after waiting 240 s
+2026-12-15T23:04:24Z   ready state OK: running, 0 containers, throttled=0x0, load 0.45, temp=36.9'C
+2026-12-15T23:13:57Z 17/17 fix a1ex4/ownfoil:develop-arm@sha256:66ea14ba5778bec5cb4dd6ff5e2: T1 running; T2 exit-0; free ['26142953472']

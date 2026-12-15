@@ -3,8 +3,8 @@
 **Status:** second draft, 2026-11-19, updated 2026-11-24 (disclosure
 outcomes, protocol 1.20, test table and definitions, causes, related
 work, an availability statement, and the second disclosure round),
-2026-11-29 (disclosure outcomes to that date and the audit of posted fixes), 2026-12-03 (qd), 2026-12-06 (qd's release, backrest), and 2026-12-13
-(regclient's and backrest's releases). Every number comes from a committed record, named
+2026-11-29 (disclosure outcomes to that date and the audit of posted fixes), 2026-12-03 (qd), 2026-12-06 (qd's release, backrest), 2026-12-13
+(regclient's and backrest's releases), and 2026-12-15 (ownfoil). Every number comes from a committed record, named
 next to it, or from the scan data released with the study. Structure follows the three model studies in
 `docs/reporting-guides.md` section 2 (reading notes there). Checked against
 `docs/report-checklist.md`; links checked 2026-11-23.
@@ -500,7 +500,11 @@ image before a release: on the Zero W it imports the formerly ARMv7 modules, 5 o
 (`2026-12-03-fixcheck-P4-1`), and its web server starts in about 2.5 minutes
 and answers requests, 5 of 5 (`2026-12-03-qdstart-P4-1`). Its release,
 `20261206` (`latest`), passed the same checks on 2026-12-06, 5 of 5
-(`2026-12-06-fixcheck-P4-1`, `2026-12-06-qdstart-P4-1`).
+(`2026-12-06-fixcheck-P4-1`, `2026-12-06-qdstart-P4-1`). On 2026-12-15
+ownfoil's owner fixed its build the same way (pip under `QEMU_CPU=arm1176` on
+arm/v6) and added a CI smoke test under that CPU model; the `develop-arm`
+image runs on the Zero W and imports its compiled modules, 5 of 5
+(`2026-12-15-fixcheck-P4-1`); its `latest` waits for the next release.
 The libwebp finding went to upstream,
 Raspberry Pi OS, and Debian (#1154426); upstream fixed CMake about 44 hours later
 (129bfbabbeab, 2026-11-20; not yet in a release). Built with CMake inside
@@ -518,9 +522,9 @@ checked that `GOAMD64` needs the `v` (`${TARGETVARIANT}`, not
 `${TARGETVARIANT#v}`, which builds silently as v1; `lab/outreach/goamd64-check/`),
 and on 2026-12-12 the pull request was changed to it. The build-tool
 cause went to BuildKit with the tested change (moby/buildkit#7447) and the
-QEMU gap to binfmt (tonistiigi/binfmt#372), both on 2026-11-19. By 2026-12-03,
+QEMU gap to binfmt (tonistiigi/binfmt#372), both on 2026-11-19. By 2026-12-15,
 Raspberry Pi OS, BuildKit, and binfmt had not replied, Debian's maintainer had
-asked how urgent the bug is (I answered on 2026-11-30), and 12 of the 24
+asked how urgent the bug is (I answered on 2026-11-30), and 11 of the 24
 maintainers had not acted.
 
 On 2026-11-24 a certbot collaborator's question showed that my suggested fix

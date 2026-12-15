@@ -1,0 +1,5 @@
+[2026-12-15 22:55:01.097] [92mINFO[0m (gunicorn) Starting gunicorn 27.0.1
+[2026-12-15 22:55:01.102] [92mINFO[0m (gunicorn) Listening at: http://0.0.0.0:8465 (39)
+[2026-12-15 22:55:01.102] [92mINFO[0m (gunicorn) Using worker: gthread
+[2026-12-15 22:55:01.112] [92mINFO[0m (gunicorn) Booting worker with pid: 42
+[2026-12-15 22:55:01.172] [92mINFO[0m (gunicorn) Control socket listening at /root/.gunicorn/gunicorn.ctl

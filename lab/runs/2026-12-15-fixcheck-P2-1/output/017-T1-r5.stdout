@@ -1,0 +1,117 @@
+Starting ownfoil
+[2026-12-15 22:58:06.847] [92mINFO[0m (run) Starting initialization of Ownfoil...
+[2026-12-15 22:58:07.062] [92mINFO[0m (store) Created empty titles.db, pending the next titledb import.
+[2026-12-15 22:58:07.443] [92mINFO[0m (db) Database created and stamped to the latest migration version.
+[2026-12-15 22:58:07.601] [92mINFO[0m (run) Initialization done, starting Gunicorn server...
+[2026-12-15 22:58:07.715] [92mINFO[0m (app) Initializing File Watcher...
+[2026-12-15 22:58:07.775] [94mDEBUG[0m (settings) Keys file /app/config/keys.txt does not exist.
+[2026-12-15 22:58:07.776] [94mDEBUG[0m (file_watcher) Watching /app/config/settings.yaml for changes.
+[2026-12-15 22:58:07.784] [94mDEBUG[0m (file_watcher) Successfully started observers.
+[2026-12-15 22:58:07.785] [94mDEBUG[0m (settings) Reading configuration file.
+[2026-12-15 22:58:07.823] [94mDEBUG[0m (settings) Keys file /app/config/keys.txt does not exist.
+[2026-12-15 22:58:07.824] [94mDEBUG[0m (settings) Reading configuration file.
+[2026-12-15 22:58:07.844] [92mINFO[0m (discovery) LAN discovery listening on UDP port 8465.
+[2026-12-15 22:58:07.867] [94mDEBUG[0m (settings) Keys file /app/config/keys.txt does not exist.
+[2026-12-15 22:58:07.896] [93mWARNING[0m (file_watcher) Directory /games does not exist, not added to watchdog.
+[2026-12-15 22:58:07.904] [93mWARNING[0m (db) Library /games is unavailable, keeping its files until it is back.
+[2026-12-15 22:58:07.932] [94mDEBUG[0m (tasks) Enqueued task 'Startup' (id=1)
+[2026-12-15 22:58:09.080] [92mINFO[0m (worker_pool) Worker-1 started (pid=60).
+[2026-12-15 22:58:09.087] [92mINFO[0m (worker_pool) Worker-2 started (pid=62).
+[2026-12-15 22:58:16.790] [94mDEBUG[0m (settings) [90mworker-1[0m Reading configuration file.
+[2026-12-15 22:58:16.832] [94mDEBUG[0m (settings) [90mworker-1[0m Keys file /app/config/keys.txt does not exist.
+[2026-12-15 22:58:16.834] [92mINFO[0m (worker) [90mworker-1[0m Worker started, polling every 2.0s
+[2026-12-15 22:58:16.862] [94mDEBUG[0m (settings) [90mworker-2[0m Reading configuration file.
+[2026-12-15 22:58:16.902] [94mDEBUG[0m (settings) [90mworker-2[0m Keys file /app/config/keys.txt does not exist.
+[2026-12-15 22:58:16.903] [92mINFO[0m (worker) [90mworker-2[0m Worker started, polling every 2.0s
+[2026-12-15 22:58:17.030] [94mDEBUG[0m (tasks) [90mworker-1[0m Enqueued task 'Process library files' (id=2)
+[2026-12-15 22:58:17.034] [92mINFO[0m (update) [90mworker-1[0m Updating titledb...
+[2026-12-15 22:58:19.109] [92mINFO[0m (tasks) [90mworker-2[0m Processing library: 0 file(s) with pending work.
+[2026-12-15 22:58:22.054] [94mDEBUG[0m (tasks) [90mworker-1[0m Created scheduled task 'update_titledb' run_after=2026-12-15 23:58:22
+[2026-12-15 22:58:22.055] [91mERROR[0m (tasks) [90mworker-1[0m titledb update failed at startup
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.14/site-packages/urllib3/connection.py", line 252, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/usr/local/lib/python3.14/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/socket.py", line 993, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Try again
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.14/site-packages/urllib3/connectionpool.py", line 783, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/usr/local/lib/python3.14/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/usr/local/lib/python3.14/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/urllib3/connectionpool.py", line 1115, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/site-packages/urllib3/connection.py", line 853, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/site-packages/urllib3/connection.py", line 259, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='github.com', port=443): Failed to resolve 'github.com' ([Errno -3] Try again)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.14/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/usr/local/lib/python3.14/site-packages/urllib3/connectionpool.py", line 837, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/usr/local/lib/python3.14/site-packages/urllib3/util/retry.py", line 564, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='github.com', port=443): Max retries exceeded with url: /a1ex4/ownfoil/releases/download/titledb/latest (Caused by NameResolutionError("HTTPSConnection(host='github.com', port=443): Failed to resolve 'github.com' ([Errno -3] Try again)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/tasks.py", line 600, in startup_task
+    update_titledb_task()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/app/tasks.py", line 611, in update_titledb_task
+    titledb.update_titledb(settings)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/app/titledb/update.py", line 94, in update_titledb
+    downloaded, remote_commit = update_titledb_files(app_settings)
+                                ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/app/titledb/update.py", line 66, in update_titledb_files
+    remote_commit = get_remote_commit()
+  File "/app/titledb/update.py", line 31, in get_remote_commit
+    r = requests.get(f'{TITLEDB_RELEASE_URL}/{REMOTE_MARKER}', timeout=TIMEOUT,
+                     headers={'Cache-Control': 'no-cache'})
+  File "/usr/local/lib/python3.14/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+  File "/usr/local/lib/python3.14/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/usr/local/lib/python3.14/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/usr/local/lib/python3.14/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='github.com', port=443): Max retries exceeded with url: /a1ex4/ownfoil/releases/download/titledb/latest (Caused by NameResolutionError("HTTPSConnection(host='github.com', port=443): Failed to resolve 'github.com' ([Errno -3] Try again)"))
+[2026-12-15 22:58:22.144] [93mWARNING[0m (tasks) [90mworker-1[0m Library /games is unavailable, skipping scan.
