@@ -409,6 +409,32 @@
     "kind": "version"
    },
    "expected_note": "Written 2026-12-12, before any run of this image; the user said to run it. Commands checked once on the amd64 image of the same index before the plan, only for what they do: `rclone --version` exit 0. Release v1.15.1 (2026-12-11) contains the fix 791eba732652 (backrest#1450: no `rclone selfupdate` on arm/v6, so Alpine's rclone stays). Before (T11 ext entry 7, arm/v6 sha256:3882937371c8): T1 running, T2 (`rclone --version`) SIGILL 5/5 on P4. Static scan 2026-12-12: clean, every Go binary `GOARM=6`. Expected on P2 and P4: T1 running (the server stays up to the 60 s limit), T2 exit-0, 5 of 5 each. Any CPU fault is a miss."
+  },
+  {
+   "group": "fix",
+   "stratum": null,
+   "ref": "a1ex4/ownfoil:develop-arm@sha256:66ea14ba5778bec5cb4dd6ff5e2f77004cd9a5eebf0d59fbd213e63461734a96",
+   "registry": "registry-1.docker.io",
+   "repository": "a1ex4/ownfoil",
+   "armv6_digest": "sha256:3f2ac8a2d8c8f744d79cba37e65a7f76d887477c65d879c6c9921210d4491f07",
+   "t7_p2": [
+    "running",
+    "running",
+    "running",
+    "running",
+    "running"
+   ],
+   "expected_p4": "running",
+   "t2": {
+    "file": "/usr/local/lib/python3.14/site-packages: charset_normalizer (now pure Python), markupsafe, Pillow, setproctitle, zstandard, pycryptodome",
+    "argv": [
+     "/usr/local/bin/python3",
+     "-c",
+     "import io, hashlib, charset_normalizer, markupsafe._speedups, PIL._imaging, PIL._imagingmath, PIL._imagingmorph, setproctitle._setproctitle, zstandard, zstandard.backend_c\nfrom PIL import Image, features\nb = io.BytesIO(); Image.new(\"RGB\", (64, 64), (200, 30, 90)).save(b, \"JPEG\"); px = Image.open(io.BytesIO(b.getvalue())).convert(\"RGB\").getpixel((32, 32))\nz = zstandard.ZstdDecompressor().decompress(zstandard.ZstdCompressor().compress(b\"armv6\" * 100)) == b\"armv6\" * 100\nfrom Crypto.Cipher import AES\na = AES.new(b\"k\" * 16, AES.MODE_ECB).encrypt(b\"x\" * 16).hex()[:16]\nprint(charset_normalizer.from_bytes(\"h\u00e9llo w\u00f6rld\".encode(\"utf-8\")).best().encoding, features.check(\"jpg\"), features.check(\"zlib\"), px, z, a)"
+    ],
+    "kind": "import"
+   },
+   "expected_note": "Written 2026-12-15, before any run of this image; the user said to run it. The owner fixed the build on `develop` (eb4ce442bfdc) and asked for a board test of `develop-arm`, arm/v6 sha256:3f2ac8a2d8c8 (ownfoil#409 comment 7750587766). Before (T11 entry 20, `latest` arm/v6 sha256:83cfde9da5e7): P2 T1 and T2 (`import charset_normalizer.cd`) SIGILL 5/5; P4 SIGSEGV 5/5. Static scan 2026-12-15: clean, all 56 site-packages ELF files `v6KZ`, no compiled charset_normalizer module. T2 imports charset-normalizer and the compiled modules (Pillow's tk module and zstandard's cffi backend left out), saves and reads a JPEG with Pillow, round-trips zstd, encrypts with pycryptodome, and prints the results. Both commands checked once on this index's amd64 image before the plan, for behavior only: T2 exit 0; the default command still running at 75 s. Expected on P2 and P4: T1 running (within the 60 s limit), T2 exit-0, 5 of 5 each. Any CPU fault (SIGILL, SIGSEGV, SIGBUS, SIGTRAP) is a miss."
   }
  ]
 }
