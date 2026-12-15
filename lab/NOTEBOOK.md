@@ -2832,3 +2832,13 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   threads; Debian #1154426 still 4 messages, Trixie libwebp 1.5.0-0.1;
   libwebp no release after v1.6.0; storj x2, gonic, olareg, wrtag images
   unchanged (no new releases).
+
+## 2026-12-15 (UTC)
+
+- 21:34 UTC: ownfoil#409, a1ex4 (owner): fixed on `develop` (eb4ce442bfdc,
+  18:03): pip under `QEMU_CPU=arm1176` on arm/v6, Pillow's libraries kept,
+  a CI smoke-test stage under arm1176; asks for a board test of
+  `develop-arm` (arm/v6 `sha256:3f2ac8a2d8c8`); the issue closes with the
+  next release. Static scan of `develop-arm` (index `sha256:66ea14ba5778`):
+  clean, all 56 site-packages ELF files `v6KZ`; charset_normalizer pure
+  Python. First round: 13 of 24 acted. Board not run.
