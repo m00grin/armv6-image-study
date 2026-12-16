@@ -2851,3 +2851,10 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   (first, cold) had not reached it at 60 s. Zero W left with 0 containers.
   First round: 13 of 24 acted (11 fixed, 2 dropped); 12 fixed projects run
   on the Zero W. Report, summary, README updated.
+
+## 2026-12-16 (UTC)
+
+- 01:36 UTC: the user posted the ownfoil board result on #409
+  (issuecomment-7755975063), with one sentence added to the opener; the
+  rest identical to the draft (checked). `lab/outreach/ownfoil-reply-draft.md`
+  now holds the posted text.
