@@ -1,9 +1,0 @@
-{
-  "title": "armv6-image-study: How many linux/arm/v6 container images are quietly broken?",
-  "upload_type": "software",
-  "creators": [
-    {"name": "Ugrin, Michael", "orcid": "0009-0006-3909-9644"}
-  ],
-  "license": "MIT",
-  "keywords": ["containers", "Docker", "ARMv6", "Raspberry Pi", "Python wheels", "multi-architecture builds", "QEMU"]
-}

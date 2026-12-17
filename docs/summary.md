@@ -5,7 +5,7 @@
 This is a short, non-technical companion to the full report
 ([report-draft.md](report-draft.md)). It explains what I studied, what I
 found, and why it matters, for readers who are not software engineers.
-Status: 2026-11-24. It will be updated with the report until the study is
+Status: 2026-12-17. It will be updated with the report until the study is
 published on 2026-12-18.
 
 ## The short version
@@ -14,14 +14,15 @@ Software for small, older Raspberry Pi computers is often packaged in a way
 that cannot run on them. I checked 1,685 popular software packages labeled for
 these computers and found that about a third contain code the computer cannot
 run. Tested on the real hardware, an estimated one in eleven to one in four
-fails. Most of the broken code comes from two default settings. Go, a popular
+fails. Most of the packages that actually crash get their newer code from
+two default settings. Go, a popular
 programming language, builds for the newer chip unless told otherwise. And
 QEMU, the simulator developers use to build and test these packages on
 ordinary computers, pretends by default to be a newer chip, which lets newer
 parts in. That same QEMU setting is why testing under QEMU catches neither
 problem.
 When I told the developers, 7 of 24 projects
-fixed or changed their packages within about two days. Google also fixed a
+changed their builds within about two days. Google also fixed a
 related bug in one of its own libraries, a bug that makes programs on the Pi
 Zero's own operating system crash when they open certain images.
 
@@ -40,7 +41,7 @@ labeled for the older chip ("arm/v6") should only use the older words.
 
 **What goes wrong.** If an arm/v6 image contains newer instructions, the older
 chip hits a word it does not know. Usually the program is killed with an error
-such as "Illegal instruction." In one case I measured, the chip did something
+such as "Illegal instruction." In a tiny test program on the real chip, it did something
 worse: it misread the instruction, carried on, and produced a wrong answer
 without reporting any error.
 
@@ -110,7 +111,7 @@ to this study.
 
 - **About a third contain newer code.** 516 of 1,685 (31%) contain code for
   the newer chip, and 25 more are built for a different kind of chip
-  altogether: 541 (32%) in all, and in 99 of them (6%) the problem is in the
+  altogether (26 in all, one of which also has newer code): 541 (32%) in all, and in 99 of them (6%) the problem is in the
   program that starts first. Even Docker's own curated
   "Official Images" are not immune: 5 of 41. Some of this code is safe,
   because well-written libraries check which chip they are on before using
@@ -162,16 +163,18 @@ to this study.
   files I could see), which suggests the label was copied rather than
   chosen. Still, the
   label matters to real people: one project's issue tracker shows a user who
-  asked for Pi Zero support, ran it happily, and a later user who spent months
-  trying to work out why it would not start.
+  asked for Pi Zero support, ran it happily, and a later user whose container would
+  not start on a Pi Zero W; a long thread could not find out why.
 
 ## What has happened since
 
-- **Projects fixed their images.** I reported the first 34 confirmed broken
-  images to their developers (24 contacts). Within two days, 7 of the 24 projects
+- **Projects fixed their images.** Of the first 34 confirmed broken images, I
+  reported 29 to their developers (24 contacts); the other 5 no longer carried
+  the older-chip label at their current version, or belong to an archived
+  project. Within two days, 7 of the 24 projects
   acted: 5 fixed their build the way I suggested and 2 removed the
   older-chip label. Within fifteen days, five more fixed their builds, and one more
-  after four weeks. I tested eight of the fixed images on the Pi Zero W, and
+  nearly four weeks later. I tested eight of the fixed images on the Pi Zero W, and
   all eight now work.
 - **A second round.** While checking every claim in the report, I found that 22
   more images confirmed broken by a later test had never been reported. On
@@ -195,7 +198,8 @@ to this study.
   that it no longer crashes, while it still uses the faster instructions on
   the newer chip of the Pi Zero 2 W. The fix still has to travel: into a
   libwebp release, then into Debian, then into Raspberry Pi OS. Raspberry Pi
-  and Debian have not replied yet.
+  has not replied; Debian's maintainer asked how urgent it is, and I
+  answered.
 - **Fixes at the source.** I proposed a change to BuildKit, the engine
   behind Docker's image builds, so that it asks QEMU for the right chip
   automatically. I built and tested that change: an image that used to
@@ -230,8 +234,8 @@ to this study.
 - I ran the images only with Docker. They use a standard format that Podman
   and Kubernetes also run, so the findings should carry over, but I did not
   test that, or build tools other than Docker's BuildKit.
-- 26 image versions built mainly, or at their starting program, for a
-  different kind of chip altogether could not be tested in the simulator.
+- 25 of the 26 image versions built mainly, or at their starting program,
+  for a different kind of chip altogether could not be tested in the simulator.
 - I wrote the scanning tool, the test plans, and the predictions myself, and I
   maintain ph-intercept, the project whose bug started the study (its current
   image is in the sample and scans clean). Writing every prediction down

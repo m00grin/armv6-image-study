@@ -1,14 +1,15 @@
-# Release plan (draft, updated 2026-11-23)
+# Release plan (updated 2026-12-17)
 
 Nothing has been pushed or uploaded. This lists what the first release would
 hold, and the decisions that are the study owner's to make first.
 
 ## 1. Decisions needed
 
-1. **Disclosure before naming images:** decided and done. All 34 images
+1. **Disclosure before naming images:** decided and done. 29 of the 34 images
    confirmed broken on the Zero W were reported to their maintainers on
-   2026-11-18 (24 contacts, `lab/outreach/sent.jsonl`); the report may name
-   them from 2026-12-18.
+   2026-11-18 (24 contacts, `lab/outreach/sent.jsonl`; the other 5 no longer
+   publish arm/v6 at their current tag, or Boundary's repository is archived);
+   the report may name them from 2026-12-18.
 2. **README Limits line on hardware confirmation:** corrected 2026-11-19 (a
    validation set, not every flagged file).
 3. **libwebp report:** sent 2026-11-19 (upstream 587464232, Raspberry Pi
@@ -19,7 +20,9 @@ hold, and the decisions that are the study owner's to make first.
 5. **One Zenodo record or two:** decided 2026-11-19: one record for the
    whole study (code, data, report), uploaded by hand, with the GitHub
    repository as a related identifier. Zenodo's automatic GitHub release
-   hook is not used, since it would make a second, software-only record.
+   hook is not used, since it would make a second, software-only record, so
+   the repository has no `.zenodo.json` (removed 2026-12-17); the record's
+   fields are set by hand.
 6. **GitHub repository:** decided 2026-11-19: public at release.
 
 ## 2. What goes where
@@ -38,30 +41,53 @@ hold, and the decisions that are the study owner's to make first.
 | Coder A's folder and transcript | small | codes yes, after T12 | codes yes; transcript: decide (it holds the fetched texts' snippets) |
 | T12 group key `cache/claims/key.json` | small | after both coders finish (its hash is already committed) | yes |
 
-## 3. Before tagging the release
+## 3. Release day runbook (2026-12-18 UTC)
 
-- Done 2026-11-19: T12 finished (coder B, the comparison, settled codes,
-  `claims-analyze.py` run, the report section written); the second report
-  draft after reading the three model studies, with the checklist's items
-  closed or explained.
-- Rescan all 24 reported images on 2026-12-18 and bring report section 4,
-  `lab/outreach/responses.md`, and the plain-language summary
-  (`docs/summary.md`) up to that date; take "(second draft)" off the title.
-- Every generated table regenerated from a clean checkout and diffed.
-- The privacy scan repeated on the final commit and the final Zenodo files.
-- `CITATION.cff`: version 1.0.0, `type: software` plus a dataset reference (or
-  two records), abstract updated with the findings, date of release.
-- `.zenodo.json`: description, related identifiers (GitHub, the report), the
-  data license.
-- Remove the workstation package holds (notebook 2026-11-17 02:38) and record
-  it.
-- A git tag for the exact commit the report cites.
-- PDFs of the report and the summary for the Zenodo record, from the tagged
-  commit with `lab/tools/make-pdf.py` (container `lab/tools/Dockerfile.pdf`,
-  pinned), without `--private`; the title page then gets the DOI.
+Each step that changes something public waits for the study owner's yes.
+
+1. **Last sweep and rescan.** Check every thread in `responses.md` for replies.
+   Rescan all reported images (the 24 first-round contacts and the 9
+   second-round projects) at their current tags, read-only, and bring report
+   section 4, `responses.md`, `docs/summary.md`, and the README status up to
+   this date.
+2. **Final text.** Take "(second draft)" and the draft status lines off the
+   report and the summary, and set the README status to "Released".
+3. **Reserve the DOI (owner, on zenodo.org).** New upload, then "Get a DOI
+   now!". Do not publish yet, and do not delete the draft: deleting it loses
+   the DOI.
+4. **Put the DOI in the repository.** `CITATION.cff`: `version: 1.0.0`,
+   `date-released: 2026-12-18`, `doi:`, an abstract with the findings, and a
+   `preferred-citation` of type `report`. README "Citing": the citation line and
+   the DOI link. Report "Availability": the DOI.
+5. **Checks on the final commit.** `tools/privacy-check.sh`, the history scan
+   (patterns over `git log --all -p` and the commit emails), the clean-clone
+   regeneration (`docs/claim-audit.md` section 1), and the tests.
+6. **Commit and tag.** An annotated tag `v1.0.0` on that commit.
+7. **PDFs from the tag**, with `lab/tools/make-pdf.py --doi <DOI>` (no
+   `--private`), in the pinned container. Read the title pages.
+8. **Zenodo files**, each listed with its SHA-256 in `SHA256SUMS`:
+   - `armv6-image-study-v1.0.0.zip` (`git archive v1.0.0`)
+   - `armv6-study-report.pdf`, `armv6-study-summary.pdf`
+   - `results-and-manifests.tar.gz` (`results/`, `cache/manifests/`)
+   - `raw-api-responses.tar.gz` (`data/raw/`, after the privacy review in
+     `lab/privacy-review-2026-11-18.md` is repeated on it)
+   - `lab-images.tar` (`lab/tools/images/*.tar.gz`, 2.2 GB)
+   - `cache/claims/key.json`
+   - Not uploaded: the fetched README and Docker Hub texts and coder A's
+     transcript, which quotes them (other people's text; their hashes and URLs
+     are published).
+9. **GitHub (owner's yes).** Create `m00grin/armv6-image-study` as a public
+   repository, push `main` and the tag, add a description and topics, and
+   make a release `v1.0.0` with the two PDFs and the DOI in its notes. Leave
+   Zenodo's GitHub integration off, so it does not make a second record.
+10. **Publish on Zenodo (owner).** Resource type Publication, Report. Creator
+    with ORCID. Licenses: CC BY 4.0 and MIT, with the description saying which
+    covers what. Version 1.0.0, publication date 2026-12-18. Related work: the
+    GitHub repository ("is supplemented by"). Preview, then publish.
+11. **After.** The DOI resolves and the GitHub "Cite this repository" box shows
+    the citation. Add the record to the ORCID profile. Remove the workstation
+    package holds (notebook 2026-11-17 02:38) and record it.
 
 ## 4. Optional, each needs an OK
 
-- Done 2026-11-19 in protocol 1.18 (E3): the 1.14 probes under QEMU v11.1.2,
-  built in a container; it traps CBZ and IT as the Zero W does.
 - Clear the Zero W's build cache from T6 (143.5 MB).

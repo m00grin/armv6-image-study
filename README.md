@@ -8,8 +8,8 @@ unless told otherwise, and QEMU, used to run the build's ARM steps, tells the
 build it is running on an ARMv7 CPU, so pip installs ARMv7 wheels. The image
 builds, CI passes, and the first time anyone runs
 it on real ARMv6 hardware, a compiled module crashes with "Illegal instruction",
-crashes with a segmentation fault, or, in some cases, runs and computes the wrong
-result without any error.
+crashes with a segmentation fault. In a test on the real CPU, one instruction
+even ran as a different one and gave a wrong result without any error.
 
 This repository holds a read-only scanner that finds such images without pulling
 or running them, the dataset it produces, the lab records of the tests on
@@ -18,7 +18,7 @@ emulation and on a real Raspberry Pi Zero W, and the write-up.
 New to the topic? Start with the [plain-language summary](docs/summary.md).
 The full write-up is the [report draft](docs/report-draft.md).
 
-## Status (2026-12-03)
+## Status (2026-12-17)
 
 All tests are done, including the validation extension (protocol 1.17), the
 claim coding (T12), checks of a build-tool fix (protocols 1.18 and 1.19), and
@@ -35,7 +35,7 @@ The report is in its second draft. Nothing here is final until the release on
 - On a real Pi Zero W, 29 of 30 images that crash under QEMU's arm1176 model
   also crash, and 16 of 16 clean images run
   ([T11](lab/validation/t11-analysis.md)).
-- Two patterns cause most crashes: Go built without `GOARM` (95 of the 138
+- Two patterns account for most tags that crash: Go built without `GOARM` (95 of the 138
   tags that crash under QEMU arm1176) and ARMv7 Python wheels (33), the
   pattern a build under QEMU's default CPU produces ([causes](analysis/out/causes.md),
   exploratory).
@@ -46,8 +46,8 @@ The report is in its second draft. Nothing here is final until the release on
   ([report draft](docs/report-draft.md), section 3.2.4).
 - Disclosure: 24 maintainers contacted on 2026-11-18, and 9 more projects on
   2026-11-24 for images a later test confirmed. By 2026-12-15, 13 of the first 24
-  projects acted (11 fixed their build, 2 dropped `linux/arm/v6`) and 4 of the
-  9 second-round projects fixed theirs (5 by 2026-12-06); 12 fixed images run on the Zero W (by 2026-12-15)
+  projects acted (11 fixed their build, 2 dropped `linux/arm/v6`) and 5 of the
+  9 second-round projects fixed theirs (4 within a week, backrest on 2026-12-06); 12 fixed images run on the Zero W (by 2026-12-15)
   ([responses](lab/outreach/responses.md)). 4 of 39 suggested fixes were
   wrong and were corrected in public
   ([fix audit](lab/outreach/fix-audit-2026-11-24.md)). Upstream: libwebp fixed its CMake
@@ -99,9 +99,9 @@ NEON.
 | `mixed` | ARMv6 baseline, plus code marked Thumb-2, NEON, or VFPv3. This is how code that checks the CPU at run time looks. Reported, not counted as broken. |
 | `compatible` | ARMv6 or older, nothing newer marked. |
 | `unknown` | No build attributes and no Go build info. |
+| `wrong-arch` | Not 32-bit ARM at all. Counted as broken. |
 
 For Go binaries, `GOARM=5` or `6` is compatible and `GOARM=7` is incompatible.
-| `wrong-arch` | Not 32-bit ARM at all. Counted as broken. |
 
 ### Verdicts per image
 
@@ -111,6 +111,8 @@ For Go binaries, `GOARM=5` or `6` is compatible and `GOARM=7` is incompatible.
 | `broken-on-use` | It starts, but some module or tool is broken and fails when used. |
 | `clean` | No broken files. |
 | `no-armv6` | The image does not publish `linux/arm/v6`. |
+| `single-platform` | The tag has no multi-platform index, so no arm/v6 variant to read. |
+| `error` | The scan failed (the error is recorded). |
 
 ## Usage
 
@@ -139,6 +141,35 @@ python3 -E -s -m armv6scan.candidates select
 ```
 
 ```bash
+python3 -E -s -m armv6scan.github
+```
+
+```bash
+python3 -E -s -m armv6scan.freeze --tier 1 --min-pulls 100000
+```
+
+The scan and the analysis:
+
+```bash
+python3 -E -s scan.py --list data/tier1-sample.txt --out results/tier1 --cache cache
+```
+
+
+```bash
+python3 -E -s -m armv6scan.enrich --results results/tier1 --cache cache --out results/tier1-enriched
+```
+
+```bash
+python3 -I analysis/analyze.py --out analysis/out
+```
+
+```bash
+python3 -E -s analysis/causes.py --out analysis/out
+```
+
+Tests:
+
+```bash
 python3 -E -s -m unittest discover -s tests -t .
 ```
 
@@ -146,7 +177,8 @@ An optional Docker Hub login raises the limits. Put a personal access token in
 `~/.config/armv6-image-study/dockerhub.env` (`chmod 600`) as `DOCKERHUB_USERNAME=`
 and `DOCKERHUB_TOKEN=` lines. The scanner reads it and never prints or stores it.
 
-Per-image results go to `results/`, layer summaries to `cache/`. The scanner stops
+Per-image results go to `results/`, layer summaries to `cache/`. Neither is in
+git: the study's own `results/` and `cache/manifests/` are in the Zenodo record. The scanner stops
 before Docker Hub's anonymous limit runs out (it reads the `ratelimit-remaining`
 header) and a rerun picks up where it left off.
 
@@ -175,9 +207,11 @@ header) and a rerun picks up where it left off.
 
 ## Disclosure
 
-Results are reported in aggregate. The maintainers of every image confirmed
-broken on a real Pi Zero W are contacted directly, with a GitHub issue that
-gives the evidence and a suggested fix, before the report names the image. The
+Results are reported in aggregate. The maintainers of images confirmed broken
+on a real Pi Zero W were contacted publicly, with the evidence and a suggested
+fix, at least 24 days before the report named the image. Images were not
+reported where the tag no longer publishes `linux/arm/v6`, the project is
+archived or dormant, or there is no public channel (report section 4). The
 dataset lists every scanned tag and its verdict.
 
 ## Citing
@@ -187,12 +221,20 @@ archived on Zenodo.
 
 ## License
 
-Code (`armv6scan/`, `scan.py`, `tests/`, `analysis/`, `lab/harness/`,
-`lab/tools/`, `tools/`, and the Dockerfiles): MIT ([LICENSE](LICENSE)).
-Everything else, including `data/`, `docs/`, `results/`, and the records in
-`lab/`: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Other
-people's README and Docker Hub texts are not included (only their URLs and
-hashes).
+Copyright 2026 Michael Ugrin.
+
+- **Code** (every Python, shell, assembly, and Go source file and every
+  Dockerfile, wherever it is in the repository): MIT ([LICENSE](LICENSE)).
+- **Everything else**, including the report, the summary, `data/`, `docs/`,
+  `results/`, and the records in `lab/`: CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). You may share and adapt it
+  for any purpose, if you credit the study (see [Citing](#citing)).
+- The patches to other projects (`lab/owc/*.patch`,
+  `lab/emulation/buildkit-qemu-cpu.patch`) are offered under the license of the
+  project each one changes.
+
+Other people's README and Docker Hub texts are not included (only their URLs
+and hashes).
 
 [phi]: https://github.com/m00grin/ph-intercept
 [phi-changelog]: https://github.com/m00grin/ph-intercept/blob/main/CHANGELOG.md

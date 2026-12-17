@@ -154,8 +154,10 @@ def main():
     md += ["Emulated startup test (T7), reported apart from the static numbers: of "
            f"{len(any_tags):,} statically broken tags, {len(sig):,} crash with SIGILL at startup in all 5 runs "
            f"under QEMU arm1176 and never under QEMU's default CPU ({len([r for r in at_tags if tested.get(r)]):,} "
-           f"of the {len(at_tags):,} broken at start). {len(mis):,} mislabeled tags cannot be tested by "
-           "emulation on an x86-64 host.", ""]
+           f"of the {len(at_tags):,} broken at start). Of the {len(mis):,} mislabeled tags, "
+           "crashing under arm1176 in this test: "
+           f"{len([r for r in mis if tested.get(r)]):,} (a 32-bit ARM entrypoint over another "
+           "architecture's userland); the rest cannot be tested by emulation on an x86-64 host.", ""]
 
     # 3. Secondary outcomes
     origin_tags, origin_files = collections.Counter(), collections.Counter()
@@ -185,7 +187,7 @@ def main():
            f"Unique causes: {len(shas):,} distinct incompatible runnable files by SHA-256; "
            f"{len(wheels):,} distinct Python distributions (name-version) with incompatible wheel files.", "",
            "Wheel platform tags of incompatible wheel files:", "",
-           table([[k, v] for k, v in wheel_tags.most_common()], ["Platform tag", "Files"]), "",
+           table([[k, v] for k, v in wheel_tags.most_common()], ["Platform tag", "Files with the tag (a file can carry several)"]), "",
            f"arm/v6 manifest digest equal to the arm/v7 one: {pct(sum(bool(d.get('armv6_is_armv7_digest')) for d in enr.values()), len(enr))}.",
            "", f"Runnable `mixed` files: {mixed:,}; runnable `unknown` files: {unknown:,} (never counted as broken).",
            ""]

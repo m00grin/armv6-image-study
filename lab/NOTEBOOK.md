@@ -2858,3 +2858,48 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   (issuecomment-7755975063), with one sentence added to the opener; the
   rest identical to the draft (checked). `lab/outreach/ownfoil-reply-draft.md`
   now holds the posted text.
+
+## 2026-12-17 (UTC)
+
+- Sweep since 2026-12-16 01:36 UTC: no new activity on any of the 43
+  threads; Debian #1154426 still 4 messages, Trixie libwebp 1.5.0-0.1;
+  libwebp no tag after v1.6.0; no new releases for the retest list.
+- Pre-release audit (the user asked for "a good, deep check of everything"):
+  four independent reviewers (fresh AI sessions, given the files, not my
+  conclusions): the report in two halves, the summary/README/metadata, and a
+  clean-clone regeneration. Every finding was checked against its record
+  before a change. Regeneration: all outputs identical offline, 40 of 40 tests
+  (`docs/claim-audit.md` section 1). Privacy: no private pattern in the tree,
+  in any added line of the history, or in compressed files; commits use the
+  no-reply address.
+- Corrected after checking the records:
+  - 29 of the 34 first-round images were reported, not 34 (the other 5:
+    three without arm/v6 at their current tag, two Boundary, archived;
+    `disclosure-drafts.md`). The report named two unreported ones
+    (trilium-cn, mediatracker) while saying it named none; now stated.
+  - `go-hass-agent:latest` is mislabeled (x86-64 userland) but its 32-bit ARM
+    entrypoint crashes under arm1176 in T7 (5 of 5, runs on P1), so it is among
+    the 138; "the 26 mislabeled tags cannot be tested" was wrong (also in
+    `analyze.py`'s text, now counted).
+  - Wheel numbers: 512 counts wheel tags on files, not files; 567 incompatible
+    wheel files, 42 distribution versions.
+  - Four T11 clean controls could not be compared, not one.
+  - SIGBUS and SIGTRAP never occurred; protocol range is 1.22 with T14;
+    abstract count 13 by 2026-12-15; summary said Debian had not replied (it
+    had, 2026-11-30); faucet's reply covered faucet, not gauge; the BuildKit
+    claim narrowed to what B7 shows; several smaller wordings.
+  - AI use: the assistant posted the 24 first-round reports and five upstream
+    reports (one by email) through the owner's GitHub CLI login and Gmail
+    connection, after approval of each text (`sent.jsonl` lines 1 to 30
+    except 28); the owner filed the libwebp report and posted everything
+    from 2026-11-21 on. The report and `docs/ai-use.md` had said the
+    assistant ran nothing needing credentials.
+- Summary's Docker docs claim checked against
+  https://docs.docker.com/build/building/multi-platform/ (accessed 2026-12-17):
+  under "QEMU" it calls emulation "the easiest way to get started", says
+  Docker Desktop needs no configuration for it, and suggests native nodes or
+  cross-compilation where possible.
+- Release: `.zenodo.json` removed (the record is made by hand, so the file
+  was unused and listed only MIT); README license section names code
+  anywhere as MIT; `make-pdf.py --doi` for the release title page (copyright,
+  licenses, DOI); release-day runbook in `docs/release-plan.md` section 3.

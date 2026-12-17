@@ -4,11 +4,12 @@
     docker build -q -t armv6study-pdf:1 -f lab/tools/Dockerfile.pdf lab/tools
     docker run --rm --network none -u "$(id -u):$(id -g)" -v "$PWD:/w" -w /w \
         armv6study-pdf:1 python3 lab/tools/make-pdf.py --out <dir> \
-        --commit "$(git rev-parse --short HEAD)" --date "$(date -u +%F)" [--private]
+        --commit "$(git rev-parse --short HEAD)" --date "$(date -u +%F)" [--private | --doi DOI]
 
 The Markdown files stay the source. Each PDF gets a title page (title, author,
 ORCID, the commit and date passed in, since the container has no git) and page
-numbers; --private adds a notice that the copy is a private draft.
+numbers; --private adds a notice that the copy is a private draft. The release
+copy takes --doi, shown with the copyright and licenses on the title page.
 """
 
 import argparse
@@ -78,7 +79,7 @@ def colgroups(htm):
                        '<col style="width:16%"><col style="width:20%"></colgroup>\n<thead>\n<tr>\n<th>Step</th>', 1)
 
 
-def render(src, out, kind, short, edits, private, version, date):
+def render(src, out, kind, short, edits, private, version, date, doi=None):
     md = open(src, encoding="utf-8").read()
     _, body = first_h1_and_rest(md)
     for a, b in edits:
@@ -96,7 +97,9 @@ def render(src, out, kind, short, edits, private, version, date):
           f'<p class="who">{AUTHOR}</p><p class="orcid">ORCID {ORCID}</p>'
           f'<p class="meta">{html.escape(version)}</p><p class="meta">{html.escape(date)}</p>'
           + (f'<div class="box">{notice}</div>' if private else '<div style="margin-top:2.6in"></div>')
-          + '<p class="lic">On publication: text CC BY 4.0, code MIT.</p></div>')
+          + (f'<p class="lic">DOI {html.escape(doi)}</p>' if doi else '')
+          + ('<p class="lic">On publication: text CC BY 4.0, code MIT.</p></div>' if private or not doi else
+             f'<p class="lic">\u00a9 2026 {AUTHOR}. Text and data: CC BY 4.0. Code: MIT.</p></div>'))
     css = CSS.replace("%SHORT%", short).replace("%NOTICE%", "Private draft" if private else "")
     doc = (f"<!doctype html><html lang='en'><head><meta charset='utf-8'><title>{html.escape(TITLE)}</title>"
            f"<meta name='author' content='{AUTHOR}'><style>{css}</style></head><body>{tp}{content}</body></html>")
@@ -110,18 +113,26 @@ def main():
     ap.add_argument("--commit", required=True, help="git commit the Markdown files are at")
     ap.add_argument("--date", required=True, help="date shown on the title page, YYYY-MM-DD")
     ap.add_argument("--private", action="store_true")
+    ap.add_argument("--doi", help="the Zenodo DOI, for the release copy")
     a = ap.parse_args()
+    if a.private and a.doi:
+        raise SystemExit("--private and --doi do not go together")
+    if a.doi and not re.fullmatch(r"10\.\d{4,9}/\S+", a.doi):
+        raise SystemExit("--doi must look like 10.5281/zenodo.NNN")
+    kind = "Report" if a.doi else "Report, second draft"
+    ver = (f"Version 1.0, {a.date}, from commit {a.commit}" if a.doi
+           else f"Draft of {a.date}, from commit {a.commit}")
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", a.date):
         raise SystemExit("--date must be YYYY-MM-DD")
     os.makedirs(a.out, exist_ok=True)
     render("docs/report-draft.md", os.path.join(a.out, "armv6-study-report.pdf"),
-           "Report, second draft", "arm/v6 image study: report", [], a.private,
-           f"Draft of {a.date}, from commit {a.commit}", "Times are UTC.")
+           kind, "arm/v6 image study: report", [], a.private,
+           ver, "Times are UTC.", a.doi)
     render("docs/summary.md", os.path.join(a.out, "armv6-study-summary.pdf"),
            "Plain-language summary", "arm/v6 image study: plain-language summary",
            [("**How many arm/v6 container images are quietly broken?** Michael Ugrin\n\n", ""),
             ("[report-draft.md](report-draft.md)", "the accompanying report")], a.private,
-           f"Draft of {a.date}, from commit {a.commit}", "A companion to the full report.")
+           ver, "A companion to the full report.", a.doi)
 
 
 if __name__ == "__main__":

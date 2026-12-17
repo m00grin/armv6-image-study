@@ -32,7 +32,13 @@ Under my direction, in a shell on the workstation and over SSH to the test board
   tools (`lab/tools/`), the analysis script (`analysis/`), and their tests
 - ran commands: scans, emulated and board test runs, downloads, disassembly
 - drafted documents: the plan, protocol versions and proposals, the analysis
-  plan, the lab notebook, related work, and this page
+  plan, the lab notebook, related work, the report, the plain-language summary,
+  every message to maintainers, and this page
+- coded all repositories in the content analysis (T12) as coder A, in a
+  separate session
+- posted, through the GitHub command-line login and the Gmail connection I had
+  set up and after my approval of each text, the 24 first-round reports and
+  five upstream reports (one by email)
 - searched for and read sources; every cited source was checked against the
   source itself, not a search summary (notebook, 02:36 on 2026-11-17)
 
@@ -41,8 +47,10 @@ Under my direction, in a shell on the workstation and over SSH to the test board
 - chose the question and approved the plan, every protocol version, and every
   test before it ran (each approval is quoted in the notebook or proposal)
 - handled the hardware: flashing, cabling, power, reading labels
-- typed every password and ran every `sudo` command; the assistant was not given
-  credentials
+- typed every password and ran every `sudo` command; the assistant was never
+  shown a password or token
+- filed the libwebp report, posted the second-round reports, and posted every
+  later reply by hand
 - decided every judgment call that changed the study's direction or carried
   risk: what to run, what to rerun, what to publish, and whether to contact
   anyone

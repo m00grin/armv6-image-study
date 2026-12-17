@@ -14,7 +14,7 @@ Tags in the frozen sample: 1,714. Scan results: 1,714. Excluded: no-armv6 6, sin
 | GHCR and Quay | 274 | 20 / 274 = 7.3% (95% CI 4.8 to 11.0) | 81 / 274 = 29.6% (95% CI 24.5 to 35.2) | 101 / 274 = 36.9% (95% CI 31.4 to 42.7) | 89 / 240 = 37.1% (95% CI 31.2 to 43.4) |
 | GitHub-sourced | 315 | 25 / 315 = 7.9% (95% CI 5.4 to 11.5) | 94 / 315 = 29.8% (95% CI 25.1 to 35.1) | 119 / 315 = 37.8% (95% CI 32.6 to 43.2) | 105 / 276 = 38.0% (95% CI 32.5 to 43.9) |
 
-Emulated startup test (T7), reported apart from the static numbers: of 541 statically broken tags, 138 crash with SIGILL at startup in all 5 runs under QEMU arm1176 and never under QEMU's default CPU (56 of the 99 broken at start). 26 mislabeled tags cannot be tested by emulation on an x86-64 host.
+Emulated startup test (T7), reported apart from the static numbers: of 541 statically broken tags, 138 crash with SIGILL at startup in all 5 runs under QEMU arm1176 and never under QEMU's default CPU (56 of the 99 broken at start). Of the 26 mislabeled tags, crashing under arm1176 in this test: 1 (a 32-bit ARM entrypoint over another architecture's userland); the rest cannot be tested by emulation on an x86-64 host.
 
 ## 3. Secondary outcomes
 
@@ -42,7 +42,7 @@ Unique causes: 2,479 distinct incompatible runnable files by SHA-256; 42 distinc
 
 Wheel platform tags of incompatible wheel files:
 
-| Platform tag | Files |
+| Platform tag | Files with the tag (a file can carry several) |
 |---|---|
 | musllinux_1_2_armv7l | 512 |
 | musllinux_1_1_armv7l | 30 |

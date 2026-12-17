@@ -1,5 +1,8 @@
 # Pilot run, 2026-11-16
 
+Historical record: scanner 0.1.0 output. Later versions read Go's `GOARM` and
+replace the "unknown" Go results and open questions below; see the report.
+
 Scanner version 0.1.0. Input: [`data/pilot.txt`](../data/pilot.txt). Output:
 [`data/pilot-images.csv`](../data/pilot-images.csv) and
 [`data/pilot-files.jsonl`](../data/pilot-files.jsonl).

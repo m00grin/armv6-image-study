@@ -4,10 +4,10 @@
 outcomes, protocol 1.20, test table and definitions, causes, related
 work, an availability statement, and the second disclosure round),
 2026-11-29 (disclosure outcomes to that date and the audit of posted fixes), 2026-12-03 (qd), 2026-12-06 (qd's release, backrest), 2026-12-13
-(regclient's and backrest's releases), and 2026-12-15 (ownfoil). Every number comes from a committed record, named
+(regclient's and backrest's releases), 2026-12-15 (ownfoil), and 2026-12-17 (an independent pre-release audit). Every number comes from a committed record, named
 next to it, or from the scan data released with the study. Structure follows the three model studies in
 `docs/reporting-guides.md` section 2 (reading notes there). Checked against
-`docs/report-checklist.md`; links checked 2026-11-23.
+`docs/report-checklist.md`; links checked 2026-11-23 and 2026-12-17.
 
 ## Abstract
 
@@ -18,7 +18,7 @@ found ARMv7 code that can run, and 25 more are built for another architecture
 altogether; together, 541 (32.1%) are statically broken. On a real Pi Zero W,
 a validation set puts the share that actually fails at 8.9% to 26.8% under two
 model scenarios; many of the ARMv7 files are libraries that check the CPU
-first. Two patterns account for most of the code that crashes (an exploratory
+first. Two patterns account for most of the tags that crash (an exploratory
 count): Go binaries cross-compiled without `GOARM`, which defaults to ARMv7
 (95 of the 138 tags that crash under QEMU's ARMv6 model), and ARMv7 Python
 wheels (33 of 138), which pip installs when the build reports an ARMv7 CPU, as
@@ -30,7 +30,7 @@ third cause. QEMU's default CPU also hides all of this in testing, its ARMv6
 model differs from the real CPU in two ways, and the real CPU can silently
 compute the wrong result. Images that crash are not more likely to claim ARMv6
 support, if anything less (18.1% against 29.6%). Maintainers of 7 of 24
-affected projects acted within two days of being told (12 by 2026-12-03),
+affected projects acted within two days of being told (13 by 2026-12-15),
 and libwebp fixed its build within two days of my report; the fix runs on the Zero W.
 
 ## 1. Introduction
@@ -83,11 +83,12 @@ published images contain, which the images themselves answer without relying
 on what maintainers believe they ship. Every test was written into the
 protocol with its expected outcomes and committed before it ran. A few
 analysis rules were set after seeing data (the T7 rerun rule in 1.10, T11's
-rule for images with an infrastructure failure on one side, the re-push rule, and
+rule for images with an infrastructure failure on one side, 1.13's CPU-fault rule
+(after the first board batch, before T11 ran on the board), the re-push rule, and
 1.13.1); the notebook records each. The protocol
-began at version 1.0 and grew by numbered amendments to 1.20
+began at version 1.0 and grew by numbered amendments to 1.22
 (`lab/PROTOCOL.md`; most have a proposal in `lab/proposals/`), so "protocol 1.17"
-below means that amendment. The tests are T1 to T13 (2.4). Misses are kept and
+below means that amendment. The tests are T1 to T14 (2.4). Misses are kept and
 described, not rerun. The lab notebook (`lab/NOTEBOOK.md`) records every run, correction, and error. Times
 are UTC.
 
@@ -171,7 +172,8 @@ Containers run with `--network none`, one at a time on the boards, 5 runs per
 test, after ready-state checks (temperature, throttling, load). A program
 that hits an instruction its CPU lacks is stopped by a signal, usually SIGILL
 (illegal instruction); on the ARM1176 it can also be SIGSEGV (invalid memory
-access), SIGBUS, or SIGTRAP (3.2.4). The tests:
+access, 3.2.4). The protocol also counts SIGBUS and SIGTRAP as CPU faults, but
+neither occurred. The tests:
 
 | Test | What it does | Protocol |
 |---|---|---|
@@ -188,6 +190,7 @@ access), SIGBUS, or SIGTRAP (3.2.4). The tests:
 | T11 | Validation set: 66 images from T7 on P4 and P2, extended at random in 1.17 | 1.11, 1.17 |
 | T12 | Two coders rate how clearly each repository claims ARMv6 support | 1.12 |
 | T13 | Runs libwebp's upstream fix and the commit before it on all four platforms | 1.20 |
+| T14 | Builds a proposed open-web-calendar fix and runs it on emulation and the boards | 1.21, 1.22 |
 
 Amendments 1.18 and 1.19 test QEMU versions and a changed BuildKit, as
 builds B5 to B7 (3.3.1).
@@ -205,8 +208,11 @@ re-push sensitivity rows in 3.1 show how much that matters.
 Most of the work was done with Claude (Anthropic), model Claude Opus 5.5,
 through Claude Code. Under my direction it wrote the code, ran the commands,
 drafted the documents, and searched for sources; I set the questions, approved
-every protocol and every contact with a maintainer, ran anything needing my
-credentials, and checked the results. In the content analysis (RQ4) a separate
+every protocol and every contact with a maintainer, typed every password, and
+checked the results. Through the GitHub command-line login and the Gmail
+connection I had set up, it posted the approved first-round reports and five
+upstream reports (one by email) and read GitHub; I filed the libwebp report,
+posted the second round, and posted every later reply myself. In the content analysis (RQ4) a separate
 Claude session coded all repositories (coder A) and I coded a random 40 blind
 (coder B). Errors the assistant made, and those caught in review, are in the
 notebook. Details: `docs/ai-use.md`.
@@ -231,8 +237,10 @@ From `analysis/out/tier1-analysis.md`:
   measures the gap. It can also miss: Raspberry Pi OS's crashing libwebp
   (3.3.3) is a `mixed` file, and one clean control turned out to be an amd64
   image the scanner did not class as mislabeled (3.2.2).
-- Python wheels: 512 incompatible wheel files carry the tag
-  `musllinux_1_2_armv7l`; 42 distinct distributions are involved.
+- Python wheels: 567 incompatible files in the scanned tags come from Python
+  wheels, from 42 distinct distribution versions; the most common wheel platform
+  tag is `musllinux_1_2_armv7l` (512 of the 605 tags these files carry; a file
+  can carry more than one).
 - Sensitivity: without re-pushed copies (tags with exactly the same arm/v6
   layers as a more-pulled tag of another owner) 31.8%; tags updated in the
   12 months before the freeze, where known (721), 37.6%; without GitHub-sourced tags 30.8%.
@@ -244,8 +252,9 @@ From `analysis/out/tier1-analysis.md`:
 Of the 541 statically broken tags, **138 crash with SIGILL at startup** in all
 5 runs under QEMU arm1176 and never under the default CPU, including 56 of the
 99 broken at start. None of the 114 clean controls (a random 10% of clean
-tags) did. The 26 mislabeled tags cannot be tested by emulation on an x86-64
-host (`lab/runs/2026-11-17-sweep-1/`, `-sweep-2/`).
+tags) did. Of the 26 mislabeled tags, 25 cannot be tested by emulation on an x86-64
+host; the 26th, `ghcr.io/joshuar/go-hass-agent:latest`, has an x86-64 userland
+but a 32-bit ARM entrypoint, which crashes under arm1176 and is among the 138 (`lab/runs/2026-11-17-sweep-1/`, `-sweep-2/`).
 
 #### 3.2.2 On the Zero W (T11 and its extension)
 
@@ -271,19 +280,21 @@ board (`t11-analysis.md` section 2).
   95% CI 66.4 to 92.7) give a CPU fault. In T11, 29 of 30 images that crash
   under QEMU arm1176 also crash on the board.
 - **Clean images do not:** 46 of 46 compared run without a CPU fault (100%,
-  92.3 to 100). One more clean control, `brimstone/blinktd`, could not be
-  compared: it is an amd64 image under an arm/v6 label that the scanner did not
-  catch.
+  92.3 to 100). Four more T11 clean controls could not be compared (Docker
+  could not start them on one side or both); one of them, `brimstone/blinktd`,
+  is an amd64 image under an arm/v6 label that the scanner did not catch.
 - No image had mixed outcomes over its 5 runs.
 - **Every disagreement is explained.** In the extension, two images could not
   start on the workstation at all (Docker refused them: "does not provide the
   specified platform") and crash on the board; among images that ran on both,
   P2 and P4 agree on every one. In T11: netalertx's `python3` carries file
-  capabilities that the real kernel refuses under Docker's defaults and QEMU's
-  binfmt handler never applies; trilium-cn and mediatracker get SIGILL on the
+  capabilities that the real kernel refuses under Docker's defaults and this
+  workstation's QEMU binfmt entry (registered without the `C` flag) does not
+  apply; trilium-cn and mediatracker get SIGILL on the
   real CPU at a CBZ that QEMU runs (3.2.4).
-- The pre-registered prediction "P4 equals P2 for every image" was therefore
-  **not met** in either set, by 3 and 2 images.
+- The prediction registered with the CPU-fault rule (protocol 1.13; 1.17 for
+  the extension), that P4 and P2 agree on every image, was therefore **not
+  met** in either set, by 3 and 2 images.
 
 #### 3.2.3 How many tags actually fail
 
@@ -296,7 +307,7 @@ flagged file can be loaded in one line, and counts the rest as working; the
 upper applies it to all 541 flagged tags. With the rate's interval ends the
 range is 7.1% to 35.0%. The width is the flagged code that loading one file
 cannot reach. The 26 mislabeled tags were left out of the pools as planned;
-if all of them fail (built for another architecture, they cannot run), the
+if all of them fail (mostly built for another architecture), the
 scenarios become 10.4% to 27.0% (exploratory).
 
 #### 3.2.4 Where QEMU arm1176 and the real ARM1176 differ
@@ -337,7 +348,7 @@ scenarios become 10.4% to 27.0% (exploratory).
 
 ### 3.3 RQ3: how ARMv7 code gets in
 
-Two patterns account for most of the code that crashes
+Two patterns account for most of the tags that crash
 (`analysis/out/causes.md`; exploratory, since this split was not
 pre-registered):
 
@@ -451,7 +462,7 @@ platform is in the list, not in the documentation. T8's pre-registered rule
 (any arm/v7 build counts as intent) gave 73 of 117 "intended", a rule a copied
 list satisfies on its own. By T8's automatic keyword match on the Docker Hub
 description and README, 18 of 117 (15%) name ARMv6 hardware or arm/v6; T12's two-coder
-reading of the same texts finds an explicit claim in 21 of 116.
+reading of the same repositories' Docker Hub descriptions and READMEs finds an explicit claim in 21 of 116.
 
 **Users who asked for it** (exploratory: I read T8's issue matches for the 24
 projects I contacted by hand; not a pre-registered test). One project shows
@@ -472,21 +483,22 @@ pulls by architecture.
 
 ## 4. Disclosure
 
-Before naming any image in this report, I reported each of the 34 images that
-T11 had confirmed broken on the Zero W to its maintainers, in a public issue
-on their project (24 contacts, 2026-11-18;
-`lab/outreach/sent.jsonl`), with the cause and a suggested fix, and said this
+Before naming any image in this report, I reported 29 of the 34 images that
+T11 had confirmed broken on the Zero W to their maintainers, in public on
+their projects (24 contacts, 2026-11-18: 22 issues, a comment on an open
+issue, and a discussion; `lab/outreach/sent.jsonl`), with the cause and a suggested fix, and said this
 report would be published on 2026-12-18. By 2026-11-20, 7 had acted
 (`lab/outreach/responses.md`): 5 fixed the build as suggested (go2rtc, two
 Storj projects, nginx-ui, certbot_dns_duckdns) and 2 dropped arm/v6
-(vals-operator's release v0.13.0 no longer has it). The fixed go2rtc,
+(sabnzbd_exporter and vals-operator; vals-operator's release v0.13.0 no longer
+has it). The fixed go2rtc,
 nginx-ui, and certbot_dns_duckdns (v1.10.0) images were run on the Zero W and
-no longer fail (`lab/runs/2026-11-19-fixcheck-P4-*`,
-`2026-11-23-fixcheck-P4-1`). On 2026-11-28 an eighth acted: youtube-dl-server's
-owner fixed its build another way (pip runs under `QEMU_CPU=arm1176` on arm/v6,
+no longer crash (no CPU fault, 5 of 5) (`lab/runs/2026-11-19-fixcheck-P4-*`,
+`2026-11-23-fixcheck-P4-1`). On 2026-11-28 two more closed their reports.
+youtube-dl-server's owner fixed its build another way (pip runs under `QEMU_CPU=arm1176` on arm/v6,
 plus a CI check for `armv7l` wheels), and the rebuilt image runs on the Zero W
 and imports the formerly ARMv7 packages, 5 of 5 (`2026-11-28-fixcheck-P4-1`).
-A ninth, gonic, closed its report the same day; it had fixed its build as
+gonic had fixed its build as
 suggested on 2026-11-26, and its `nightly` image runs on the Zero W, 5 of 5
 (`2026-11-28-fixcheck-P4-2`; `latest` waits for its next release). On
 2026-11-29 regclient and olareg fixed theirs (also setting `GOAMD64` from the
@@ -497,7 +509,7 @@ puts the fix in `regsync:latest`, which runs on the Zero W, 5 of 5
 build another way (uv runs under `QEMU_CPU=arm1176` on arm/v6 and builds the
 packages from source) and the next day asked for a board test of its `dev`
 image before a release: on the Zero W it imports the formerly ARMv7 modules, 5 of 5
-(`2026-12-03-fixcheck-P4-1`), and its web server starts in about 2.5 minutes
+(`2026-12-03-fixcheck-P4-1`), and its web server starts in about 145 seconds
 and answers requests, 5 of 5 (`2026-12-03-qdstart-P4-1`). Its release,
 `20261206` (`latest`), passed the same checks on 2026-12-06, 5 of 5
 (`2026-12-06-fixcheck-P4-1`, `2026-12-06-qdstart-P4-1`). On 2026-12-15
@@ -527,10 +539,11 @@ Raspberry Pi OS, BuildKit, and binfmt had not replied, Debian's maintainer had
 asked how urgent the bug is (I answered on 2026-11-30), and 11 of the 24
 maintainers had not acted.
 
-On 2026-11-24 a certbot collaborator's question showed that my suggested fix
-for certbot was wrong: its build installs with uv, not pip, so `PIP_NO_BINARY`
-does nothing there. I then checked every posted fix against the project's own
-build files (`lab/outreach/fix-audit-2026-11-24.md`). Four of 39 were wrong
+On 2026-11-24, while answering a certbot collaborator's question, I found that
+my suggested fix for certbot was wrong: its build installs with uv, not pip, so `PIP_NO_BINARY`
+does nothing there. I then checked the posted fixes against the projects' own
+build files (`lab/outreach/fix-audit-2026-11-24.md`; the four upstream reports
+were not re-checked). Four of 39 were wrong
 (certbot and qd install with uv; docker-crypto-miner's suggested
 `ARM_TARGET=6` would build x86 code in the pinned xmrig; swarmpit's pinned
 `docker:25.0.5` base is itself broken on arm/v6), and one was incomplete
@@ -561,16 +574,19 @@ open-web-calendar's owner asked for a pull
 request; I built and tested the fix on the Zero W and the Zero 2 W (protocol
 1.22, `lab/owc/results-1.22.md`; it also removes piwheels, whose glibc wheel
 would have broken the next arm/v6 build) and opened it (niccokunzmann/open-web-calendar#1279,
-not merged). A faucet maintainer answered that the faucet and gauge daemons
-never load the ARMv7 module; on the Zero W the daemon runs, and only
+not merged). A faucet maintainer answered that the ARMv7 module comes from an optional
+dependency faucet does not use, so the faucet daemon never loads it; on the Zero W the daemon runs, and only
 `fctl`, an internal testing script, is killed by SIGSEGV
 (`2026-11-26-fixcheck-P4-1`), so it stays as is. tdl and swarmpit had not
 replied.
 
 The images are public, but a list of broken ones is new information, so this
-report names no first-round image before its maintainers were told and given
-30 days. The second round had about 24 days, and six images could not be, or
-were not, reported (above).
+report names no image I reported before its maintainers were told and given
+30 days. Of the first 34, I did not report five: three (two of which, trilium-cn
+and mediatracker, are named in 3.2.2) no longer publish linux/arm/v6 at their
+current tag, and Boundary's repository is archived. The second round had about
+24 days, and six images could not be, or were not, reported, and one no longer
+needed it (above).
 No maintainer was contacted without my explicit approval of the text. For
 RQ4, other people's README and Docker Hub texts are not republished; the data
 set holds only their URLs, SHA-256 hashes, and the codes (protocol 1.12 section 3).
@@ -583,9 +599,10 @@ set holds only their URLs, SHA-256 hashes, and the codes (protocol 1.12 section 
   source for arm/v6 (B3) or on the device; or drop `linux/arm/v6` if no one
   tests it.
 - **CI and tool providers:** one change in BuildKit, asking QEMU for an ARMv6
-  CPU on arm/v6 steps, would fix the wheel case for every project that builds arm/v6 under
-  QEMU in BuildKit and rebuilds
-  with it (3.3.1); binfmt images ship QEMU without the CBZ and IT fix; examples
+  CPU on arm/v6 steps, would stop pip from installing ARMv7 wheels for arm/v6 in every project
+  that builds under QEMU in BuildKit and rebuilds with it (shown on one
+  Dockerfile, 3.3.1; packages with no ARMv6 wheel then build from source,
+  which needs the build tools); binfmt images ship QEMU without the CBZ and IT fix; examples
   of multi-platform builds should set the variant. None of this repairs images
   already published.
 - **Distributions:** a runtime CPU check is part of the build, and a build
@@ -620,18 +637,19 @@ set holds only their URLs, SHA-256 hashes, and the codes (protocol 1.12 section 
 ## 7. Conclusion
 
 About a third of popular arm/v6 tags carry ARMv7 code, and on a real Pi Zero W
-an estimated one in eleven to one in four tags fails. Most of the code that
-crashes comes from Go's ARMv7 default when cross-compiling and from ARMv7
+an estimated one in eleven to one in four tags fails. Most of the tags that
+crash get their ARMv7 code from Go's ARMv7 default when cross-compiling and from ARMv7
 Python wheels, which pip installs under QEMU's default CPU. QEMU, the usual
 safety net, hides both when it tests under its default CPU and is an imperfect
 check under its ARMv6 model. The fixes are small, a build variable or a CPU
-flag, and by two days after being told, 5 of the 24 maintainers had fixed
-their builds and 2 had dropped arm/v6.
+flag, and by 2026-11-20, two days after being told, 5 of the 24 maintainers had
+fixed their builds and 2 had dropped arm/v6 (by 2026-12-15, 11 had fixed
+them).
 
 ## Availability, funding, and competing interests
 
 At publication, the code (MIT) and text (CC BY 4.0) go into the study's public
-repository, and the code, text, and data (CC BY 4.0), including the scan
+repository, and the code (MIT) and the text and data (CC BY 4.0), including the scan
 results the analysis needs, into a Zenodo record (DOI added then). The study
 had no outside funding: I paid for the hardware and the AI assistant myself.
 I maintain ph-intercept, whose bug started the study (section 6); I have no

@@ -24,6 +24,14 @@ then every generator run again:
 | `lab/claims/t12-analysis.md` | `claims-analyze.py` | identical |
 | Scanner tests | `pytest tests` | 40 of 40 pass |
 
+Repeated 2026-12-17 from a clean clone of 3bea4f9, offline (no network
+namespace): every output above identical, 40 of 40 tests pass, and three more
+outputs identical: `lab/build/t6-results-1.15.md` (`lab/tools/t6-analyze.py`),
+`lab/claims/t12-agreement.md` (`claims-analyze.py` without `--settled`, first
+18 lines), and `lab/sweep/t7-images.csv` (`lab/harness/sweep.py select`).
+`analysis/causes.py` imports `analyze` from its own folder, so it runs with
+`python3 -E -s`, not `-I`.
+
 ## 2. Abstract and introduction
 
 | Claim | Record | Status |
