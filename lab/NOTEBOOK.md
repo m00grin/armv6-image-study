@@ -1007,7 +1007,7 @@ Machines:
     above). Notebook fixes committed (6baad96): the incomplete "two mistakes"
     note, the missing 1.8 and 1.9 proposal entries, T10 preparation, hardware
     status.
-  - [docs/report-plan.md](../docs/report-plan.md) (ba22d8b): report outline mapped
+  - `docs/report-plan.md` (ba22d8b; a working file, left out of the release): report outline mapped
     to evidence, open items, and a publishing checklist. It found that the scan
     results (`results/`) and raw API responses (`data/raw/`) are not in git; they
     go to Zenodo after a privacy review.
@@ -2902,4 +2902,7 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - Release: `.zenodo.json` removed (the record is made by hand, so the file
   was unused and listed only MIT); README license section names code
   anywhere as MIT; `make-pdf.py --doi` for the release title page (copyright,
-  licenses, DOI); release-day runbook in `docs/release-plan.md` section 3.
+  licenses, DOI); a release-day runbook.
+- Working files about writing and releasing, not the study itself
+  (`docs/report-plan.md`, `docs/release-plan.md`), taken out of the
+  repository; they remain in its history.

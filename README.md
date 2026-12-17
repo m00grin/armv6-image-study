@@ -214,6 +214,15 @@ reported where the tag no longer publishes `linux/arm/v6`, the project is
 archived or dormant, or there is no public channel (report section 4). The
 dataset lists every scanned tag and its verdict.
 
+## Data not in git
+
+The Zenodo record holds what is too large for git or needed to rerun the
+analysis, each with its SHA-256: the scan results (`results/`), the image
+manifests `analysis/analyze.py` needs (`cache/manifests/`), the raw registry API
+responses (`data/raw/`), the T12 group key (`cache/claims/key.json`), and the
+saved lab images (`lab/tools/images/`, which rebuild from the committed
+Dockerfiles). Other people's README and Docker Hub texts are not published.
+
 ## Citing
 
 See [`CITATION.cff`](CITATION.cff). A DOI will be added when the first release is
