@@ -1,4 +1,8 @@
-# Disclosure plan (draft, 2026-11-18): nothing sent
+# Disclosure plan (2026-11-18)
+
+Carried out: the 24 first-round messages were sent on 2026-11-18, 19:07 to
+19:20 UTC (`disclosure-drafts.md`, `sent.jsonl`). Written before anything
+was sent.
 
 **Decision (in chat, 2026-11-18):** "Contact maintainers first", meaning keep
 the README's promise that maintainers are contacted privately, with a

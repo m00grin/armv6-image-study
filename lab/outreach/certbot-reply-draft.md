@@ -1,6 +1,6 @@
-# Draft reply: certbot/certbot discussion #10831 (to wgreenberg, 2026-11-24 18:08 UTC)
+# Sent 2026-11-24 21:02 UTC (by the user, by hand): reply on certbot/certbot discussion #10831 (to wgreenberg, 2026-11-24 18:08 UTC)
 
-Not posted. Origin paragraph from report section 1 (ph-intercept 1.5.4, found by inspecting the image). Facts checked 2026-11-24: `certbot/dns-digitalocean:latest` arm/v6
+Posted text identical to this draft (checked; `sent.jsonl`). Origin paragraph from report section 1 (ph-intercept 1.5.4, found by inspecting the image). Facts checked 2026-11-24: `certbot/dns-digitalocean:latest` arm/v6
 is still `sha256:8d94a17c…` (scan 19:24 UTC, 4 incompatible files: `uv`, `uvx`,
 `charset_normalizer/cd` and `md`); `tools/docker/Dockerfile` and
 `tools/pip_install.py` on `main` (pip installs `pip setuptools wheel uv`, then

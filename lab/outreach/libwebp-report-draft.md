@@ -1,4 +1,9 @@
-# DRAFT, not sent: libwebp report
+# Sent 2026-11-19: libwebp report
+
+Sent from this text as raspberrypi/trixie-feedback#122 (01:55 UTC), Debian
+#1154426 (by email, 01:55 UTC), and libwebp's issue 587464232 (filed by hand
+by the study owner, 02:05 UTC) (`sent.jsonl`). The draft notes below were
+written before sending.
 
 Final text for review (2026-11-19). Nothing sent. Evidence: protocol 1.9 and
 1.16, runs `2026-11-18-webp-P4-2` (Zero W, Bookworm and Trixie) and

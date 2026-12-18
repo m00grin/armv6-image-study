@@ -1,4 +1,7 @@
-# DRAFT, not sent: docker/docs issue (Go cross-compilation and linux/arm/v6)
+# Sent 2026-11-19 01:55 UTC: docker/docs issue (Go cross-compilation and linux/arm/v6)
+
+Posted as docker/docs#26674 (`sent.jsonl`). The draft notes below were
+written before sending.
 
 Final text for review (2026-11-19). Checked against docker/docs `main` at
 f8d4abc33303 (the example still has no `GOARM`) and tonistiigi/xx at

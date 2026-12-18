@@ -16,8 +16,9 @@ Zero, Zero W, and Pi 1, whose ARM1176 CPU cannot run ARMv7 code. I scanned
 1,685 popular arm/v6 tags from Docker Hub, GHCR, and Quay. In 516 (30.6%) I
 found ARMv7 code that can run, and 25 more are built for another architecture
 altogether; together, 541 (32.1%) are statically broken. On a real Pi Zero W,
-a validation set puts the share that actually fails at 8.9% to 26.8% under two
-model scenarios; many of the ARMv7 files are libraries that check the CPU
+a validation set puts the share whose flagged code crashes when it is loaded
+at 8.9% to 26.8% under two model scenarios (half of the 30 flagged validation
+images also crashed at startup); many of the ARMv7 files are libraries that check the CPU
 first. Two patterns account for most of the tags that crash (an exploratory
 count): Go binaries cross-compiled without `GOARM`, which defaults to ARMv7
 (95 of the 138 tags that crash under QEMU's ARMv6 model), and ARMv7 Python
@@ -28,8 +29,9 @@ and BuildKit changed to request that model for arm/v6 builds produces an image
 that runs on the board. A CMake build of libwebp that lost its NEON check is a
 third cause. QEMU's default CPU also hides all of this in testing, its ARMv6
 model differs from the real CPU in two ways, and the real CPU can silently
-compute the wrong result. Images that crash are not more likely to claim ARMv6
-support, if anything less (18.1% against 29.6%). Maintainers of 7 of 24
+compute the wrong result. Repositories whose images crash are not more likely
+to claim ARMv6 support, if anything less (18.1% against 29.6% for the other
+two sampled groups together). Maintainers of 7 of 24
 affected projects acted within two days of being told (13 by 2026-12-15),
 and libwebp fixed its build within two days of my report; the fix runs on the Zero W.
 
@@ -296,18 +298,24 @@ board (`t11-analysis.md` section 2).
   the extension), that P4 and P2 agree on every image, was therefore **not
   met** in either set, by 3 and 2 images.
 
-#### 3.2.3 How many tags actually fail
+#### 3.2.3 How many tags fail when the flagged code is loaded
 
 Applying these rates to the scan (the share of flagged files that fail, 25
 of 30, and of clean images that run, 46 of 46; analysis plan section 5, made
 concrete in protocol 1.17) gives two model scenarios, not a confidence
 interval: **8.9% to 26.8%** of the 1,685 tags fail, against the static 32.1%.
+Here a tag fails if its flagged code is killed by a CPU fault when loaded,
+the outcome T2 measures. That is not always a failure at startup: the
+image's own command (T1) crashed on the Zero W in 15 of the 30, and of the
+other 10 whose loaded file crashed, 8 ran or exited 0
+(`t11ext-analysis.md` section 5).
 The lower scenario applies the failure rate only to the 179 flagged tags whose
 flagged file can be loaded in one line, and counts the rest as working; the
 upper applies it to all 541 flagged tags. With the rate's interval ends the
 range is 7.1% to 35.0%. The width is the flagged code that loading one file
-cannot reach. The 26 mislabeled tags were left out of the pools as planned;
-if all of them fail (mostly built for another architecture), the
+cannot reach. The 26 mislabeled tags were left out of the draws as planned;
+the upper scenario gives them the measured rate, and the lower counts them as
+working. If all of them fail (mostly built for another architecture), the
 scenarios become 10.4% to 27.0% (exploratory).
 
 #### 3.2.4 Where QEMU arm1176 and the real ARM1176 differ
@@ -422,7 +430,7 @@ of 10; Bookworm's 1.2.4 decodes, and so does the Trixie build with the check
 forced off (T9, T10, `lab/webp/`). Upstream fixed the CMake build after my
 report (section 4).
 
-#### 3.3.4 Copied platform lists
+#### 3.3.4 Shared platform lists
 
 Of the 73 repositories that crash in T7 and have a GitHub source, 39 build from a platform
 list that at least 5 unrelated owners also use; the most common,
@@ -452,14 +460,14 @@ A's level was dropped. The result with my readings is given below as a check.
 | Flagged, no crash | 36 / 112, 32.1% (24.2 to 41.3) | 58.9% |
 | Clean controls | 27 / 101, 26.7% (19.1 to 36.1) | 61.4% |
 
-Crashing images are less likely to claim ARMv6 support than the other two
-groups together: −11.5 points (95% CI −20.2 to −1.6)
+Repositories whose images crash are less likely to claim ARMv6 support than
+the other two groups together: −11.5 points (95% CI −20.2 to −1.6)
 (`lab/claims/t12-analysis.md`); with coder B's readings, −12.4 (−21.2 to −2.5)
 (notebook, 2026-11-19). Against each group alone the difference is −14.0
 (−24.9 to −2.8) for flagged images that do not crash and −8.6 (−19.7 to +2.4)
 for clean controls, so against clean images alone it is not clear. Most broken images promise nothing; the
 platform is in the list, not in the documentation. T8's pre-registered rule
-(any arm/v7 build counts as intent) gave 73 of 117 "intended", a rule a copied
+(any arm/v7 build counts as intent) gave 73 of 117 "intended", a rule a shared
 list satisfies on its own. By T8's automatic keyword match on the Docker Hub
 description and README, 18 of 117 (15%) name ARMv6 hardware or arm/v6; T12's two-coder
 reading of the same repositories' Docker Hub descriptions and READMEs finds an explicit claim in 21 of 116.
@@ -494,7 +502,8 @@ Storj projects, nginx-ui, certbot_dns_duckdns) and 2 dropped arm/v6
 has it). The fixed go2rtc,
 nginx-ui, and certbot_dns_duckdns (v1.10.0) images were run on the Zero W and
 no longer crash (no CPU fault, 5 of 5) (`lab/runs/2026-11-19-fixcheck-P4-*`,
-`2026-11-23-fixcheck-P4-1`). On 2026-11-28 two more closed their reports.
+`2026-11-23-fixcheck-P4-1`). The Storj fixes are not yet confirmed in a
+published image, and I know of no release date. On 2026-11-28 two more closed their reports.
 youtube-dl-server's owner fixed its build another way (pip runs under `QEMU_CPU=arm1176` on arm/v6,
 plus a CI check for `armv7l` wheels), and the rebuilt image runs on the Zero W
 and imports the formerly ARMv7 packages, 5 of 5 (`2026-11-28-fixcheck-P4-1`).
@@ -502,7 +511,7 @@ gonic had fixed its build as
 suggested on 2026-11-26, and its `nightly` image runs on the Zero W, 5 of 5
 (`2026-11-28-fixcheck-P4-2`; `latest` waits for its next release). On
 2026-11-29 regclient and olareg fixed theirs (also setting `GOAMD64` from the
-variant), and go2rtc's first release with the fix, v1.10.0, runs on the Zero W,
+variant; olareg's fix waits for its next release, with no date I know of), and go2rtc's first release with the fix, v1.10.0, runs on the Zero W,
 5 of 5 (`2026-11-29-fixcheck-P4-1`). regclient's release v0.12.0 (2026-12-03)
 puts the fix in `regsync:latest`, which runs on the Zero W, 5 of 5
 (`2026-12-13-fixcheck-P4-1`). On 2026-12-02 qd's maintainer fixed its
@@ -612,7 +621,9 @@ set holds only their URLs, SHA-256 hashes, and the codes (protocol 1.12 section 
 
 - **Construct:** "statically broken" counts code that can run, not code that
   runs; 3.2.3 bounds the difference. T1 tests startup only, and T2 loads one
-  file, so a clean result is not proof that the image works. The scanner
+  file, so a clean result is not proof that the image works. The other way
+  round, a flagged file that crashes when loaded may never be loaded in
+  normal use: faucet's daemon runs (section 4). The scanner
   cannot see code emitted as data, and treats `mixed` and `unknown` files
   (11,963 runnable) as not broken. The claim rubric reads documentation, not
   intent.
@@ -637,7 +648,8 @@ set holds only their URLs, SHA-256 hashes, and the codes (protocol 1.12 section 
 ## 7. Conclusion
 
 About a third of popular arm/v6 tags carry ARMv7 code, and on a real Pi Zero W
-an estimated one in eleven to one in four tags fails. Most of the tags that
+an estimated one in eleven to one in four tags carries code that crashes when
+it is loaded. Most of the tags that
 crash get their ARMv7 code from Go's ARMv7 default when cross-compiling and from ARMv7
 Python wheels, which pip installs under QEMU's default CPU. QEMU, the usual
 safety net, hides both when it tests under its default CPU and is an imperfect

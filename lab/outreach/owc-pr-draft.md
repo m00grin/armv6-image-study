@@ -1,6 +1,6 @@
-# Draft pull request: niccokunzmann/open-web-calendar (issue #1277)
+# Opened 2026-11-24 20:54 UTC (by the user): pull request niccokunzmann/open-web-calendar#1279 (issue #1277)
 
-Not opened. The change is `lab/owc/pr-1.22.patch`: the Dockerfile and
+Opened from branch `fix-arm-v6`, head d0626be477c7 (notebook, 2026-11-24). The change is `lab/owc/pr-1.22.patch`: the Dockerfile and
 `docker/pip.conf` parts are byte-identical to the tested `fix-1.22.patch`
 (protocol 1.22), plus one changelog line under "v1.52 (Unreleased)". Checked
 2026-11-24: applies cleanly to `master` 092437dbfa3d (still the tip); a fresh

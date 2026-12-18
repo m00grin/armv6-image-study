@@ -1,5 +1,12 @@
 # Study plan (draft for approval)
 
+Historical record: the plan as approved on 2026-11-16, last changed on
+2026-11-17. The protocol (`lab/PROTOCOL.md`) and the report supersede it, and
+the notebook records every change. Some plans here changed: the release is a
+Zenodo record made by hand, the data files are named in the README, the
+report names projects after disclosure, and tiers 2 and 3 and the GitHub
+Action were not done.
+
 Working title: **Illegal Instruction: When arm/v6 Container Images Ship ARMv7 Code**
 (chosen 2026-11-17; may change once results are in). Research question: how many
 arm/v6 container images are quietly broken?

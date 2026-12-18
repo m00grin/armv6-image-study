@@ -7,8 +7,8 @@ Zero W, and Pi 1. Many are built on x86 machines. Go cross-compiles for ARMv7
 unless told otherwise, and QEMU, used to run the build's ARM steps, tells the
 build it is running on an ARMv7 CPU, so pip installs ARMv7 wheels. The image
 builds, CI passes, and the first time anyone runs
-it on real ARMv6 hardware, a compiled module crashes with "Illegal instruction",
-crashes with a segmentation fault. In a test on the real CPU, one instruction
+it on real ARMv6 hardware, a compiled module crashes with "Illegal instruction"
+or a segmentation fault. In a test on the real CPU, one instruction
 even ran as a different one and gave a wrong result without any error.
 
 This repository holds a read-only scanner that finds such images without pulling

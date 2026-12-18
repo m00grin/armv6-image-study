@@ -72,6 +72,12 @@ Under my direction, in a shell on the workstation and over SSH to the test board
   and their fixes as they happened, for example a join on the wrong key in the
   first analysis output, a duplicated image in the first validation draw, and a
   misclassified library in an early note.
+- **Reviews by fresh AI sessions.** AI sessions that had not seen the work
+  reviewed the report and summary on 2026-11-23 (`docs/claim-audit.md`
+  section 10), on 2026-12-17 (four reviewers), and on 2026-12-18 (one using
+  Anthropic's Data plugin, which recomputed the counts). Each finding was
+  checked against its record before anything changed; the notebook lists
+  them.
 - **No co-author lines.** Commits carry my name only; the assistant's role is
   stated here instead of in commit trailers.
 

@@ -8,6 +8,10 @@ the step ran. Raw output for hardware steps is in `lab/<board>/`.
 Network addresses, user names, and other details of the test network are left out
 on purpose. Commands show them as `<user>` and `<board>`.
 
+The AI assistant drafted this notebook under my direction (`docs/ai-use.md`).
+In its entries, "I" is often the assistant, and "the user", "the owner", and
+"the study owner" mean me, Michael Ugrin.
+
 Machines:
 
 - **Workstation:** x86_64 (AMD Ryzen 7 5800X, 32 GB), Linux Mint 22.3 (Ubuntu
@@ -2906,3 +2910,67 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - Working files about writing and releasing, not the study itself
   (`docs/report-plan.md`, `docs/release-plan.md`), taken out of the
   repository; they remain in its history.
+
+## 2026-12-18 (UTC)
+
+- Second pre-release review (the user wanted to make sure nothing published
+  overstates the records): a fresh AI session with Anthropic's Data plugin
+  (`statistical-analysis`, `validate-data`), read-only, local files only, no
+  connectors. It recomputed the counts from `results/` and found them
+  consistent: 1,685 tags, no duplicates; 99, 541, and 26 as reported; by
+  arm/v6 digest 461 of 1,434 (32.1%), the same as by tag; the scenarios,
+  their interval ends, and the T12 rates reproduce. It made 12 wording
+  findings. Each was checked against its record before any change: 10
+  confirmed, 2 opinion.
+- Changed (wording only, no number changed; `docs/report-draft.md`,
+  `docs/summary.md`):
+  - The 8.9% to 26.8% outcome is a flagged file killed by a CPU fault when
+    loaded (T2), not failure in use. In group A, T1 crashed on P4 in 15 of 30,
+    and of the 10 that crashed only under T2, 8 ran or exited 0
+    (`t11ext-analysis.md` section 5). The abstract, 3.2.3, the conclusion, and
+    the summary now say "crashes when it is loaded"; 3.2.3 defines the
+    outcome; section 6 adds that a file that crashes when loaded may never
+    be loaded in use (faucet).
+  - Summary: crashing projects claim support less than flagged non-crashing
+    ones (18% against 32%); against clean ones (27%) not clear, as the report
+    already said. RQ4 sentences say repositories, not images.
+  - Summary: "the scan rarely misses" became startup-only, 46 of 46 (92.3 to
+    100). The Debian switch is stated as what the record shows (CMake did not
+    turn the check on).
+  - 3.2.3: the 26 mislabeled tags were left out of the draws, not the
+    estimate; the upper scenario includes them.
+  - "Copied" platform lists became "shared": identical lists show sharing,
+    not copying (`lab/proposals/claims-1.12.md` left as committed).
+  - Downloads are per project; 29.6% is the other two sampled groups together.
+  - Fixes not yet confirmed in a released image are marked, with no known
+    release date: storj (2), olareg, gonic `latest`, ownfoil `latest`
+    (`responses.md`, "Retest when released"); wrtag already was. The
+    summary's disclosure section is dated.
+  - Summary's short version (the user's wording choice): names libwebp and
+    WebP instead of "certain images" (an ambiguous word in a study about
+    container images), and says the fix has not reached Raspberry Pi OS
+    (sweep 2026-12-17: Trixie still 1.5.0-0.1, no libwebp tag after v1.6.0).
+- The user reviewed the changes and read the full report and summary before
+  this commit, and approved both in full (2026-12-18), the summary including
+  the libwebp sentence. Release-day decisions recorded in the runbook: drop
+  the report's Status paragraph; add the author's name under the title.
+- Publish-readiness check of every tracked file (9,739) and commit (372):
+  privacy patterns over the tree, compressed files, and commit metadata, no
+  match; no co-author lines; no broken relative links. Fixed: the README's
+  garbled opening sentence; six outreach files that still said "not sent"
+  for texts that were sent (`disclosure-drafts.md` and its generator
+  `make-drafts.py`, `disclosure-plan.md`, `docker-docs-draft.md`,
+  `libwebp-report-draft.md`, `certbot-reply-draft.md`, `owc-pr-draft.md`;
+  dates from `sent.jsonl` and the notebook); a historical note on `PLAN.md`;
+  a notebook header line on who "I" and "the user" are; the AI reviews in
+  `docs/ai-use.md`; NetAlertX's stale to-do in `responses.md`; a README for
+  `lab/outreach/edits-2026-11-24/`. Removed `tools/status.sh` (a
+  dashboard for running the study: scan progress, Docker Hub allowance,
+  boards; not evidence and used by nothing; it remains in the history).
+  Everything else kept: it is evidence (run records, predictions,
+  protocols, the texts that were sent) or code that other code or the
+  README uses. The user reviewed these changes and approved them
+  (2026-12-18).
+- Not changed: "(second draft)" and the status lines (runbook step 2); the
+  heading order in `analysis/out/tier1-analysis.md` (follows the analysis
+  plan's numbers). 40 of 40 tests; privacy check ok.

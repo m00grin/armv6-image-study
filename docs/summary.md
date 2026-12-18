@@ -13,8 +13,9 @@ published on 2026-12-18.
 Software for small, older Raspberry Pi computers is often packaged in a way
 that cannot run on them. I checked 1,685 popular software packages labeled for
 these computers and found that about a third contain code the computer cannot
-run. Tested on the real hardware, an estimated one in eleven to one in four
-fails. Most of the packages that actually crash get their newer code from
+run. Applying tests on the real hardware to the whole scan, I estimate that
+one in eleven to one in four carries code that crashes the Pi Zero W when it
+is loaded, though not always right at startup. Most of the packages that actually crash get their newer code from
 two default settings. Go, a popular
 programming language, builds for the newer chip unless told otherwise. And
 QEMU, the simulator developers use to build and test these packages on
@@ -23,8 +24,10 @@ parts in. That same QEMU setting is why testing under QEMU catches neither
 problem.
 When I told the developers, 7 of 24 projects
 changed their builds within about two days. Google also fixed a
-related bug in one of its own libraries, a bug that makes programs on the Pi
-Zero's own operating system crash when they open certain images.
+related bug in libwebp, its widely used library for WebP images: on the
+current Raspberry Pi OS, programs that use the system's copy crash on a Pi
+Zero W when they open a WebP image. The fix has not reached Raspberry Pi OS
+yet.
 
 ## The background, in plain terms
 
@@ -84,7 +87,8 @@ to this study.
 ## How I did it
 
 - **A large scan.** I collected 1,685 popular image versions from the three
-  main public registries (most have over 100,000 downloads) and wrote a tool
+  main public registries (most come from projects with over 100,000
+  downloads) and wrote a tool
   that reads every program inside each image and checks which chip it was
   built for, without running anything.
 - **Four ways of running the tests.** To compare what developers see with
@@ -116,14 +120,18 @@ to this study.
   "Official Images" are not immune: 5 of 41. Some of this code is safe,
   because well-written libraries check which chip they are on before using
   newer instructions.
-- **Many really do fail.** Allowing for those safe cases, I estimate that one
-  in eleven to one in four of the images fails on the real chip (two model
-  scenarios, not a measured count). In QEMU set
+- **Many really do crash.** Allowing for those safe cases, I estimate that
+  one in eleven to one in four of the images carries code that crashes the
+  real chip when it is loaded (two model scenarios, not a measured count). Not all of
+  them crash at startup: of a random 30 such images tested on the Pi Zero W,
+  half did. In QEMU set
   to the older chip, 138 of the 541 crashed at startup every time. Of 30 images
   that crashed in QEMU set to the older chip, 29 also crashed on the real Pi
   Zero W. A later, random check confirmed 22 more on the real hardware.
-- **The scan rarely misses.** All 46 images marked clean that I could compare
-  on the Pi Zero W ran without a chip error. One more marked clean turned out
+- **The scan's "clean" held up.** All 46 images marked clean that I could
+  compare on the Pi Zero W started without a chip error. I tested startup
+  only, and 46 tests cannot rule out a small share of misses (up to about
+  8%). One more marked clean turned out
   to be built for a PC chip, which the scan did not catch. False alarms are
   more common: some flagged code is never run (see above).
 - **The most common cause is a Go default.** The programming language Go
@@ -144,7 +152,8 @@ to this study.
   widely used library for WebP images, normally checks which chip it is on
   before using faster, newer instructions. When Debian, the Linux
   distribution Raspberry Pi OS is built from, switched to a different build
-  method for it, that check was silently left out. As a result, on the
+  method for it, the check was silently lost, because that build method did
+  not turn it on. As a result, on the
   current Raspberry Pi OS (Trixie), a program using the system's own image
   library crashes when it opens a WebP image on a Pi Zero W: 10 times out of
   10 in my tests.
@@ -156,26 +165,29 @@ to this study.
   rejects. QEMU's developers have already fixed the second gap in their
   newest versions, but the copy that Docker's standard setup for GitHub's
   automated testing installs does not have that fix yet. Only the real hardware gives the true answer.
-- **The label is usually not a promise.** Broken images were *less* likely
-  than others to say anywhere that they support the older Pis (18% against
-  about 30%). Many build from a list of chip types that many unrelated
+- **The label is usually not a promise.** Projects whose images crashed were
+  *less* likely to say anywhere that they support the older Pis than projects
+  whose flagged images did not crash (18% against 32%); compared with
+  projects marked clean (27%), the difference was too small to be sure of. Many build from a list of chip types that many unrelated
   projects share word for word (39 of the 73 crashing projects whose build
-  files I could see), which suggests the label was copied rather than
-  chosen. Still, the
+  files I could see), which suggests the platform came with a
+  standard list rather than being chosen for these Pis. Still, the
   label matters to real people: one project's issue tracker shows a user who
   asked for Pi Zero support, ran it happily, and a later user whose container would
   not start on a Pi Zero W; a long thread could not find out why.
 
-## What has happened since
+## What has happened since (as of 2026-12-17)
 
-- **Projects fixed their images.** Of the first 34 confirmed broken images, I
+- **Projects fixed their builds.** Of the first 34 confirmed broken images, I
   reported 29 to their developers (24 contacts); the other 5 no longer carried
   the older-chip label at their current version, or belong to an archived
   project. Within two days, 7 of the 24 projects
   acted: 5 fixed their build the way I suggested and 2 removed the
   older-chip label. Within fifteen days, five more fixed their builds, and one more
   nearly four weeks later. I tested eight of the fixed images on the Pi Zero W, and
-  all eight now work.
+  all eight now work. For five of the fixed projects, the fix is in their
+  code but not yet confirmed in a released image, and I know of no release
+  date; two of those five have test builds that work on the Pi Zero W.
 - **A second round.** While checking every claim in the report, I found that 22
   more images confirmed broken by a later test had never been reported. On
   2026-11-24 I reported the ones with an active project to report to (10
@@ -183,7 +195,7 @@ to this study.
   the same developers, 4 had no public way to report, 2 are in projects that
   have been inactive for over a year, and 1 no longer uses the label. Within
   a week, 4 of those 9 projects fixed their build the way I suggested, a
-  fifth did after 12 days, and the four rebuilt images I could test work on the Pi Zero W. Another owner
+  fifth did after 12 days, and the four rebuilt images I could test work on the Pi Zero W. One more fix waits for the project's next release, with no date I know of. Another owner
   asked for the fix as a pull request; I built and tested it on both Pis and
   sent it. One project showed that its main program never loads the broken
   file; only an internal testing tool does.
