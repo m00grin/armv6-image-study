@@ -1,13 +1,6 @@
-# How many arm/v6 container images are quietly broken? (second draft)
+# How many arm/v6 container images are quietly broken?
 
-**Status:** second draft, 2026-11-19, updated 2026-11-24 (disclosure
-outcomes, protocol 1.20, test table and definitions, causes, related
-work, an availability statement, and the second disclosure round),
-2026-11-29 (disclosure outcomes to that date and the audit of posted fixes), 2026-12-03 (qd), 2026-12-06 (qd's release, backrest), 2026-12-13
-(regclient's and backrest's releases), 2026-12-15 (ownfoil), and 2026-12-17 (an independent pre-release audit). Every number comes from a committed record, named
-next to it, or from the scan data released with the study. Structure follows the three model studies in
-`docs/reporting-guides.md` section 2 (reading notes there). Checked against
-`docs/report-checklist.md`; links checked 2026-11-23 and 2026-12-17.
+Michael Ugrin
 
 ## Abstract
 
@@ -32,7 +25,7 @@ model differs from the real CPU in two ways, and the real CPU can silently
 compute the wrong result. Repositories whose images crash are not more likely
 to claim ARMv6 support, if anything less (18.1% against 29.6% for the other
 two sampled groups together). Maintainers of 7 of 24
-affected projects acted within two days of being told (13 by 2026-12-15),
+affected projects acted within two days of being told (13 by 2026-12-18),
 and libwebp fixed its build within two days of my report; the fix runs on the Zero W.
 
 ## 1. Introduction
@@ -499,7 +492,7 @@ report would be published on 2026-12-18. By 2026-11-20, 7 had acted
 (`lab/outreach/responses.md`): 5 fixed the build as suggested (go2rtc, two
 Storj projects, nginx-ui, certbot_dns_duckdns) and 2 dropped arm/v6
 (sabnzbd_exporter and vals-operator; vals-operator's release v0.13.0 no longer
-has it). The fixed go2rtc,
+has it; sabnzbd_exporter's published `latest` still had it on 2026-12-18). The fixed go2rtc,
 nginx-ui, and certbot_dns_duckdns (v1.10.0) images were run on the Zero W and
 no longer crash (no CPU fault, 5 of 5) (`lab/runs/2026-11-19-fixcheck-P4-*`,
 `2026-11-23-fixcheck-P4-1`). The Storj fixes are not yet confirmed in a
@@ -543,8 +536,11 @@ checked that `GOAMD64` needs the `v` (`${TARGETVARIANT}`, not
 `${TARGETVARIANT#v}`, which builds silently as v1; `lab/outreach/goamd64-check/`),
 and on 2026-12-12 the pull request was changed to it. The build-tool
 cause went to BuildKit with the tested change (moby/buildkit#7447) and the
-QEMU gap to binfmt (tonistiigi/binfmt#372), both on 2026-11-19. By 2026-12-15,
-Raspberry Pi OS, BuildKit, and binfmt had not replied, Debian's maintainer had
+QEMU gap to binfmt (tonistiigi/binfmt#372), both on 2026-11-19. On
+2026-12-18 a binfmt collaborator opened a pull request that updates its QEMU to
+11.1.4, which is later than the upstream fix (11.1.2), and the owner merged it
+and closed my report the same day (tonistiigi/binfmt#379); it is not yet in a
+binfmt release. By 2026-12-18, Raspberry Pi OS and BuildKit had not replied, Debian's maintainer had
 asked how urgent the bug is (I answered on 2026-11-30), and 11 of the 24
 maintainers had not acted.
 
@@ -611,7 +607,7 @@ set holds only their URLs, SHA-256 hashes, and the codes (protocol 1.12 section 
   CPU on arm/v6 steps, would stop pip from installing ARMv7 wheels for arm/v6 in every project
   that builds under QEMU in BuildKit and rebuilds with it (shown on one
   Dockerfile, 3.3.1; packages with no ARMv6 wheel then build from source,
-  which needs the build tools); binfmt images ship QEMU without the CBZ and IT fix; examples
+  which needs the build tools); binfmt's released images ship QEMU without the CBZ and IT fix (its update was merged on 2026-12-18, not yet released); examples
   of multi-platform builds should set the variant. None of this repairs images
   already published.
 - **Distributions:** a runtime CPU check is part of the build, and a build
@@ -655,7 +651,7 @@ Python wheels, which pip installs under QEMU's default CPU. QEMU, the usual
 safety net, hides both when it tests under its default CPU and is an imperfect
 check under its ARMv6 model. The fixes are small, a build variable or a CPU
 flag, and by 2026-11-20, two days after being told, 5 of the 24 maintainers had
-fixed their builds and 2 had dropped arm/v6 (by 2026-12-15, 11 had fixed
+fixed their builds and 2 had dropped arm/v6 (by 2026-12-18, 11 had fixed
 them).
 
 ## Availability, funding, and competing interests

@@ -2974,3 +2974,41 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
 - Not changed: "(second draft)" and the status lines (runbook step 2); the
   heading order in `analysis/out/tier1-analysis.md` (follows the analysis
   plan's numbers). 40 of 40 tests; privacy check ok.
+- Release-day sweep (runbook step 1), since the 2026-12-17 sweep: the 38
+  GitHub issues and pull requests, certbot discussion #10831, Debian
+  #1154426, and libwebp. One new event: 2026-12-18 00:58 UTC, a binfmt
+  collaborator (crazy-max) opened tonistiigi/binfmt#379, "update qemu to
+  11.1.4", which says it closes #372 (not merged). Otherwise no new activity.
+  Debian #1154426 still 4 messages; libwebp 1.5.0-0.1 in Debian Trixie and
+  in Raspbian's Trixie archive; no libwebp tag after v1.6.0. Not checked: the
+  libwebp tracker itself (issues.webmproject.org needs a browser).
+- Release-day rescan, read-only, scanner 0.3.0, 2026-12-18 08:59 to
+  09:03 UTC: 43 refs (every reported image ref, plus netalertx `latest`,
+  Storj `authservice` and `gateway-mt`, and `qdtoday/qd:latest`); table in
+  `lab/outreach/rescan-2026-12-18.tsv`. The saved Docker Hub token was
+  refused (HTTP 401 on all 32 Docker Hub refs), so those were rescanned
+  without a login (public images, same data). Results: every fix confirmed
+  earlier still holds (regsync, backrest, qd, python_in_bottle,
+  hcloud-exporter, certbot_dns_duckdns clean; vals-operator has no arm/v6).
+  The fixes not yet released are unchanged: Storj (all four images), olareg
+  `alpine`, gonic and wrtag `latest`, ownfoil `latest`. go2rtc, nginx-ui, and
+  youtube-dl-server have new builds whose only flagged files are distribution
+  libraries (libdav1d, libtheora, libde265, libatomic), as before; their
+  fixes stand. sabnzbd_exporter dropped arm/v6 from its build, but its
+  `latest` is unchanged and still has arm/v6 (2 incompatible files). Every
+  project that has not acted is still broken. No count changes: 13 of 24
+  acted (11 fixed, 2 dropped), 5 of 9 second-round projects fixed.
+- 2026-12-18 18:56 UTC (seen when the user linked the event): tonistiigi
+  merged binfmt#379 (merge commit 8404c75d9590) and closed #372 as completed,
+  no comment. No binfmt release yet (the last are v10.2.3, 2026-06-08); the
+  image builds for the merge commit were still running. Report section 4,
+  its recommendations, and `responses.md` now say merged, not released.
+- Updated to 2026-12-18: report section 4 (binfmt#379, sabnzbd_exporter's
+  `latest`, counts dated 2026-12-18), the summary (date, the unpublished
+  drop), the README counts, and `responses.md`.
+- Final text (runbook step 2, decided by the user): the report's title has no
+  "(second draft)", its Status paragraph is gone, and the author's name is
+  under the title (`make-pdf.py` strips it from the PDF body, since the title
+  page has it); the summary's draft status line is gone; the README status
+  says released, version 1.0.0, and links say "report". Not committed;
+  waiting for the user's review.

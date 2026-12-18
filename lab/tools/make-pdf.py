@@ -126,7 +126,7 @@ def main():
         raise SystemExit("--date must be YYYY-MM-DD")
     os.makedirs(a.out, exist_ok=True)
     render("docs/report-draft.md", os.path.join(a.out, "armv6-study-report.pdf"),
-           kind, "arm/v6 image study: report", [], a.private,
+           kind, "arm/v6 image study: report", [("\nMichael Ugrin\n\n## Abstract", "\n## Abstract")], a.private,
            ver, "Times are UTC.", a.doi)
     render("docs/summary.md", os.path.join(a.out, "armv6-study-summary.pdf"),
            "Plain-language summary", "arm/v6 image study: plain-language summary",

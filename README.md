@@ -16,17 +16,14 @@ or running them, the dataset it produces, the lab records of the tests on
 emulation and on a real Raspberry Pi Zero W, and the write-up.
 
 New to the topic? Start with the [plain-language summary](docs/summary.md).
-The full write-up is the [report draft](docs/report-draft.md).
+The full write-up is the [report](docs/report-draft.md).
 
-## Status (2026-12-17)
+## Status: released (version 1.0.0, 2026-12-18)
 
-All tests are done, including the validation extension (protocol 1.17), the
-claim coding (T12), checks of a build-tool fix (protocols 1.18 and 1.19), and
-a check of libwebp's upstream fix on the boards (protocol 1.20), and a
-fix for open-web-calendar built and run on the boards (protocols 1.21 and
-1.22).
-The report is in its second draft. Nothing here is final until the release on
-2026-12-18.
+All tests are done: the validation extension (protocol 1.17), the claim
+coding (T12), checks of a build-tool fix (protocols 1.18 and 1.19), a check of
+libwebp's upstream fix on the boards (protocol 1.20), and a fix for
+open-web-calendar built and run on the boards (protocols 1.21 and 1.22).
 
 - Static scan: 516 of 1,685 arm/v6 tags (30.6%) contain a runnable ARMv7
   file, and 25 more are built for another architecture: 541 (32.1%) statically
@@ -43,11 +40,11 @@ The report is in its second draft. Nothing here is final until the release on
   under QEMU's default CPU and an ARMv6 build under `QEMU_CPU=arm1176` or on
   the Pi itself ([T6](lab/build/t6-results-1.15.md)).
 - QEMU's arm1176 model differs from the real CPU in both directions
-  ([report draft](docs/report-draft.md), section 3.2.4).
+  ([report](docs/report-draft.md), section 3.2.4).
 - Disclosure: 24 maintainers contacted on 2026-11-18, and 9 more projects on
-  2026-11-24 for images a later test confirmed. By 2026-12-15, 13 of the first 24
+  2026-11-24 for images a later test confirmed. By 2026-12-18, 13 of the first 24
   projects acted (11 fixed their build, 2 dropped `linux/arm/v6`) and 5 of the
-  9 second-round projects fixed theirs (4 within a week, backrest on 2026-12-06); 12 fixed images run on the Zero W (by 2026-12-15)
+  9 second-round projects fixed theirs (4 within a week, backrest on 2026-12-06); 12 fixed images run on the Zero W (by 2026-12-18)
   ([responses](lab/outreach/responses.md)). 4 of 39 suggested fixes were
   wrong and were corrected in public
   ([fix audit](lab/outreach/fix-audit-2026-11-24.md)). Upstream: libwebp fixed its CMake
@@ -202,7 +199,7 @@ header) and a rerun picks up where it left off.
 - [Test protocol](lab/PROTOCOL.md) and its [amendments](lab/proposals/), each
   committed before the runs it governs
 - [Lab notebook](lab/NOTEBOOK.md): every run, correction, and error
-- [Report draft](docs/report-draft.md) and its [checklist](docs/report-checklist.md)
+- [Report](docs/report-draft.md) and its [checklist](docs/report-checklist.md)
 - [AI use](docs/ai-use.md)
 
 ## Disclosure

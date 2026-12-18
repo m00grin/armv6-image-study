@@ -5,8 +5,6 @@
 This is a short, non-technical companion to the full report
 ([report-draft.md](report-draft.md)). It explains what I studied, what I
 found, and why it matters, for readers who are not software engineers.
-Status: 2026-12-17. It will be updated with the report until the study is
-published on 2026-12-18.
 
 ## The short version
 
@@ -176,7 +174,7 @@ to this study.
   asked for Pi Zero support, ran it happily, and a later user whose container would
   not start on a Pi Zero W; a long thread could not find out why.
 
-## What has happened since (as of 2026-12-17)
+## What has happened since (as of 2026-12-18)
 
 - **Projects fixed their builds.** Of the first 34 confirmed broken images, I
   reported 29 to their developers (24 contacts); the other 5 no longer carried
@@ -187,7 +185,9 @@ to this study.
   nearly four weeks later. I tested eight of the fixed images on the Pi Zero W, and
   all eight now work. For five of the fixed projects, the fix is in their
   code but not yet confirmed in a released image, and I know of no release
-  date; two of those five have test builds that work on the Pi Zero W.
+  date; two of those five have test builds that work on the Pi Zero W. One of
+  the two projects that removed the label has not yet published an image
+  without it.
 - **A second round.** While checking every claim in the report, I found that 22
   more images confirmed broken by a later test had never been reported. On
   2026-11-24 I reported the ones with an active project to report to (10
