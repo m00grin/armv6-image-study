@@ -219,8 +219,8 @@ to this study.
   every project at once, rather than one by one. I also asked the project
   that packages QEMU for automated testing to ship QEMU's newer fix, and an
   outside contributor has proposed the fix I suggested to Docker's official
-  documentation. All three are still awaiting
-  review.
+  documentation. The QEMU packager merged the update on 2026-12-18, though it
+  is not yet in a release; the other two are still awaiting review.
 
 ## What developers can do
 

@@ -61,7 +61,10 @@ those are missing, the dispatch code itself.
   ARMv6 CPU runs NEON code and gets SIGILL. Bookworm's falls back to C.
   This is a prediction from code, not yet an observed crash. Confirming it needs
   a run (T4 under P2, then P4 on the Zero W), which protocol 1.8 does not cover
-  for a file it reads without running.
+  for a file it reads without running. Confirmed later by T10 (protocol 1.16,
+  `lab/runs/2026-11-18-webp-P4-2`, `lab/webp/`): on the Zero W, Trixie's
+  libwebp is killed by SIGILL decoding both files, 10 of 10; Bookworm's decodes
+  them, and so does Trixie's with the check forced off.
 - Sources read: libwebp tag v1.5.0, `src/dsp/cpu.h`, `src/dsp/cpu.c`,
   `src/dsp/dec.c`, `sharpyuv/sharpyuv.c` (github.com/webmproject/libwebp).
 

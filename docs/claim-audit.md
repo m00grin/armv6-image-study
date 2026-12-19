@@ -128,7 +128,7 @@ Every statement in `docs/summary.md` was matched to a checked report claim.
   sent 2026-11-19 02:05 UTC. Fixed.
 - `README.md` "Within two days": fixed as in the report.
 
-## 8. Open, for the author
+## 8. Open, for the author (both resolved)
 
 1. **How ph-intercept 1.5.4's bug was first noticed.** Resolved
    2026-11-23: the author found it by a check of the image, not a crash.
@@ -177,7 +177,7 @@ the record before acting; every one I checked held.
 | 1 | 541 are not all ARMv7 code; 26 of the 99 at start are mislabeled | fixed: 516 (30.6%), plus 25 mislabeled only; definition of "broken at start" now includes mislabeled |
 | 2 | Summary: "told privately" | fixed: public issues (disclosure-plan §2) |
 | 3 | "no image is named in public before 30 days" | fixed: "this report names no image before..." |
-| 4 | More than 34 confirmed broken; extension images not disclosed | **open** (section 8, item 2); summary now says the 34 are the reported ones |
+| 4 | More than 34 confirmed broken; extension images not disclosed | **open** at the audit, resolved 2026-11-24 (section 8, item 2); summary now says the 34 are the reported ones |
 | 5 | Pre-registered SIGILL-only comparison missing | fixed: 81.0%, kappa 0.626, 22 of 30, and why 1.13 widened it |
 | 6 | Re-push described as a subset rule | fixed: "exactly the same arm/v6 layers" (an error I introduced earlier today) |
 | 7 | gzip loss "silent", "affected images" | fixed |

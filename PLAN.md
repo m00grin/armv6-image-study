@@ -1,11 +1,16 @@
-# Study plan (draft for approval)
+# Study plan (approved 2026-11-16)
 
 Historical record: the plan as approved on 2026-11-16, last changed on
-2026-11-17. The protocol (`lab/PROTOCOL.md`) and the report supersede it, and
-the notebook records every change. Some plans here changed: the release is a
-Zenodo record made by hand, the data files are named in the README, the
-report names projects after disclosure, and tiers 2 and 3 and the GitHub
-Action were not done.
+2026-11-17, kept as it was then. The protocol (`lab/PROTOCOL.md`) and the
+report (`docs/report.md`, version 1.0.0, released 2026-12-18) supersede it,
+and the notebook records every change. Some plans here changed: the report's
+title is the research question, not the working title; the release is a
+Zenodo record made by hand (doi 10.5281/zenodo.25404219), not through the
+GitHub integration; the data files are named in the README; the report names
+projects after disclosure, and images reported in the second round had about
+24 days, not 30; and tiers 2 and 3 and the GitHub Action were not done. Of the
+next steps in section 8, the board tests, the collection, the tier 1 scan,
+and the report were done.
 
 Working title: **Illegal Instruction: When arm/v6 Container Images Ship ARMv7 Code**
 (chosen 2026-11-17; may change once results are in). Research question: how many
