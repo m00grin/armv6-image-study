@@ -3052,3 +3052,8 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   publication date 2026-12-18, version 1.0.0, Publication / Report, CC BY 4.0
   and MIT. The 8 files' MD5 checksums on Zenodo match the local copies, and
   both DOIs resolve. GitHub shows "Cite this repository" from `CITATION.cff`.
+- 2026-12-19 UTC: testing is over. The user removed the workstation package
+  holds set 2026-11-17 02:38 (docker-ce, docker-ce-cli, containerd.io,
+  qemu-user-static, binfmt-support); `apt-mark showhold` is empty. The boards
+  had no holds (their freeze was a rule, not a setting) and ran no
+  containers; the user will wipe both.
