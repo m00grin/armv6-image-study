@@ -1,6 +1,6 @@
 # Report checklist (against docs/reporting-guides.md), 2026-11-19
 
-For the second draft of `docs/report-draft.md`. **Met**: the draft does it.
+For the second draft of `docs/report.md`. **Met**: the draft does it.
 **Partial**: what is missing. **N/A**: with the reason. The model studies were
 read first (notes in `reporting-guides.md` section 2).
 

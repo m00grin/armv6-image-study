@@ -3012,3 +3012,7 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   page has it); the summary's draft status line is gone; the README status
   says released, version 1.0.0, and links say "report". Not committed;
   waiting for the user's review.
+- The user decided to rename `docs/report-draft.md` to `docs/report.md` for
+  the release; links in the README, the summary, the claim audit, the report
+  checklist, and the PDF tools now point to the new name. Earlier notebook
+  entries keep the old name, as it was then.

@@ -3,7 +3,7 @@
 **How many arm/v6 container images are quietly broken?** Michael Ugrin
 
 This is a short, non-technical companion to the full report
-([report-draft.md](report-draft.md)). It explains what I studied, what I
+([report.md](report.md)). It explains what I studied, what I
 found, and why it matters, for readers who are not software engineers.
 
 ## The short version

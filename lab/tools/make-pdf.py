@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render docs/report-draft.md and docs/summary.md to PDF, with a title page.
+"""Render docs/report.md and docs/summary.md to PDF, with a title page.
 
     docker build -q -t armv6study-pdf:1 -f lab/tools/Dockerfile.pdf lab/tools
     docker run --rm --network none -u "$(id -u):$(id -g)" -v "$PWD:/w" -w /w \
@@ -125,13 +125,13 @@ def main():
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", a.date):
         raise SystemExit("--date must be YYYY-MM-DD")
     os.makedirs(a.out, exist_ok=True)
-    render("docs/report-draft.md", os.path.join(a.out, "armv6-study-report.pdf"),
+    render("docs/report.md", os.path.join(a.out, "armv6-study-report.pdf"),
            kind, "arm/v6 image study: report", [("\nMichael Ugrin\n\n## Abstract", "\n## Abstract")], a.private,
            ver, "Times are UTC.", a.doi)
     render("docs/summary.md", os.path.join(a.out, "armv6-study-summary.pdf"),
            "Plain-language summary", "arm/v6 image study: plain-language summary",
            [("**How many arm/v6 container images are quietly broken?** Michael Ugrin\n\n", ""),
-            ("[report-draft.md](report-draft.md)", "the accompanying report")], a.private,
+            ("[report.md](report.md)", "the accompanying report")], a.private,
            ver, "A companion to the full report.", a.doi)
 
 

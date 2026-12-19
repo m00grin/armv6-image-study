@@ -1,7 +1,7 @@
 # Claim audit: report and plain-language summary
 
 Every number, factual claim, citation, and file path in
-`docs/report-draft.md` and `docs/summary.md`, traced to its record. Done
+`docs/report.md` and `docs/summary.md`, traced to its record. Done
 2026-11-23 (UTC) after repeated read-throughs kept finding problems, together
 with an independent review by a fresh AI session that had not seen the study
 before (its findings are merged in section 10, which supersedes an "ok" above where
