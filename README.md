@@ -235,7 +235,7 @@ Copyright 2026 Michael Ugrin.
   Dockerfile, wherever it is in the repository): MIT ([LICENSE](LICENSE)).
 - **Everything else**, including the report, the summary, `data/`, `docs/`,
   `results/`, and the records in `lab/`: CC BY 4.0
-  (https://creativecommons.org/licenses/by/4.0/). You may share and adapt it
+  ([LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0), https://creativecommons.org/licenses/by/4.0/). You may share and adapt it
   for any purpose, if you credit the study (see [Citing](#citing)).
 - The patches to other projects (`lab/owc/*.patch`,
   `lab/emulation/buildkit-qemu-cpu.patch`) are offered under the license of the
