@@ -216,7 +216,7 @@ dataset lists every scanned tag and its verdict.
 The Zenodo record holds what is too large for git or needed to rerun the
 analysis, each with its SHA-256: the scan results (`results/`), the image
 manifests `analysis/analyze.py` needs (`cache/manifests/`), the raw registry API
-responses (`data/raw/`), the T12 group key (`cache/claims/key.json`), and the
+responses (`data/raw/`; the Docker Hub file is a repaired copy, see the notebook, 2026-12-19), the T12 group key (`cache/claims/key.json`), and the
 saved lab images (`lab/tools/images/`, which rebuild from the committed
 Dockerfiles). Other people's README and Docker Hub texts are not published.
 

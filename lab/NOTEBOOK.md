@@ -3021,3 +3021,24 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   `CITATION.cff` (version 1.0.0, released 2026-12-18), the README's "Citing",
   and the report's Availability section. The release date is 2026-12-18, the
   user's date.
+- Release data (runbook step 8), 2026-12-19 UTC. The privacy review of
+  2026-11-18 was repeated on every file going to Zenodo (`results/`,
+  `data/raw/`, `cache/manifests/`, `cache/claims/key.json`, and the 20 lab
+  image archives), decompressing each: no home path, no token. The private
+  pattern list matched in two files, both on the common private-network
+  address prefix in other people's public text: Docker Hub descriptions (an
+  OpenWrt image's default login address, daemonless/reverse-proxy's example
+  address) and example lines in the T6 b4 image (OpenSSL's sample config, the
+  docs of pip's bundled `requests` and `rich`). Nothing of mine.
+- `data/raw/hub-responses.jsonl.gz` (SHA-256 00c60dc326cf..., last written
+  2026-11-17 02:56 UTC) is damaged: an interrupted collection run left its
+  third gzip member truncated, and the resumed run appended a fourth, so
+  gzip stops at the break. The 2026-11-18 review read it the same way and so
+  did not scan past the break. Decoded member by member, all four give
+  complete records: 42,495 lines, every one valid JSON, none partial. The
+  scanner's resume read only the records before the break and fetched the
+  rest again, so the results are not affected. Zenodo gets a repaired copy
+  (the same 42,495 lines in the same order, recompressed; SHA-256
+  1d6b88e6e74e...), the user's choice; the original stays local. The cause,
+  appending to a gzip file after a truncated member, is left in the code as
+  it ran (`armv6scan/candidates.py`).
