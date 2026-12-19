@@ -3016,3 +3016,8 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   the release; links in the README, the summary, the claim audit, the report
   checklist, and the PDF tools now point to the new name. Earlier notebook
   entries keep the old name, as it was then.
+- 2026-12-19 (UTC; 2026-12-18 in the user's time zone): the user reserved the
+  Zenodo DOI 10.5281/zenodo.25404219 (runbook step 3). It is now in
+  `CITATION.cff` (version 1.0.0, released 2026-12-18), the README's "Citing",
+  and the report's Availability section. The release date is 2026-12-18, the
+  user's date.

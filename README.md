@@ -222,8 +222,10 @@ Dockerfiles). Other people's README and Docker Hub texts are not published.
 
 ## Citing
 
-See [`CITATION.cff`](CITATION.cff). A DOI will be added when the first release is
-archived on Zenodo.
+Michael Ugrin, "How many arm/v6 container images are quietly broken?",
+version 1.0.0, 2026-12-18. doi: [10.5281/zenodo.25404219](https://doi.org/10.5281/zenodo.25404219).
+
+See also [`CITATION.cff`](CITATION.cff).
 
 ## License
 

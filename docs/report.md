@@ -656,9 +656,10 @@ them).
 
 ## Availability, funding, and competing interests
 
-At publication, the code (MIT) and text (CC BY 4.0) go into the study's public
-repository, and the code (MIT) and the text and data (CC BY 4.0), including the scan
-results the analysis needs, into a Zenodo record (DOI added then). The study
+The code (MIT) and text (CC BY 4.0) are in the study's public repository
+(https://github.com/m00grin/armv6-image-study), and the code (MIT) and the
+text and data (CC BY 4.0), including the scan results the analysis needs, are
+in a Zenodo record, doi: 10.5281/zenodo.25404219. The study
 had no outside funding: I paid for the hardware and the AI assistant myself.
 I maintain ph-intercept, whose bug started the study (section 6); I have no
 other competing interests.
