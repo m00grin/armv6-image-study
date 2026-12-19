@@ -3042,3 +3042,13 @@ CPU runs (C1, C3), and runs some the CPU traps (CBZ, IT).
   1d6b88e6e74e...), the user's choice; the original stays local. The cause,
   appending to a gzip file after a truncated member, is left in the code as
   it ran (`armv6scan/candidates.py`).
+- Published on GitHub (runbook step 9, with the user's yes), 2026-12-19 about
+  04:10 UTC: public repository m00grin/armv6-image-study, `main` and tag
+  `v1.0.0` (176d043) pushed, release v1.0.0 with the two PDFs and the DOI in
+  its notes. No webhooks, so Zenodo makes no second record.
+- Published on Zenodo by the user (runbook step 10), 2026-12-19 UTC
+  (2026-12-18 in the user's time zone): record 25404219, doi
+  10.5281/zenodo.25404219 (all versions: 10.5281/zenodo.25404218),
+  publication date 2026-12-18, version 1.0.0, Publication / Report, CC BY 4.0
+  and MIT. The 8 files' MD5 checksums on Zenodo match the local copies, and
+  both DOIs resolve. GitHub shows "Cite this repository" from `CITATION.cff`.
